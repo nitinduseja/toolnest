@@ -64,6 +64,9 @@ jobs:
       - name: Install Playwright Chromium
         run: pnpm exec playwright install --with-deps chromium
 
+      - name: Build Production Bundle for PWA Offline Tests
+        run: pnpm build
+
       - name: Run Playwright E2E Suite
         run: pnpm exec playwright test --project=chromium --reporter=list
 

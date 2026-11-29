@@ -5,6 +5,18 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.9.1] - 2026-11-29
+
+### Added
+
+- **Production PWA Offline E2E Spec (`pwa-offline.spec.ts`)**: Automated browser verification serving the production `dist/` bundle to verify service worker registration, `/precache-manifest.json` chunk warming, offline status banner, and offline route navigation (`setOffline(true)`).
+- **Expanded Component Test Coverage (14 New Tool UI Suites)**: Added `.test.tsx` component tests across Batch 3 studio tools (`css-animation-builder`, `json-yaml-diff`, `meta-tag-preview`, `webhook-tester`) and core utilities (`svg-optimizer`, `subnet-calculator`, `url-parser`, `base64-image`, `yaml-json`, `svg-to-jsx`, `json-formatter`, `uuid-generator`, `timestamp-converter`, `url-encoder`).
+- **CI Workflow E2E & Coverage**: Updated `.github/workflows/ci.yml` to run `pnpm test:coverage` in `validate` and execute the Chromium Playwright E2E suite (including production build for PWA offline tests) in a dedicated `e2e` job, alongside `.prettierignore`.
+
+### Fixed
+
+- Silenced Node >= 25 `--localstorage-file` experimental worker warnings cleanly via conditional `execArgv` in `vite.config.ts` and cleaned up React `act(...)` warnings in component tests.
+
 ## [2.9.0] - 2026-11-26
 
 ### Added

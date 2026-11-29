@@ -9,7 +9,7 @@ describe('UrlParser Component', () => {
     expect(screen.getByDisplayValue(/https?:\/\//)).toBeInTheDocument();
   });
 
-  it('shows error state on malformed URL input and copies reconstructed URL', () => {
+  it('shows error state on malformed URL input and copies reconstructed URL', async () => {
     const writeText = vi.spyOn(navigator.clipboard, 'writeText').mockResolvedValue(undefined);
     render(<UrlParserTool />);
 
@@ -19,6 +19,7 @@ describe('UrlParser Component', () => {
 
     fireEvent.click(screen.getByText('Reset'));
     fireEvent.click(screen.getByText('Copy'));
+    await screen.findByText('Copied');
     expect(writeText).toHaveBeenCalled();
   });
 });

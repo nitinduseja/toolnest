@@ -30,7 +30,7 @@ function offlinePrecachePlugin(): Plugin {
       const outDir = path.resolve(__dirname, 'dist');
       if (!fs.existsSync(outDir)) return;
       const assets = collectDistFiles(outDir, outDir);
-      const manifest = { version: '2.9.0', assets };
+      const manifest = { version: '2.9.1', assets };
       fs.writeFileSync(
         path.join(outDir, 'precache-manifest.json'),
         JSON.stringify(manifest, null, 2)
@@ -38,6 +38,8 @@ function offlinePrecachePlugin(): Plugin {
     },
   };
 }
+
+const nodeMajor = Number(process.versions.node.split('.')[0]);
 
 // https://vite.dev/config/
 export default defineConfig({
@@ -65,6 +67,16 @@ export default defineConfig({
     environment: 'jsdom',
     setupFiles: ['./tests/setup.ts'],
     include: ['src/**/*.{test,spec}.{ts,tsx}'],
+    ...(nodeMajor >= 25
+      ? {
+          pool: 'forks' as const,
+          poolOptions: {
+            forks: {
+              execArgv: ['--no-experimental-webstorage'],
+            },
+          },
+        }
+      : {}),
     coverage: {
       provider: 'v8',
       reporter: ['text', 'json', 'html'],

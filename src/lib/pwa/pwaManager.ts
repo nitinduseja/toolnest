@@ -36,6 +36,7 @@ export function registerPwaServiceWorker(): void {
   });
 
   if (import.meta.env.PROD) {
+    const hadController = Boolean(navigator.serviceWorker.controller);
     window.addEventListener('load', () => {
       navigator.serviceWorker
         .register('/sw.js')
@@ -64,7 +65,7 @@ export function registerPwaServiceWorker(): void {
 
     let refreshing = false;
     navigator.serviceWorker.addEventListener('controllerchange', () => {
-      if (!refreshing) {
+      if (hadController && !refreshing) {
         refreshing = true;
         window.location.reload();
       }

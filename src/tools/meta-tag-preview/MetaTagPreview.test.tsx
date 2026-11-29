@@ -23,7 +23,7 @@ describe('MetaTagPreview Component', () => {
     expect(screen.getByText('Toolnest')).toBeInTheDocument();
   });
 
-  it('updates preview and copies generated meta HTML', () => {
+  it('updates preview and copies generated meta HTML', async () => {
     const writeText = vi.spyOn(navigator.clipboard, 'writeText').mockResolvedValue(undefined);
     render(<MetaTagPreviewTool />);
 
@@ -32,6 +32,7 @@ describe('MetaTagPreview Component', () => {
     expect(screen.getAllByText(/Custom SEO Landing Page/).length).toBeGreaterThan(0);
 
     fireEvent.click(screen.getByText('Copy Meta Tags'));
+    await screen.findByText('Copied HTML!');
     expect(writeText).toHaveBeenCalled();
   });
 });
