@@ -1,0 +1,36 @@
+import { describe, it, expect } from 'vitest';
+import { render, screen, fireEvent } from '@testing-library/react';
+import { RegexTesterTool } from './index';
+
+describe('RegexTesterTool', () => {
+  it('renders default email regex pattern and highlights matches', () => {
+    render(<RegexTesterTool />);
+
+    expect(screen.getByText(/Valid pattern • 2 matches found/i)).toBeInTheDocument();
+    expect(screen.getByText('2 matches')).toBeInTheDocument();
+  });
+
+  it('switches to Visualizer and Replace tabs and flags invalid syntax', () => {
+    render(<RegexTesterTool />);
+
+    fireEvent.click(screen.getByRole('button', { name: /Syntax Visualizer/i }));
+    expect(
+      screen.queryByPlaceholderText('Type or paste test string here...')
+    ).not.toBeInTheDocument();
+
+    fireEvent.click(screen.getByRole('button', { name: /Substitution \/ Replace/i }));
+    fireEvent.click(screen.getByRole('button', { name: /Match & In-Place Highlighting/i }));
+
+    fireEvent.click(screen.getByTitle('Flag: i'));
+    const patternInput = screen.getByPlaceholderText('Enter regex pattern...');
+    fireEvent.change(patternInput, { target: { value: '[unclosed' } });
+    expect(screen.queryByText(/Valid pattern/i)).not.toBeInTheDocument();
+  });
+
+  it('clears test string input cleanly', () => {
+    render(<RegexTesterTool />);
+
+    fireEvent.click(screen.getByRole('button', { name: 'Clear Text' }));
+    expect(screen.getByText('0 matches')).toBeInTheDocument();
+  });
+});

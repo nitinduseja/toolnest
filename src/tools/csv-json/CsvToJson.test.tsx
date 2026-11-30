@@ -1,0 +1,57 @@
+import { describe, it, expect, vi, beforeEach } from 'vitest';
+import { render, screen, fireEvent } from '@testing-library/react';
+import { MemoryRouter } from 'react-router-dom';
+import { CsvToJsonTool } from './index';
+
+describe('CsvToJsonTool', () => {
+  beforeEach(() => {
+    vi.restoreAllMocks();
+  });
+
+  it('renders default CSV sample and converts rows to JSON', () => {
+    render(
+      <MemoryRouter>
+        <CsvToJsonTool />
+      </MemoryRouter>
+    );
+
+    expect(screen.getByText('CSV Source Input')).toBeInTheDocument();
+    expect(screen.getByText('3 rows')).toBeInTheDocument();
+    const textareas = screen.getAllByRole('textbox');
+    expect(textareas[1].getAttribute('readonly')).not.toBeNull();
+    expect((textareas[1] as HTMLTextAreaElement).value).toContain('"Linus Torvalds"');
+  });
+
+  it('switches direction to JSON to CSV, swaps content, and clears/restores sample', () => {
+    render(
+      <MemoryRouter>
+        <CsvToJsonTool />
+      </MemoryRouter>
+    );
+
+    fireEvent.click(screen.getByRole('button', { name: 'JSON to CSV' }));
+    expect(screen.getByText('JSON Source Input')).toBeInTheDocument();
+
+    fireEvent.click(screen.getByRole('button', { name: /Swap/i }));
+    expect(screen.getByText('CSV Source Input')).toBeInTheDocument();
+
+    fireEvent.click(screen.getByTitle('Clear Input'));
+    expect(screen.getByText('0 chars')).toBeInTheDocument();
+
+    fireEvent.click(screen.getByRole('button', { name: 'Sample' }));
+    expect(screen.getByText('3 rows')).toBeInTheDocument();
+  });
+
+  it('copies converted output cleanly', async () => {
+    const writeText = vi.spyOn(navigator.clipboard, 'writeText').mockResolvedValue(undefined);
+    render(
+      <MemoryRouter>
+        <CsvToJsonTool />
+      </MemoryRouter>
+    );
+
+    fireEvent.click(screen.getByRole('button', { name: 'Copy' }));
+    await screen.findByText('Copied');
+    expect(writeText).toHaveBeenCalled();
+  });
+});
