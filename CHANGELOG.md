@@ -5,6 +5,18 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.9.2] - 2026-12-01
+
+### Added
+
+- **Complete UI Component Test Coverage Across All 60 Tools**: Added React component test suites (`.test.tsx`) for the remaining 25 tools (`base64`, `color-converter`, `cron-parser`, `csv-json`, `curl-converter`, `document-scanner`, `favicon-generator`, `glassmorphism-generator`, `hash-generator`, `html-css-beautifier`, `http-status-lookup`, `image-compressor`, `json-to-typescript`, `jwt-decoder`, `lorem-generator`, `markdown-previewer`, `markdown-table`, `mock-data-generator`, `password-generator`, `pdf-merger-splitter`, `qr-generator`, `regex-tester`, `rest-api-client`, `sql-formatter`, `unit-converter`).
+- **Page, Layout, Hook & Core Utility Unit Tests**: Added tests covering all 7 route pages (`HomePage`, `AllToolsPage`, `CategoryPage`, `FavoritesPage`, `RecentPage`, `SettingsPage`, `NotFoundPage`), `PortalShell`, `StandaloneToolLayout`, `useRecentTools`, and `src/lib/` helpers (`clipboard`, `downloads`, `storage`), bringing the suite to `156` test files (`784` tests, `82.01%` V8 statements/lines coverage).
+- **Expanded Core Tool E2E Workflows**: Added Playwright E2E coverage in `tests/e2e/tools-workflows.spec.ts` for `Base64Tool`, `RegexTesterTool`, `ColorConverterTool`, and `PasswordGeneratorTool` (`60` passing E2E specs across Desktop Chromium and Mobile Chrome).
+
+### Changed
+
+- Updated internal session documentation (`.ai/SESSION_STATE.md`) and Settings version display to `2.9.2`.
+
 ## [2.9.1] - 2026-11-29
 
 ### Added

@@ -130,4 +130,35 @@ test.describe('Interactive Tool Workflows', () => {
     await page.locator('button', { hasText: 'Data Table' }).click();
     await expect(page.locator('input[placeholder="Search records..."]')).toBeVisible();
   });
+
+  test('navigates to Base64 tool and decodes Base64 input', async ({ page }) => {
+    await page.goto('/tools/base64');
+    await page.getByRole('button', { name: /Decode \(Base64/i }).click();
+    await page.getByPlaceholder('Paste Base64 string to decode...').fill('VG9vbG5lc3Q=');
+    await expect(page.getByPlaceholder('Result will appear here...')).toHaveValue('Toolnest');
+  });
+
+  test('navigates to Regex Tester, validates matches, and runs substitution', async ({ page }) => {
+    await page.goto('/tools/regex-tester');
+    await expect(page.locator('text=Valid pattern • 2 matches found')).toBeVisible();
+    await page.getByRole('button', { name: /Substitution \/ Replace/i }).click();
+    await expect(page.locator('pre')).toContainText('[REDACTED]');
+  });
+
+  test('navigates to Color Converter, converts HEX to RGB, and renders WCAG scores', async ({
+    page,
+  }) => {
+    await page.goto('/tools/color-converter');
+    await expect(page.locator('text=WCAG 2.2 AA / AAA Contrast Analysis')).toBeVisible();
+    const hexInput = page.locator('input[value="#635BFF"][type="text"]');
+    await hexInput.fill('#FF0000');
+    await expect(page.locator('input[value="rgb(255, 0, 0)"]')).toBeVisible();
+  });
+
+  test('navigates to Password Generator and switches to Passphrase mode', async ({ page }) => {
+    await page.goto('/tools/password-generator');
+    await expect(page.locator('text=Primary Generated Password')).toBeVisible();
+    await page.getByRole('button', { name: 'Passphrase' }).click();
+    await expect(page.locator('text=Primary Generated Passphrase')).toBeVisible();
+  });
 });

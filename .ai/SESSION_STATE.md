@@ -2,10 +2,18 @@
 
 ## Current Status
 
-- **Current Version**: 2.8.0
-- **Current Milestone**: All 56 Tools Theme-Adaptive (Light & Dark Mode) & Verified
-- **Active Task**: All 56 tools registered, tested, theme-adaptive, and verified across all test gates
+- **Current Version**: 2.9.2
+- **Current Milestone**: 60 Tools Tested, Verified, and Full-Offline Ready
+- **Active Task**: All 60 tools, 7 pages, app shell layouts, and core utilities tested and verified across all quality gates
 - **Completed**:
+  - **100% Tool UI Component Coverage & App Shell Test Expansion (v2.9.2)**:
+    - Added `.test.tsx` React component tests for the remaining 25 tool directories so all 60 tools have dedicated UI suites (`2e5c32c`).
+    - Added unit and component tests for core utilities (`src/lib/clipboard`, `src/lib/downloads`, `src/lib/storage`), `useRecentTools`, all 7 page views (`HomePage`, `AllToolsPage`, `CategoryPage`, `FavoritesPage`, `RecentPage`, `SettingsPage`, `NotFoundPage`), `PortalShell`, and `StandaloneToolLayout`.
+    - Expanded Playwright E2E workflows (`tests/e2e/tools-workflows.spec.ts`) for Base64 decoding, Regex substitution, Color WCAG contrast/RGB conversion, and Password/Passphrase toggling (`60` E2E specs passing across Desktop Chromium and Mobile Chrome).
+    - Ran `pnpm audit` baseline check (`11` upstream/transitive advisories logged: 8 in dev/test tooling, `react-router`, and `diff` `parsePatch`/`applyPatch`).
+    - Raised overall V8 coverage to `82.01%` statements/lines (`77.95%` branches, `55.24%` functions) across `156` Vitest suites / `784` tests.
+  - **PWA Offline Readiness & Batch 3 Studio Tools (v2.9.0–v2.9.1)**:
+    - Shipped 60 tools across 12 canonical categories, dual-pane workspaces with resizable split persistence, drag-to-reorder favorites, Local Privacy & Storage Inspector (with IndexedDB purge), universal JSON backup/restore, build-generated `precache-manifest.json`, and `pwa-offline.spec.ts`.
   - **Light Mode Theme Support Audit & Refactoring (Global)**:
     - Audited all 56 tools across `src/tools/` for light mode readability and contrast.
     - Fully refactored `cron-timeline` (8 files) and `data-chart` (7 files) from hardcoded Slate dark utilities to Toolnest semantic design tokens (`bg-surface`, `bg-surface-container-low`, `text-on-surface`, `border-outline-variant`).
@@ -59,9 +67,9 @@
 
 ## Verification Gates
 
-- Full suite of Playwright E2E tests passing on desktop and mobile (`pnpm test:e2e`)
-- 605 Vitest tests passing across 93 test suites (`pnpm test`)
-- 0 TypeScript errors (`tsc -b`)
+- Full suite of Playwright E2E tests passing on desktop and mobile (`60` tests, `pnpm test:e2e`)
+- 784 Vitest tests passing across 156 test suites with 82.01% statements/lines coverage (`pnpm test:coverage`)
+- 0 TypeScript errors (`tsc --noEmit` & `tsc -b`)
 - 0 ESLint warnings (`eslint .`)
 - Code style verified (`prettier --check .`)
 - Strict 3-30-300 rule verified across all files
