@@ -5,17 +5,19 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [2.9.2] - 2026-12-01
+## [2.9.2] - 2026-12-02
 
 ### Added
 
 - **Complete UI Component Test Coverage Across All 60 Tools**: Added React component test suites (`.test.tsx`) for the remaining 25 tools (`base64`, `color-converter`, `cron-parser`, `csv-json`, `curl-converter`, `document-scanner`, `favicon-generator`, `glassmorphism-generator`, `hash-generator`, `html-css-beautifier`, `http-status-lookup`, `image-compressor`, `json-to-typescript`, `jwt-decoder`, `lorem-generator`, `markdown-previewer`, `markdown-table`, `mock-data-generator`, `password-generator`, `pdf-merger-splitter`, `qr-generator`, `regex-tester`, `rest-api-client`, `sql-formatter`, `unit-converter`).
-- **Page, Layout, Hook & Core Utility Unit Tests**: Added tests covering all 7 route pages (`HomePage`, `AllToolsPage`, `CategoryPage`, `FavoritesPage`, `RecentPage`, `SettingsPage`, `NotFoundPage`), `PortalShell`, `StandaloneToolLayout`, `useRecentTools`, and `src/lib/` helpers (`clipboard`, `downloads`, `storage`), bringing the suite to `156` test files (`784` tests, `82.01%` V8 statements/lines coverage).
+- **App Entry, Router, Page, Layout, Hook & Utility Tests**: Added unit/component suites for `App`, `ToolRouteWrapper`, all 7 route pages (`HomePage`, `AllToolsPage`, `CategoryPage`, `FavoritesPage`, `RecentPage`, `SettingsPage`, `NotFoundPage`), `PortalShell`, `StandaloneToolLayout`, `useRecentTools`, and `src/lib/` helpers (`clipboard`, `downloads`, `storage`), bringing the suite to `158` test files (`787` tests, `68.82%` lines / `66.72%` statements AST-based V8 coverage on Vitest 5).
 - **Expanded Core Tool E2E Workflows**: Added Playwright E2E coverage in `tests/e2e/tools-workflows.spec.ts` for `Base64Tool`, `RegexTesterTool`, `ColorConverterTool`, and `PasswordGeneratorTool` (`60` passing E2E specs across Desktop Chromium and Mobile Chrome).
 
 ### Changed
 
-- Updated internal session documentation (`.ai/SESSION_STATE.md`) and Settings version display to `2.9.2`.
+- **Security & Tooling Upgrades (`pnpm audit`: 0 vulnerabilities)**: Upgraded `diff` (`8.0.4`, removing deprecated `@types/diff`), `react-router-dom` (`7.18.7`), `vitest` & `@vitest/coverage-v8` (`5.1.2`), `@testing-library/jest-dom` (`8.0.0`, switching `tests/setup.ts` to `@testing-library/jest-dom/vitest`), and `typescript-eslint` (`8.74.0`), plus `cross-spawn` & `ws` overrides in `pnpm-workspace.yaml`.
+- **3-30-300 Modularity Refactor**: Trimmed all source files strictly under 300 lines by extracting `chmodPresetData.ts`, `JwtSignatureVerifier.tsx`, `regexVisualizerData.ts`, and compacting `advanced-tools.ts`.
+- Updated `vite.config.ts` (`precache-manifest.json` version `2.9.2`, Vitest 5 top-level `execArgv`), `.ai/SESSION_STATE.md`, and Settings version display to `2.9.2`.
 
 ## [2.9.1] - 2026-11-29
 

@@ -1,5 +1,4 @@
-/// <reference types="vitest" />
-import { defineConfig, Plugin } from 'vite';
+import { defineConfig, Plugin } from 'vitest/config';
 import react from '@vitejs/plugin-react';
 import path from 'path';
 import fs from 'fs';
@@ -30,7 +29,7 @@ function offlinePrecachePlugin(): Plugin {
       const outDir = path.resolve(__dirname, 'dist');
       if (!fs.existsSync(outDir)) return;
       const assets = collectDistFiles(outDir, outDir);
-      const manifest = { version: '2.9.1', assets };
+      const manifest = { version: '2.9.2', assets };
       fs.writeFileSync(
         path.join(outDir, 'precache-manifest.json'),
         JSON.stringify(manifest, null, 2)
@@ -70,11 +69,7 @@ export default defineConfig({
     ...(nodeMajor >= 25
       ? {
           pool: 'forks' as const,
-          poolOptions: {
-            forks: {
-              execArgv: ['--no-experimental-webstorage'],
-            },
-          },
+          execArgv: ['--no-experimental-webstorage'],
         }
       : {}),
     coverage: {

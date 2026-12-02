@@ -1,3 +1,5 @@
+import { ESCAPE_TOKENS, GROUP_PREFIXES, QUANTIFIER_TOKENS } from './regexVisualizerData';
+
 export type RegexTokenType =
   'anchor' | 'character-class' | 'quantifier' | 'group' | 'alternation' | 'escape' | 'literal';
 
@@ -149,36 +151,7 @@ export function explainRegexPattern(pattern: string): RegexTokenExplanation[] {
 }
 
 function parseEscapeToken(seq: string, index: number): RegexTokenExplanation {
-  const escapes: Record<string, { label: string; explanation: string }> = {
-    '\\d': { label: 'Digit [0-9]', explanation: 'Matches any ASCII decimal digit (0 through 9).' },
-    '\\D': {
-      label: 'Non-Digit [^0-9]',
-      explanation: 'Matches any character that is not a decimal digit.',
-    },
-    '\\w': {
-      label: 'Word Character',
-      explanation: 'Matches any ASCII word character [a-zA-Z0-9_].',
-    },
-    '\\W': {
-      label: 'Non-Word Character',
-      explanation: 'Matches any character that is not an ASCII word character.',
-    },
-    '\\s': { label: 'Whitespace', explanation: 'Matches spaces, tabs, newlines, and form feeds.' },
-    '\\S': {
-      label: 'Non-Whitespace',
-      explanation: 'Matches any character that is not whitespace.',
-    },
-    '\\b': {
-      label: 'Word Boundary',
-      explanation: 'Matches at a word boundary (between word and non-word characters).',
-    },
-    '\\B': {
-      label: 'Non-Word Boundary',
-      explanation: 'Matches where a word boundary does not occur.',
-    },
-  };
-
-  const known = escapes[seq];
+  const known = ESCAPE_TOKENS[seq];
   if (known) {
     return {
       id: `token-${index}`,
@@ -218,42 +191,17 @@ function parseGroupStart(
   index: number
 ): { token: RegexTokenExplanation; consumed: number } {
   const sub = pattern.slice(i, i + 4);
-  if (sub.startsWith('(?:')) {
+  const matched = GROUP_PREFIXES.find((g) => sub.startsWith(g.prefix));
+  if (matched) {
     return {
       token: {
         id: `token-${index}`,
-        raw: '(?:',
+        raw: matched.prefix,
         type: 'group',
-        label: 'Non-Capturing Group',
-        explanation: 'Groups expressions without creating a numbered backreference.',
+        label: matched.label,
+        explanation: matched.explanation,
       },
-      consumed: 3,
-    };
-  }
-  if (sub.startsWith('(?=')) {
-    return {
-      token: {
-        id: `token-${index}`,
-        raw: '(?=',
-        type: 'group',
-        label: 'Positive Lookahead',
-        explanation:
-          'Asserts that the given expression immediately follows, without consuming characters.',
-      },
-      consumed: 3,
-    };
-  }
-  if (sub.startsWith('(?!')) {
-    return {
-      token: {
-        id: `token-${index}`,
-        raw: '(?!',
-        type: 'group',
-        label: 'Negative Lookahead',
-        explanation:
-          'Asserts that the given expression does NOT follow, without consuming characters.',
-      },
-      consumed: 3,
+      consumed: matched.prefix.length,
     };
   }
 
@@ -271,34 +219,7 @@ function parseGroupStart(
 }
 
 function parseSimpleQuantifier(raw: string, index: number): RegexTokenExplanation {
-  const quantifiers: Record<string, { label: string; explanation: string }> = {
-    '+': {
-      label: 'One or More (+)',
-      explanation: 'Matches 1 or more occurrences of the preceding token (greedy).',
-    },
-    '+?': {
-      label: 'One or More (Lazy)',
-      explanation: 'Matches 1 or more occurrences of the preceding token (lazy / shortest match).',
-    },
-    '*': {
-      label: 'Zero or More (*)',
-      explanation: 'Matches 0 or more occurrences of the preceding token (greedy).',
-    },
-    '*?': {
-      label: 'Zero or More (Lazy)',
-      explanation: 'Matches 0 or more occurrences of the preceding token (lazy / shortest match).',
-    },
-    '?': {
-      label: 'Optional (?)',
-      explanation: 'Matches 0 or 1 occurrence of the preceding token (greedy).',
-    },
-    '??': {
-      label: 'Optional (Lazy)',
-      explanation: 'Matches 0 or 1 occurrence of the preceding token (prefers 0 occurrences).',
-    },
-  };
-
-  const known = quantifiers[raw];
+  const known = QUANTIFIER_TOKENS[raw];
   return {
     id: `token-${index}`,
     raw,

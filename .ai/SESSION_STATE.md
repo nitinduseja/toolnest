@@ -6,12 +6,11 @@
 - **Current Milestone**: 60 Tools Tested, Verified, and Full-Offline Ready
 - **Active Task**: All 60 tools, 7 pages, app shell layouts, and core utilities tested and verified across all quality gates
 - **Completed**:
-  - **100% Tool UI Component Coverage & App Shell Test Expansion (v2.9.2)**:
-    - Added `.test.tsx` React component tests for the remaining 25 tool directories so all 60 tools have dedicated UI suites (`2e5c32c`).
-    - Added unit and component tests for core utilities (`src/lib/clipboard`, `src/lib/downloads`, `src/lib/storage`), `useRecentTools`, all 7 page views (`HomePage`, `AllToolsPage`, `CategoryPage`, `FavoritesPage`, `RecentPage`, `SettingsPage`, `NotFoundPage`), `PortalShell`, and `StandaloneToolLayout`.
-    - Expanded Playwright E2E workflows (`tests/e2e/tools-workflows.spec.ts`) for Base64 decoding, Regex substitution, Color WCAG contrast/RGB conversion, and Password/Passphrase toggling (`60` E2E specs passing across Desktop Chromium and Mobile Chrome).
-    - Ran `pnpm audit` baseline check (`11` upstream/transitive advisories logged: 8 in dev/test tooling, `react-router`, and `diff` `parsePatch`/`applyPatch`).
-    - Raised overall V8 coverage to `82.01%` statements/lines (`77.95%` branches, `55.24%` functions) across `156` Vitest suites / `784` tests.
+  - **100% Tool UI & App Shell Coverage, Audit Cleanup & 3-30-300 Refactor (v2.9.2)**:
+    - Added `.test.tsx` React component tests for the remaining 25 tool directories (`2e5c32c`), plus tests for `App`, `ToolRouteWrapper`, all 7 route pages, `PortalShell`, `StandaloneToolLayout`, `useRecentTools`, and `src/lib/` utilities.
+    - Upgraded dependencies (`vitest` `5.1.2`, `@vitest/coverage-v8` `5.1.2`, `@testing-library/jest-dom` `8.0.0`, `react-router-dom` `7.18.7`, `diff` `8.0.4`, `typescript-eslint` `8.74.0`) and added `cross-spawn` / `ws` overrides in `pnpm-workspace.yaml` (`pnpm audit`: 0 known vulnerabilities).
+    - Trimmed the 4 files above 300 lines (`advanced-tools.ts`, `chmodLogic.ts`, `jwt-decoder/index.tsx`, `regexVisualizerLogic.ts`) strictly under 300 lines via modular splits (`chmodPresetData.ts`, `JwtSignatureVerifier.tsx`, `regexVisualizerData.ts`).
+    - Expanded Playwright E2E workflows (`tests/e2e/tools-workflows.spec.ts`) to `60` passing E2E specs across Desktop Chromium and Mobile Chrome, with `787` tests across `158` Vitest suites (`68.82%` lines / `66.72%` statements AST-based V8 coverage).
   - **PWA Offline Readiness & Batch 3 Studio Tools (v2.9.0–v2.9.1)**:
     - Shipped 60 tools across 12 canonical categories, dual-pane workspaces with resizable split persistence, drag-to-reorder favorites, Local Privacy & Storage Inspector (with IndexedDB purge), universal JSON backup/restore, build-generated `precache-manifest.json`, and `pwa-offline.spec.ts`.
   - **Light Mode Theme Support Audit & Refactoring (Global)**:
@@ -68,8 +67,9 @@
 ## Verification Gates
 
 - Full suite of Playwright E2E tests passing on desktop and mobile (`60` tests, `pnpm test:e2e`)
-- 784 Vitest tests passing across 156 test suites with 82.01% statements/lines coverage (`pnpm test:coverage`)
+- 787 Vitest tests passing across 158 test suites (`68.82%` lines / `66.72%` statements V8 coverage, `pnpm test:coverage`)
+- 0 security advisories (`pnpm audit`)
 - 0 TypeScript errors (`tsc --noEmit` & `tsc -b`)
 - 0 ESLint warnings (`eslint .`)
 - Code style verified (`prettier --check .`)
-- Strict 3-30-300 rule verified across all files
+- Strict 3-30-300 rule verified across all files (`0` files >300 lines)
