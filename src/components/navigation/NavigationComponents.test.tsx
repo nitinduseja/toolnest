@@ -1,0 +1,54 @@
+import { describe, it, expect, vi } from 'vitest';
+import { render, screen, fireEvent } from '@testing-library/react';
+import { MemoryRouter } from 'react-router-dom';
+import { ThemeProvider } from '@/features/theme/ThemeProvider';
+import { ALL_TOOLS } from '@/registry/tool-registry';
+import { CATEGORIES } from '@/registry/categories';
+import { CategoryQuickSheet } from './CategoryQuickSheet';
+import { DesktopFloatingNav } from './DesktopFloatingNav';
+
+describe('Navigation components', () => {
+  it('renders CategoryQuickSheet with dynamic counts and closes on link click', () => {
+    const onClose = vi.fn();
+    render(
+      <MemoryRouter>
+        <CategoryQuickSheet isOpen onClose={onClose} />
+      </MemoryRouter>
+    );
+
+    expect(
+      screen.getByText(
+        `Browse all ${ALL_TOOLS.length} tools across ${CATEGORIES.length} disciplines`
+      )
+    ).toBeInTheDocument();
+
+    fireEvent.click(screen.getByText(CATEGORIES[0].name));
+    expect(onClose).toHaveBeenCalledTimes(1);
+  });
+
+  it('renders DesktopFloatingNav actions and search trigger outside home route', () => {
+    const onOpenCommandPalette = vi.fn();
+    const onOpenCategories = vi.fn();
+    const onOpenShortcuts = vi.fn();
+
+    render(
+      <MemoryRouter initialEntries={['/tools']}>
+        <ThemeProvider>
+          <DesktopFloatingNav
+            onOpenCommandPalette={onOpenCommandPalette}
+            onOpenCategories={onOpenCategories}
+            onOpenShortcuts={onOpenShortcuts}
+          />
+        </ThemeProvider>
+      </MemoryRouter>
+    );
+
+    fireEvent.click(screen.getByRole('button', { name: /Categories/i }));
+    fireEvent.click(screen.getByRole('button', { name: /Search\.\.\./i }));
+    fireEvent.click(screen.getByLabelText('Open keyboard shortcuts'));
+
+    expect(onOpenCategories).toHaveBeenCalledTimes(1);
+    expect(onOpenCommandPalette).toHaveBeenCalledTimes(1);
+    expect(onOpenShortcuts).toHaveBeenCalledTimes(1);
+  });
+});

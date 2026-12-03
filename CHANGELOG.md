@@ -5,6 +5,19 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.9.3] - 2026-12-03
+
+### Added
+
+- **Feature & Navigation UI Tests**: Added unit/component test suites for `WorkspaceModal`, `SplitPaneContainer`, `DraggableFavoriteGrid`, `ShortcutsModal`, `CategoryQuickSheet`, and `DesktopFloatingNav`, plus expanded `SettingsPage` backup export coverage (`163` Vitest suites, `794` tests, `69.58%` lines V8 coverage).
+- **Extended Standalone Tool E2E Coverage**: Added `tests/e2e/more-tools.spec.ts` covering `csv-json`, `sql-formatter`, `jwt-decoder`, `hash-generator`, `curl-converter`, and `unit-converter` (`72` passing Playwright E2E specs across Desktop Chromium and Mobile Chrome).
+
+### Changed
+
+- **Dynamic Category Drawer Count Fix**: Replaced the hardcoded `"Browse all 36 tools across 12 disciplines"` string in `CategoryQuickSheet.tsx` with dynamic `ALL_TOOLS.length` and `CATEGORIES.length` counts.
+- **Dependency Hygiene & Safe Updates**: Removed deprecated stub type packages `@types/bcryptjs` and `@types/dompurify`, updated minor/patch packages (`dompurify` `3.5.0`, `lucide-react` `1.86.0`, `papaparse` `5.7.1`, `tailwind-merge` `3.7.3`, `@playwright/test` `1.65.2`, `prettier` `3.10.1`, `@types/react` `19.3.3`), and verified `0` known vulnerabilities in `pnpm audit`.
+- Updated `package.json`, `vite.config.ts` precache manifest version, `.ai/SESSION_STATE.md`, and Settings version display to `2.9.3`.
+
 ## [2.9.2] - 2026-12-02
 
 ### Added

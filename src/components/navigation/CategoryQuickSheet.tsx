@@ -24,7 +24,9 @@ export const CategoryQuickSheet: React.FC<CategoryQuickSheetProps> = ({ isOpen, 
             </div>
             <div>
               <h2 className="text-sm font-bold text-on-surface">Tool Categories</h2>
-              <p className="text-[11px] text-outline">Browse all 36 tools across 12 disciplines</p>
+              <p className="text-[11px] text-outline">
+                Browse all {ALL_TOOLS.length} tools across {CATEGORIES.length} disciplines
+              </p>
             </div>
           </div>
           <button

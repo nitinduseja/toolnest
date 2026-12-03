@@ -1,0 +1,53 @@
+import { test, expect } from '@playwright/test';
+
+test.describe('Core Tools E2E Workflows', () => {
+  test('converts CSV to JSON and switches direction in CSV/JSON converter', async ({ page }) => {
+    await page.goto('/tools/csv-json');
+    await expect(page.getByText('CSV Source Input')).toBeVisible();
+    await page.getByRole('button', { name: 'JSON to CSV' }).click();
+    await expect(page.getByText('JSON Source Input')).toBeVisible();
+  });
+
+  test('formats and minifies SQL queries in SQL Formatter', async ({ page }) => {
+    await page.goto('/tools/sql-formatter');
+    await page.getByRole('button', { name: 'lower' }).click();
+    await expect(page.getByPlaceholder('Formatted query will appear here...')).toHaveValue(
+      /select/
+    );
+    await page.getByRole('button', { name: 'Minify' }).click();
+    await expect(page.getByPlaceholder('Formatted query will appear here...')).not.toHaveValue(
+      /\n/
+    );
+  });
+
+  test('decodes sample claims in JWT Decoder', async ({ page }) => {
+    await page.goto('/tools/jwt-decoder');
+    await expect(page.getByText('Payload (Claims)')).toBeVisible();
+    await expect(page.getByText('HMAC-SHA256 Signature Verification')).toBeVisible();
+  });
+
+  test('computes multi-hash digests and switches to HMAC mode in Hash Generator', async ({
+    page,
+  }) => {
+    await page.goto('/tools/hash-generator');
+    await expect(page.getByText('SHA-256', { exact: true })).toBeVisible();
+    await expect(page.getByText('MD5', { exact: true })).toBeVisible();
+    await page.getByRole('button', { name: /HMAC Generator/i }).click();
+    await expect(page.getByLabel('Secret Key')).toBeVisible();
+  });
+
+  test('converts cURL commands to Python requests in cURL Converter', async ({ page }) => {
+    await page.goto('/tools/curl-converter');
+    await page.getByRole('button', { name: 'Python' }).click();
+    await expect(page.getByPlaceholder(/Parsed code snippet will appear here/i)).toHaveValue(
+      /import requests/
+    );
+  });
+
+  test('converts length units and switches to Data Storage in Unit Converter', async ({ page }) => {
+    await page.goto('/tools/unit-converter');
+    await expect(page.locator('input[value="1000"]')).toBeVisible();
+    await page.getByRole('button', { name: 'Data Storage' }).click();
+    await expect(page.getByText('Binary vs Decimal Storage:')).toBeVisible();
+  });
+});

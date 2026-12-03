@@ -2,10 +2,15 @@
 
 ## Current Status
 
-- **Current Version**: 2.9.2
+- **Current Version**: 2.9.3
 - **Current Milestone**: 60 Tools Tested, Verified, and Full-Offline Ready
-- **Active Task**: All 60 tools, 7 pages, app shell layouts, and core utilities tested and verified across all quality gates
+- **Active Task**: All 60 tools, app shell, feature modals, navigation components, and core utilities tested and verified across all quality gates
 - **Completed**:
+  - **Dependency Hygiene, Low-Coverage Feature UI Tests & Extended E2E (v2.9.3)**:
+    - Removed deprecated stub type packages (`@types/bcryptjs`, `@types/dompurify`) and applied safe minor/patch dependency updates (`dompurify` `3.5.0`, `lucide-react` `1.86.0`, `papaparse` `5.7.1`, `tailwind-merge` `3.7.3`, `@playwright/test` `1.65.2`, `prettier` `3.10.1`, `@types/react` `19.3.3`) with `0` `pnpm audit` advisories.
+    - Fixed hardcoded tool count (`36 tools`) in `CategoryQuickSheet.tsx` to dynamically render `ALL_TOOLS.length` / `CATEGORIES.length`.
+    - Added tests for `WorkspaceModal`, `SplitPaneContainer`, `DraggableFavoriteGrid`, `ShortcutsModal`, `CategoryQuickSheet`, and `DesktopFloatingNav`, plus expanded `SettingsPage` backup export coverage (`794` tests across `163` Vitest suites, `69.58%` lines V8 coverage).
+    - Added `tests/e2e/more-tools.spec.ts` bringing Playwright E2E to `72` passing specs across Desktop Chromium and Mobile Chrome.
   - **100% Tool UI & App Shell Coverage, Audit Cleanup & 3-30-300 Refactor (v2.9.2)**:
     - Added `.test.tsx` React component tests for the remaining 25 tool directories (`2e5c32c`), plus tests for `App`, `ToolRouteWrapper`, all 7 route pages, `PortalShell`, `StandaloneToolLayout`, `useRecentTools`, and `src/lib/` utilities.
     - Upgraded dependencies (`vitest` `5.1.2`, `@vitest/coverage-v8` `5.1.2`, `@testing-library/jest-dom` `8.0.0`, `react-router-dom` `7.18.7`, `diff` `8.0.4`, `typescript-eslint` `8.74.0`) and added `cross-spawn` / `ws` overrides in `pnpm-workspace.yaml` (`pnpm audit`: 0 known vulnerabilities).
@@ -66,8 +71,8 @@
 
 ## Verification Gates
 
-- Full suite of Playwright E2E tests passing on desktop and mobile (`60` tests, `pnpm test:e2e`)
-- 787 Vitest tests passing across 158 test suites (`68.82%` lines / `66.72%` statements V8 coverage, `pnpm test:coverage`)
+- Full suite of Playwright E2E tests passing on desktop and mobile (`72` tests, `pnpm test:e2e`)
+- 794 Vitest tests passing across 163 test suites (`69.58%` lines / `67.45%` statements V8 coverage, `pnpm test:coverage`)
 - 0 security advisories (`pnpm audit`)
 - 0 TypeScript errors (`tsc --noEmit` & `tsc -b`)
 - 0 ESLint warnings (`eslint .`)

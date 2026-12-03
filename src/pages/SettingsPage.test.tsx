@@ -2,6 +2,7 @@ import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { render, screen, fireEvent, waitFor } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
 import { ThemeProvider } from '@/features/theme/ThemeProvider';
+import * as downloadHelpers from '@/lib/downloads';
 import { SettingsPage } from './SettingsPage';
 
 const auditMocks = vi.hoisted(() => ({
@@ -21,14 +22,26 @@ const auditMocks = vi.hoisted(() => ({
 
 vi.mock('@/features/privacy-dashboard/storageAuditLogic', () => auditMocks);
 
+vi.mock('@/lib/backup/workspaceBackupLogic', () => ({
+  createUniversalBackupPayload: vi.fn().mockResolvedValue({ version: 1, settings: {} }),
+  restoreUniversalBackup: vi.fn().mockResolvedValue({
+    restoredDocuments: 1,
+    restoredCollections: 2,
+    restoredEnvironments: 1,
+    restoredWorkspaces: 1,
+  }),
+}));
+
 describe('SettingsPage', () => {
   beforeEach(() => {
     localStorage.clear();
     vi.clearAllMocks();
   });
 
-  it('renders appearance, privacy guarantee, and resets local data cleanly', async () => {
+  it('renders appearance, privacy guarantee, exports backup, and resets local data', async () => {
     vi.spyOn(window, 'confirm').mockReturnValue(true);
+    const downloadSpy = vi.spyOn(downloadHelpers, 'downloadFile').mockReturnValue(true);
+
     render(
       <MemoryRouter>
         <ThemeProvider>
@@ -42,6 +55,10 @@ describe('SettingsPage', () => {
     expect(screen.getByRole('heading', { name: /Settings & Preferences/i })).toBeInTheDocument();
     fireEvent.click(screen.getByRole('button', { name: 'Dark Mode' }));
     expect(localStorage.getItem('toolnest_theme')).toBe('"dark"');
+
+    fireEvent.click(screen.getByRole('button', { name: 'Export Backup' }));
+    await screen.findByText('Universal workspace backup exported successfully.');
+    expect(downloadSpy).toHaveBeenCalled();
 
     fireEvent.click(screen.getByRole('button', { name: 'Reset Data' }));
     expect(screen.getByText('All local storage reset successfully.')).toBeInTheDocument();
