@@ -79,12 +79,10 @@ export function generateTypeScript(
       }
 
       const body = `{\n${fields.join('\n')}\n}`;
-      let definition = '';
-      if (outputFormat === 'type') {
-        definition = `${prefix}type ${typeName} = ${body};`;
-      } else {
-        definition = `${prefix}interface ${typeName} ${body}`;
-      }
+      const definition =
+        outputFormat === 'type'
+          ? `${prefix}type ${typeName} = ${body};`
+          : `${prefix}interface ${typeName} ${body}`;
 
       generatedTypes.set(typeName, definition);
       return typeName;

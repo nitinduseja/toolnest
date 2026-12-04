@@ -81,9 +81,13 @@ export const CameraScannerModal: React.FC<CameraScannerModalProps> = ({
 
   useEffect(() => {
     if (!isOpen) return;
-    startCamera();
+    let cancelled = false;
+    void Promise.resolve().then(() => {
+      if (!cancelled) void startCamera();
+    });
 
     return () => {
+      cancelled = true;
       if (streamRef.current) {
         streamRef.current.getTracks().forEach((t) => t.stop());
         streamRef.current = null;

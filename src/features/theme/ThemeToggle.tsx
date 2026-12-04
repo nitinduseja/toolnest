@@ -40,13 +40,19 @@ export const ThemeToggle: React.FC = () => {
     return () => document.removeEventListener('mousedown', handleOutsideClick);
   }, [isOpen]);
 
+  const openMenu = useCallback(() => {
+    const idx = THEME_OPTIONS.findIndex((opt) => opt.id === preference);
+    setActiveIndex(idx >= 0 ? idx : 0);
+    setIsOpen(true);
+  }, [preference]);
+
   // Focus active item when menu opens
   useEffect(() => {
     if (isOpen) {
       const idx = THEME_OPTIONS.findIndex((opt) => opt.id === preference);
       const targetIdx = idx >= 0 ? idx : 0;
-      setActiveIndex(targetIdx);
-      setTimeout(() => itemsRef.current[targetIdx]?.focus(), 20);
+      const timer = setTimeout(() => itemsRef.current[targetIdx]?.focus(), 20);
+      return () => clearTimeout(timer);
     }
   }, [isOpen, preference]);
 
@@ -91,11 +97,11 @@ export const ThemeToggle: React.FC = () => {
       <button
         ref={triggerRef}
         type="button"
-        onClick={() => setIsOpen(!isOpen)}
+        onClick={() => (isOpen ? setIsOpen(false) : openMenu())}
         onKeyDown={(e) => {
           if (e.key === 'ArrowDown' || e.key === 'Enter' || e.key === ' ') {
             e.preventDefault();
-            setIsOpen(true);
+            openMenu();
           }
         }}
         aria-label={`Toggle theme, current theme: ${preference}`}

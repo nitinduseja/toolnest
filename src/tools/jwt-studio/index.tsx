@@ -60,7 +60,13 @@ export const JwtStudio: React.FC = () => {
   }, [headerJson, payloadJson, secret]);
 
   useEffect(() => {
-    void generateAndVerify();
+    let cancelled = false;
+    void Promise.resolve().then(() => {
+      if (!cancelled) void generateAndVerify();
+    });
+    return () => {
+      cancelled = true;
+    };
   }, [generateAndVerify]);
 
   const handleSelectPreset = (preset: JwtPreset) => {

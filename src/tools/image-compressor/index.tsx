@@ -28,7 +28,10 @@ export const ImageCompressorTool: React.FC = () => {
   const [comparisonItem, setComparisonItem] = useState<ImageFileItem | null>(null);
   const [isProcessing, setIsProcessing] = useState<boolean>(false);
   const itemsRef = useRef<ImageFileItem[]>(items);
-  itemsRef.current = items;
+
+  useEffect(() => {
+    itemsRef.current = items;
+  }, [items]);
 
   useEffect(() => {
     return () => {

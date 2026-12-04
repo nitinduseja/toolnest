@@ -36,7 +36,13 @@ export const DnsLookup: React.FC = () => {
   }, [domain, recordType, provider]);
 
   useEffect(() => {
-    void runQuery();
+    let cancelled = false;
+    void Promise.resolve().then(() => {
+      if (!cancelled) void runQuery();
+    });
+    return () => {
+      cancelled = true;
+    };
   }, [runQuery]);
 
   const statusLabel = response

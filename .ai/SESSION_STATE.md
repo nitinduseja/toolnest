@@ -2,10 +2,14 @@
 
 ## Current Status
 
-- **Current Version**: 2.9.3
-- **Current Milestone**: 60 Tools Tested, Verified, and Full-Offline Ready
-- **Active Task**: All 60 tools, app shell, feature modals, navigation components, and core utilities tested and verified across all quality gates
+- **Current Version**: 2.10.0
+- **Current Milestone**: Modern Toolchain Stack (Vite 8, Tailwind v4, ESLint 10, TS 6) & Full Verification
+- **Active Task**: All 60 tools, navigation components, registry/PWA/privacy modules, and modernized build/lint/test toolchain verified across all quality gates
 - **Completed**:
+  - **Toolchain Modernization & Low-Coverage Module Tests (v2.10.0)**:
+    - Upgraded core toolchain & dependencies (`diff` `9.0.0`, `vite` `8.4.1`, `@vitejs/plugin-react` `6.3.1`, `tailwindcss` `4.3.5`, `@tailwindcss/postcss` `4.3.5`, `prettier-plugin-tailwindcss` `0.8.1`, `typescript` `6.0.3`, `eslint` `10.16.0`, `@eslint/js` `10.0.1`, `eslint-plugin-react-hooks` `7.1.1`, `eslint-plugin-react-refresh` `0.5.8`, `globals` `17.15.0`, `jsdom` `31.0.1`) and removed `autoprefixer` (`0` peer dependency issues, `0` `pnpm audit` advisories).
+    - Migrated `postcss.config.js` and `src/styles/globals.css` to Tailwind CSS v4, updated `vite.config.ts` for Vite 8 / Rolldown (`manualChunks` function, `import.meta.dirname`), updated `tsconfig.app.json` (removed deprecated `baseUrl`) and strict `BlobPart` `Uint8Array` wrappers, and refactored all 38 ESLint 10 / React Hooks v7 violations cleanly.
+    - Fixed hardcoded tool count (`36 tools`) in `ArchitectureBentoSection.tsx` to dynamic `ALL_TOOLS.length`, added accessible labels on `CronParser` segment buttons, and added tests for `validation.ts`, `usePwaInstall.ts`, `PrivacyStorageDashboard.tsx`, and `TabletFloatingNav.tsx` (`799` tests across `166` Vitest suites, `69.61%` lines V8 coverage, `72` Playwright E2E specs).
   - **Dependency Hygiene, Low-Coverage Feature UI Tests & Extended E2E (v2.9.3)**:
     - Removed deprecated stub type packages (`@types/bcryptjs`, `@types/dompurify`) and applied safe minor/patch dependency updates (`dompurify` `3.5.0`, `lucide-react` `1.86.0`, `papaparse` `5.7.1`, `tailwind-merge` `3.7.3`, `@playwright/test` `1.65.2`, `prettier` `3.10.1`, `@types/react` `19.3.3`) with `0` `pnpm audit` advisories.
     - Fixed hardcoded tool count (`36 tools`) in `CategoryQuickSheet.tsx` to dynamically render `ALL_TOOLS.length` / `CATEGORIES.length`.

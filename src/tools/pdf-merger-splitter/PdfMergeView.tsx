@@ -38,7 +38,7 @@ export const PdfMergeView: React.FC<PdfMergeViewProps> = ({
     try {
       setIsMerging(true);
       const mergedBytes = await mergePdfDocuments(files.map((f) => f.data));
-      const blob = new Blob([mergedBytes], { type: 'application/pdf' });
+      const blob = new Blob([new Uint8Array(mergedBytes)], { type: 'application/pdf' });
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;

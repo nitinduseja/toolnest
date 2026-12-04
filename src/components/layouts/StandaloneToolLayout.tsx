@@ -24,20 +24,36 @@ export const StandaloneToolLayout: React.FC<StandaloneToolLayoutProps> = ({ tool
   usePageTitle();
   const [searchParams] = useSearchParams();
   const { addRecentTool } = useRecentTools();
-  const [isSplit, setIsSplit] = useState(false);
-  const [secondarySlug, setSecondarySlug] = useState<string>(getStoredSecondarySlug);
+  const [splitOverride, setSplitOverride] = useState<{
+    param: string | null;
+    isSplit: boolean;
+    secondarySlug: string;
+  } | null>(null);
   const [commandPaletteOpen, setCommandPaletteOpen] = useState(false);
   const [workspaceModalOpen, setWorkspaceModalOpen] = useState(false);
   const { shortcutsOpen, setShortcutsOpen } = useGlobalShortcuts();
 
   const splitParam = searchParams.get('split');
+  const validSplitParam =
+    splitParam && ALL_TOOLS.some((t) => t.slug === splitParam) ? splitParam : null;
+  const activeSplitOverride = splitOverride?.param === splitParam ? splitOverride : null;
+  const isSplit = activeSplitOverride ? activeSplitOverride.isSplit : Boolean(validSplitParam);
+  const secondarySlug =
+    activeSplitOverride?.secondarySlug ?? validSplitParam ?? getStoredSecondarySlug();
+
+  const updateSplitState = (nextSplit: boolean, nextSlug = secondarySlug) => {
+    setSplitOverride({
+      param: splitParam,
+      isSplit: nextSplit,
+      secondarySlug: nextSlug,
+    });
+  };
+
   useEffect(() => {
-    if (splitParam && ALL_TOOLS.some((t) => t.slug === splitParam)) {
-      setIsSplit(true);
-      setSecondarySlug(splitParam);
-      saveStoredSecondarySlug(splitParam);
+    if (validSplitParam) {
+      saveStoredSecondarySlug(validSplitParam);
     }
-  }, [splitParam]);
+  }, [validSplitParam]);
 
   useEffect(() => {
     addRecentTool(tool.id);
@@ -47,19 +63,30 @@ export const StandaloneToolLayout: React.FC<StandaloneToolLayoutProps> = ({ tool
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.altKey && e.key.toLowerCase() === 's') {
         e.preventDefault();
-        setIsSplit((prev) => !prev);
+        setSplitOverride((prev) => {
+          const currentSplit = prev?.param === splitParam ? prev.isSplit : Boolean(validSplitParam);
+          const currentSlug =
+            prev?.param === splitParam
+              ? prev.secondarySlug
+              : (validSplitParam ?? getStoredSecondarySlug());
+          return {
+            param: splitParam,
+            isSplit: !currentSplit,
+            secondarySlug: currentSlug,
+          };
+        });
       }
     };
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
-  }, []);
+  }, [splitParam, validSplitParam]);
 
   return (
     <div className="h-screen w-screen flex flex-col overflow-hidden bg-surface text-on-surface antialiased">
       <StandaloneToolHeader
         tool={tool}
         isSplit={isSplit}
-        onToggleSplit={() => setIsSplit((prev) => !prev)}
+        onToggleSplit={() => updateSplitState(!isSplit)}
         onOpenCommandPalette={() => setCommandPaletteOpen(true)}
         onOpenShortcuts={() => setShortcutsOpen(true)}
         onOpenWorkspaces={() => setWorkspaceModalOpen(true)}
@@ -71,10 +98,10 @@ export const StandaloneToolLayout: React.FC<StandaloneToolLayoutProps> = ({ tool
             currentToolId={tool.id}
             secondarySlug={secondarySlug}
             onSelectSlug={(slug) => {
-              setSecondarySlug(slug);
+              updateSplitState(true, slug);
               saveStoredSecondarySlug(slug);
             }}
-            onClose={() => setIsSplit(false)}
+            onClose={() => updateSplitState(false)}
           >
             {children}
           </SplitPaneContainer>

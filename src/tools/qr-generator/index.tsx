@@ -98,14 +98,11 @@ export const QrGeneratorTool: React.FC = () => {
     emailBody,
   ]);
 
+  const hasPayload = Boolean(activePayload.trim());
+
   useEffect(() => {
     let cancelled = false;
-    if (!activePayload.trim()) {
-      setDataUrl('');
-      setSvgString('');
-      setError(null);
-      return;
-    }
+    if (!hasPayload) return;
 
     Promise.all([
       generateQrDataUrl(activePayload, {
@@ -141,12 +138,15 @@ export const QrGeneratorTool: React.FC = () => {
     return () => {
       cancelled = true;
     };
-  }, [activePayload, size, margin, darkColor, lightColor, ecc]);
+  }, [activePayload, hasPayload, size, margin, darkColor, lightColor, ecc]);
+
+  const effectiveDataUrl = hasPayload ? dataUrl : '';
+  const effectiveSvgString = hasPayload ? svgString : '';
 
   const handleDownloadPng = () => {
-    if (!dataUrl) return;
+    if (!effectiveDataUrl) return;
     const link = document.createElement('a');
-    link.href = dataUrl;
+    link.href = effectiveDataUrl;
     link.download = 'qrcode.png';
     document.body.appendChild(link);
     link.click();
@@ -154,8 +154,8 @@ export const QrGeneratorTool: React.FC = () => {
   };
 
   const handleDownloadSvg = () => {
-    if (!svgString) return;
-    downloadFile(svgString, { filename: 'qrcode.svg', mimeType: 'image/svg+xml' });
+    if (!effectiveSvgString) return;
+    downloadFile(effectiveSvgString, { filename: 'qrcode.svg', mimeType: 'image/svg+xml' });
   };
 
   const handleCopySvg = async () => {
@@ -284,8 +284,8 @@ export const QrGeneratorTool: React.FC = () => {
         {/* Live Preview & Download Card */}
         <QrPreviewCard
           size={size}
-          dataUrl={dataUrl}
-          svgString={svgString}
+          dataUrl={effectiveDataUrl}
+          svgString={effectiveSvgString}
           copiedSvg={copiedSvg}
           handleDownloadPng={handleDownloadPng}
           handleDownloadSvg={handleDownloadSvg}

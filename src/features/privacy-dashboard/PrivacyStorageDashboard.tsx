@@ -29,7 +29,13 @@ export const PrivacyStorageDashboard: React.FC<PrivacyStorageDashboardProps> = (
   }, []);
 
   useEffect(() => {
-    loadAudit();
+    let cancelled = false;
+    void Promise.resolve().then(() => {
+      if (!cancelled) void loadAudit();
+    });
+    return () => {
+      cancelled = true;
+    };
   }, [loadAudit]);
 
   const handlePurgeKey = async (key: string, label: string) => {

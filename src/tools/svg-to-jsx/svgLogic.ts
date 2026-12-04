@@ -135,7 +135,7 @@ export function convertSvgToJsx(
 
   const name = toPascalCase(componentName);
 
-  let output = '';
+  let output: string;
 
   if (forwardRef) {
     if (useTypescript) {

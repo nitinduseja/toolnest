@@ -42,7 +42,7 @@ export function downloadZip(
       zipData[filename] = typeof content === 'string' ? strToU8(content) : content;
     }
     const zipped = zipSync(zipData);
-    const blob = new Blob([zipped as Uint8Array], { type: 'application/zip' });
+    const blob = new Blob([new Uint8Array(zipped)], { type: 'application/zip' });
     return downloadFile(blob, { filename: zipFilename, mimeType: 'application/zip' });
   } catch {
     return false;

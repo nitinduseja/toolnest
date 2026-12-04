@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useMemo } from 'react';
 import { Copy, Check, Trash2, ArrowUpDown, Info, AlertTriangle } from 'lucide-react';
 import { encodeUrl, decodeUrl, UrlMode } from './urlLogic';
 import { copyToClipboard } from '@/lib/clipboard';
@@ -7,27 +7,20 @@ export const UrlEncoderTool: React.FC = () => {
   const [action, setAction] = useState<'encode' | 'decode'>('encode');
   const [mode, setMode] = useState<UrlMode>('component');
   const [input, setInput] = useState('https://example.com/api?search=hello world&filter=code');
-  const [output, setOutput] = useState('');
-  const [error, setError] = useState<string | null>(null);
   const [copied, setCopied] = useState(false);
 
-  useEffect(() => {
+  const { output, error } = useMemo(() => {
     if (!input) {
-      setOutput('');
-      setError(null);
-      return;
+      return { output: '', error: null as string | null };
     }
-
     try {
-      if (action === 'encode') {
-        setOutput(encodeUrl(input, mode));
-      } else {
-        setOutput(decodeUrl(input, mode));
-      }
-      setError(null);
+      const result = action === 'encode' ? encodeUrl(input, mode) : decodeUrl(input, mode);
+      return { output: result, error: null as string | null };
     } catch (err: unknown) {
-      setOutput('');
-      setError(err instanceof Error ? err.message : 'Transformation failed');
+      return {
+        output: '',
+        error: err instanceof Error ? err.message : 'Transformation failed',
+      };
     }
   }, [input, action, mode]);
 

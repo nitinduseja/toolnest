@@ -158,7 +158,7 @@ export function generateIdBatch(options: IdOptions = {}): string[] {
   const results: string[] = [];
 
   for (let i = 0; i < boundedCount; i++) {
-    let id = '';
+    let id: string;
     switch (type) {
       case 'uuid-v7':
         id = generateUuidV7();

@@ -26,10 +26,10 @@ function offlinePrecachePlugin(): Plugin {
     name: 'toolnest-offline-precache',
     apply: 'build',
     closeBundle() {
-      const outDir = path.resolve(__dirname, 'dist');
+      const outDir = path.resolve(import.meta.dirname, 'dist');
       if (!fs.existsSync(outDir)) return;
       const assets = collectDistFiles(outDir, outDir);
-      const manifest = { version: '2.9.3', assets };
+      const manifest = { version: '2.10.0', assets };
       fs.writeFileSync(
         path.join(outDir, 'precache-manifest.json'),
         JSON.stringify(manifest, null, 2)
@@ -45,7 +45,7 @@ export default defineConfig({
   plugins: [react(), offlinePrecachePlugin()],
   resolve: {
     alias: {
-      '@': path.resolve(__dirname, './src'),
+      '@': path.resolve(import.meta.dirname, './src'),
     },
   },
   build: {
@@ -54,9 +54,18 @@ export default defineConfig({
     sourcemap: true,
     rollupOptions: {
       output: {
-        manualChunks: {
-          'react-vendor': ['react', 'react-dom', 'react-router-dom'],
-          lucide: ['lucide-react'],
+        manualChunks(id) {
+          const normalized = id.replace(/\\/g, '/');
+          if (
+            normalized.includes('/node_modules/react/') ||
+            normalized.includes('/node_modules/react-dom/') ||
+            normalized.includes('/node_modules/react-router-dom/')
+          ) {
+            return 'react-vendor';
+          }
+          if (normalized.includes('/node_modules/lucide-react/')) {
+            return 'lucide';
+          }
         },
       },
     },

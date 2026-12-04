@@ -106,7 +106,7 @@ export async function generateIcons(img: HTMLImageElement): Promise<{
   icoEntries.push({ width: 48, height: 48, bytes: ico48.bytes });
 
   const icoBytes = buildIcoBinary(icoEntries);
-  const icoBlob = new Blob([icoBytes], { type: 'image/x-icon' });
+  const icoBlob = new Blob([new Uint8Array(icoBytes)], { type: 'image/x-icon' });
 
   const icoIcon: GeneratedIconItem = {
     id: 'icon_ico',

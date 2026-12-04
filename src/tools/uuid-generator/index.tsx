@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useCallback } from 'react';
+import React, { useState, useCallback } from 'react';
 import { Copy, Check, RefreshCw, Download, Sparkles } from 'lucide-react';
 import { generateIdBatch, IdType } from './uuidLogic';
 import { copyToClipboard } from '@/lib/clipboard';
@@ -11,24 +11,37 @@ export const UuidGeneratorTool: React.FC = () => {
   const [noHyphens, setNoHyphens] = useState(false);
   const [nanoLength, setNanoLength] = useState(21);
   const [outputFormat, setOutputFormat] = useState<'plain' | 'json' | 'comma'>('plain');
-  const [ids, setIds] = useState<string[]>([]);
+  const [ids, setIds] = useState<string[]>(() =>
+    generateIdBatch({
+      type: 'uuid-v4',
+      count: 5,
+      uppercase: false,
+      noHyphens: false,
+      nanoLength: 21,
+    })
+  );
   const [copiedIndex, setCopiedIndex] = useState<number | null>(null);
   const [copiedAll, setCopiedAll] = useState(false);
 
-  const regenerate = useCallback(() => {
-    const batch = generateIdBatch({
-      type: idType,
-      count: quantity,
-      uppercase,
-      noHyphens,
-      nanoLength,
-    });
-    setIds(batch);
-  }, [idType, quantity, uppercase, noHyphens, nanoLength]);
-
-  useEffect(() => {
-    regenerate();
-  }, [regenerate]);
+  const regenerate = useCallback(
+    (overrides?: {
+      type?: IdType;
+      count?: number;
+      uppercase?: boolean;
+      noHyphens?: boolean;
+      nanoLength?: number;
+    }) => {
+      const batch = generateIdBatch({
+        type: overrides?.type ?? idType,
+        count: overrides?.count ?? quantity,
+        uppercase: overrides?.uppercase ?? uppercase,
+        noHyphens: overrides?.noHyphens ?? noHyphens,
+        nanoLength: overrides?.nanoLength ?? nanoLength,
+      });
+      setIds(batch);
+    },
+    [idType, quantity, uppercase, noHyphens, nanoLength]
+  );
 
   const getFormattedExport = useCallback(() => {
     if (outputFormat === 'json') {
@@ -76,7 +89,11 @@ export const UuidGeneratorTool: React.FC = () => {
           <button
             key={item.id}
             type="button"
-            onClick={() => setIdType(item.id as IdType)}
+            onClick={() => {
+              const nextType = item.id as IdType;
+              setIdType(nextType);
+              regenerate({ type: nextType });
+            }}
             className={`flex flex-col text-left px-3.5 py-1.5 rounded-lg text-xs transition-all ${
               idType === item.id
                 ? 'bg-primary-container text-on-primary-container font-semibold shadow-xs'
@@ -96,7 +113,11 @@ export const UuidGeneratorTool: React.FC = () => {
             <span className="text-xs text-outline font-medium">Count:</span>
             <select
               value={quantity}
-              onChange={(e) => setQuantity(Number(e.target.value))}
+              onChange={(e) => {
+                const nextCount = Number(e.target.value);
+                setQuantity(nextCount);
+                regenerate({ count: nextCount });
+              }}
               className="h-8 px-2.5 rounded-lg bg-surface border border-outline-variant text-xs text-on-surface focus:outline-none"
             >
               {[1, 5, 10, 20, 50, 100].map((num) => (
@@ -115,7 +136,11 @@ export const UuidGeneratorTool: React.FC = () => {
                 min={4}
                 max={64}
                 value={nanoLength}
-                onChange={(e) => setNanoLength(Math.max(4, Math.min(64, Number(e.target.value))))}
+                onChange={(e) => {
+                  const nextLen = Math.max(4, Math.min(64, Number(e.target.value)));
+                  setNanoLength(nextLen);
+                  regenerate({ nanoLength: nextLen });
+                }}
                 className="w-16 h-8 px-2 rounded-lg bg-surface border border-outline-variant text-xs font-mono text-on-surface text-center focus:outline-none"
               />
             </div>
@@ -138,7 +163,11 @@ export const UuidGeneratorTool: React.FC = () => {
             <input
               type="checkbox"
               checked={uppercase}
-              onChange={(e) => setUppercase(e.target.checked)}
+              onChange={(e) => {
+                const nextUppercase = e.target.checked;
+                setUppercase(nextUppercase);
+                regenerate({ uppercase: nextUppercase });
+              }}
               className="rounded border-outline-variant text-primary focus:ring-primary"
             />
             <span>Uppercase</span>
@@ -149,7 +178,11 @@ export const UuidGeneratorTool: React.FC = () => {
               <input
                 type="checkbox"
                 checked={noHyphens}
-                onChange={(e) => setNoHyphens(e.target.checked)}
+                onChange={(e) => {
+                  const nextNoHyphens = e.target.checked;
+                  setNoHyphens(nextNoHyphens);
+                  regenerate({ noHyphens: nextNoHyphens });
+                }}
                 className="rounded border-outline-variant text-primary focus:ring-primary"
               />
               <span>No Hyphens</span>
@@ -160,7 +193,7 @@ export const UuidGeneratorTool: React.FC = () => {
         <div className="flex items-center gap-2">
           <button
             type="button"
-            onClick={regenerate}
+            onClick={() => regenerate()}
             className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-primary-container text-on-primary-container text-xs font-semibold hover:opacity-95 shadow-sm transition-opacity"
           >
             <RefreshCw className="w-3.5 h-3.5" />

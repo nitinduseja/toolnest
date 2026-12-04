@@ -6,6 +6,7 @@ import { ALL_TOOLS } from '@/registry/tool-registry';
 import { CATEGORIES } from '@/registry/categories';
 import { CategoryQuickSheet } from './CategoryQuickSheet';
 import { DesktopFloatingNav } from './DesktopFloatingNav';
+import { TabletFloatingNav } from './TabletFloatingNav';
 
 describe('Navigation components', () => {
   it('renders CategoryQuickSheet with dynamic counts and closes on link click', () => {
@@ -50,5 +51,28 @@ describe('Navigation components', () => {
     expect(onOpenCategories).toHaveBeenCalledTimes(1);
     expect(onOpenCommandPalette).toHaveBeenCalledTimes(1);
     expect(onOpenShortcuts).toHaveBeenCalledTimes(1);
+  });
+
+  it('renders TabletFloatingNav with search and category controls outside home', () => {
+    const onOpenCommandPalette = vi.fn();
+    const onOpenCategories = vi.fn();
+
+    render(
+      <MemoryRouter initialEntries={['/tools']}>
+        <ThemeProvider>
+          <TabletFloatingNav
+            onOpenCommandPalette={onOpenCommandPalette}
+            onOpenCategories={onOpenCategories}
+            onOpenShortcuts={vi.fn()}
+          />
+        </ThemeProvider>
+      </MemoryRouter>
+    );
+
+    fireEvent.click(screen.getByRole('button', { name: /Categories/i }));
+    fireEvent.click(screen.getByLabelText('Search tools'));
+
+    expect(onOpenCategories).toHaveBeenCalledTimes(1);
+    expect(onOpenCommandPalette).toHaveBeenCalledTimes(1);
   });
 });

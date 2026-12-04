@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useMemo } from 'react';
 import { Copy, Check, Trash2, ArrowUpDown, Info, AlertTriangle } from 'lucide-react';
 import { encodeBase64, decodeBase64 } from './base64Logic';
 import { copyToClipboard } from '@/lib/clipboard';
@@ -6,27 +6,20 @@ import { copyToClipboard } from '@/lib/clipboard';
 export const Base64Tool: React.FC = () => {
   const [mode, setMode] = useState<'encode' | 'decode'>('encode');
   const [input, setInput] = useState('Toolnest: Useful tools. One workspace.');
-  const [output, setOutput] = useState('');
-  const [error, setError] = useState<string | null>(null);
   const [copied, setCopied] = useState(false);
 
-  useEffect(() => {
+  const { output, error } = useMemo(() => {
     if (!input.trim()) {
-      setOutput('');
-      setError(null);
-      return;
+      return { output: '', error: null as string | null };
     }
-
     try {
-      if (mode === 'encode') {
-        setOutput(encodeBase64(input));
-      } else {
-        setOutput(decodeBase64(input));
-      }
-      setError(null);
+      const result = mode === 'encode' ? encodeBase64(input) : decodeBase64(input);
+      return { output: result, error: null as string | null };
     } catch (err: unknown) {
-      setOutput('');
-      setError(err instanceof Error ? err.message : 'Transformation failed');
+      return {
+        output: '',
+        error: err instanceof Error ? err.message : 'Transformation failed',
+      };
     }
   }, [input, mode]);
 

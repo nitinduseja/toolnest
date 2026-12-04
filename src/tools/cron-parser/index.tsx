@@ -121,6 +121,7 @@ export const CronParserTool: React.FC = () => {
             <button
               key={field.name}
               type="button"
+              aria-label={`${field.name} ${parsed.rawParts[idx] || '—'} ${field.range}`}
               onClick={() => setSelectedField(selectedField === idx ? null : idx)}
               className={`p-2.5 rounded-lg border text-center transition-all ${
                 selectedField === idx

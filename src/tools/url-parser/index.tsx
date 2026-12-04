@@ -1,4 +1,4 @@
-import React, { useState, useMemo, useEffect } from 'react';
+import React, { useState, useMemo } from 'react';
 import {
   Globe,
   Copy,
@@ -24,18 +24,19 @@ const SAMPLES = getSampleUrls();
 export const UrlParserTool: React.FC = () => {
   const [rawInput, setRawInput] = useState<string>(SAMPLES[0].url);
   const [activeSample, setActiveSample] = useState<string | null>(SAMPLES[0].label);
-  const [params, setParams] = useState<QueryParamItem[]>([]);
+  const [editedParams, setEditedParams] = useState<{
+    raw: string;
+    params: QueryParamItem[];
+  } | null>(null);
   const [copiedUrl, setCopiedUrl] = useState<boolean>(false);
   const [isDecodedView, setIsDecodedView] = useState<boolean>(false);
 
   const parsed = useMemo(() => parseUrlString(rawInput), [rawInput]);
 
-  // Sync parsed params on initial load or raw input change from samples/typing
-  useEffect(() => {
-    if (parsed.isValid) {
-      setParams(parsed.params);
-    }
-  }, [parsed]);
+  const params = useMemo(() => {
+    if (editedParams && editedParams.raw === rawInput) return editedParams.params;
+    return parsed.isValid ? parsed.params : [];
+  }, [editedParams, rawInput, parsed.isValid, parsed.params]);
 
   const reconstructedUrl = useMemo(() => {
     if (!parsed.isValid) return rawInput;
@@ -63,7 +64,7 @@ export const UrlParserTool: React.FC = () => {
 
   const handleParamsChange = (newParams: QueryParamItem[]) => {
     setActiveSample(null);
-    setParams(newParams);
+    setEditedParams({ raw: rawInput, params: newParams });
   };
 
   const handleReset = () => {

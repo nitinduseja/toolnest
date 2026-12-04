@@ -5,6 +5,21 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.10.0] - 2026-12-04
+
+### Added
+
+- **Registry, PWA, Privacy & Navigation Unit/Component Tests**: Added test suites for `src/registry/validation.ts` (`validation.test.ts`), `src/lib/pwa/usePwaInstall.ts` (`usePwaInstall.test.ts`), and `src/features/privacy-dashboard/PrivacyStorageDashboard.tsx` (`PrivacyStorageDashboard.test.tsx`), plus expanded `NavigationComponents.test.tsx` to cover `TabletFloatingNav` (`166` Vitest suites, `799` tests, `69.61%` lines / `67.46%` statements V8 coverage).
+
+### Changed
+
+- **Toolchain Modernization (Vite 8, Tailwind CSS v4, ESLint 10, TypeScript 6, jsdom 31, diff 9)**:
+  - Upgraded runtime/tooling dependencies (`diff` `9.0.0`, `vite` `8.4.1`, `@vitejs/plugin-react` `6.3.1`, `tailwindcss` `4.3.5`, `@tailwindcss/postcss` `4.3.5`, `prettier-plugin-tailwindcss` `0.8.1`, `typescript` `6.0.3`, `eslint` `10.16.0`, `@eslint/js` `10.0.1`, `eslint-plugin-react-hooks` `7.1.1`, `eslint-plugin-react-refresh` `0.5.8`, `globals` `17.15.0`, `jsdom` `31.0.1`) and removed `autoprefixer`.
+  - Migrated `postcss.config.js` and `src/styles/globals.css` to Tailwind CSS v4 (`@import 'tailwindcss'`, `@config`, and `@custom-variant dark`), updated `vite.config.ts` (`manualChunks` function for Rolldown and `import.meta.dirname`), and modernized `tsconfig.app.json` (`paths` without deprecated `baseUrl`) plus strict `Uint8Array` `BlobPart` handling across download, favicon, and PDF helpers.
+  - Resolved all 38 ESLint 10 / React Hooks v7 compiler diagnostics across tool modules and layout components using derived state (`useMemo`), lazy state initializers, callback refs, and microtask-scheduled async effects.
+- **Dynamic Homepage Bento Count & Segment Accessibility**: Replaced the hardcoded `"36 tools"` string in `ArchitectureBentoSection.tsx` with dynamic `ALL_TOOLS.length`, and added descriptive `aria-label` attributes to interactive `CronParser` field cards.
+- Updated `package.json`, `vite.config.ts` precache manifest version, `.ai/SESSION_STATE.md`, and Settings version display to `2.10.0`.
+
 ## [2.9.3] - 2026-12-03
 
 ### Added

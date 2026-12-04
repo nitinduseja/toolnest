@@ -1,5 +1,6 @@
 import React from 'react';
 import { ShieldCheck, Columns2, Command, WifiOff, Sparkles } from 'lucide-react';
+import { ALL_TOOLS } from '@/registry/tool-registry';
 
 export const ArchitectureBentoSection: React.FC = () => {
   return (
@@ -69,8 +70,8 @@ export const ArchitectureBentoSection: React.FC = () => {
             </div>
             <h3 className="text-base font-bold text-on-surface">Universal Command Palette</h3>
             <p className="text-xs text-on-surface-variant leading-relaxed">
-              Search all 36 tools, filter categories, and execute actions with sub-millisecond
-              response times via <kbd className="font-mono">⌘K</kbd> or{' '}
+              Search all {ALL_TOOLS.length} tools, filter categories, and execute actions with
+              sub-millisecond response times via <kbd className="font-mono">⌘K</kbd> or{' '}
               <kbd className="font-mono">Ctrl+K</kbd>.
             </p>
           </div>

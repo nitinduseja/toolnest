@@ -4,8 +4,8 @@ import { parseTimestamp, parseIsoDate, TimestampUnit } from './timestampLogic';
 import { copyToClipboard } from '@/lib/clipboard';
 
 export const TimestampConverterTool: React.FC = () => {
-  const [currentEpoch, setCurrentEpoch] = useState(Math.floor(Date.now() / 1000));
-  const [inputVal, setInputVal] = useState(String(Math.floor(Date.now() / 1000)));
+  const [currentEpoch, setCurrentEpoch] = useState(() => Math.floor(Date.now() / 1000));
+  const [inputVal, setInputVal] = useState(() => String(Math.floor(Date.now() / 1000)));
   const [unit, setUnit] = useState<TimestampUnit>('seconds');
   const [isoInput, setIsoInput] = useState('');
   const [copiedKey, setCopiedKey] = useState<string | null>(null);

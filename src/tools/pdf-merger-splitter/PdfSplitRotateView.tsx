@@ -22,7 +22,7 @@ export const PdfSplitRotateView: React.FC<PdfSplitRotateViewProps> = ({ file, on
     try {
       setIsProcessing(true);
       const extractedBytes = await extractPdfPages(file.data, targetedIndices);
-      const blob = new Blob([extractedBytes], { type: 'application/pdf' });
+      const blob = new Blob([new Uint8Array(extractedBytes)], { type: 'application/pdf' });
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
@@ -38,7 +38,7 @@ export const PdfSplitRotateView: React.FC<PdfSplitRotateViewProps> = ({ file, on
     try {
       setIsProcessing(true);
       const rotatedBytes = await rotatePdfPages(file.data, targetedIndices, rotationAngle);
-      const blob = new Blob([rotatedBytes], { type: 'application/pdf' });
+      const blob = new Blob([new Uint8Array(rotatedBytes)], { type: 'application/pdf' });
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;

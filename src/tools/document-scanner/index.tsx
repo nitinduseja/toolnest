@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useRef, useCallback } from 'react';
+import React, { useState, useRef, useCallback } from 'react';
 import { ScannedPageItem, SavedScanDocument, saveDocument } from './scannerDb';
 import { ScanFilterType, filterImageDataUrl } from './filterLogic';
 import { PageEditorCanvas } from './PageEditorCanvas';
@@ -42,7 +42,21 @@ function createSamplePageCanvas(): string {
 export const DocumentScannerTool: React.FC = () => {
   const [docId, setDocId] = useState<string>(() => `scan_${Date.now()}`);
   const [title, setTitle] = useState<string>('Contract Agreement Scan');
-  const [pages, setPages] = useState<ScannedPageItem[]>([]);
+  const [pages, setPages] = useState<ScannedPageItem[]>(() => {
+    const sampleUrl = createSamplePageCanvas();
+    return [
+      {
+        id: `page_${Date.now()}`,
+        rawCaptureUrl: sampleUrl,
+        originalDataUrl: sampleUrl,
+        processedDataUrl: sampleUrl,
+        rotation: 0,
+        filter: 'original',
+        brightness: 0,
+        contrast: 0,
+      },
+    ];
+  });
   const [activePageId, setActivePageId] = useState<string>('');
 
   const [isCamOpen, setIsCamOpen] = useState<boolean>(false);
@@ -54,29 +68,16 @@ export const DocumentScannerTool: React.FC = () => {
 
   const fileInputRef = useRef<HTMLInputElement>(null);
 
-  useEffect(() => {
-    const sampleUrl = createSamplePageCanvas();
-    const initialPage: ScannedPageItem = {
-      id: `page_${Date.now()}`,
-      rawCaptureUrl: sampleUrl,
-      originalDataUrl: sampleUrl,
-      processedDataUrl: sampleUrl,
-      rotation: 0,
-      filter: 'original',
-      brightness: 0,
-      contrast: 0,
-    };
-    setPages([initialPage]);
-    setActivePageId(initialPage.id);
-  }, []);
-
   const activePage = pages.find((p) => p.id === activePageId) || pages[0];
+  const resolvedActivePageId = activePage?.id || '';
 
   const handleUpdateActivePage = useCallback(
     (updates: Partial<ScannedPageItem>) => {
-      setPages((prev) => prev.map((p) => (p.id === activePageId ? { ...p, ...updates } : p)));
+      setPages((prev) =>
+        prev.map((p) => (p.id === resolvedActivePageId ? { ...p, ...updates } : p))
+      );
     },
-    [activePageId]
+    [resolvedActivePageId]
   );
 
   const handleApplyFilterToAll = async (newFilter: ScanFilterType) => {

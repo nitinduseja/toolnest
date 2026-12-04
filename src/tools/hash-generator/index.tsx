@@ -41,39 +41,37 @@ export const HashGeneratorTool: React.FC = () => {
 
   // Compute text hashes
   useEffect(() => {
-    if (mode !== 'text') return;
+    if (mode !== 'text' || !textInput) return;
     let isCancelled = false;
 
-    if (!textInput) {
-      setTextHashes({});
-      return;
-    }
-
-    setTextLoading(true);
-    Promise.all([
-      computeSha256(textInput),
-      computeSha512(textInput),
-      computeSha384(textInput),
-      computeSha1(textInput),
-      Promise.resolve(computeMd5(textInput)),
-      Promise.resolve(computeCrc32(textInput)),
-    ])
-      .then(([sha256, sha512, sha384, sha1, md5, crc32]) => {
-        if (!isCancelled) {
-          setTextHashes({
-            'SHA-256': sha256,
-            'SHA-512': sha512,
-            'SHA-384': sha384,
-            'SHA-1': sha1,
-            MD5: md5,
-            'CRC-32': crc32,
-          });
-          setTextLoading(false);
-        }
-      })
-      .catch(() => {
-        if (!isCancelled) setTextLoading(false);
-      });
+    void Promise.resolve().then(() => {
+      if (isCancelled) return;
+      setTextLoading(true);
+      return Promise.all([
+        computeSha256(textInput),
+        computeSha512(textInput),
+        computeSha384(textInput),
+        computeSha1(textInput),
+        Promise.resolve(computeMd5(textInput)),
+        Promise.resolve(computeCrc32(textInput)),
+      ])
+        .then(([sha256, sha512, sha384, sha1, md5, crc32]) => {
+          if (!isCancelled) {
+            setTextHashes({
+              'SHA-256': sha256,
+              'SHA-512': sha512,
+              'SHA-384': sha384,
+              'SHA-1': sha1,
+              MD5: md5,
+              'CRC-32': crc32,
+            });
+            setTextLoading(false);
+          }
+        })
+        .catch(() => {
+          if (!isCancelled) setTextLoading(false);
+        });
+    });
 
     return () => {
       isCancelled = true;
@@ -82,13 +80,8 @@ export const HashGeneratorTool: React.FC = () => {
 
   // Compute HMAC
   useEffect(() => {
-    if (mode !== 'hmac') return;
+    if (mode !== 'hmac' || !hmacKey || !hmacMessage) return;
     let isCancelled = false;
-
-    if (!hmacKey || !hmacMessage) {
-      setHmacResult('');
-      return;
-    }
 
     computeHmac(hmacAlgo, hmacKey, hmacMessage)
       .then((res) => {
@@ -102,6 +95,9 @@ export const HashGeneratorTool: React.FC = () => {
       isCancelled = true;
     };
   }, [hmacKey, hmacMessage, hmacAlgo, mode]);
+
+  const effectiveTextHashes = textInput ? textHashes : {};
+  const effectiveHmacResult = hmacKey && hmacMessage ? hmacResult : '';
 
   // Compute File Checksums
   const handleFileProcess = async (file: File) => {
@@ -148,37 +144,37 @@ export const HashGeneratorTool: React.FC = () => {
       id: 'sha256',
       name: 'SHA-256',
       bits: '256-bit',
-      value: textHashes['SHA-256'] || '',
+      value: effectiveTextHashes['SHA-256'] || '',
     },
     {
       id: 'sha512',
       name: 'SHA-512',
       bits: '512-bit',
-      value: textHashes['SHA-512'] || '',
+      value: effectiveTextHashes['SHA-512'] || '',
     },
     {
       id: 'sha384',
       name: 'SHA-384',
       bits: '384-bit',
-      value: textHashes['SHA-384'] || '',
+      value: effectiveTextHashes['SHA-384'] || '',
     },
     {
       id: 'sha1',
       name: 'SHA-1',
       bits: '160-bit (Legacy)',
-      value: textHashes['SHA-1'] || '',
+      value: effectiveTextHashes['SHA-1'] || '',
     },
     {
       id: 'md5',
       name: 'MD5',
       bits: '128-bit (Legacy)',
-      value: textHashes['MD5'] || '',
+      value: effectiveTextHashes['MD5'] || '',
     },
     {
       id: 'crc32',
       name: 'CRC-32',
       bits: '32-bit (Checksum)',
-      value: textHashes['CRC-32'] || '',
+      value: effectiveTextHashes['CRC-32'] || '',
     },
   ];
 
@@ -258,7 +254,7 @@ export const HashGeneratorTool: React.FC = () => {
           setHmacMessage={setHmacMessage}
           hmacAlgo={hmacAlgo}
           setHmacAlgo={setHmacAlgo}
-          hmacResult={hmacResult}
+          hmacResult={effectiveHmacResult}
           formatHash={formatHash}
         />
       )}

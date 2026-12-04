@@ -26,7 +26,19 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
   const navigate = useNavigate();
   const { preference, setPreference } = useTheme();
   const { recentToolIds, clearRecentTools } = useRecentTools();
-  const [search, setSearch] = useState(initialQuery);
+  const [customSearch, setCustomSearch] = useState<{
+    open: boolean;
+    initialQuery: string;
+    value: string;
+  } | null>(null);
+  const search =
+    customSearch && customSearch.open === open && customSearch.initialQuery === initialQuery
+      ? customSearch.value
+      : initialQuery;
+  const setSearch = useCallback(
+    (value: string) => setCustomSearch({ open, initialQuery, value }),
+    [open, initialQuery]
+  );
   const [activeTab, setActiveTab] = useState<PaletteTab>('all');
   const inputRef = useRef<HTMLInputElement>(null);
 
@@ -37,18 +49,15 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
     clearRecentTools,
   });
 
-  // Sync initial query and focus input when dialog opens
+  // Focus input when dialog opens
   useEffect(() => {
     if (open) {
-      if (initialQuery) {
-        setSearch(initialQuery);
-      }
       const timer = setTimeout(() => {
         inputRef.current?.focus();
       }, 50);
       return () => clearTimeout(timer);
     }
-  }, [open, initialQuery]);
+  }, [open]);
 
   // Global shortcut (Ctrl+K / Cmd+K)
   useEffect(() => {
@@ -69,7 +78,7 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
       setActiveTab('all');
       action();
     },
-    [onOpenChange]
+    [onOpenChange, setSearch]
   );
 
   const recentTools = ALL_TOOLS.filter((t) => recentToolIds.includes(t.id));

@@ -82,7 +82,13 @@ export const RestApiClientTool: React.FC = () => {
   }, [setCollections]);
 
   useEffect(() => {
-    loadSavedData();
+    let cancelled = false;
+    void Promise.resolve().then(() => {
+      if (!cancelled) void loadSavedData();
+    });
+    return () => {
+      cancelled = true;
+    };
   }, [loadSavedData]);
 
   const activeEnv = environments.find((e) => e.id === activeEnvId) || null;

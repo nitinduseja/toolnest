@@ -15,15 +15,16 @@ const PRESETS: { type: AssertionType; label: string; defaultVal?: string }[] = [
   { type: 'body-contains', label: 'Body contains...', defaultVal: 'id' },
 ];
 
+const createAssertionRule = (type: AssertionType, targetValue?: string): AssertionRule => ({
+  id: `rule_${Date.now()}_${Math.random()}`,
+  type,
+  targetValue,
+  enabled: true,
+});
+
 export const AssertionsEditor: React.FC<AssertionsEditorProps> = ({ assertions, onChange }) => {
   const handleAddPreset = (type: AssertionType, defaultVal?: string) => {
-    const newRule: AssertionRule = {
-      id: `rule_${Date.now()}_${Math.random()}`,
-      type,
-      targetValue: defaultVal,
-      enabled: true,
-    };
-    onChange([...assertions, newRule]);
+    onChange([...assertions, createAssertionRule(type, defaultVal)]);
   };
 
   const handleUpdate = (id: string, updates: Partial<AssertionRule>) => {

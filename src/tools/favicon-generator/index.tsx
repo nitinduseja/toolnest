@@ -45,7 +45,13 @@ export const FaviconGeneratorTool: React.FC = () => {
   }, [processFile]);
 
   useEffect(() => {
-    handleLoadSample();
+    let cancelled = false;
+    void Promise.resolve().then(() => {
+      if (!cancelled) void handleLoadSample();
+    });
+    return () => {
+      cancelled = true;
+    };
   }, [handleLoadSample]);
 
   const handleDownloadAll = async () => {

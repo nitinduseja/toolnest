@@ -27,9 +27,14 @@ export const ScanHistoryModal: React.FC<ScanHistoryModalProps> = ({
   };
 
   useEffect(() => {
-    if (isOpen) {
-      loadList();
-    }
+    if (!isOpen) return;
+    let cancelled = false;
+    void Promise.resolve().then(() => {
+      if (!cancelled) void loadList();
+    });
+    return () => {
+      cancelled = true;
+    };
   }, [isOpen]);
 
   const handleDelete = async (id: string, e: React.MouseEvent) => {

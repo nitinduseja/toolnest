@@ -72,6 +72,6 @@ export async function performOcr(
     return { text: ret.data.text.trim(), words };
   } catch (err) {
     const message = err instanceof Error ? err.message : 'Unknown OCR error';
-    throw new Error(`OCR processing failed: ${message}`);
+    throw new Error(`OCR processing failed: ${message}`, { cause: err });
   }
 }

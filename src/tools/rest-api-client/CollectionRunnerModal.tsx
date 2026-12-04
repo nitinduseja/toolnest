@@ -40,9 +40,14 @@ export const CollectionRunnerModal: React.FC<CollectionRunnerModalProps> = ({
   }, [collectionName, requests, environment]);
 
   useEffect(() => {
-    if (isOpen) {
-      startRun();
-    }
+    if (!isOpen) return;
+    let cancelled = false;
+    void Promise.resolve().then(() => {
+      if (!cancelled) void startRun();
+    });
+    return () => {
+      cancelled = true;
+    };
   }, [isOpen, startRun]);
 
   if (!isOpen) return null;

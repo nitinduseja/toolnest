@@ -27,13 +27,11 @@ export const JwtDecoderTool: React.FC = () => {
 
   const parsed = useMemo(() => parseJwt(tokenInput), [tokenInput]);
 
+  const hasSecret = Boolean(secretKey.trim() && parsed.valid);
+
   useEffect(() => {
     let isCancelled = false;
-    if (!secretKey.trim() || !parsed.valid) {
-      setSigStatus('idle');
-      setSigError(null);
-      return;
-    }
+    if (!hasSecret) return;
 
     verifyJwtSignature(tokenInput, secretKey)
       .then((res) => {
@@ -50,7 +48,10 @@ export const JwtDecoderTool: React.FC = () => {
     return () => {
       isCancelled = true;
     };
-  }, [tokenInput, secretKey, parsed.valid]);
+  }, [tokenInput, secretKey, hasSecret]);
+
+  const effectiveSigStatus = hasSecret ? sigStatus : 'idle';
+  const effectiveSigError = hasSecret ? sigError : null;
 
   const handleCopy = async (text: string, key: string) => {
     if (!text) return;
@@ -227,8 +228,8 @@ export const JwtDecoderTool: React.FC = () => {
       <JwtSignatureVerifier
         signature={parsed.signature}
         secretKey={secretKey}
-        sigStatus={sigStatus}
-        sigError={sigError}
+        sigStatus={effectiveSigStatus}
+        sigError={effectiveSigError}
         isCopied={copiedKey === 'signature'}
         onSecretChange={setSecretKey}
         onCopySignature={() => handleCopy(parsed.signature, 'signature')}

@@ -22,7 +22,11 @@ export const HeroSearchBar: React.FC<HeroSearchBarProps> = ({ onOpenCommandPalet
   const navigate = useNavigate();
   const [query, setQuery] = useState('');
   const [isFocused, setIsFocused] = useState(false);
-  const [selectedIndex, setSelectedIndex] = useState(-1);
+  const [selection, setSelection] = useState<{ query: string; index: number }>({
+    query: '',
+    index: -1,
+  });
+  const selectedIndex = selection.query === query ? selection.index : -1;
   const containerRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
 
@@ -40,11 +44,6 @@ export const HeroSearchBar: React.FC<HeroSearchBarProps> = ({ onOpenCommandPalet
     }).slice(0, 6);
   }, [query]);
 
-  // Reset selected index when query changes
-  useEffect(() => {
-    setSelectedIndex(-1);
-  }, [query]);
-
   // Click outside to dismiss suggestions
   useEffect(() => {
     const handleClickOutside = (e: MouseEvent) => {
@@ -60,12 +59,18 @@ export const HeroSearchBar: React.FC<HeroSearchBarProps> = ({ onOpenCommandPalet
     if (e.key === 'ArrowDown') {
       e.preventDefault();
       if (matchingTools.length > 0) {
-        setSelectedIndex((prev) => (prev + 1) % matchingTools.length);
+        setSelection((prev) => {
+          const current = prev.query === query ? prev.index : -1;
+          return { query, index: (current + 1) % matchingTools.length };
+        });
       }
     } else if (e.key === 'ArrowUp') {
       e.preventDefault();
       if (matchingTools.length > 0) {
-        setSelectedIndex((prev) => (prev <= 0 ? matchingTools.length - 1 : prev - 1));
+        setSelection((prev) => {
+          const current = prev.query === query ? prev.index : -1;
+          return { query, index: current <= 0 ? matchingTools.length - 1 : current - 1 };
+        });
       }
     } else if (e.key === 'Enter') {
       if (selectedIndex >= 0 && selectedIndex < matchingTools.length) {

@@ -25,7 +25,12 @@ export const CornerCropModal: React.FC<CornerCropModalProps> = ({
   onClose,
   onApply,
 }) => {
-  const canvasRef = useRef<HTMLCanvasElement>(null);
+  const canvasRef = useRef<HTMLCanvasElement | null>(null);
+  const [canvasEl, setCanvasEl] = useState<HTMLCanvasElement | null>(null);
+  const handleCanvasRef = useCallback((el: HTMLCanvasElement | null) => {
+    canvasRef.current = el;
+    setCanvasEl((prev) => (prev === el ? prev : el));
+  }, []);
   const imgRef = useRef<HTMLImageElement | null>(null);
   const [corners, setCorners] = useState<QuadCorners | null>(null);
   const [activeHandle, setActiveHandle] = useState<CornerKey | null>(null);
@@ -203,14 +208,14 @@ export const CornerCropModal: React.FC<CornerCropModalProps> = ({
         {/* Canvas Workspace */}
         <div className="relative flex-1 bg-black/90 p-4 flex items-center justify-center overflow-auto min-h-[300px]">
           <canvas
-            ref={canvasRef}
+            ref={handleCanvasRef}
             onPointerDown={handlePointerDown}
             onPointerMove={handlePointerMove}
             onPointerUp={handlePointerUp}
             className="max-h-[60vh] max-w-full object-contain cursor-crosshair touch-none shadow-md rounded"
           />
           <MagnifierLoupe
-            sourceCanvas={canvasRef.current}
+            sourceCanvas={canvasEl}
             pos={corners && activeHandle ? corners[activeHandle] : null}
             screenPos={screenPos}
             visible={!!activeHandle}

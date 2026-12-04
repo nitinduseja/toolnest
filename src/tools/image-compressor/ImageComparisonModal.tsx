@@ -1,4 +1,4 @@
-import React, { useState, useRef } from 'react';
+import React, { useState, useRef, useEffect, useCallback } from 'react';
 import { X, SplitSquareVertical } from 'lucide-react';
 import { ImageFileItem } from './types';
 import { formatBytes, calculateSavings } from './compressorLogic';
@@ -10,8 +10,30 @@ export interface ImageComparisonModalProps {
 
 export const ImageComparisonModal: React.FC<ImageComparisonModalProps> = ({ item, onClose }) => {
   const [sliderPos, setSliderPos] = useState<number>(50); // percentage 0 to 100
-  const containerRef = useRef<HTMLDivElement>(null);
+  const [containerEl, setContainerEl] = useState<HTMLDivElement | null>(null);
+  const [containerWidth, setContainerWidth] = useState<number | null>(null);
+  const containerRef = useRef<HTMLDivElement | null>(null);
   const isDraggingRef = useRef<boolean>(false);
+
+  const handleContainerRef = useCallback((el: HTMLDivElement | null) => {
+    containerRef.current = el;
+    setContainerEl((prev) => (prev === el ? prev : el));
+  }, []);
+
+  useEffect(() => {
+    if (!containerEl) return;
+    const updateWidth = () => setContainerWidth(containerEl.clientWidth);
+    const raf = requestAnimationFrame(updateWidth);
+    if (typeof ResizeObserver !== 'undefined') {
+      const ro = new ResizeObserver(updateWidth);
+      ro.observe(containerEl);
+      return () => {
+        cancelAnimationFrame(raf);
+        ro.disconnect();
+      };
+    }
+    return () => cancelAnimationFrame(raf);
+  }, [containerEl]);
 
   if (!item || !item.compressedUrl) return null;
 
@@ -85,7 +107,7 @@ export const ImageComparisonModal: React.FC<ImageComparisonModalProps> = ({ item
         {/* Comparison Stage */}
         <div className="relative flex-1 bg-surface-container-lowest flex items-center justify-center overflow-hidden p-4 min-h-[360px]">
           <div
-            ref={containerRef}
+            ref={handleContainerRef}
             className="relative max-w-full max-h-[70vh] overflow-hidden rounded-xl border border-outline-variant shadow-lg"
           >
             {/* Compressed Background (Right Side) */}
@@ -102,7 +124,7 @@ export const ImageComparisonModal: React.FC<ImageComparisonModalProps> = ({ item
                 alt="Original"
                 className="absolute inset-0 max-w-none h-full object-cover"
                 style={{
-                  width: containerRef.current ? containerRef.current.clientWidth : '100%',
+                  width: containerWidth ?? '100%',
                 }}
               />
             </div>

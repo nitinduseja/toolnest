@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useCallback, useMemo } from 'react';
+import React, { useState, useCallback, useMemo } from 'react';
 import { Database, Copy, Check, Trash2, Download, Sparkles, Minimize2 } from 'lucide-react';
 import { formatSql, minifySql, getSampleSql, KeywordCase, IndentSize } from './sqlLogic';
 import { copyToClipboard } from '@/lib/clipboard';
@@ -8,7 +8,6 @@ import { useToolHandoff } from '@/lib/handoff/crossToolHandoff';
 
 export const SqlFormatterTool: React.FC = () => {
   const [input, setInput] = useState<string>(getSampleSql());
-  const [output, setOutput] = useState<string>('');
   const [keywordCase, setKeywordCase] = useState<KeywordCase>('upper');
   const [indent, setIndent] = useState<IndentSize>('2');
   const [copied, setCopied] = useState<boolean>(false);
@@ -30,19 +29,31 @@ export const SqlFormatterTool: React.FC = () => {
     []
   );
 
-  const getHandoffData = useCallback(() => output || input, [output, input]);
+  const [overrideState, setOverrideState] = useState<{
+    input: string;
+    keywordCase: KeywordCase;
+    indent: IndentSize;
+    output: string;
+  } | null>(null);
 
-  useEffect(() => {
-    if (!input.trim()) {
-      setOutput('');
-      return;
-    }
-    setOutput(formatSql(input, { keywordCase, indent }));
+  const formattedOutput = useMemo(() => {
+    if (!input.trim()) return '';
+    return formatSql(input, { keywordCase, indent });
   }, [input, keywordCase, indent]);
+
+  const output =
+    overrideState &&
+    overrideState.input === input &&
+    overrideState.keywordCase === keywordCase &&
+    overrideState.indent === indent
+      ? overrideState.output
+      : formattedOutput;
+
+  const getHandoffData = useCallback(() => output || input, [output, input]);
 
   const handleMinify = () => {
     if (!input.trim()) return;
-    setOutput(minifySql(input));
+    setOverrideState({ input, keywordCase, indent, output: minifySql(input) });
   };
 
   const handleCopy = async () => {
