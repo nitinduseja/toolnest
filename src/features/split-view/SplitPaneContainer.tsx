@@ -76,12 +76,12 @@ export const SplitPaneContainer: React.FC<SplitPaneContainerProps> = ({
   };
 
   return (
-    <div className="space-y-3 max-w-[1750px] mx-auto">
+    <div className="mx-auto max-w-[1750px] space-y-3">
       {/* Subtle Desktop Ratio Bar */}
-      <div className="hidden xl:flex items-center justify-between px-1 text-[11px] text-outline">
+      <div className="hidden items-center justify-between px-1 text-[11px] text-outline xl:flex">
         <span>Drag divider or press Left/Right arrow keys to resize split panes</span>
         <div className="flex items-center gap-1.5">
-          <span className="font-mono text-on-surface-variant mr-1">
+          <span className="mr-1 font-mono text-on-surface-variant">
             {splitRatio}% / {100 - splitRatio}%
           </span>
           {PRESET_RATIOS.map((preset) => (
@@ -89,10 +89,10 @@ export const SplitPaneContainer: React.FC<SplitPaneContainerProps> = ({
               key={preset}
               type="button"
               onClick={() => applyRatio(preset)}
-              className={`px-2 py-0.5 rounded-md border font-mono text-[10px] transition-colors cursor-pointer ${
+              className={`cursor-pointer rounded-md border px-2 py-0.5 font-mono text-[10px] transition-colors ${
                 splitRatio === preset
-                  ? 'bg-primary-container text-on-primary-container border-primary/40 font-semibold'
-                  : 'bg-surface-container-low border-outline-variant hover:bg-surface-container text-on-surface-variant'
+                  ? 'border-primary/40 bg-primary-container font-semibold text-on-primary-container'
+                  : 'border-outline-variant bg-surface-container-low text-on-surface-variant hover:bg-surface-container'
               }`}
             >
               {preset}/{100 - preset}
@@ -104,12 +104,12 @@ export const SplitPaneContainer: React.FC<SplitPaneContainerProps> = ({
       {/* Split Panes Container */}
       <div
         ref={containerRef}
-        className={`flex flex-col xl:flex-row gap-4 xl:gap-0 items-stretch ${
+        className={`flex flex-col items-stretch gap-4 xl:flex-row xl:gap-0 ${
           isDragging ? 'select-none' : ''
         }`}
       >
         <div
-          className={`min-w-0 w-full xl:shrink-0 ${
+          className={`w-full min-w-0 xl:shrink-0 ${
             isDragging ? '' : 'transition-[width] duration-75'
           }`}
           data-testid="primary-split-pane"
@@ -139,25 +139,25 @@ export const SplitPaneContainer: React.FC<SplitPaneContainerProps> = ({
           onDoubleClick={() => applyRatio(DEFAULT_SPLIT_RATIO)}
           onKeyDown={handleDividerKeyDown}
           title="Drag to resize • Double-click to reset 50/50"
-          className={`hidden xl:flex flex-col items-center justify-center w-4 shrink-0 cursor-col-resize group focus:outline-none ${
+          className={`group hidden w-4 shrink-0 cursor-col-resize flex-col items-center justify-center focus:outline-none xl:flex ${
             isDragging ? 'text-primary' : 'text-outline hover:text-primary'
           }`}
         >
           <div
-            className={`w-1 h-full min-h-[240px] rounded-full transition-colors flex items-center justify-center ${
+            className={`flex h-full min-h-[240px] w-1 items-center justify-center rounded-full transition-colors ${
               isDragging
                 ? 'bg-primary'
                 : 'bg-outline-variant/60 group-hover:bg-primary/60 group-focus:bg-primary'
             }`}
           >
-            <div className="p-0.5 rounded-md bg-surface border border-outline-variant shadow-xs">
-              <GripVertical className="w-3.5 h-3.5" />
+            <div className="rounded-md border border-outline-variant bg-surface p-0.5 shadow-xs">
+              <GripVertical className="h-3.5 w-3.5" />
             </div>
           </div>
         </div>
 
         {/* Secondary Pane */}
-        <div className="min-w-0 flex-1 xl:pl-2 flex flex-col">
+        <div className="flex min-w-0 flex-1 flex-col xl:pl-2">
           <SecondaryToolPane
             currentToolId={currentToolId}
             selectedSlug={secondarySlug}

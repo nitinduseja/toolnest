@@ -1,7 +1,79 @@
 @import 'tailwindcss';
 @import './tokens.css';
-@config '../../tailwind.config.js';
 @custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --color-background: #f8f9fc;
+  --color-on-background: #111318;
+  --color-surface: #ffffff;
+  --color-surface-dim: #d9d9e1;
+  --color-surface-bright: #f9f9ff;
+  --color-surface-container-lowest: #ffffff;
+  --color-surface-container-low: #f3f3fa;
+  --color-surface-container: #ededf5;
+  --color-surface-container-high: #e8e7ef;
+  --color-surface-container-highest: #e2e2e9;
+  --color-surface-variant: #e2e4eb;
+  --color-on-surface: #111318;
+  --color-on-surface-variant: #64748b;
+  --color-inverse-surface: #2e3036;
+  --color-inverse-on-surface: #f0f0f7;
+  --color-outline: #526071;
+  --color-outline-variant: #e2e4eb;
+  --color-primary: #493ee5;
+  --color-on-primary: #ffffff;
+  --color-primary-container: #eeedfe;
+  --color-on-primary-container: #261c8a;
+  --color-inverse-primary: #c3c0ff;
+  --color-secondary: #0ea5e9;
+  --color-on-secondary: #ffffff;
+  --color-secondary-container: #e0f2fe;
+  --color-on-secondary-container: #0369a1;
+  --color-tertiary: #d97706;
+  --color-on-tertiary: #ffffff;
+  --color-tertiary-container: #fef3c7;
+  --color-on-tertiary-container: #92400e;
+  --color-error: #ef4444;
+  --color-on-error: #ffffff;
+  --color-error-container: #fee2e2;
+  --color-on-error-container: #991b1b;
+  --color-success: #10b981;
+  --color-success-container: #ecfdf5;
+  --color-warning: #f59e0b;
+
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', sans-serif;
+  --font-mono: 'JetBrains Mono', SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  --spacing-space-xs: 0.25rem;
+  --spacing-space-sm: 0.5rem;
+  --spacing-space-md: 0.75rem;
+  --spacing-space-lg: 1.25rem;
+  --spacing-space-xl: 2rem;
+  --spacing-gutter: 1rem;
+  --spacing-gutter-desktop: 1.5rem;
+  --spacing-margin: 1rem;
+  --spacing-margin-desktop: 2rem;
+
+  --radius-sm: 0.25rem;
+  --radius-md: 0.5rem;
+  --radius-lg: 0.75rem;
+  --radius-xl: 1rem;
+  --radius-2xl: 1.5rem;
+}
+
+@theme inline {
+  --color-surface-primary: var(--color-surface);
+  --color-surface-secondary: var(--color-surface-container-low);
+  --color-primary-foreground: var(--color-on-primary);
+  --color-border: var(--color-outline-variant);
+  --color-text-secondary: var(--color-on-surface-variant);
+  --color-text-tertiary: var(--color-outline);
+  --color-text-muted: var(--color-outline);
+  --color-text-text-primary: var(--color-on-surface);
+  --color-text-text-secondary: var(--color-on-surface-variant);
+  --color-text-text-tertiary: var(--color-outline);
+  --color-text-text-muted: var(--color-outline);
+}
 
 @layer base {
   * {

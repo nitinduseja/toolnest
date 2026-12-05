@@ -56,75 +56,75 @@ export const HistoryDrawer: React.FC<HistoryDrawerProps> = ({
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-end bg-black/60 backdrop-blur-xs">
-      <div className="w-full max-w-md h-full bg-surface-container-low border-l border-outline-variant flex flex-col shadow-2xl overflow-hidden">
+      <div className="flex h-full w-full max-w-md flex-col overflow-hidden border-l border-outline-variant bg-surface-container-low shadow-2xl">
         {/* Header */}
-        <div className="p-4 border-b border-outline-variant flex items-center justify-between">
+        <div className="flex items-center justify-between border-b border-outline-variant p-4">
           <div className="flex items-center gap-2">
             <button
               type="button"
               onClick={() => setTab('history')}
-              className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold cursor-pointer ${
+              className={`flex cursor-pointer items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold ${
                 tab === 'history'
                   ? 'bg-primary text-on-primary'
                   : 'text-on-surface hover:bg-surface-container'
               }`}
             >
-              <Clock className="w-3.5 h-3.5" />
+              <Clock className="h-3.5 w-3.5" />
               <span>History ({history.length})</span>
             </button>
             <button
               type="button"
               onClick={() => setTab('collections')}
-              className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold cursor-pointer ${
+              className={`flex cursor-pointer items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold ${
                 tab === 'collections'
                   ? 'bg-primary text-on-primary'
                   : 'text-on-surface hover:bg-surface-container'
               }`}
             >
-              <Bookmark className="w-3.5 h-3.5" />
+              <Bookmark className="h-3.5 w-3.5" />
               <span>Collections ({collections.length})</span>
             </button>
           </div>
           <button
             type="button"
             onClick={onClose}
-            className="p-1.5 rounded-lg hover:bg-surface-container text-on-surface-variant hover:text-on-surface cursor-pointer"
+            className="cursor-pointer rounded-lg p-1.5 text-on-surface-variant hover:bg-surface-container hover:text-on-surface"
           >
-            <X className="w-4 h-4" />
+            <X className="h-4 w-4" />
           </button>
         </div>
 
         {/* Content list */}
-        <div className="flex-1 overflow-y-auto p-4 space-y-3">
+        <div className="flex-1 space-y-3 overflow-y-auto p-4">
           {tab === 'history' && (
             <>
               <div className="relative">
-                <Search className="w-3.5 h-3.5 text-outline absolute left-2.5 top-2.5" />
+                <Search className="absolute top-2.5 left-2.5 h-3.5 w-3.5 text-outline" />
                 <input
                   type="text"
                   value={historySearch}
                   onChange={(e) => setHistorySearch(e.target.value)}
                   placeholder="Filter history..."
-                  className="w-full pl-8 pr-2.5 py-1.5 rounded-lg bg-surface-container border border-outline-variant text-xs text-on-surface focus:outline-hidden"
+                  className="w-full rounded-lg border border-outline-variant bg-surface-container py-1.5 pr-2.5 pl-8 text-xs text-on-surface focus:outline-hidden"
                 />
               </div>
 
-              <div className="flex items-center justify-between text-xs text-outline pb-1 border-b border-outline-variant/40">
+              <div className="flex items-center justify-between border-b border-outline-variant/40 pb-1 text-xs text-outline">
                 <span>RECENT REQUESTS</span>
                 {history.length > 0 && (
                   <button
                     type="button"
                     onClick={onClearHistory}
-                    className="flex items-center gap-1 text-red-500 hover:underline text-[11px] cursor-pointer"
+                    className="flex cursor-pointer items-center gap-1 text-[11px] text-red-500 hover:underline"
                   >
-                    <Trash2 className="w-3 h-3" />
+                    <Trash2 className="h-3 w-3" />
                     <span>Clear All</span>
                   </button>
                 )}
               </div>
 
               {filteredHistory.length === 0 ? (
-                <p className="text-xs text-outline italic py-4 text-center">
+                <p className="py-4 text-center text-xs text-outline italic">
                   {historySearch ? 'No matching history found.' : 'No history recorded yet.'}
                 </p>
               ) : (
@@ -136,22 +136,22 @@ export const HistoryDrawer: React.FC<HistoryDrawerProps> = ({
                         onSelectRequest(item.request);
                         onClose();
                       }}
-                      className="p-3 rounded-xl bg-surface-container hover:bg-surface-container-high border border-outline-variant cursor-pointer transition-colors space-y-1.5 group"
+                      className="group cursor-pointer space-y-1.5 rounded-xl border border-outline-variant bg-surface-container p-3 transition-colors hover:bg-surface-container-high"
                     >
                       <div className="flex items-center justify-between">
-                        <span className="font-mono font-bold text-[11px] text-primary">
+                        <span className="font-mono text-[11px] font-bold text-primary">
                           {item.request.method}
                         </span>
                         <span className="text-[10px] text-outline">
                           {new Date(item.timestamp).toLocaleTimeString()}
                         </span>
                       </div>
-                      <p className="text-xs font-mono text-on-surface truncate">
+                      <p className="truncate font-mono text-xs text-on-surface">
                         {item.request.url}
                       </p>
-                      <div className="flex items-center justify-end text-[11px] text-primary group-hover:translate-x-0.5 transition-transform">
+                      <div className="flex items-center justify-end text-[11px] text-primary transition-transform group-hover:translate-x-0.5">
                         <span>Load request</span>
-                        <ArrowRight className="w-3 h-3 ml-0.5" />
+                        <ArrowRight className="ml-0.5 h-3 w-3" />
                       </div>
                     </div>
                   ))}

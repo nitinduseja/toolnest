@@ -19,14 +19,14 @@ export const HeaderCard: React.FC<HeaderCardProps> = ({ header }) => {
   };
 
   return (
-    <div className="p-4 rounded-xl bg-surface-container-low border border-outline-variant hover:border-primary/50 transition-colors space-y-3 shadow-2xs">
+    <div className="space-y-3 rounded-xl border border-outline-variant bg-surface-container-low p-4 shadow-2xs transition-colors hover:border-primary/50">
       <div className="flex items-start justify-between gap-2">
         <div className="space-y-1">
-          <div className="flex items-center gap-2 flex-wrap">
-            <span className="font-mono text-sm font-bold text-on-surface break-all">
+          <div className="flex flex-wrap items-center gap-2">
+            <span className="font-mono text-sm font-bold break-all text-on-surface">
               {header.name}
             </span>
-            <span className="px-1.5 py-0.5 rounded text-[10px] font-semibold uppercase tracking-wider bg-surface-container text-on-surface-variant border border-outline-variant/40">
+            <span className="rounded border border-outline-variant/40 bg-surface-container px-1.5 py-0.5 text-[10px] font-semibold tracking-wider text-on-surface-variant uppercase">
               {header.direction}
             </span>
           </div>
@@ -39,32 +39,32 @@ export const HeaderCard: React.FC<HeaderCardProps> = ({ header }) => {
           type="button"
           onClick={handleCopy}
           title="Copy header and example value"
-          className="p-1.5 rounded-lg bg-surface-container hover:bg-surface-container-high text-on-surface-variant hover:text-on-surface transition-colors shrink-0"
+          className="shrink-0 rounded-lg bg-surface-container p-1.5 text-on-surface-variant transition-colors hover:bg-surface-container-high hover:text-on-surface"
         >
           {copied ? (
-            <Check className="w-3.5 h-3.5 text-emerald-500" />
+            <Check className="h-3.5 w-3.5 text-emerald-500" />
           ) : (
-            <Copy className="w-3.5 h-3.5" />
+            <Copy className="h-3.5 w-3.5" />
           )}
         </button>
       </div>
 
-      <p className="text-xs font-medium text-on-surface leading-relaxed">{header.summary}</p>
-      <p className="text-xs text-on-surface-variant leading-relaxed">{header.description}</p>
+      <p className="text-xs leading-relaxed font-medium text-on-surface">{header.summary}</p>
+      <p className="text-xs leading-relaxed text-on-surface-variant">{header.description}</p>
 
-      <div className="p-2 rounded-lg bg-surface-container-lowest border border-outline-variant/50">
-        <span className="block text-[10px] font-semibold text-outline uppercase tracking-wider mb-0.5">
+      <div className="rounded-lg border border-outline-variant/50 bg-surface-container-lowest p-2">
+        <span className="mb-0.5 block text-[10px] font-semibold tracking-wider text-outline uppercase">
           Example Value
         </span>
-        <code className="font-mono text-xs text-on-surface break-all select-all block">
+        <code className="block font-mono text-xs break-all text-on-surface select-all">
           {header.example}
         </code>
       </div>
 
-      <div className="pt-2 border-t border-outline-variant/40 flex items-center justify-between text-[11px] text-outline">
+      <div className="flex items-center justify-between border-t border-outline-variant/40 pt-2 text-[11px] text-outline">
         <span className="font-mono">{header.rfc}</span>
         <span className="flex items-center gap-1">
-          <ShieldAlert className="w-3 h-3 text-primary" />
+          <ShieldAlert className="h-3 w-3 text-primary" />
           Standard
         </span>
       </div>

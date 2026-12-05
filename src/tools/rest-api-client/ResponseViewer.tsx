@@ -38,8 +38,8 @@ export const ResponseViewer: React.FC<ResponseViewerProps> = ({ response, isLoad
 
   if (isLoading) {
     return (
-      <div className="p-8 rounded-2xl bg-surface-container-low border border-outline-variant flex flex-col items-center justify-center min-h-[220px] text-center space-y-2">
-        <div className="w-8 h-8 rounded-full border-2 border-primary border-t-transparent animate-spin" />
+      <div className="flex min-h-[220px] flex-col items-center justify-center space-y-2 rounded-2xl border border-outline-variant bg-surface-container-low p-8 text-center">
+        <div className="h-8 w-8 animate-spin rounded-full border-2 border-primary border-t-transparent" />
         <p className="text-xs font-semibold text-on-surface">Sending HTTP request...</p>
       </div>
     );
@@ -47,8 +47,8 @@ export const ResponseViewer: React.FC<ResponseViewerProps> = ({ response, isLoad
 
   if (!response) {
     return (
-      <div className="p-8 rounded-2xl bg-surface-container-low border border-outline-variant flex flex-col items-center justify-center min-h-[220px] text-center text-outline text-xs">
-        <Eye className="w-8 h-8 mb-2 opacity-50" />
+      <div className="flex min-h-[220px] flex-col items-center justify-center rounded-2xl border border-outline-variant bg-surface-container-low p-8 text-center text-xs text-outline">
+        <Eye className="mb-2 h-8 w-8 opacity-50" />
         <p className="font-semibold">No response yet</p>
         <p className="text-[11px]">
           Configure your request above and click &quot;Send&quot; to inspect response status and
@@ -83,29 +83,29 @@ export const ResponseViewer: React.FC<ResponseViewerProps> = ({ response, isLoad
   const totalTests = response.assertionResults?.length || 0;
 
   return (
-    <div className="rounded-2xl bg-surface-container-low border border-outline-variant overflow-hidden space-y-3 p-4">
+    <div className="space-y-3 overflow-hidden rounded-2xl border border-outline-variant bg-surface-container-low p-4">
       {/* Response Status Bar */}
-      <div className="flex items-center justify-between flex-wrap gap-2 pb-3 border-b border-outline-variant">
-        <div className="flex items-center gap-2 flex-wrap">
+      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-outline-variant pb-3">
+        <div className="flex flex-wrap items-center gap-2">
           <span
-            className={`px-2.5 py-1 rounded-lg text-xs font-bold font-mono border ${getStatusBadgeColor(response.status)}`}
+            className={`rounded-lg border px-2.5 py-1 font-mono text-xs font-bold ${getStatusBadgeColor(response.status)}`}
           >
             {response.status ? `${response.status} ${response.statusText}` : response.statusText}
           </span>
-          <span className="flex items-center gap-1 text-xs text-outline font-mono">
-            <Clock className="w-3.5 h-3.5" />
+          <span className="flex items-center gap-1 font-mono text-xs text-outline">
+            <Clock className="h-3.5 w-3.5" />
             <span>{response.timeMs} ms</span>
           </span>
-          <span className="flex items-center gap-1 text-xs text-outline font-mono">
-            <HardDrive className="w-3.5 h-3.5" />
+          <span className="flex items-center gap-1 font-mono text-xs text-outline">
+            <HardDrive className="h-3.5 w-3.5" />
             <span>{formatByteSize(response.sizeBytes)}</span>
           </span>
           {totalTests > 0 && (
             <span
-              className={`px-2 py-0.5 rounded-full text-[11px] font-semibold border ${
+              className={`rounded-full border px-2 py-0.5 text-[11px] font-semibold ${
                 passedTests === totalTests
-                  ? 'bg-emerald-500/10 text-emerald-600 border-emerald-500/30'
-                  : 'bg-red-500/10 text-red-600 border-red-500/30'
+                  ? 'border-emerald-500/30 bg-emerald-500/10 text-emerald-600'
+                  : 'border-red-500/30 bg-red-500/10 text-red-600'
               }`}
             >
               Tests: {passedTests}/{totalTests} passed
@@ -117,21 +117,21 @@ export const ResponseViewer: React.FC<ResponseViewerProps> = ({ response, isLoad
           <button
             type="button"
             onClick={handleCopy}
-            className="flex items-center gap-1 px-2.5 py-1 rounded-lg bg-surface-container hover:bg-surface-container-high text-xs text-on-surface"
+            className="flex items-center gap-1 rounded-lg bg-surface-container px-2.5 py-1 text-xs text-on-surface hover:bg-surface-container-high"
           >
             {copied ? (
-              <Check className="w-3.5 h-3.5 text-emerald-500" />
+              <Check className="h-3.5 w-3.5 text-emerald-500" />
             ) : (
-              <Copy className="w-3.5 h-3.5" />
+              <Copy className="h-3.5 w-3.5" />
             )}
             <span>{copied ? 'Copied' : 'Copy'}</span>
           </button>
           <button
             type="button"
             onClick={handleDownload}
-            className="flex items-center gap-1 px-2.5 py-1 rounded-lg bg-surface-container hover:bg-surface-container-high text-xs text-on-surface"
+            className="flex items-center gap-1 rounded-lg bg-surface-container px-2.5 py-1 text-xs text-on-surface hover:bg-surface-container-high"
           >
-            <Download className="w-3.5 h-3.5" />
+            <Download className="h-3.5 w-3.5" />
             <span>Save</span>
           </button>
         </div>
@@ -139,8 +139,8 @@ export const ResponseViewer: React.FC<ResponseViewerProps> = ({ response, isLoad
 
       {/* CORS Notice */}
       {response.isCorsError && (
-        <div className="p-3 rounded-xl bg-amber-500/10 border border-amber-500/30 text-amber-600 text-xs flex items-start gap-2">
-          <AlertTriangle className="w-4 h-4 shrink-0 mt-0.5" />
+        <div className="flex items-start gap-2 rounded-xl border border-amber-500/30 bg-amber-500/10 p-3 text-xs text-amber-600">
+          <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0" />
           <div className="space-y-1">
             <p className="font-semibold">Browser CORS / Cross-Origin Restriction</p>
             <p className="text-[11px] text-on-surface-variant">
@@ -153,11 +153,11 @@ export const ResponseViewer: React.FC<ResponseViewerProps> = ({ response, isLoad
       )}
 
       {/* Response Navigation */}
-      <div className="flex items-center gap-2 text-xs border-b border-outline-variant/60 pb-2 overflow-x-auto flex-nowrap sm:flex-wrap">
+      <div className="flex flex-nowrap items-center gap-2 overflow-x-auto border-b border-outline-variant/60 pb-2 text-xs sm:flex-wrap">
         <button
           type="button"
           onClick={() => setTab('pretty')}
-          className={`font-semibold pb-1 border-b-2 transition-colors shrink-0 cursor-pointer ${
+          className={`shrink-0 cursor-pointer border-b-2 pb-1 font-semibold transition-colors ${
             tab === 'pretty'
               ? 'border-primary text-primary'
               : 'border-transparent text-outline hover:text-on-surface'
@@ -168,7 +168,7 @@ export const ResponseViewer: React.FC<ResponseViewerProps> = ({ response, isLoad
         <button
           type="button"
           onClick={() => setTab('raw')}
-          className={`font-semibold pb-1 border-b-2 transition-colors shrink-0 cursor-pointer ${
+          className={`shrink-0 cursor-pointer border-b-2 pb-1 font-semibold transition-colors ${
             tab === 'raw'
               ? 'border-primary text-primary'
               : 'border-transparent text-outline hover:text-on-surface'
@@ -179,7 +179,7 @@ export const ResponseViewer: React.FC<ResponseViewerProps> = ({ response, isLoad
         <button
           type="button"
           onClick={() => setTab('headers')}
-          className={`font-semibold pb-1 border-b-2 transition-colors shrink-0 cursor-pointer ${
+          className={`shrink-0 cursor-pointer border-b-2 pb-1 font-semibold transition-colors ${
             tab === 'headers'
               ? 'border-primary text-primary'
               : 'border-transparent text-outline hover:text-on-surface'
@@ -191,7 +191,7 @@ export const ResponseViewer: React.FC<ResponseViewerProps> = ({ response, isLoad
           <button
             type="button"
             onClick={() => setTab('tests')}
-            className={`font-semibold pb-1 border-b-2 transition-colors shrink-0 cursor-pointer ${
+            className={`shrink-0 cursor-pointer border-b-2 pb-1 font-semibold transition-colors ${
               tab === 'tests'
                 ? 'border-primary text-primary'
                 : 'border-transparent text-outline hover:text-on-surface'
@@ -204,7 +204,7 @@ export const ResponseViewer: React.FC<ResponseViewerProps> = ({ response, isLoad
 
       {/* Body Content */}
       {tab === 'pretty' && (
-        <pre className="p-3 rounded-xl bg-surface-container-lowest border border-outline-variant font-mono text-xs text-on-surface overflow-auto max-h-[400px] leading-relaxed">
+        <pre className="max-h-[400px] overflow-auto rounded-xl border border-outline-variant bg-surface-container-lowest p-3 font-mono text-xs leading-relaxed text-on-surface">
           {response.isJson
             ? JSON.stringify(JSON.parse(response.body), null, 2)
             : response.body || response.error || 'Empty response'}
@@ -212,13 +212,13 @@ export const ResponseViewer: React.FC<ResponseViewerProps> = ({ response, isLoad
       )}
 
       {tab === 'raw' && (
-        <pre className="p-3 rounded-xl bg-surface-container-lowest border border-outline-variant font-mono text-xs text-on-surface overflow-auto max-h-[400px] whitespace-pre-wrap">
+        <pre className="max-h-[400px] overflow-auto rounded-xl border border-outline-variant bg-surface-container-lowest p-3 font-mono text-xs whitespace-pre-wrap text-on-surface">
           {response.body || response.error || 'Empty response'}
         </pre>
       )}
 
       {tab === 'headers' && (
-        <div className="p-3 rounded-xl bg-surface-container-lowest border border-outline-variant overflow-auto max-h-[300px]">
+        <div className="max-h-[300px] overflow-auto rounded-xl border border-outline-variant bg-surface-container-lowest p-3">
           {Object.entries(response.headers).length === 0 ? (
             <p className="text-xs text-outline italic">No response headers captured.</p>
           ) : (
@@ -226,12 +226,12 @@ export const ResponseViewer: React.FC<ResponseViewerProps> = ({ response, isLoad
               {Object.entries(response.headers).map(([k, v]) => (
                 <div
                   key={k}
-                  className="flex flex-col sm:flex-row sm:items-start gap-0.5 sm:gap-2 text-xs font-mono py-1 border-b border-outline-variant/30 last:border-0"
+                  className="flex flex-col gap-0.5 border-b border-outline-variant/30 py-1 font-mono text-xs last:border-0 sm:flex-row sm:items-start sm:gap-2"
                 >
-                  <span className="font-semibold text-primary sm:w-44 shrink-0 break-all">
+                  <span className="shrink-0 font-semibold break-all text-primary sm:w-44">
                     {k}:
                   </span>
-                  <span className="text-on-surface-variant break-all">{v}</span>
+                  <span className="break-all text-on-surface-variant">{v}</span>
                 </div>
               ))}
             </div>
@@ -244,17 +244,17 @@ export const ResponseViewer: React.FC<ResponseViewerProps> = ({ response, isLoad
           {response.assertionResults.map((t) => (
             <div
               key={t.id}
-              className={`p-2.5 rounded-lg border flex items-center justify-between text-xs ${
+              className={`flex items-center justify-between rounded-lg border p-2.5 text-xs ${
                 t.passed
-                  ? 'bg-emerald-500/5 border-emerald-500/20 text-emerald-600'
-                  : 'bg-red-500/5 border-red-500/20 text-red-600'
+                  ? 'border-emerald-500/20 bg-emerald-500/5 text-emerald-600'
+                  : 'border-red-500/20 bg-red-500/5 text-red-600'
               }`}
             >
               <div className="flex items-center gap-2">
                 {t.passed ? (
-                  <CheckCircle2 className="w-4 h-4 shrink-0" />
+                  <CheckCircle2 className="h-4 w-4 shrink-0" />
                 ) : (
-                  <XCircle className="w-4 h-4 shrink-0" />
+                  <XCircle className="h-4 w-4 shrink-0" />
                 )}
                 <span className="font-medium">{t.label}</span>
               </div>

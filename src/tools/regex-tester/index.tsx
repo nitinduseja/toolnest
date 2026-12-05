@@ -78,21 +78,21 @@ export const RegexTesterTool: React.FC = () => {
   };
 
   return (
-    <div className="space-y-5 max-w-5xl mx-auto pb-12">
+    <div className="mx-auto max-w-5xl space-y-5 pb-12">
       {/* Pattern Input & Presets Bar */}
-      <div className="p-4 sm:p-5 rounded-2xl bg-surface-container-low border border-outline-variant/60 space-y-3">
-        <div className="flex items-center justify-between flex-wrap gap-2">
-          <label className="text-xs font-semibold uppercase text-outline block">
+      <div className="space-y-3 rounded-2xl border border-outline-variant/60 bg-surface-container-low p-4 sm:p-5">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <label className="block text-xs font-semibold text-outline uppercase">
             Regular Expression
           </label>
           {/* Preset Selector */}
           <div className="flex items-center gap-1.5 text-xs">
-            <Sparkles className="w-3.5 h-3.5 text-primary" />
-            <span className="text-on-surface-variant font-medium">Presets:</span>
+            <Sparkles className="h-3.5 w-3.5 text-primary" />
+            <span className="font-medium text-on-surface-variant">Presets:</span>
             <select
               onChange={(e) => e.target.value && handleApplyPreset(e.target.value)}
               defaultValue=""
-              className="px-2.5 py-1 rounded-lg bg-surface border border-outline-variant text-xs text-on-surface cursor-pointer"
+              className="cursor-pointer rounded-lg border border-outline-variant bg-surface px-2.5 py-1 text-xs text-on-surface"
             >
               <option value="" disabled>
                 Select standard pattern...
@@ -106,15 +106,15 @@ export const RegexTesterTool: React.FC = () => {
           </div>
         </div>
 
-        <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2">
-          <div className="relative flex-1 flex items-center">
+        <div className="flex flex-col items-stretch gap-2 sm:flex-row sm:items-center">
+          <div className="relative flex flex-1 items-center">
             <span className="absolute left-3.5 font-mono text-outline select-none">/</span>
             <input
               type="text"
               value={pattern}
               onChange={(e) => setPattern(e.target.value)}
               placeholder="Enter regex pattern..."
-              className="w-full h-10 pl-7 pr-3 rounded-xl bg-surface border border-outline-variant font-mono text-xs text-on-surface focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary"
+              className="h-10 w-full rounded-xl border border-outline-variant bg-surface pr-3 pl-7 font-mono text-xs text-on-surface focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none"
             />
             <span className="absolute right-3.5 font-mono text-outline select-none">
               /{activeFlags}
@@ -122,13 +122,13 @@ export const RegexTesterTool: React.FC = () => {
           </div>
 
           {/* Flag Toggles */}
-          <div className="flex items-center gap-1.5 bg-surface-container p-1 rounded-xl border border-outline-variant/40">
+          <div className="flex items-center gap-1.5 rounded-xl border border-outline-variant/40 bg-surface-container p-1">
             {(['g', 'i', 'm', 's'] as const).map((flag) => (
               <button
                 key={flag}
                 type="button"
                 onClick={() => toggleFlag(flag)}
-                className={`px-2.5 py-1 rounded-lg text-xs font-mono font-semibold transition-colors cursor-pointer ${
+                className={`cursor-pointer rounded-lg px-2.5 py-1 font-mono text-xs font-semibold transition-colors ${
                   flags[flag]
                     ? 'bg-primary text-white shadow-xs'
                     : 'text-on-surface-variant hover:text-on-surface'
@@ -143,13 +143,13 @@ export const RegexTesterTool: React.FC = () => {
 
         {/* Validation or Error Indicator */}
         {!result.isValid ? (
-          <div className="flex items-center gap-2 text-xs text-red-500 font-medium">
-            <AlertTriangle className="w-4 h-4 shrink-0" />
+          <div className="flex items-center gap-2 text-xs font-medium text-red-500">
+            <AlertTriangle className="h-4 w-4 shrink-0" />
             <span>{result.error}</span>
           </div>
         ) : (
-          <div className="flex items-center gap-2 text-xs text-emerald-600 dark:text-emerald-400 font-medium">
-            <Check className="w-4 h-4 shrink-0" />
+          <div className="flex items-center gap-2 text-xs font-medium text-emerald-600 dark:text-emerald-400">
+            <Check className="h-4 w-4 shrink-0" />
             <span>
               Valid pattern • {result.matchCount} match{result.matchCount !== 1 ? 'es' : ''} found
             </span>
@@ -162,39 +162,39 @@ export const RegexTesterTool: React.FC = () => {
         <button
           type="button"
           onClick={() => setActiveTab('match')}
-          className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors cursor-pointer ${
+          className={`flex cursor-pointer items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold transition-colors ${
             activeTab === 'match'
               ? 'bg-primary text-white shadow-xs'
               : 'text-on-surface-variant hover:bg-surface-container hover:text-on-surface'
           }`}
         >
-          <Eye className="w-3.5 h-3.5" />
+          <Eye className="h-3.5 w-3.5" />
           <span>Match & In-Place Highlighting</span>
         </button>
 
         <button
           type="button"
           onClick={() => setActiveTab('visualizer')}
-          className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors cursor-pointer ${
+          className={`flex cursor-pointer items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold transition-colors ${
             activeTab === 'visualizer'
               ? 'bg-primary text-white shadow-xs'
               : 'text-on-surface-variant hover:bg-surface-container hover:text-on-surface'
           }`}
         >
-          <Layers className="w-3.5 h-3.5" />
+          <Layers className="h-3.5 w-3.5" />
           <span>Syntax Visualizer & Pipeline</span>
         </button>
 
         <button
           type="button"
           onClick={() => setActiveTab('replace')}
-          className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors cursor-pointer ${
+          className={`flex cursor-pointer items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold transition-colors ${
             activeTab === 'replace'
               ? 'bg-primary text-white shadow-xs'
               : 'text-on-surface-variant hover:bg-surface-container hover:text-on-surface'
           }`}
         >
-          <Replace className="w-3.5 h-3.5" />
+          <Replace className="h-3.5 w-3.5" />
           <span>Substitution / Replace</span>
         </button>
       </div>
@@ -202,14 +202,14 @@ export const RegexTesterTool: React.FC = () => {
       {/* Mode Panels */}
       {activeTab === 'match' && (
         <div className="space-y-4">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
+          <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
             <div className="space-y-2">
-              <div className="flex items-center justify-between text-xs text-outline px-1">
+              <div className="flex items-center justify-between px-1 text-xs text-outline">
                 <span className="font-medium">Test Text String</span>
                 <button
                   type="button"
                   onClick={() => setTestText('')}
-                  className="hover:text-red-500 transition-colors cursor-pointer"
+                  className="cursor-pointer transition-colors hover:text-red-500"
                 >
                   Clear Text
                 </button>
@@ -218,21 +218,21 @@ export const RegexTesterTool: React.FC = () => {
                 value={testText}
                 onChange={(e) => setTestText(e.target.value)}
                 placeholder="Type or paste test string here..."
-                className="w-full h-56 p-4 rounded-xl bg-surface-container-low border border-outline-variant font-mono text-xs text-on-surface placeholder:text-outline focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary resize-y"
+                className="h-56 w-full resize-y rounded-xl border border-outline-variant bg-surface-container-low p-4 font-mono text-xs text-on-surface placeholder:text-outline focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none"
               />
             </div>
 
             <div className="space-y-2">
-              <div className="flex items-center justify-between text-xs text-outline px-1">
+              <div className="flex items-center justify-between px-1 text-xs text-outline">
                 <span className="font-medium">In-Place Highlighted Preview</span>
                 <span className="font-mono text-[11px]">{result.matchCount} matches</span>
               </div>
-              <div className="w-full h-56 p-4 rounded-xl bg-surface-container-lowest border border-outline-variant font-mono text-xs overflow-y-auto whitespace-pre-wrap leading-relaxed select-text">
+              <div className="h-56 w-full overflow-y-auto rounded-xl border border-outline-variant bg-surface-container-lowest p-4 font-mono text-xs leading-relaxed whitespace-pre-wrap select-text">
                 {highlightedSegments.map((seg, idx) =>
                   seg.isMatch ? (
                     <mark
                       key={idx}
-                      className="bg-amber-400/35 text-on-surface border-b-2 border-amber-500 rounded-xs px-0.5"
+                      className="rounded-xs border-b-2 border-amber-500 bg-amber-400/35 px-0.5 text-on-surface"
                       title={`Match #${seg.matchIndex}`}
                     >
                       {seg.text}

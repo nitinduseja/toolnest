@@ -64,9 +64,9 @@ export const MarkdownPreviewerTool: React.FC = () => {
   return (
     <div className="space-y-4">
       {/* Privacy Notice & Stats Ribbon */}
-      <div className="p-3.5 rounded-xl bg-surface-container-low border border-outline-variant flex items-center justify-between flex-wrap gap-3 text-xs text-on-surface-variant">
+      <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-outline-variant bg-surface-container-low p-3.5 text-xs text-on-surface-variant">
         <div className="flex items-center gap-2">
-          <FileText className="w-4 h-4 text-primary shrink-0" />
+          <FileText className="h-4 w-4 shrink-0 text-primary" />
           <span>
             <strong>Local In-Memory Rendering:</strong> Your markdown is rendered directly inside
             your browser. Zero external APIs or data transmission.
@@ -81,51 +81,51 @@ export const MarkdownPreviewerTool: React.FC = () => {
           <span>{stats.lines} lines</span>
           <span>•</span>
           <span className="flex items-center gap-1">
-            <Clock className="w-3 h-3" />
+            <Clock className="h-3 w-3" />
             {stats.readingTimeMinutes} min read
           </span>
         </div>
       </div>
 
       {/* Action Toolbar */}
-      <div className="flex flex-wrap items-center justify-between gap-2 p-2.5 rounded-xl bg-surface-container-low border border-outline-variant">
+      <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-outline-variant bg-surface-container-low p-2.5">
         <div className="flex items-center gap-2">
           {/* View Mode Switcher */}
-          <div className="flex bg-surface-container rounded-lg p-0.5 border border-outline-variant/40">
+          <div className="flex rounded-lg border border-outline-variant/40 bg-surface-container p-0.5">
             <button
               type="button"
               onClick={() => setActiveTab('split')}
-              className={`flex items-center gap-1 px-2.5 py-1 rounded-md text-xs font-semibold transition-colors ${
+              className={`flex items-center gap-1 rounded-md px-2.5 py-1 text-xs font-semibold transition-colors ${
                 activeTab === 'split'
                   ? 'bg-primary text-on-primary shadow-xs'
                   : 'text-on-surface-variant hover:text-on-surface'
               }`}
             >
-              <Columns2 className="w-3.5 h-3.5" />
+              <Columns2 className="h-3.5 w-3.5" />
               <span className="hidden sm:inline">Split</span>
             </button>
             <button
               type="button"
               onClick={() => setActiveTab('edit')}
-              className={`flex items-center gap-1 px-2.5 py-1 rounded-md text-xs font-semibold transition-colors ${
+              className={`flex items-center gap-1 rounded-md px-2.5 py-1 text-xs font-semibold transition-colors ${
                 activeTab === 'edit'
                   ? 'bg-primary text-on-primary shadow-xs'
                   : 'text-on-surface-variant hover:text-on-surface'
               }`}
             >
-              <Code className="w-3.5 h-3.5" />
+              <Code className="h-3.5 w-3.5" />
               <span>Edit</span>
             </button>
             <button
               type="button"
               onClick={() => setActiveTab('preview')}
-              className={`flex items-center gap-1 px-2.5 py-1 rounded-md text-xs font-semibold transition-colors ${
+              className={`flex items-center gap-1 rounded-md px-2.5 py-1 text-xs font-semibold transition-colors ${
                 activeTab === 'preview'
                   ? 'bg-primary text-on-primary shadow-xs'
                   : 'text-on-surface-variant hover:text-on-surface'
               }`}
             >
-              <Eye className="w-3.5 h-3.5" />
+              <Eye className="h-3.5 w-3.5" />
               <span>Preview</span>
             </button>
           </div>
@@ -133,9 +133,9 @@ export const MarkdownPreviewerTool: React.FC = () => {
           <button
             type="button"
             onClick={() => setMarkdown(getSampleMarkdown())}
-            className="flex items-center gap-1 px-2.5 py-1 rounded-lg bg-surface-container hover:bg-surface-container-high text-xs font-medium text-on-surface transition-colors"
+            className="flex items-center gap-1 rounded-lg bg-surface-container px-2.5 py-1 text-xs font-medium text-on-surface transition-colors hover:bg-surface-container-high"
           >
-            <Sparkles className="w-3.5 h-3.5 text-primary" />
+            <Sparkles className="h-3.5 w-3.5 text-primary" />
             <span>Sample</span>
           </button>
         </div>
@@ -151,12 +151,12 @@ export const MarkdownPreviewerTool: React.FC = () => {
             type="button"
             onClick={() => handleCopy(markdown, 'markdown')}
             disabled={!markdown}
-            className="flex items-center gap-1 px-2.5 py-1 rounded-lg bg-surface-container hover:bg-surface-container-high text-xs font-medium text-on-surface transition-colors disabled:opacity-40"
+            className="flex items-center gap-1 rounded-lg bg-surface-container px-2.5 py-1 text-xs font-medium text-on-surface transition-colors hover:bg-surface-container-high disabled:opacity-40"
           >
             {copiedKey === 'markdown' ? (
-              <Check className="w-3.5 h-3.5 text-emerald-500" />
+              <Check className="h-3.5 w-3.5 text-emerald-500" />
             ) : (
-              <Copy className="w-3.5 h-3.5" />
+              <Copy className="h-3.5 w-3.5" />
             )}
             <span>{copiedKey === 'markdown' ? 'Copied' : 'Copy MD'}</span>
           </button>
@@ -165,12 +165,12 @@ export const MarkdownPreviewerTool: React.FC = () => {
             type="button"
             onClick={() => handleCopy(renderedHtml, 'html')}
             disabled={!renderedHtml}
-            className="flex items-center gap-1 px-2.5 py-1 rounded-lg bg-surface-container hover:bg-surface-container-high text-xs font-medium text-on-surface transition-colors disabled:opacity-40"
+            className="flex items-center gap-1 rounded-lg bg-surface-container px-2.5 py-1 text-xs font-medium text-on-surface transition-colors hover:bg-surface-container-high disabled:opacity-40"
           >
             {copiedKey === 'html' ? (
-              <Check className="w-3.5 h-3.5 text-emerald-500" />
+              <Check className="h-3.5 w-3.5 text-emerald-500" />
             ) : (
-              <Code className="w-3.5 h-3.5" />
+              <Code className="h-3.5 w-3.5" />
             )}
             <span>{copiedKey === 'html' ? 'Copied' : 'Copy HTML'}</span>
           </button>
@@ -179,10 +179,10 @@ export const MarkdownPreviewerTool: React.FC = () => {
             type="button"
             onClick={handleDownloadMd}
             disabled={!markdown}
-            className="flex items-center gap-1 px-2.5 py-1 rounded-lg bg-surface-container hover:bg-surface-container-high text-xs font-medium text-on-surface transition-colors disabled:opacity-40"
+            className="flex items-center gap-1 rounded-lg bg-surface-container px-2.5 py-1 text-xs font-medium text-on-surface transition-colors hover:bg-surface-container-high disabled:opacity-40"
             title="Download .md file"
           >
-            <Download className="w-3.5 h-3.5" />
+            <Download className="h-3.5 w-3.5" />
             <span className="hidden sm:inline">Export</span>
           </button>
 
@@ -190,27 +190,27 @@ export const MarkdownPreviewerTool: React.FC = () => {
             type="button"
             onClick={() => setMarkdown('')}
             disabled={!markdown}
-            className="p-1.5 rounded-lg text-outline hover:text-red-400 hover:bg-surface-container transition-colors disabled:opacity-40"
+            className="rounded-lg p-1.5 text-outline transition-colors hover:bg-surface-container hover:text-red-400 disabled:opacity-40"
             title="Clear Markdown"
           >
-            <Trash2 className="w-4 h-4" />
+            <Trash2 className="h-4 w-4" />
           </button>
         </div>
       </div>
 
       {/* Editor & Preview Split Panes */}
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
+      <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
         {/* Editor Pane */}
         {(activeTab === 'split' || activeTab === 'edit') && (
           <div className={`space-y-2 ${activeTab === 'edit' ? 'lg:col-span-2' : ''}`}>
-            <label className="text-xs font-semibold text-outline uppercase tracking-wider px-1 block">
+            <label className="block px-1 text-xs font-semibold tracking-wider text-outline uppercase">
               Markdown Source
             </label>
             <textarea
               value={markdown}
               onChange={(e) => setMarkdown(e.target.value)}
               placeholder="Type or paste Markdown here..."
-              className="w-full h-[520px] p-4 rounded-xl bg-surface-container-low border border-outline-variant font-mono text-xs text-on-surface placeholder:text-outline focus:outline-none focus:ring-2 focus:ring-primary-container resize-y"
+              className="h-[520px] w-full resize-y rounded-xl border border-outline-variant bg-surface-container-low p-4 font-mono text-xs text-on-surface placeholder:text-outline focus:ring-2 focus:ring-primary-container focus:outline-none"
             />
           </div>
         )}
@@ -218,11 +218,11 @@ export const MarkdownPreviewerTool: React.FC = () => {
         {/* Live Preview Pane */}
         {(activeTab === 'split' || activeTab === 'preview') && (
           <div className={`space-y-2 ${activeTab === 'preview' ? 'lg:col-span-2' : ''}`}>
-            <label className="text-xs font-semibold text-outline uppercase tracking-wider px-1 block">
+            <label className="block px-1 text-xs font-semibold tracking-wider text-outline uppercase">
               Rendered Preview
             </label>
             <div
-              className="markdown-preview w-full h-[520px] p-5 rounded-xl bg-surface-container-lowest border border-outline-variant overflow-y-auto"
+              className="markdown-preview h-[520px] w-full overflow-y-auto rounded-xl border border-outline-variant bg-surface-container-lowest p-5"
               dangerouslySetInnerHTML={{
                 __html:
                   renderedHtml ||

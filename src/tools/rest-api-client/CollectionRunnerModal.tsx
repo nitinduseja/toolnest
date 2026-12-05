@@ -56,14 +56,14 @@ export const CollectionRunnerModal: React.FC<CollectionRunnerModalProps> = ({
   const failedCount = completedResults.length - passedCount;
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-xs">
-      <div className="w-full max-w-2xl max-h-[85vh] rounded-2xl bg-surface-container-low border border-outline-variant overflow-hidden shadow-2xl flex flex-col">
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4 backdrop-blur-xs">
+      <div className="flex max-h-[85vh] w-full max-w-2xl flex-col overflow-hidden rounded-2xl border border-outline-variant bg-surface-container-low shadow-2xl">
         {/* Header */}
-        <div className="p-4 border-b border-outline-variant flex items-center justify-between">
+        <div className="flex items-center justify-between border-b border-outline-variant p-4">
           <div className="flex items-center gap-2">
-            <Play className="w-5 h-5 text-primary" />
+            <Play className="h-5 w-5 text-primary" />
             <div>
-              <span className="text-sm font-semibold text-on-surface block">
+              <span className="block text-sm font-semibold text-on-surface">
                 Collection Runner: {collectionName}
               </span>
               <span className="text-[11px] text-outline">
@@ -75,39 +75,39 @@ export const CollectionRunnerModal: React.FC<CollectionRunnerModalProps> = ({
           <button
             type="button"
             onClick={onClose}
-            className="p-1.5 rounded-lg hover:bg-surface-container text-on-surface-variant hover:text-on-surface"
+            className="rounded-lg p-1.5 text-on-surface-variant hover:bg-surface-container hover:text-on-surface"
           >
-            <X className="w-4 h-4" />
+            <X className="h-4 w-4" />
           </button>
         </div>
 
         {/* Progress & Metrics */}
-        <div className="p-4 border-b border-outline-variant/60 bg-surface-container-lowest/50 space-y-3">
-          <div className="flex items-center justify-between text-xs flex-wrap gap-2">
+        <div className="space-y-3 border-b border-outline-variant/60 bg-surface-container-lowest/50 p-4">
+          <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
             <span className="font-medium text-on-surface">
               {isRunning
                 ? `Running (${completedResults.length} / ${requests.length})`
                 : 'Execution Finished'}
             </span>
-            <div className="flex items-center gap-3 flex-wrap">
-              <span className="flex items-center gap-1 text-emerald-600 font-semibold">
-                <CheckCircle2 className="w-3.5 h-3.5" />
+            <div className="flex flex-wrap items-center gap-3">
+              <span className="flex items-center gap-1 font-semibold text-emerald-600">
+                <CheckCircle2 className="h-3.5 w-3.5" />
                 <span>{passedCount} Passed</span>
               </span>
-              <span className="flex items-center gap-1 text-red-600 font-semibold">
-                <XCircle className="w-3.5 h-3.5" />
+              <span className="flex items-center gap-1 font-semibold text-red-600">
+                <XCircle className="h-3.5 w-3.5" />
                 <span>{failedCount} Failed</span>
               </span>
               {report && (
                 <span className="flex items-center gap-1 text-outline">
-                  <Clock className="w-3.5 h-3.5" />
+                  <Clock className="h-3.5 w-3.5" />
                   <span>{report.totalTimeMs} ms</span>
                 </span>
               )}
             </div>
           </div>
 
-          <div className="w-full h-1.5 rounded-full bg-surface-container overflow-hidden">
+          <div className="h-1.5 w-full overflow-hidden rounded-full bg-surface-container">
             <div
               className={`h-full transition-all duration-300 ${failedCount > 0 ? 'bg-amber-500' : 'bg-primary'}`}
               style={{
@@ -118,31 +118,31 @@ export const CollectionRunnerModal: React.FC<CollectionRunnerModalProps> = ({
         </div>
 
         {/* Results List */}
-        <div className="flex-1 overflow-y-auto p-4 space-y-2">
+        <div className="flex-1 space-y-2 overflow-y-auto p-4">
           {completedResults.map((item, idx) => (
             <div
               key={`${item.requestId}_${idx}`}
-              className="p-3 rounded-xl bg-surface-container border border-outline-variant flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 sm:gap-3 text-xs"
+              className="flex flex-col items-start justify-between gap-2 rounded-xl border border-outline-variant bg-surface-container p-3 text-xs sm:flex-row sm:items-center sm:gap-3"
             >
-              <div className="flex items-center gap-2.5 min-w-0 flex-1">
+              <div className="flex min-w-0 flex-1 items-center gap-2.5">
                 {item.passed ? (
-                  <CheckCircle2 className="w-4 h-4 text-emerald-500 shrink-0" />
+                  <CheckCircle2 className="h-4 w-4 shrink-0 text-emerald-500" />
                 ) : (
-                  <XCircle className="w-4 h-4 text-red-500 shrink-0" />
+                  <XCircle className="h-4 w-4 shrink-0 text-red-500" />
                 )}
-                <span className="font-mono font-bold text-[11px] text-primary shrink-0">
+                <span className="shrink-0 font-mono text-[11px] font-bold text-primary">
                   {item.method}
                 </span>
                 <div className="min-w-0 flex-1">
-                  <p className="font-semibold text-on-surface truncate">{item.requestName}</p>
-                  <p className="text-[11px] font-mono text-outline truncate">{item.url}</p>
-                  {item.error && <p className="text-[10px] text-red-500 truncate">{item.error}</p>}
+                  <p className="truncate font-semibold text-on-surface">{item.requestName}</p>
+                  <p className="truncate font-mono text-[11px] text-outline">{item.url}</p>
+                  {item.error && <p className="truncate text-[10px] text-red-500">{item.error}</p>}
                 </div>
               </div>
 
-              <div className="flex items-center gap-2 shrink-0">
+              <div className="flex shrink-0 items-center gap-2">
                 <span
-                  className={`px-2 py-0.5 rounded text-[10px] font-mono font-bold ${
+                  className={`rounded px-2 py-0.5 font-mono text-[10px] font-bold ${
                     item.status >= 200 && item.status < 300
                       ? 'bg-emerald-500/10 text-emerald-600'
                       : 'bg-red-500/10 text-red-600'
@@ -150,18 +150,18 @@ export const CollectionRunnerModal: React.FC<CollectionRunnerModalProps> = ({
                 >
                   {item.status || 'ERR'} {item.statusText}
                 </span>
-                <span className="text-[10px] text-outline font-mono">{item.timeMs}ms</span>
+                <span className="font-mono text-[10px] text-outline">{item.timeMs}ms</span>
               </div>
             </div>
           ))}
         </div>
 
         {/* Footer */}
-        <div className="p-3 bg-surface-container-lowest border-t border-outline-variant flex items-center justify-between">
+        <div className="flex items-center justify-between border-t border-outline-variant bg-surface-container-lowest p-3">
           <span className="text-xs text-outline">
             {isRunning && (
               <span className="flex items-center gap-1.5 text-primary">
-                <Loader2 className="w-3.5 h-3.5 animate-spin" />
+                <Loader2 className="h-3.5 w-3.5 animate-spin" />
                 Executing requests...
               </span>
             )}
@@ -171,15 +171,15 @@ export const CollectionRunnerModal: React.FC<CollectionRunnerModalProps> = ({
               type="button"
               onClick={startRun}
               disabled={isRunning}
-              className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-surface-container hover:bg-surface-container-high border border-outline-variant text-xs font-semibold text-on-surface disabled:opacity-40"
+              className="flex items-center gap-1.5 rounded-lg border border-outline-variant bg-surface-container px-3 py-1.5 text-xs font-semibold text-on-surface hover:bg-surface-container-high disabled:opacity-40"
             >
-              <RotateCcw className="w-3.5 h-3.5" />
+              <RotateCcw className="h-3.5 w-3.5" />
               <span>Run Again</span>
             </button>
             <button
               type="button"
               onClick={onClose}
-              className="px-4 py-1.5 rounded-lg bg-primary text-on-primary text-xs font-semibold hover:bg-primary/90"
+              className="rounded-lg bg-primary px-4 py-1.5 text-xs font-semibold text-on-primary hover:bg-primary/90"
             >
               Close
             </button>

@@ -49,16 +49,16 @@ export const OpenApiEndpointsList: React.FC<OpenApiEndpointsListProps> = ({
   const methods = ['ALL', 'GET', 'POST', 'PUT', 'DELETE', 'PATCH'];
 
   return (
-    <div className="p-4 rounded-2xl bg-surface-container-low border border-outline-variant/60 space-y-3">
+    <div className="space-y-3 rounded-2xl border border-outline-variant/60 bg-surface-container-low p-4">
       {/* Search Bar */}
       <div className="relative">
-        <Search className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-outline" />
+        <Search className="absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2 text-outline" />
         <input
           type="text"
           value={search}
           onChange={(e) => setSearch(e.target.value)}
           placeholder="Filter endpoints by path or keyword..."
-          className="w-full pl-9 pr-3 py-2 text-xs rounded-xl bg-surface-container border border-outline-variant/60 text-on-surface focus:outline-hidden focus:ring-2 focus:ring-primary/40"
+          className="w-full rounded-xl border border-outline-variant/60 bg-surface-container py-2 pr-3 pl-9 text-xs text-on-surface focus:ring-2 focus:ring-primary/40 focus:outline-hidden"
         />
       </div>
 
@@ -69,10 +69,10 @@ export const OpenApiEndpointsList: React.FC<OpenApiEndpointsListProps> = ({
             key={m}
             type="button"
             onClick={() => setMethodFilter(m)}
-            className={`px-2 py-0.5 text-[11px] font-mono font-semibold rounded-lg border transition-all ${
+            className={`rounded-lg border px-2 py-0.5 font-mono text-[11px] font-semibold transition-all ${
               methodFilter === m
-                ? 'bg-primary text-white border-primary shadow-xs'
-                : 'bg-surface-container border-outline-variant/60 text-outline hover:text-on-surface'
+                ? 'border-primary bg-primary text-white shadow-xs'
+                : 'border-outline-variant/60 bg-surface-container text-outline hover:text-on-surface'
             }`}
           >
             {m}
@@ -81,12 +81,12 @@ export const OpenApiEndpointsList: React.FC<OpenApiEndpointsListProps> = ({
       </div>
 
       {/* Endpoints Count */}
-      <div className="text-[11px] font-semibold text-outline uppercase tracking-wider">
+      <div className="text-[11px] font-semibold tracking-wider text-outline uppercase">
         Showing {filtered.length} of {endpoints.length} Endpoints
       </div>
 
       {/* Endpoints Scroll List */}
-      <div className="space-y-2 max-h-[440px] overflow-y-auto p-0.5">
+      <div className="max-h-[440px] space-y-2 overflow-y-auto p-0.5">
         {filtered.length === 0 ? (
           <div className="p-6 text-center text-xs text-outline">
             No endpoints matched your filter.
@@ -99,25 +99,25 @@ export const OpenApiEndpointsList: React.FC<OpenApiEndpointsListProps> = ({
                 key={ep.id}
                 type="button"
                 onClick={() => onSelect(ep)}
-                className={`w-full text-left p-3 rounded-xl border transition-all flex flex-col gap-1.5 ${
+                className={`flex w-full flex-col gap-1.5 rounded-xl border p-3 text-left transition-all ${
                   isSelected
-                    ? 'bg-primary/5 border-primary shadow-xs'
-                    : 'bg-surface-container hover:bg-surface-container-high border-outline-variant/60'
+                    ? 'border-primary bg-primary/5 shadow-xs'
+                    : 'border-outline-variant/60 bg-surface-container hover:bg-surface-container-high'
                 }`}
               >
                 <div className="flex items-center gap-2">
                   <span
-                    className={`px-2 py-0.5 text-[10px] font-mono font-bold rounded-md border ${getMethodBadge(
+                    className={`rounded-md border px-2 py-0.5 font-mono text-[10px] font-bold ${getMethodBadge(
                       ep.method
                     )}`}
                   >
                     {ep.method}
                   </span>
-                  <span className="font-mono text-xs font-semibold text-on-surface truncate">
+                  <span className="truncate font-mono text-xs font-semibold text-on-surface">
                     {ep.path}
                   </span>
                 </div>
-                <div className="text-[11px] text-outline truncate">{ep.summary}</div>
+                <div className="truncate text-[11px] text-outline">{ep.summary}</div>
               </button>
             );
           })

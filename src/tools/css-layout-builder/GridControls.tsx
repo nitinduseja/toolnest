@@ -12,14 +12,14 @@ export const GridControls: React.FC<GridControlsProps> = ({ config, onChange }) 
   };
 
   return (
-    <div className="p-4 rounded-2xl bg-surface-container-low border border-outline-variant/60 space-y-4">
+    <div className="space-y-4 rounded-2xl border border-outline-variant/60 bg-surface-container-low p-4">
       {/* Column Count */}
       <div className="space-y-1.5">
         <div className="flex justify-between text-xs">
-          <span className="font-semibold text-outline uppercase tracking-wider">
+          <span className="font-semibold tracking-wider text-outline uppercase">
             Columns (grid-cols)
           </span>
-          <span className="font-mono text-primary font-bold">{config.columns}</span>
+          <span className="font-mono font-bold text-primary">{config.columns}</span>
         </div>
         <input
           type="range"
@@ -27,9 +27,9 @@ export const GridControls: React.FC<GridControlsProps> = ({ config, onChange }) 
           max={6}
           value={config.columns}
           onChange={(e) => handleChange('columns', Number(e.target.value))}
-          className="w-full accent-primary h-1.5 bg-surface-container-highest rounded-lg cursor-pointer"
+          className="h-1.5 w-full cursor-pointer rounded-lg bg-surface-container-highest accent-primary"
         />
-        <div className="flex justify-between text-[10px] text-outline font-mono">
+        <div className="flex justify-between font-mono text-[10px] text-outline">
           <span>1 col</span>
           <span>2 cols</span>
           <span>3 cols</span>
@@ -41,7 +41,7 @@ export const GridControls: React.FC<GridControlsProps> = ({ config, onChange }) 
       {/* Gap Slider */}
       <div className="space-y-1.5">
         <div className="flex justify-between text-xs">
-          <span className="font-semibold text-outline uppercase tracking-wider">gap</span>
+          <span className="font-semibold tracking-wider text-outline uppercase">gap</span>
           <span className="font-mono text-outline">{config.gap}px</span>
         </div>
         <input
@@ -50,13 +50,13 @@ export const GridControls: React.FC<GridControlsProps> = ({ config, onChange }) 
           max={64}
           value={config.gap}
           onChange={(e) => handleChange('gap', Number(e.target.value))}
-          className="w-full accent-primary h-1.5 bg-surface-container-highest rounded-lg cursor-pointer"
+          className="h-1.5 w-full cursor-pointer rounded-lg bg-surface-container-highest accent-primary"
         />
       </div>
 
       {/* justify-items */}
       <div className="space-y-1.5">
-        <label className="text-xs font-semibold text-outline uppercase tracking-wider">
+        <label className="text-xs font-semibold tracking-wider text-outline uppercase">
           justify-items
         </label>
         <div className="grid grid-cols-2 gap-1.5">
@@ -65,10 +65,10 @@ export const GridControls: React.FC<GridControlsProps> = ({ config, onChange }) 
               key={j}
               type="button"
               onClick={() => handleChange('justifyItems', j)}
-              className={`px-2 py-1.5 text-xs font-mono font-medium rounded-xl border transition-all ${
+              className={`rounded-xl border px-2 py-1.5 font-mono text-xs font-medium transition-all ${
                 config.justifyItems === j
-                  ? 'bg-primary text-white border-primary shadow-xs'
-                  : 'bg-surface-container border-outline-variant/60 text-outline hover:text-on-surface'
+                  ? 'border-primary bg-primary text-white shadow-xs'
+                  : 'border-outline-variant/60 bg-surface-container text-outline hover:text-on-surface'
               }`}
             >
               {j}
@@ -79,7 +79,7 @@ export const GridControls: React.FC<GridControlsProps> = ({ config, onChange }) 
 
       {/* align-items */}
       <div className="space-y-1.5">
-        <label className="text-xs font-semibold text-outline uppercase tracking-wider">
+        <label className="text-xs font-semibold tracking-wider text-outline uppercase">
           align-items
         </label>
         <div className="grid grid-cols-2 gap-1.5">
@@ -88,10 +88,10 @@ export const GridControls: React.FC<GridControlsProps> = ({ config, onChange }) 
               key={a}
               type="button"
               onClick={() => handleChange('alignItems', a)}
-              className={`px-2 py-1.5 text-xs font-mono font-medium rounded-xl border transition-all ${
+              className={`rounded-xl border px-2 py-1.5 font-mono text-xs font-medium transition-all ${
                 config.alignItems === a
-                  ? 'bg-primary text-white border-primary shadow-xs'
-                  : 'bg-surface-container border-outline-variant/60 text-outline hover:text-on-surface'
+                  ? 'border-primary bg-primary text-white shadow-xs'
+                  : 'border-outline-variant/60 bg-surface-container text-outline hover:text-on-surface'
               }`}
             >
               {a}

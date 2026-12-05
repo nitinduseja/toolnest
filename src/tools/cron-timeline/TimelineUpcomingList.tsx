@@ -11,10 +11,10 @@ export const TimelineUpcomingList: React.FC<TimelineUpcomingListProps> = ({ runs
   const displayedRuns = runs.slice(0, limit);
 
   return (
-    <div className="bg-surface-container-low border border-outline-variant/60 rounded-xl p-4">
-      <div className="flex items-center justify-between mb-3">
-        <h3 className="text-sm font-semibold text-on-surface flex items-center gap-2">
-          <Clock className="w-4 h-4 text-sky-500" />
+    <div className="rounded-xl border border-outline-variant/60 bg-surface-container-low p-4">
+      <div className="mb-3 flex items-center justify-between">
+        <h3 className="flex items-center gap-2 text-sm font-semibold text-on-surface">
+          <Clock className="h-4 w-4 text-sky-500" />
           Upcoming Execution Stream ({displayedRuns.length})
         </h3>
         <span className="text-[11px] text-on-surface-variant">Chronological execution order</span>
@@ -25,30 +25,30 @@ export const TimelineUpcomingList: React.FC<TimelineUpcomingListProps> = ({ runs
           No upcoming executions in the selected time range.
         </div>
       ) : (
-        <div className="space-y-2 max-h-[360px] overflow-y-auto pr-1">
+        <div className="max-h-[360px] space-y-2 overflow-y-auto pr-1">
           {displayedRuns.map((run, idx) => (
             <div
               key={idx}
-              className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 p-2.5 bg-surface border border-outline-variant rounded-lg text-xs hover:border-outline transition-colors"
+              className="flex flex-col justify-between gap-2 rounded-lg border border-outline-variant bg-surface p-2.5 text-xs transition-colors hover:border-outline sm:flex-row sm:items-center"
             >
               <div className="flex items-center gap-2.5">
                 <span
-                  className="w-2.5 h-2.5 rounded-full flex-shrink-0"
+                  className="h-2.5 w-2.5 flex-shrink-0 rounded-full"
                   style={{ backgroundColor: run.color }}
                 />
                 <span className="font-semibold text-on-surface">{run.jobName}</span>
               </div>
 
               <div className="flex items-center gap-3 font-mono text-[11px]">
-                <span className="text-on-surface-variant flex items-center gap-1">
-                  <Calendar className="w-3 h-3 text-outline" />
+                <span className="flex items-center gap-1 text-on-surface-variant">
+                  <Calendar className="h-3 w-3 text-outline" />
                   {run.formattedDate}
                 </span>
-                <span className="text-primary font-bold flex items-center gap-1">
-                  <Clock className="w-3 h-3 text-primary" />
+                <span className="flex items-center gap-1 font-bold text-primary">
+                  <Clock className="h-3 w-3 text-primary" />
                   {run.formattedTime}
                 </span>
-                <span className="px-2 py-0.5 rounded bg-surface-container text-amber-700 dark:text-amber-300 font-sans text-[10px] border border-outline-variant/40">
+                <span className="rounded border border-outline-variant/40 bg-surface-container px-2 py-0.5 font-sans text-[10px] text-amber-700 dark:text-amber-300">
                   {run.relativeTime}
                 </span>
               </div>

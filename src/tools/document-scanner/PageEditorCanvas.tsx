@@ -101,14 +101,14 @@ export const PageEditorCanvas: React.FC<PageEditorCanvasProps> = ({
       : null);
 
   return (
-    <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
+    <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
       {/* Visual Canvas Display (7 cols) */}
-      <div className="lg:col-span-7 flex flex-col items-center justify-center p-6 rounded-2xl bg-surface-container-lowest border border-outline-variant min-h-[460px] shadow-xs relative">
-        <div className="relative max-h-[580px] max-w-full overflow-hidden rounded-lg shadow-md border border-outline-variant/60 bg-white">
+      <div className="relative flex min-h-[460px] flex-col items-center justify-center rounded-2xl border border-outline-variant bg-surface-container-lowest p-6 shadow-xs lg:col-span-7">
+        <div className="relative max-h-[580px] max-w-full overflow-hidden rounded-lg border border-outline-variant/60 bg-white shadow-md">
           <img
             src={page.processedDataUrl || page.originalDataUrl}
             alt="Scanned page"
-            className="max-h-[560px] w-auto object-contain block select-none"
+            className="block max-h-[560px] w-auto object-contain select-none"
           />
           <PageStampOverlay
             stamp={currentStamp}
@@ -123,11 +123,11 @@ export const PageEditorCanvas: React.FC<PageEditorCanvasProps> = ({
       </div>
 
       {/* Editing Toolbar & OCR Panel (5 cols) */}
-      <div className="lg:col-span-5 space-y-4">
+      <div className="space-y-4 lg:col-span-5">
         {/* Filter Pills */}
-        <div className="p-4 rounded-xl bg-surface-container-low border border-outline-variant space-y-3">
+        <div className="space-y-3 rounded-xl border border-outline-variant bg-surface-container-low p-4">
           <div className="flex items-center justify-between">
-            <span className="text-xs font-semibold text-outline uppercase tracking-wider">
+            <span className="text-xs font-semibold tracking-wider text-outline uppercase">
               Scanning Filters
             </span>
             {onApplyFilterToAll && (
@@ -136,21 +136,21 @@ export const PageEditorCanvas: React.FC<PageEditorCanvasProps> = ({
                 onClick={() => onApplyFilterToAll(page.filter)}
                 className="flex items-center gap-1 text-[11px] font-medium text-primary hover:underline"
               >
-                <Sparkles className="w-3 h-3" />
+                <Sparkles className="h-3 w-3" />
                 <span>Apply to all pages</span>
               </button>
             )}
           </div>
-          <div className="grid grid-cols-2 sm:grid-cols-3 gap-1.5">
+          <div className="grid grid-cols-2 gap-1.5 sm:grid-cols-3">
             {FILTERS.map((f) => (
               <button
                 key={f.id}
                 type="button"
                 onClick={() => applyNewFilter(f.id)}
-                className={`py-2 px-2.5 rounded-lg text-xs font-semibold border transition-all text-center ${
+                className={`rounded-lg border px-2.5 py-2 text-center text-xs font-semibold transition-all ${
                   page.filter === f.id
-                    ? 'bg-primary text-on-primary border-primary shadow-xs'
-                    : 'bg-surface-container hover:bg-surface-container-high border-outline-variant text-on-surface'
+                    ? 'border-primary bg-primary text-on-primary shadow-xs'
+                    : 'border-outline-variant bg-surface-container text-on-surface hover:bg-surface-container-high'
                 }`}
               >
                 {f.label}
@@ -159,29 +159,29 @@ export const PageEditorCanvas: React.FC<PageEditorCanvasProps> = ({
           </div>
 
           {/* Quick Actions */}
-          <div className="pt-2 border-t border-outline-variant/40 flex items-center justify-between gap-1.5 flex-wrap">
+          <div className="flex flex-wrap items-center justify-between gap-1.5 border-t border-outline-variant/40 pt-2">
             <button
               type="button"
               onClick={handleRotate}
-              className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-surface-container hover:bg-surface-container-high text-xs font-medium text-on-surface transition-colors"
+              className="flex items-center gap-1.5 rounded-lg bg-surface-container px-3 py-1.5 text-xs font-medium text-on-surface transition-colors hover:bg-surface-container-high"
             >
-              <RotateCw className="w-3.5 h-3.5" />
+              <RotateCw className="h-3.5 w-3.5" />
               <span>Rotate 90°</span>
             </button>
             <button
               type="button"
               onClick={onOpenCrop}
-              className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-surface-container hover:bg-surface-container-high text-xs font-medium text-on-surface transition-colors"
+              className="flex items-center gap-1.5 rounded-lg bg-surface-container px-3 py-1.5 text-xs font-medium text-on-surface transition-colors hover:bg-surface-container-high"
             >
-              <Crop className="w-3.5 h-3.5 text-primary" />
+              <Crop className="h-3.5 w-3.5 text-primary" />
               <span>Crop / Warp</span>
             </button>
             <button
               type="button"
               onClick={onOpenSign}
-              className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-surface-container hover:bg-surface-container-high text-xs font-medium text-on-surface transition-colors"
+              className="flex items-center gap-1.5 rounded-lg bg-surface-container px-3 py-1.5 text-xs font-medium text-on-surface transition-colors hover:bg-surface-container-high"
             >
-              <PenTool className="w-3.5 h-3.5 text-primary" />
+              <PenTool className="h-3.5 w-3.5 text-primary" />
               <span>Sign / Stamp</span>
             </button>
             {currentStamp && (
@@ -190,9 +190,9 @@ export const PageEditorCanvas: React.FC<PageEditorCanvasProps> = ({
                 onClick={() =>
                   onUpdatePage({ signatureStamp: undefined, signatureDataUrl: undefined })
                 }
-                className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-red-500/10 hover:bg-red-500/20 text-red-500 text-xs font-medium transition-colors"
+                className="flex items-center gap-1.5 rounded-lg bg-red-500/10 px-3 py-1.5 text-xs font-medium text-red-500 transition-colors hover:bg-red-500/20"
               >
-                <Trash2 className="w-3.5 h-3.5" />
+                <Trash2 className="h-3.5 w-3.5" />
                 <span>Remove Stamp</span>
               </button>
             )}
@@ -200,17 +200,17 @@ export const PageEditorCanvas: React.FC<PageEditorCanvasProps> = ({
         </div>
 
         {/* OCR Text Box */}
-        <div className="p-4 rounded-xl bg-surface-container-low border border-outline-variant space-y-3">
-          <div className="flex items-center justify-between flex-wrap gap-2">
-            <span className="flex items-center gap-1.5 text-xs font-semibold text-outline uppercase tracking-wider">
-              <FileText className="w-4 h-4 text-primary" />
+        <div className="space-y-3 rounded-xl border border-outline-variant bg-surface-container-low p-4">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <span className="flex items-center gap-1.5 text-xs font-semibold tracking-wider text-outline uppercase">
+              <FileText className="h-4 w-4 text-primary" />
               <span>Searchable OCR</span>
             </span>
             <div className="flex items-center gap-2">
               <select
                 value={ocrLang}
                 onChange={(e) => setOcrLang(e.target.value)}
-                className="text-xs bg-surface-container border border-outline-variant rounded-md px-2 py-1 text-on-surface"
+                className="rounded-md border border-outline-variant bg-surface-container px-2 py-1 text-xs text-on-surface"
               >
                 {SUPPORTED_OCR_LANGUAGES.map((l) => (
                   <option key={l.id} value={l.id}>
@@ -222,12 +222,12 @@ export const PageEditorCanvas: React.FC<PageEditorCanvasProps> = ({
                 type="button"
                 onClick={handleRunOcr}
                 disabled={ocrLoading}
-                className="flex items-center gap-1 px-2.5 py-1 rounded-lg bg-primary text-on-primary text-xs font-semibold transition-colors disabled:opacity-40"
+                className="flex items-center gap-1 rounded-lg bg-primary px-2.5 py-1 text-xs font-semibold text-on-primary transition-colors disabled:opacity-40"
               >
                 {ocrLoading ? (
-                  <Loader2 className="w-3 h-3 animate-spin" />
+                  <Loader2 className="h-3 w-3 animate-spin" />
                 ) : (
-                  <FileText className="w-3 h-3" />
+                  <FileText className="h-3 w-3" />
                 )}
                 <span>{ocrLoading ? `${ocrProgress}%` : 'Extract'}</span>
               </button>
@@ -240,7 +240,7 @@ export const PageEditorCanvas: React.FC<PageEditorCanvasProps> = ({
                 value={page.ocrText}
                 readOnly
                 rows={5}
-                className="w-full p-2.5 rounded-lg bg-surface-container-lowest border border-outline-variant font-mono text-xs text-on-surface focus:outline-hidden resize-none"
+                className="w-full resize-none rounded-lg border border-outline-variant bg-surface-container-lowest p-2.5 font-mono text-xs text-on-surface focus:outline-hidden"
               />
               <div className="flex items-center justify-between gap-2 text-xs">
                 <span className="text-[11px] text-outline">
@@ -249,12 +249,12 @@ export const PageEditorCanvas: React.FC<PageEditorCanvasProps> = ({
                 <button
                   type="button"
                   onClick={handleCopyText}
-                  className="flex items-center gap-1 px-2.5 py-1 rounded bg-surface-container text-xs font-medium text-on-surface hover:bg-surface-container-high"
+                  className="flex items-center gap-1 rounded bg-surface-container px-2.5 py-1 text-xs font-medium text-on-surface hover:bg-surface-container-high"
                 >
                   {copiedOcr ? (
-                    <Check className="w-3.5 h-3.5 text-emerald-500" />
+                    <Check className="h-3.5 w-3.5 text-emerald-500" />
                   ) : (
-                    <Copy className="w-3.5 h-3.5" />
+                    <Copy className="h-3.5 w-3.5" />
                   )}
                   <span>{copiedOcr ? 'Copied' : 'Copy Text'}</span>
                 </button>

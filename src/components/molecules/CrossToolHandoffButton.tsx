@@ -59,9 +59,9 @@ const CrossToolHandoffButtonInner: React.FC<InnerProps> = ({
         onClick={() => handleSend(target)}
         disabled={disabled}
         title={target.description || `Send data to ${target.label}`}
-        className={`inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-medium bg-surface hover:bg-surface-container text-on-surface border border-outline-variant/60 transition-colors disabled:opacity-40 cursor-pointer ${className}`}
+        className={`inline-flex cursor-pointer items-center gap-1.5 rounded-lg border border-outline-variant/60 bg-surface px-2.5 py-1.5 text-xs font-medium text-on-surface transition-colors hover:bg-surface-container disabled:opacity-40 ${className}`}
       >
-        <ArrowUpRight className="w-3.5 h-3.5 text-primary" />
+        <ArrowUpRight className="h-3.5 w-3.5 text-primary" />
         <span>{target.label}</span>
       </button>
     );
@@ -73,18 +73,18 @@ const CrossToolHandoffButtonInner: React.FC<InnerProps> = ({
         type="button"
         onClick={() => setDropdownOpen((prev) => !prev)}
         disabled={disabled}
-        className={`inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-medium bg-surface hover:bg-surface-container text-on-surface border border-outline-variant/60 transition-colors disabled:opacity-40 cursor-pointer ${className}`}
+        className={`inline-flex cursor-pointer items-center gap-1 rounded-lg border border-outline-variant/60 bg-surface px-2.5 py-1.5 text-xs font-medium text-on-surface transition-colors hover:bg-surface-container disabled:opacity-40 ${className}`}
       >
-        <ArrowUpRight className="w-3.5 h-3.5 text-primary" />
+        <ArrowUpRight className="h-3.5 w-3.5 text-primary" />
         <span>Send to...</span>
-        <ChevronDown className="w-3 h-3 text-outline" />
+        <ChevronDown className="h-3 w-3 text-outline" />
       </button>
 
       {dropdownOpen && (
         <>
           <div className="fixed inset-0 z-40" onClick={() => setDropdownOpen(false)} />
-          <div className="absolute right-0 mt-1.5 w-56 rounded-xl bg-surface-container border border-outline-variant shadow-xl z-50 py-1 overflow-hidden">
-            <div className="px-3 py-1.5 text-[10px] uppercase font-bold tracking-wider text-outline border-b border-outline-variant/40">
+          <div className="absolute right-0 z-50 mt-1.5 w-56 overflow-hidden rounded-xl border border-outline-variant bg-surface-container py-1 shadow-xl">
+            <div className="border-b border-outline-variant/40 px-3 py-1.5 text-[10px] font-bold tracking-wider text-outline uppercase">
               Transfer to Tool
             </div>
             {targets.map((tgt) => (
@@ -92,14 +92,14 @@ const CrossToolHandoffButtonInner: React.FC<InnerProps> = ({
                 key={tgt.slug || tgt.toolId}
                 type="button"
                 onClick={() => handleSend(tgt)}
-                className="w-full text-left px-3 py-2 text-xs text-on-surface hover:bg-surface-container-high transition-colors flex flex-col gap-0.5 cursor-pointer"
+                className="flex w-full cursor-pointer flex-col gap-0.5 px-3 py-2 text-left text-xs text-on-surface transition-colors hover:bg-surface-container-high"
               >
                 <div className="flex items-center gap-1.5 font-semibold text-primary">
-                  <ArrowUpRight className="w-3 h-3" />
+                  <ArrowUpRight className="h-3 w-3" />
                   <span>{tgt.label}</span>
                 </div>
                 {tgt.description && (
-                  <span className="text-[11px] text-outline line-clamp-1">{tgt.description}</span>
+                  <span className="line-clamp-1 text-[11px] text-outline">{tgt.description}</span>
                 )}
               </button>
             ))}

@@ -14,9 +14,9 @@ export const Base64DecoderView: React.FC<Base64DecoderViewProps> = ({
   decodedResult,
 }) => {
   return (
-    <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
+    <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
       <div className="space-y-2">
-        <div className="flex items-center justify-between text-xs text-outline px-1">
+        <div className="flex items-center justify-between px-1 text-xs text-outline">
           <span className="font-medium text-on-surface">Base64 String or Data URL Input</span>
           <span className="font-mono text-[11px]">{base64Input.length} chars</span>
         </div>
@@ -24,30 +24,30 @@ export const Base64DecoderView: React.FC<Base64DecoderViewProps> = ({
           value={base64Input}
           onChange={(e) => setBase64Input(e.target.value)}
           placeholder="Paste data:image/...;base64,... or raw base64 string here..."
-          className="w-full h-80 sm:h-96 p-4 rounded-xl bg-surface-container-low border border-outline-variant font-mono text-xs text-on-surface placeholder:text-outline focus:outline-none focus:ring-2 focus:ring-primary-container resize-y"
+          className="h-80 w-full resize-y rounded-xl border border-outline-variant bg-surface-container-low p-4 font-mono text-xs text-on-surface placeholder:text-outline focus:ring-2 focus:ring-primary-container focus:outline-none sm:h-96"
         />
       </div>
 
       <div className="space-y-2">
-        <div className="flex items-center justify-between text-xs text-outline px-1">
+        <div className="flex items-center justify-between px-1 text-xs text-outline">
           <span className="font-medium text-on-surface">Decoded Image Preview</span>
           {decodedResult.valid && (
-            <span className="font-mono text-[11px] px-2 py-0.5 rounded bg-surface-container-high text-primary font-semibold">
+            <span className="rounded bg-surface-container-high px-2 py-0.5 font-mono text-[11px] font-semibold text-primary">
               {decodedResult.mimeType}
             </span>
           )}
         </div>
 
-        <div className="w-full h-80 sm:h-96 p-4 rounded-xl bg-surface-container-lowest border border-outline-variant flex flex-col items-center justify-center overflow-hidden">
+        <div className="flex h-80 w-full flex-col items-center justify-center overflow-hidden rounded-xl border border-outline-variant bg-surface-container-lowest p-4 sm:h-96">
           {decodedResult.valid ? (
             <img
               src={decodedResult.dataUrl}
               alt="Decoded Preview"
-              className="max-h-full max-w-full object-contain rounded shadow-xs"
+              className="max-h-full max-w-full rounded object-contain shadow-xs"
             />
           ) : (
-            <div className="text-center space-y-2 text-outline text-xs">
-              <ImageIcon className="w-8 h-8 mx-auto opacity-40" />
+            <div className="space-y-2 text-center text-xs text-outline">
+              <ImageIcon className="mx-auto h-8 w-8 opacity-40" />
               <span>
                 {decodedResult.error || 'Enter a valid Base64 string to render image preview'}
               </span>

@@ -44,10 +44,10 @@ export const UnitConverterTool: React.FC = () => {
   };
 
   const categoryIcons: Record<UnitCategory, React.ReactNode> = {
-    length: <Ruler className="w-4 h-4" />,
-    mass: <Scale className="w-4 h-4" />,
-    temperature: <Thermometer className="w-4 h-4" />,
-    data: <HardDrive className="w-4 h-4" />,
+    length: <Ruler className="h-4 w-4" />,
+    mass: <Scale className="h-4 w-4" />,
+    temperature: <Thermometer className="h-4 w-4" />,
+    data: <HardDrive className="h-4 w-4" />,
   };
 
   return (
@@ -59,10 +59,10 @@ export const UnitConverterTool: React.FC = () => {
             key={cat}
             type="button"
             onClick={() => handleCategoryChange(cat)}
-            className={`inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-semibold capitalize whitespace-nowrap transition-colors ${
+            className={`inline-flex items-center gap-2 rounded-xl px-3.5 py-2 text-xs font-semibold whitespace-nowrap capitalize transition-colors ${
               category === cat
                 ? 'bg-primary-container text-on-primary-container shadow-xs'
-                : 'bg-surface-container-low border border-outline-variant text-on-surface-variant hover:bg-surface-container'
+                : 'border border-outline-variant bg-surface-container-low text-on-surface-variant hover:bg-surface-container'
             }`}
           >
             {categoryIcons[cat]}
@@ -72,23 +72,23 @@ export const UnitConverterTool: React.FC = () => {
       </div>
 
       {/* Main Conversion Panel */}
-      <div className="p-6 rounded-2xl bg-surface-container-low border border-outline-variant space-y-6 shadow-sm">
-        <div className="grid grid-cols-1 md:grid-cols-5 gap-4 items-center">
+      <div className="space-y-6 rounded-2xl border border-outline-variant bg-surface-container-low p-6 shadow-sm">
+        <div className="grid grid-cols-1 items-center gap-4 md:grid-cols-5">
           {/* Source Input */}
-          <div className="md:col-span-2 space-y-2">
-            <label className="text-xs font-medium text-outline block">
+          <div className="space-y-2 md:col-span-2">
+            <label className="block text-xs font-medium text-outline">
               From ({units.find((u) => u.id === fromUnit)?.label})
             </label>
             <input
               type="number"
               value={val}
               onChange={(e) => setVal(e.target.value)}
-              className="w-full h-11 px-3.5 rounded-xl bg-surface border border-outline-variant font-mono text-sm text-on-surface focus:outline-none focus:ring-2 focus:ring-primary-container"
+              className="h-11 w-full rounded-xl border border-outline-variant bg-surface px-3.5 font-mono text-sm text-on-surface focus:ring-2 focus:ring-primary-container focus:outline-none"
             />
             <select
               value={fromUnit}
               onChange={(e) => setFromUnit(e.target.value)}
-              className="w-full h-9 px-3 rounded-lg bg-surface border border-outline-variant text-xs text-on-surface focus:outline-none"
+              className="h-9 w-full rounded-lg border border-outline-variant bg-surface px-3 text-xs text-on-surface focus:outline-none"
             >
               {units.map((u) => (
                 <option key={u.id} value={u.id}>
@@ -103,15 +103,15 @@ export const UnitConverterTool: React.FC = () => {
             <button
               type="button"
               onClick={handleSwap}
-              className="p-2.5 rounded-full bg-surface-container hover:bg-surface-container-high border border-outline-variant text-outline hover:text-primary transition-all shadow-xs"
+              className="rounded-full border border-outline-variant bg-surface-container p-2.5 text-outline shadow-xs transition-all hover:bg-surface-container-high hover:text-primary"
               title="Swap Units"
             >
-              <ArrowRightLeft className="w-4 h-4" />
+              <ArrowRightLeft className="h-4 w-4" />
             </button>
           </div>
 
           {/* Destination Output */}
-          <div className="md:col-span-2 space-y-2">
+          <div className="space-y-2 md:col-span-2">
             <div className="flex items-center justify-between text-xs text-outline">
               <label className="font-medium">
                 To ({units.find((u) => u.id === toUnit)?.label})
@@ -119,12 +119,12 @@ export const UnitConverterTool: React.FC = () => {
               <button
                 type="button"
                 onClick={handleCopy}
-                className="text-primary hover:underline flex items-center gap-1"
+                className="flex items-center gap-1 text-primary hover:underline"
               >
                 {copied ? (
-                  <Check className="w-3.5 h-3.5 text-emerald-500" />
+                  <Check className="h-3.5 w-3.5 text-emerald-500" />
                 ) : (
-                  <Copy className="w-3.5 h-3.5" />
+                  <Copy className="h-3.5 w-3.5" />
                 )}
                 <span>{copied ? 'Copied' : 'Copy'}</span>
               </button>
@@ -133,12 +133,12 @@ export const UnitConverterTool: React.FC = () => {
               type="text"
               readOnly
               value={result}
-              className="w-full h-11 px-3.5 rounded-xl bg-surface-container-lowest border border-outline-variant font-mono text-sm text-on-surface focus:outline-none"
+              className="h-11 w-full rounded-xl border border-outline-variant bg-surface-container-lowest px-3.5 font-mono text-sm text-on-surface focus:outline-none"
             />
             <select
               value={toUnit}
               onChange={(e) => setToUnit(e.target.value)}
-              className="w-full h-9 px-3 rounded-lg bg-surface border border-outline-variant text-xs text-on-surface focus:outline-none"
+              className="h-9 w-full rounded-lg border border-outline-variant bg-surface px-3 text-xs text-on-surface focus:outline-none"
             >
               {units.map((u) => (
                 <option key={u.id} value={u.id}>
@@ -151,7 +151,7 @@ export const UnitConverterTool: React.FC = () => {
 
         {/* Quick Common Conversions Reference */}
         {category === 'data' && (
-          <div className="pt-3 border-t border-outline-variant/60 text-xs text-outline space-y-1">
+          <div className="space-y-1 border-t border-outline-variant/60 pt-3 text-xs text-outline">
             <span className="font-semibold text-on-surface-variant">
               Binary vs Decimal Storage:
             </span>

@@ -83,7 +83,7 @@ export const CollectionsList: React.FC<CollectionsListProps> = ({
   return (
     <div className="space-y-4">
       {/* Save current request */}
-      <div className="p-3 rounded-xl bg-surface-container border border-outline-variant space-y-2">
+      <div className="space-y-2 rounded-xl border border-outline-variant bg-surface-container p-3">
         <span className="text-xs font-semibold text-outline">Save Current Request</span>
         <div className="space-y-1.5">
           <div className="flex items-center gap-1.5">
@@ -93,7 +93,7 @@ export const CollectionsList: React.FC<CollectionsListProps> = ({
               value={collectionName}
               onChange={(e) => setCollectionName(e.target.value)}
               placeholder="Collection / Folder name"
-              className="flex-1 px-2.5 py-1.5 rounded-lg bg-surface-container-lowest border border-outline-variant text-xs text-on-surface focus:outline-hidden"
+              className="flex-1 rounded-lg border border-outline-variant bg-surface-container-lowest px-2.5 py-1.5 text-xs text-on-surface focus:outline-hidden"
             />
             <datalist id="existing-collections">
               {existingCollectionNames.map((name) => (
@@ -107,15 +107,15 @@ export const CollectionsList: React.FC<CollectionsListProps> = ({
               value={requestName}
               onChange={(e) => setRequestName(e.target.value)}
               placeholder="Request name (e.g. Get User Profile)"
-              className="flex-1 px-2.5 py-1.5 rounded-lg bg-surface-container-lowest border border-outline-variant text-xs text-on-surface focus:outline-hidden"
+              className="flex-1 rounded-lg border border-outline-variant bg-surface-container-lowest px-2.5 py-1.5 text-xs text-on-surface focus:outline-hidden"
             />
             <button
               type="button"
               onClick={handleSave}
               disabled={!requestName.trim() || !currentRequest.url.trim()}
-              className="flex items-center gap-1 px-3 py-1.5 rounded-lg bg-primary text-on-primary text-xs font-semibold disabled:opacity-40"
+              className="flex items-center gap-1 rounded-lg bg-primary px-3 py-1.5 text-xs font-semibold text-on-primary disabled:opacity-40"
             >
-              <BookmarkPlus className="w-3.5 h-3.5" />
+              <BookmarkPlus className="h-3.5 w-3.5" />
               <span>Save</span>
             </button>
           </div>
@@ -125,13 +125,13 @@ export const CollectionsList: React.FC<CollectionsListProps> = ({
       {/* Search and Export All */}
       <div className="flex items-center gap-2">
         <div className="relative flex-1">
-          <Search className="w-3.5 h-3.5 text-outline absolute left-2.5 top-2.5" />
+          <Search className="absolute top-2.5 left-2.5 h-3.5 w-3.5 text-outline" />
           <input
             type="text"
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             placeholder="Search collections & endpoints..."
-            className="w-full pl-8 pr-2.5 py-1.5 rounded-lg bg-surface-container border border-outline-variant text-xs text-on-surface focus:outline-hidden"
+            className="w-full rounded-lg border border-outline-variant bg-surface-container py-1.5 pr-2.5 pl-8 text-xs text-on-surface focus:outline-hidden"
           />
         </div>
         {collections.length > 0 && (
@@ -139,9 +139,9 @@ export const CollectionsList: React.FC<CollectionsListProps> = ({
             type="button"
             onClick={onExportAll}
             title="Export all collections as Postman JSON"
-            className="p-1.5 rounded-lg bg-surface-container hover:bg-surface-container-high border border-outline-variant text-on-surface text-xs flex items-center gap-1"
+            className="flex items-center gap-1 rounded-lg border border-outline-variant bg-surface-container p-1.5 text-xs text-on-surface hover:bg-surface-container-high"
           >
-            <Download className="w-3.5 h-3.5 text-primary" />
+            <Download className="h-3.5 w-3.5 text-primary" />
             <span>All</span>
           </button>
         )}
@@ -149,7 +149,7 @@ export const CollectionsList: React.FC<CollectionsListProps> = ({
 
       {/* Groups List */}
       {filteredGroups.length === 0 ? (
-        <p className="text-xs text-outline italic py-4 text-center">
+        <p className="py-4 text-center text-xs text-outline italic">
           {search ? 'No matching requests found.' : 'No saved collections yet.'}
         </p>
       ) : (
@@ -159,45 +159,45 @@ export const CollectionsList: React.FC<CollectionsListProps> = ({
             return (
               <div
                 key={group.name}
-                className="rounded-xl bg-surface-container border border-outline-variant overflow-hidden"
+                className="overflow-hidden rounded-xl border border-outline-variant bg-surface-container"
               >
                 {/* Folder Header */}
-                <div className="p-2.5 bg-surface-container-high flex items-center justify-between gap-2">
+                <div className="flex items-center justify-between gap-2 bg-surface-container-high p-2.5">
                   <button
                     type="button"
                     onClick={() => toggleFolder(group.name)}
-                    className="flex items-center gap-2 flex-1 min-w-0 text-left"
+                    className="flex min-w-0 flex-1 items-center gap-2 text-left"
                   >
                     {isExpanded ? (
-                      <ChevronDown className="w-3.5 h-3.5 text-outline shrink-0" />
+                      <ChevronDown className="h-3.5 w-3.5 shrink-0 text-outline" />
                     ) : (
-                      <ChevronRight className="w-3.5 h-3.5 text-outline shrink-0" />
+                      <ChevronRight className="h-3.5 w-3.5 shrink-0 text-outline" />
                     )}
-                    <Folder className="w-4 h-4 text-primary shrink-0" />
-                    <span className="text-xs font-semibold text-on-surface truncate">
+                    <Folder className="h-4 w-4 shrink-0 text-primary" />
+                    <span className="truncate text-xs font-semibold text-on-surface">
                       {group.name}
                     </span>
-                    <span className="text-[10px] px-1.5 py-0.5 rounded-full bg-surface-container-lowest text-outline font-mono">
+                    <span className="rounded-full bg-surface-container-lowest px-1.5 py-0.5 font-mono text-[10px] text-outline">
                       {group.requests.length}
                     </span>
                   </button>
 
-                  <div className="flex items-center gap-1 shrink-0">
+                  <div className="flex shrink-0 items-center gap-1">
                     <button
                       type="button"
                       onClick={() => onRunCollection(group.name, group.requests)}
                       title="Run Collection (Automated sequence)"
-                      className="p-1 rounded hover:bg-surface-container text-primary"
+                      className="rounded p-1 text-primary hover:bg-surface-container"
                     >
-                      <Play className="w-3.5 h-3.5" />
+                      <Play className="h-3.5 w-3.5" />
                     </button>
                     <button
                       type="button"
                       onClick={() => onExportCollection(group.name, group.requests)}
                       title="Export collection as Postman v2.1 JSON"
-                      className="p-1 rounded hover:bg-surface-container text-outline hover:text-on-surface"
+                      className="rounded p-1 text-outline hover:bg-surface-container hover:text-on-surface"
                     >
-                      <Download className="w-3.5 h-3.5" />
+                      <Download className="h-3.5 w-3.5" />
                     </button>
                     <button
                       type="button"
@@ -208,9 +208,9 @@ export const CollectionsList: React.FC<CollectionsListProps> = ({
                         }
                       }}
                       title="Rename collection"
-                      className="p-1 rounded hover:bg-surface-container text-outline hover:text-on-surface"
+                      className="rounded p-1 text-outline hover:bg-surface-container hover:text-on-surface"
                     >
-                      <Edit2 className="w-3.5 h-3.5" />
+                      <Edit2 className="h-3.5 w-3.5" />
                     </button>
                     <button
                       type="button"
@@ -220,30 +220,30 @@ export const CollectionsList: React.FC<CollectionsListProps> = ({
                         }
                       }}
                       title="Delete collection"
-                      className="p-1 rounded hover:bg-surface-container text-outline hover:text-red-500"
+                      className="rounded p-1 text-outline hover:bg-surface-container hover:text-red-500"
                     >
-                      <Trash2 className="w-3.5 h-3.5" />
+                      <Trash2 className="h-3.5 w-3.5" />
                     </button>
                   </div>
                 </div>
 
                 {/* Folder Requests */}
                 {isExpanded && (
-                  <div className="p-2 space-y-1.5">
+                  <div className="space-y-1.5 p-2">
                     {group.requests.map((req) => (
                       <div
                         key={req.id}
-                        className="p-2 rounded-lg bg-surface-container-low hover:bg-surface-container-lowest border border-outline-variant/60 flex items-center justify-between gap-2 transition-colors"
+                        className="flex items-center justify-between gap-2 rounded-lg border border-outline-variant/60 bg-surface-container-low p-2 transition-colors hover:bg-surface-container-lowest"
                       >
                         <div
                           onClick={() => onSelectRequest(req)}
-                          className="flex-1 min-w-0 cursor-pointer space-y-0.5"
+                          className="min-w-0 flex-1 cursor-pointer space-y-0.5"
                         >
-                          <span className="text-xs font-medium text-on-surface truncate block">
+                          <span className="block truncate text-xs font-medium text-on-surface">
                             {req.name || 'Untitled'}
                           </span>
-                          <p className="text-[11px] font-mono text-outline truncate">
-                            <span className="text-primary font-bold mr-1">{req.method}</span>
+                          <p className="truncate font-mono text-[11px] text-outline">
+                            <span className="mr-1 font-bold text-primary">{req.method}</span>
                             {req.url}
                           </p>
                         </div>
@@ -253,17 +253,17 @@ export const CollectionsList: React.FC<CollectionsListProps> = ({
                             type="button"
                             onClick={() => onDuplicateRequest(req)}
                             title="Duplicate request"
-                            className="p-1 rounded hover:bg-surface-container text-outline hover:text-on-surface"
+                            className="rounded p-1 text-outline hover:bg-surface-container hover:text-on-surface"
                           >
-                            <Copy className="w-3 h-3" />
+                            <Copy className="h-3 w-3" />
                           </button>
                           <button
                             type="button"
                             onClick={() => onDeleteRequest(req.id)}
                             title="Delete request"
-                            className="p-1 rounded hover:bg-surface-container text-outline hover:text-red-500"
+                            className="rounded p-1 text-outline hover:bg-surface-container hover:text-red-500"
                           >
-                            <Trash2 className="w-3 h-3" />
+                            <Trash2 className="h-3 w-3" />
                           </button>
                         </div>
                       </div>

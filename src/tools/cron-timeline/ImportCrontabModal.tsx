@@ -28,26 +28,26 @@ export const ImportCrontabModal: React.FC<ImportCrontabModalProps> = ({
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm">
-      <div className="w-full max-w-lg bg-surface border border-outline-variant rounded-2xl shadow-2xl p-5 space-y-4">
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4 backdrop-blur-sm">
+      <div className="w-full max-w-lg space-y-4 rounded-2xl border border-outline-variant bg-surface p-5 shadow-2xl">
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-2">
-            <Upload className="w-4 h-4 text-sky-500" />
+            <Upload className="h-4 w-4 text-sky-500" />
             <h3 className="text-sm font-semibold text-on-surface">Import Crontab</h3>
           </div>
           <button
             type="button"
             onClick={onClose}
-            className="text-on-surface-variant hover:text-on-surface p-1"
+            className="p-1 text-on-surface-variant hover:text-on-surface"
           >
-            <X className="w-4 h-4" />
+            <X className="h-4 w-4" />
           </button>
         </div>
 
         <p className="text-xs text-on-surface-variant">
-          Paste the output of <code className="text-primary font-mono">crontab -l</code> or any
+          Paste the output of <code className="font-mono text-primary">crontab -l</code> or any
           standard crontab file below. Lines starting with{' '}
-          <code className="text-outline font-mono">#</code> will be used as job titles.
+          <code className="font-mono text-outline">#</code> will be used as job titles.
         </p>
 
         <textarea
@@ -55,7 +55,7 @@ export const ImportCrontabModal: React.FC<ImportCrontabModalProps> = ({
           value={content}
           onChange={(e) => setContent(e.target.value)}
           placeholder={`# Nightly DB Backup\n0 2 * * * /usr/local/bin/backup-db\n\n# Hourly Health Ping\n0 * * * * curl -s https://api.site.com/health`}
-          className="w-full p-3 text-xs font-mono bg-surface-container-lowest border border-outline-variant rounded-xl text-on-surface focus:outline-none focus:ring-1 focus:ring-primary"
+          className="w-full rounded-xl border border-outline-variant bg-surface-container-lowest p-3 font-mono text-xs text-on-surface focus:ring-1 focus:ring-primary focus:outline-none"
         />
 
         <div className="flex justify-end gap-2">
@@ -70,7 +70,7 @@ export const ImportCrontabModal: React.FC<ImportCrontabModalProps> = ({
             type="button"
             onClick={handleImportSubmit}
             disabled={!content.trim()}
-            className="px-4 py-1.5 text-xs font-medium text-on-primary bg-primary hover:bg-primary/90 disabled:opacity-50 rounded-lg transition-colors"
+            className="rounded-lg bg-primary px-4 py-1.5 text-xs font-medium text-on-primary transition-colors hover:bg-primary/90 disabled:opacity-50"
           >
             Import Jobs
           </button>

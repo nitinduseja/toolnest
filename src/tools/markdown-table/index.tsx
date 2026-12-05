@@ -126,31 +126,31 @@ export const MarkdownTableTool: React.FC = () => {
       />
 
       {/* Toolbar */}
-      <div className="flex flex-wrap items-center justify-between gap-3 p-3 rounded-xl bg-surface-container-low border border-outline-variant">
+      <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-outline-variant bg-surface-container-low p-3">
         <div className="flex flex-wrap items-center gap-2">
           <button
             type="button"
             onClick={addRow}
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-surface hover:bg-surface-container text-xs font-medium text-on-surface border border-outline-variant transition-colors cursor-pointer"
+            className="inline-flex cursor-pointer items-center gap-1.5 rounded-lg border border-outline-variant bg-surface px-3 py-1.5 text-xs font-medium text-on-surface transition-colors hover:bg-surface-container"
           >
-            <Plus className="w-3.5 h-3.5" />
+            <Plus className="h-3.5 w-3.5" />
             <span>Add Row</span>
           </button>
           <button
             type="button"
             onClick={addColumn}
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-surface hover:bg-surface-container text-xs font-medium text-on-surface border border-outline-variant transition-colors cursor-pointer"
+            className="inline-flex cursor-pointer items-center gap-1.5 rounded-lg border border-outline-variant bg-surface px-3 py-1.5 text-xs font-medium text-on-surface transition-colors hover:bg-surface-container"
           >
-            <Plus className="w-3.5 h-3.5" />
+            <Plus className="h-3.5 w-3.5" />
             <span>Add Column</span>
           </button>
           <div className="h-4 w-px bg-outline-variant" />
           <button
             type="button"
             onClick={() => setCsvModalOpen(true)}
-            className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs text-on-surface-variant hover:bg-surface-container transition-colors cursor-pointer"
+            className="inline-flex cursor-pointer items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-xs text-on-surface-variant transition-colors hover:bg-surface-container"
           >
-            <Upload className="w-3.5 h-3.5" />
+            <Upload className="h-3.5 w-3.5" />
             <span>Import CSV</span>
           </button>
         </div>
@@ -165,22 +165,22 @@ export const MarkdownTableTool: React.FC = () => {
           <button
             type="button"
             onClick={handleCopy}
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-surface hover:bg-surface-container text-xs font-medium text-on-surface border border-outline-variant transition-colors cursor-pointer"
+            className="inline-flex cursor-pointer items-center gap-1.5 rounded-lg border border-outline-variant bg-surface px-3 py-1.5 text-xs font-medium text-on-surface transition-colors hover:bg-surface-container"
           >
             {copied ? (
-              <Check className="w-3.5 h-3.5 text-emerald-500" />
+              <Check className="h-3.5 w-3.5 text-emerald-500" />
             ) : (
-              <Copy className="w-3.5 h-3.5" />
+              <Copy className="h-3.5 w-3.5" />
             )}
             <span>{copied ? 'Copied' : 'Copy Markdown'}</span>
           </button>
           <button
             type="button"
             onClick={handleDownload}
-            className="p-1.5 rounded-lg text-outline hover:text-on-surface hover:bg-surface-container transition-colors cursor-pointer"
+            className="cursor-pointer rounded-lg p-1.5 text-outline transition-colors hover:bg-surface-container hover:text-on-surface"
             title="Download table.md"
           >
-            <Download className="w-4 h-4" />
+            <Download className="h-4 w-4" />
           </button>
         </div>
       </div>
@@ -198,19 +198,19 @@ export const MarkdownTableTool: React.FC = () => {
 
       {/* Generated Markdown Preview */}
       <div className="space-y-2">
-        <div className="flex items-center justify-between text-xs text-outline px-1">
+        <div className="flex items-center justify-between px-1 text-xs text-outline">
           <span className="font-medium text-on-surface">Generated GFM Markdown Table</span>
           <span className="font-mono text-[11px]">{markdownOutput.length} characters</span>
         </div>
         <textarea
           readOnly
           value={markdownOutput}
-          className="w-full h-44 p-4 rounded-xl bg-surface-container-lowest border border-outline-variant font-mono text-xs text-on-surface focus:outline-none resize-y"
+          className="h-44 w-full resize-y rounded-xl border border-outline-variant bg-surface-container-lowest p-4 font-mono text-xs text-on-surface focus:outline-none"
         />
       </div>
 
-      <div className="flex items-center gap-2 text-[11px] text-outline px-1">
-        <Sparkles className="w-3.5 h-3.5 text-primary shrink-0" />
+      <div className="flex items-center gap-2 px-1 text-[11px] text-outline">
+        <Sparkles className="h-3.5 w-3.5 shrink-0 text-primary" />
         <span>
           Generates standard GitHub Flavored Markdown (GFM) tables with automatic monospace
           alignment padding.

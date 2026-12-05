@@ -161,80 +161,80 @@
       };
     </script>
   </head>
-  <body class="bg-background font-body-md text-body-md text-on-surface antialiased">
+  <body class="font-body-md text-body-md bg-background text-on-surface antialiased">
     <aside
-      class="fixed left-0 top-0 h-full w-16 bg-surface-container-lowest z-50 flex flex-col items-center justify-between py-space-md shadow-[0_1px_8px_rgba(0,0,0,0.04)]"
+      class="fixed top-0 left-0 z-50 flex h-full w-16 flex-col items-center justify-between bg-surface-container-lowest py-space-md shadow-[0_1px_8px_rgba(0,0,0,0.04)]"
     >
-      <div class="flex flex-col items-center w-full gap-space-md">
+      <div class="flex w-full flex-col items-center gap-space-md">
         <div
-          class="w-10 h-10 rounded-lg bg-surface-container flex items-center justify-center p-1.5 cursor-pointer hover:bg-surface-container-high transition-colors"
+          class="flex h-10 w-10 cursor-pointer items-center justify-center rounded-lg bg-surface-container p-1.5 transition-colors hover:bg-surface-container-high"
           title="Toolnest"
         >
-          <div class="grid grid-cols-2 gap-0.5 w-5 h-5">
-            <span class="w-2 h-2 rounded-[2px] bg-primary-container"></span
-            ><span class="w-2 h-2 rounded-[2px] bg-primary-container opacity-80"></span
-            ><span class="w-2 h-2 rounded-[2px] bg-primary-container opacity-60"></span
-            ><span class="w-2 h-2 rounded-[2px] bg-primary-container opacity-90"></span>
+          <div class="grid h-5 w-5 grid-cols-2 gap-0.5">
+            <span class="h-2 w-2 rounded-[2px] bg-primary-container"></span
+            ><span class="h-2 w-2 rounded-[2px] bg-primary-container opacity-80"></span
+            ><span class="h-2 w-2 rounded-[2px] bg-primary-container opacity-60"></span
+            ><span class="h-2 w-2 rounded-[2px] bg-primary-container opacity-90"></span>
           </div>
         </div>
-        <div class="w-8 h-px bg-surface-container-high"></div>
+        <div class="h-px w-8 bg-surface-container-high"></div>
         <nav
-          class="flex flex-col items-center gap-space-xs w-full px-space-xs"
+          class="flex w-full flex-col items-center gap-space-xs px-space-xs"
           data-active-classes="bg-primary-container text-on-primary-container font-label-md text-label-md rounded-lg"
         >
           <a
-            class="group relative w-10 h-10 rounded-lg flex items-center justify-center text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors"
+            class="group relative flex h-10 w-10 items-center justify-center rounded-lg text-on-surface-variant transition-colors hover:bg-surface-container-high hover:text-on-surface"
             data-path="overview"
             href="#"
             title="Home"
             ><span class="material-symbols-outlined text-[20px]">home</span></a
           ><a
-            class="group relative w-10 h-10 rounded-lg flex items-center justify-center text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors"
+            class="group relative flex h-10 w-10 items-center justify-center rounded-lg text-on-surface-variant transition-colors hover:bg-surface-container-high hover:text-on-surface"
             data-path="all-tools"
             href="#"
             title="All Tools"
             ><span class="material-symbols-outlined text-[20px]">grid_view</span></a
           ><a
-            class="group relative w-10 h-10 rounded-lg flex items-center justify-center text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors"
+            class="group relative flex h-10 w-10 items-center justify-center rounded-lg text-on-surface-variant transition-colors hover:bg-surface-container-high hover:text-on-surface"
             data-path="favorites"
             href="#"
             title="Favorites"
             ><span class="material-symbols-outlined text-[20px]">star</span
-            ><span class="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-tertiary"></span></a
+            ><span class="absolute top-1.5 right-1.5 h-2 w-2 rounded-full bg-tertiary"></span></a
           ><a
-            class="group relative w-10 h-10 rounded-lg flex items-center justify-center text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors"
+            class="group relative flex h-10 w-10 items-center justify-center rounded-lg text-on-surface-variant transition-colors hover:bg-surface-container-high hover:text-on-surface"
             data-path="recent"
             href="#"
             title="Recent"
             ><span class="material-symbols-outlined text-[20px]">schedule</span></a
           >
         </nav>
-        <div class="w-8 h-px bg-surface-container-high"></div>
+        <div class="h-px w-8 bg-surface-container-high"></div>
         <nav
-          class="flex flex-col items-center gap-space-xs w-full px-space-xs"
+          class="flex w-full flex-col items-center gap-space-xs px-space-xs"
           data-active-classes="bg-primary-container text-on-primary-container font-label-md text-label-md rounded-lg"
         >
           <a
             aria-current="page"
-            class="group relative w-10 h-10 flex items-center justify-center transition-colors bg-primary-container text-on-primary-container font-label-md text-label-md rounded-lg"
+            class="group font-label-md text-label-md relative flex h-10 w-10 items-center justify-center rounded-lg bg-primary-container text-on-primary-container transition-colors"
             data-path="developer-tools"
             href="#"
             title="Developer"
             ><span class="material-symbols-outlined text-[20px]">code</span></a
           ><a
-            class="group relative w-10 h-10 rounded-lg flex items-center justify-center text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors"
+            class="group relative flex h-10 w-10 items-center justify-center rounded-lg text-on-surface-variant transition-colors hover:bg-surface-container-high hover:text-on-surface"
             data-path="encoders-decoders"
             href="#"
             title="Encoders"
             ><span class="material-symbols-outlined text-[20px]">transform</span></a
           ><a
-            class="group relative w-10 h-10 rounded-lg flex items-center justify-center text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors"
+            class="group relative flex h-10 w-10 items-center justify-center rounded-lg text-on-surface-variant transition-colors hover:bg-surface-container-high hover:text-on-surface"
             data-path="security-tools"
             href="#"
             title="Security"
             ><span class="material-symbols-outlined text-[20px]">lock</span></a
           ><a
-            class="group relative w-10 h-10 rounded-lg flex items-center justify-center text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors"
+            class="group relative flex h-10 w-10 items-center justify-center rounded-lg text-on-surface-variant transition-colors hover:bg-surface-container-high hover:text-on-surface"
             data-path="design-tools"
             href="#"
             title="Design"
@@ -242,21 +242,21 @@
           >
         </nav>
       </div>
-      <div class="flex flex-col items-center w-full gap-space-xs px-space-xs">
+      <div class="flex w-full flex-col items-center gap-space-xs px-space-xs">
         <a
-          class="w-10 h-10 rounded-lg flex items-center justify-center text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors"
+          class="flex h-10 w-10 items-center justify-center rounded-lg text-on-surface-variant transition-colors hover:bg-surface-container-high hover:text-on-surface"
           data-path="keyboard-shortcuts"
           href="#"
           title="Shortcuts"
           ><span class="material-symbols-outlined text-[20px]">keyboard</span></a
         ><button
-          class="w-10 h-10 rounded-lg flex items-center justify-center text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors"
+          class="flex h-10 w-10 items-center justify-center rounded-lg text-on-surface-variant transition-colors hover:bg-surface-container-high hover:text-on-surface"
           title="Toggle Theme"
           type="button"
         >
           <span class="material-symbols-outlined text-[20px]">light_mode</span></button
         ><a
-          class="w-10 h-10 rounded-lg flex items-center justify-center text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors"
+          class="flex h-10 w-10 items-center justify-center rounded-lg text-on-surface-variant transition-colors hover:bg-surface-container-high hover:text-on-surface"
           data-path="settings"
           href="#"
           title="Settings"
@@ -266,68 +266,68 @@
     </aside>
     <div class="pl-16">
       <header
-        class="fixed top-0 left-16 right-0 h-14 bg-surface/80 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)] z-40 flex items-center justify-between px-gutter-desktop"
+        class="fixed top-0 right-0 left-16 z-40 flex h-14 items-center justify-between bg-surface/80 px-gutter-desktop shadow-[0_1px_8px_rgba(0,0,0,0.04)] backdrop-blur-xl"
       >
         <div class="flex items-center gap-space-md">
-          <div class="flex items-center gap-space-xs font-label-md text-label-md">
+          <div class="font-label-md text-label-md flex items-center gap-space-xs">
             <span class="text-on-surface-variant">Toolnest</span
-            ><span class="text-outline-variant font-code-sm text-code-sm">/</span
-            ><span class="text-on-surface font-headline-sm text-headline-sm font-semibold"
+            ><span class="font-code-sm text-code-sm text-outline-variant">/</span
+            ><span class="font-headline-sm text-headline-sm font-semibold text-on-surface"
               >Tablet Workspace</span
             >
           </div>
           <div
-            class="hidden sm:flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-surface-container text-on-surface-variant font-label-sm text-label-sm"
+            class="font-label-sm text-label-sm hidden items-center gap-1.5 rounded-full bg-surface-container px-2 py-0.5 text-on-surface-variant sm:flex"
           >
-            <span class="w-1.5 h-1.5 rounded-full bg-[#10b981]"></span
+            <span class="h-1.5 w-1.5 rounded-full bg-[#10b981]"></span
             ><span>100% Client-side sandbox</span>
           </div>
         </div>
         <div class="flex items-center gap-space-sm">
           <button
-            class="flex items-center gap-space-sm h-8 px-space-md rounded-lg bg-surface-container-low hover:bg-surface-container text-on-surface-variant hover:text-on-surface transition-colors"
+            class="flex h-8 items-center gap-space-sm rounded-lg bg-surface-container-low px-space-md text-on-surface-variant transition-colors hover:bg-surface-container hover:text-on-surface"
             type="button"
           >
             <span class="material-symbols-outlined text-[16px]">search</span
-            ><span class="hidden md:inline font-body-sm text-body-sm">Search tools...</span
+            ><span class="font-body-sm text-body-sm hidden md:inline">Search tools...</span
             ><kbd
-              class="px-1.5 py-0.5 rounded bg-surface-container-highest text-on-surface font-kbd text-kbd"
+              class="font-kbd text-kbd rounded bg-surface-container-highest px-1.5 py-0.5 text-on-surface"
               >⌘K</kbd
             ></button
           ><button
-            class="h-8 w-8 rounded-lg flex items-center justify-center text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors"
+            class="flex h-8 w-8 items-center justify-center rounded-lg text-on-surface-variant transition-colors hover:bg-surface-container hover:text-on-surface"
             title="Star on GitHub"
             type="button"
           >
             <span class="material-symbols-outlined text-[18px]">grade</span>
           </button>
-          <div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center">
-            <span class="material-symbols-outlined text-on-primary text-[18px]">person</span>
+          <div class="flex h-8 w-8 items-center justify-center rounded-full bg-primary">
+            <span class="material-symbols-outlined text-[18px] text-on-primary">person</span>
           </div>
         </div>
       </header>
-      <main class="relative pt-14 w-full px-gutter-desktop py-space-lg bg-background min-h-screen">
-        <div class="flex flex-col w-full gap-space-md">
+      <main class="relative min-h-screen w-full bg-background px-gutter-desktop py-space-lg pt-14">
+        <div class="flex w-full flex-col gap-space-md">
           <!-- Top Ergonomic Tablet Toolbar -->
           <div
-            class="flex flex-col gap-space-sm bg-surface-container rounded-xl p-space-md shadow-md"
+            class="flex flex-col gap-space-sm rounded-xl bg-surface-container p-space-md shadow-md"
           >
             <!-- Breadcrumb & Status Row -->
-            <div class="flex items-center justify-between flex-wrap gap-space-sm">
-              <div class="flex items-center gap-space-xs font-label-md text-label-md">
+            <div class="flex flex-wrap items-center justify-between gap-space-sm">
+              <div class="font-label-md text-label-md flex items-center gap-space-xs">
                 <span class="text-on-surface-variant">Developer Tools</span>
-                <span class="text-outline-variant font-code-sm text-code-sm">/</span>
-                <span class="text-on-surface font-headline-sm text-headline-sm font-semibold"
+                <span class="font-code-sm text-code-sm text-outline-variant">/</span>
+                <span class="font-headline-sm text-headline-sm font-semibold text-on-surface"
                   >JSON Formatter &amp; Validator</span
                 >
                 <span
-                  class="px-2 py-0.5 rounded-full bg-surface-container-high text-primary font-code-sm text-code-sm ml-1.5"
+                  class="font-code-sm text-code-sm ml-1.5 rounded-full bg-surface-container-high px-2 py-0.5 text-primary"
                   >RFC 8259</span
                 >
               </div>
               <div class="flex items-center gap-space-xs">
                 <button
-                  class="h-8 px-2.5 rounded-lg bg-surface-container-high hover:bg-surface-container-highest text-tertiary flex items-center gap-1.5 transition-colors"
+                  class="flex h-8 items-center gap-1.5 rounded-lg bg-surface-container-high px-2.5 text-tertiary transition-colors hover:bg-surface-container-highest"
                   id="starBtn"
                   type="button"
                 >
@@ -338,9 +338,9 @@
                   >
                   <span class="font-label-sm text-label-sm hidden sm:inline">Favorited</span>
                 </button>
-                <div class="h-4 w-px bg-surface-container-highest mx-1"></div>
+                <div class="mx-1 h-4 w-px bg-surface-container-highest"></div>
                 <button
-                  class="h-8 px-2.5 rounded-lg bg-surface-container-high hover:bg-surface-container-highest text-on-surface font-label-sm text-label-sm flex items-center gap-1 transition-colors"
+                  class="font-label-sm text-label-sm flex h-8 items-center gap-1 rounded-lg bg-surface-container-high px-2.5 text-on-surface transition-colors hover:bg-surface-container-highest"
                   id="sampleBtn"
                   type="button"
                 >
@@ -348,7 +348,7 @@
                   <span>Sample</span>
                 </button>
                 <button
-                  class="h-8 px-2.5 rounded-lg bg-surface-container-high hover:bg-surface-container-highest text-on-surface font-label-sm text-label-sm flex items-center gap-1 transition-colors"
+                  class="font-label-sm text-label-sm flex h-8 items-center gap-1 rounded-lg bg-surface-container-high px-2.5 text-on-surface transition-colors hover:bg-surface-container-highest"
                   id="pasteBtn"
                   type="button"
                 >
@@ -356,7 +356,7 @@
                   <span>Paste</span>
                 </button>
                 <button
-                  class="h-8 px-2.5 rounded-lg bg-surface-container-high hover:bg-error-container hover:text-on-error-container text-on-surface-variant font-label-sm text-label-sm flex items-center gap-1 transition-colors"
+                  class="font-label-sm text-label-sm flex h-8 items-center gap-1 rounded-lg bg-surface-container-high px-2.5 text-on-surface-variant transition-colors hover:bg-error-container hover:text-on-error-container"
                   id="clearBtn"
                   type="button"
                 >
@@ -366,11 +366,11 @@
               </div>
             </div>
             <!-- Tablet Primary Touch Actions Bar -->
-            <div class="flex items-center justify-between flex-wrap gap-space-sm pt-space-xs">
+            <div class="flex flex-wrap items-center justify-between gap-space-sm pt-space-xs">
               <!-- Transformation Switchers Group -->
-              <div class="flex items-center bg-surface-container-lowest p-1 rounded-lg gap-0.5">
+              <div class="flex items-center gap-0.5 rounded-lg bg-surface-container-lowest p-1">
                 <button
-                  class="h-8 px-3 rounded-lg bg-primary-container text-on-primary-container font-label-sm text-label-sm flex items-center gap-1 shadow-sm transition-all"
+                  class="font-label-sm text-label-sm flex h-8 items-center gap-1 rounded-lg bg-primary-container px-3 text-on-primary-container shadow-sm transition-all"
                   id="indent2Btn"
                   type="button"
                 >
@@ -378,14 +378,14 @@
                   <span>Prettify (2 Sp)</span>
                 </button>
                 <button
-                  class="h-8 px-3 rounded-lg hover:bg-surface-container-high text-on-surface-variant hover:text-on-surface font-label-sm text-label-sm transition-all"
+                  class="font-label-sm text-label-sm h-8 rounded-lg px-3 text-on-surface-variant transition-all hover:bg-surface-container-high hover:text-on-surface"
                   id="indent4Btn"
                   type="button"
                 >
                   4 Sp
                 </button>
                 <button
-                  class="h-8 px-3 rounded-lg hover:bg-surface-container-high text-on-surface-variant hover:text-on-surface font-label-sm text-label-sm flex items-center gap-1 transition-all"
+                  class="font-label-sm text-label-sm flex h-8 items-center gap-1 rounded-lg px-3 text-on-surface-variant transition-all hover:bg-surface-container-high hover:text-on-surface"
                   id="minifyBtn"
                   type="button"
                 >
@@ -393,7 +393,7 @@
                   <span>Minify</span>
                 </button>
                 <button
-                  class="h-8 px-3 rounded-lg hover:bg-surface-container-high text-on-surface-variant hover:text-on-surface font-label-sm text-label-sm flex items-center gap-1 transition-all"
+                  class="font-label-sm text-label-sm flex h-8 items-center gap-1 rounded-lg px-3 text-on-surface-variant transition-all hover:bg-surface-container-high hover:text-on-surface"
                   id="validateBtn"
                   type="button"
                 >
@@ -403,9 +403,9 @@
               </div>
               <!-- Mode & Export Group -->
               <div class="flex items-center gap-space-xs">
-                <div class="flex items-center bg-surface-container-lowest p-1 rounded-lg">
+                <div class="flex items-center rounded-lg bg-surface-container-lowest p-1">
                   <button
-                    class="h-8 px-2.5 rounded-lg bg-surface-container-high text-primary font-label-sm text-label-sm flex items-center gap-1 transition-colors"
+                    class="font-label-sm text-label-sm flex h-8 items-center gap-1 rounded-lg bg-surface-container-high px-2.5 text-primary transition-colors"
                     id="viewTreeBtn"
                     type="button"
                   >
@@ -413,7 +413,7 @@
                     <span>Tree</span>
                   </button>
                   <button
-                    class="h-8 px-2.5 rounded-lg hover:bg-surface-container-high text-on-surface-variant font-label-sm text-label-sm flex items-center gap-1 transition-colors"
+                    class="font-label-sm text-label-sm flex h-8 items-center gap-1 rounded-lg px-2.5 text-on-surface-variant transition-colors hover:bg-surface-container-high"
                     id="viewRawBtn"
                     type="button"
                   >
@@ -422,7 +422,7 @@
                   </button>
                 </div>
                 <button
-                  class="h-8 px-3 rounded-lg bg-surface-container-high hover:bg-surface-container-highest text-on-surface font-label-sm text-label-sm flex items-center gap-1.5 transition-colors"
+                  class="font-label-sm text-label-sm flex h-8 items-center gap-1.5 rounded-lg bg-surface-container-high px-3 text-on-surface transition-colors hover:bg-surface-container-highest"
                   id="copyBtn"
                   type="button"
                 >
@@ -430,7 +430,7 @@
                   <span>Copy</span>
                 </button>
                 <button
-                  class="h-8 px-3 rounded-lg bg-primary text-on-primary font-label-sm text-label-sm flex items-center gap-1.5 shadow-sm hover:opacity-90 transition-opacity"
+                  class="font-label-sm text-label-sm flex h-8 items-center gap-1.5 rounded-lg bg-primary px-3 text-on-primary shadow-sm transition-opacity hover:opacity-90"
                   id="downloadBtn"
                   type="button"
                 >
@@ -441,28 +441,28 @@
             </div>
           </div>
           <!-- Dual Split-Panel Workbench -->
-          <div class="grid grid-cols-1 lg:grid-cols-2 gap-space-md w-full items-start">
+          <div class="grid w-full grid-cols-1 items-start gap-space-md lg:grid-cols-2">
             <!-- LEFT PANEL: Editor Input -->
             <div
-              class="flex flex-col bg-surface-container rounded-xl shadow-md overflow-hidden min-w-0"
+              class="flex min-w-0 flex-col overflow-hidden rounded-xl bg-surface-container shadow-md"
             >
               <!-- Panel Header -->
               <div
-                class="flex items-center justify-between px-space-md py-2.5 bg-surface-container-high"
+                class="flex items-center justify-between bg-surface-container-high px-space-md py-2.5"
               >
                 <div class="flex items-center gap-2">
                   <span class="material-symbols-outlined text-[18px] text-primary">edit_note</span>
-                  <span class="font-label-md text-label-md text-on-surface font-semibold"
+                  <span class="font-label-md text-label-md font-semibold text-on-surface"
                     >Input JSON</span
                   >
                   <span
-                    class="px-1.5 py-0.5 rounded bg-surface-container font-code-sm text-code-sm text-on-surface-variant"
+                    class="font-code-sm text-code-sm rounded bg-surface-container px-1.5 py-0.5 text-on-surface-variant"
                     >UTF-8</span
                   >
                 </div>
                 <div class="flex items-center gap-2">
                   <span
-                    class="font-code-sm text-code-sm text-on-surface-variant bg-surface-container px-2 py-0.5 rounded-full"
+                    class="font-code-sm text-code-sm rounded-full bg-surface-container px-2 py-0.5 text-on-surface-variant"
                     id="inputStats"
                     >701 B • 38 lines</span
                   >
@@ -470,11 +470,11 @@
               </div>
               <!-- Editor Canvas with Line Numbers -->
               <div
-                class="flex bg-surface-container-lowest font-code-md text-code-md min-h-[460px] max-h-[580px] overflow-auto relative"
+                class="font-code-md text-code-md relative flex max-h-[580px] min-h-[460px] overflow-auto bg-surface-container-lowest"
               >
                 <!-- Line Numbers Column -->
                 <div
-                  class="w-10 select-none py-3 text-right pr-2 text-outline-variant/60 font-code-sm text-code-sm bg-surface-container-lowest flex flex-col gap-[3px] border-none leading-[20px]"
+                  class="font-code-sm text-code-sm flex w-10 flex-col gap-[3px] border-none bg-surface-container-lowest py-3 pr-2 text-right leading-[20px] text-outline-variant/60 select-none"
                 >
                   <span>1</span><span>2</span><span>3</span><span>4</span><span>5</span>
                   <span>6</span><span>7</span><span>8</span><span>9</span><span>10</span>
@@ -484,7 +484,7 @@
                 </div>
                 <!-- Editable Area -->
                 <textarea
-                  class="w-full flex-1 bg-transparent py-3 pl-2 pr-3 text-on-surface font-code-md text-code-md resize-none outline-none leading-[20px] whitespace-pre overflow-x-auto min-w-0"
+                  class="font-code-md text-code-md w-full min-w-0 flex-1 resize-none overflow-x-auto bg-transparent py-3 pr-3 pl-2 leading-[20px] whitespace-pre text-on-surface outline-none"
                   id="jsonEditor"
                   spellcheck="false"
                 >
@@ -528,10 +528,10 @@
               </div>
               <!-- Panel Bottom Status Indicator -->
               <div
-                class="flex items-center justify-between px-space-md py-1.5 bg-surface-container-high/60 text-on-surface-variant font-label-sm text-label-sm"
+                class="font-label-sm text-label-sm flex items-center justify-between bg-surface-container-high/60 px-space-md py-1.5 text-on-surface-variant"
               >
                 <span class="flex items-center gap-1.5">
-                  <span class="w-2 h-2 rounded-full bg-[#10b981]"></span>
+                  <span class="h-2 w-2 rounded-full bg-[#10b981]"></span>
                   <span>Live parsing enabled</span>
                 </span>
                 <span class="font-code-sm text-code-sm text-outline-variant">Col 1, Ln 1</span>
@@ -539,37 +539,37 @@
             </div>
             <!-- RIGHT PANEL: Inspected Output & Tree -->
             <div
-              class="flex flex-col bg-surface-container rounded-xl shadow-md overflow-hidden min-w-0"
+              class="flex min-w-0 flex-col overflow-hidden rounded-xl bg-surface-container shadow-md"
             >
               <!-- Validation Status Banner -->
               <div
-                class="flex items-center justify-between px-space-md py-2.5 bg-surface-container-high"
+                class="flex items-center justify-between bg-surface-container-high px-space-md py-2.5"
                 id="validationBanner"
               >
                 <div class="flex items-center gap-2">
                   <span class="material-symbols-outlined text-[18px] text-[#10b981]"
                     >check_circle</span
                   >
-                  <span class="font-label-md text-label-md text-on-surface font-semibold"
+                  <span class="font-label-md text-label-md font-semibold text-on-surface"
                     >Valid RFC 8259 Payload</span
                   >
                 </div>
                 <span
-                  class="font-code-sm text-code-sm text-primary px-2 py-0.5 rounded-full bg-surface-container"
+                  class="font-code-sm text-code-sm rounded-full bg-surface-container px-2 py-0.5 text-primary"
                   >6 root keys • 0.68 KB</span
                 >
               </div>
               <!-- Quick Search / Filter Header -->
               <div
-                class="flex items-center justify-between px-space-md py-2 bg-surface-container-low gap-space-sm"
+                class="flex items-center justify-between gap-space-sm bg-surface-container-low px-space-md py-2"
               >
                 <div class="relative flex-1">
                   <span
-                    class="material-symbols-outlined absolute left-2 top-2 text-[16px] text-on-surface-variant"
+                    class="material-symbols-outlined absolute top-2 left-2 text-[16px] text-on-surface-variant"
                     >search</span
                   >
                   <input
-                    class="w-full bg-surface-container-highest text-on-surface font-body-sm text-body-sm pl-7 pr-3 py-1.5 rounded-lg outline-none placeholder:text-outline-variant"
+                    class="font-body-sm text-body-sm w-full rounded-lg bg-surface-container-highest py-1.5 pr-3 pl-7 text-on-surface outline-none placeholder:text-outline-variant"
                     id="keySearch"
                     placeholder="Filter keys or JSONPath (e.g. $.services[0])..."
                     type="text"
@@ -577,7 +577,7 @@
                 </div>
                 <div class="flex items-center gap-1">
                   <button
-                    class="h-7 px-2 rounded bg-surface-container-highest text-on-surface-variant hover:text-on-surface font-label-sm text-label-sm"
+                    class="font-label-sm text-label-sm h-7 rounded bg-surface-container-highest px-2 text-on-surface-variant hover:text-on-surface"
                     id="expandAllBtn"
                     title="Expand All"
                     type="button"
@@ -585,7 +585,7 @@
                     Expand
                   </button>
                   <button
-                    class="h-7 px-2 rounded bg-surface-container-highest text-on-surface-variant hover:text-on-surface font-label-sm text-label-sm"
+                    class="font-label-sm text-label-sm h-7 rounded bg-surface-container-highest px-2 text-on-surface-variant hover:text-on-surface"
                     id="collapseAllBtn"
                     title="Collapse All"
                     type="button"
@@ -596,69 +596,69 @@
               </div>
               <!-- Output Tree Canvas with Syntax Colors -->
               <div
-                class="bg-surface-container-lowest p-space-md font-code-md text-code-md min-h-[420px] max-h-[540px] overflow-auto select-text leading-relaxed"
+                class="font-code-md text-code-md max-h-[540px] min-h-[420px] overflow-auto bg-surface-container-lowest p-space-md leading-relaxed select-text"
                 id="treeContainer"
               >
                 <!-- Root node -->
                 <div
-                  class="flex items-center gap-1 text-on-surface-variant font-code-sm text-code-sm mb-1"
+                  class="font-code-sm text-code-sm mb-1 flex items-center gap-1 text-on-surface-variant"
                 >
                   <span class="material-symbols-outlined text-[14px]">unfold_less</span>
                   <span class="text-outline">root: Object {6}</span>
                 </div>
-                <div class="pl-4 flex flex-col gap-1 border-none">
+                <div class="flex flex-col gap-1 border-none pl-4">
                   <!-- cluster_id -->
                   <div
-                    class="tree-row flex items-baseline hover:bg-surface-container-low px-1 py-0.5 rounded transition-colors"
+                    class="tree-row flex items-baseline rounded px-1 py-0.5 transition-colors hover:bg-surface-container-low"
                   >
-                    <span class="text-[#38bdf8] font-medium">"cluster_id"</span>
-                    <span class="text-outline mx-1">:</span>
+                    <span class="font-medium text-[#38bdf8]">"cluster_id"</span>
+                    <span class="mx-1 text-outline">:</span>
                     <span class="text-[#fb923c]">"us-east-toolnest-01"</span>
                     <span class="text-outline">,</span>
                   </div>
                   <!-- version -->
                   <div
-                    class="tree-row flex items-baseline hover:bg-surface-container-low px-1 py-0.5 rounded transition-colors"
+                    class="tree-row flex items-baseline rounded px-1 py-0.5 transition-colors hover:bg-surface-container-low"
                   >
-                    <span class="text-[#38bdf8] font-medium">"version"</span>
-                    <span class="text-outline mx-1">:</span>
+                    <span class="font-medium text-[#38bdf8]">"version"</span>
+                    <span class="mx-1 text-outline">:</span>
                     <span class="text-[#fb923c]">"4.19.2-prod"</span>
                     <span class="text-outline">,</span>
                   </div>
                   <!-- auth_gateway (Collapsible Object) -->
                   <div class="collapsible-group">
                     <div
-                      class="tree-row flex items-center hover:bg-surface-container-low px-1 py-0.5 rounded transition-colors cursor-pointer"
+                      class="tree-row flex cursor-pointer items-center rounded px-1 py-0.5 transition-colors hover:bg-surface-container-low"
                       onclick="this.nextElementSibling.classList.toggle('hidden')"
                     >
-                      <span class="material-symbols-outlined text-[14px] text-outline-variant mr-1"
+                      <span class="material-symbols-outlined mr-1 text-[14px] text-outline-variant"
                         >arrow_drop_down</span
                       >
-                      <span class="text-[#38bdf8] font-medium">"auth_gateway"</span>
-                      <span class="text-outline mx-1">:</span>
-                      <span class="text-on-surface-variant text-label-sm">{4 keys}</span>
+                      <span class="font-medium text-[#38bdf8]">"auth_gateway"</span>
+                      <span class="mx-1 text-outline">:</span>
+                      <span class="text-label-sm text-on-surface-variant">{4 keys}</span>
                     </div>
-                    <div class="pl-5 flex flex-col gap-1 mt-0.5">
+                    <div class="mt-0.5 flex flex-col gap-1 pl-5">
                       <div class="flex items-baseline">
                         <span class="text-[#38bdf8]">"enabled"</span
-                        ><span class="text-outline mx-1">:</span
-                        ><span class="text-[#4ade80] font-semibold">true</span
+                        ><span class="mx-1 text-outline">:</span
+                        ><span class="font-semibold text-[#4ade80]">true</span
                         ><span class="text-outline">,</span>
                       </div>
                       <div class="flex items-baseline">
                         <span class="text-[#38bdf8]">"strategy"</span
-                        ><span class="text-outline mx-1">:</span
+                        ><span class="mx-1 text-outline">:</span
                         ><span class="text-[#fb923c]">"oauth2_pkce"</span
                         ><span class="text-outline">,</span>
                       </div>
                       <div class="flex items-baseline">
                         <span class="text-[#38bdf8]">"timeout_ms"</span
-                        ><span class="text-outline mx-1">:</span
+                        ><span class="mx-1 text-outline">:</span
                         ><span class="text-[#c084fc]">1250</span><span class="text-outline">,</span>
                       </div>
                       <div class="flex items-baseline">
                         <span class="text-[#38bdf8]">"allowed_domains"</span
-                        ><span class="text-outline mx-1">:</span><span class="text-outline">[</span
+                        ><span class="mx-1 text-outline">:</span><span class="text-outline">[</span
                         ><span class="text-[#fb923c]">"toolnest.internal"</span
                         ><span class="text-outline">,</span>
                         <span class="text-[#fb923c]">"sandbox.dev"</span
@@ -668,63 +668,63 @@
                   </div>
                   <!-- replicas -->
                   <div
-                    class="tree-row flex items-baseline hover:bg-surface-container-low px-1 py-0.5 rounded transition-colors"
+                    class="tree-row flex items-baseline rounded px-1 py-0.5 transition-colors hover:bg-surface-container-low"
                   >
-                    <span class="text-[#38bdf8] font-medium">"replicas"</span>
-                    <span class="text-outline mx-1">:</span>
+                    <span class="font-medium text-[#38bdf8]">"replicas"</span>
+                    <span class="mx-1 text-outline">:</span>
                     <span class="text-[#c084fc]">3</span>
                     <span class="text-outline">,</span>
                   </div>
                   <!-- telemetry -->
                   <div class="collapsible-group">
                     <div
-                      class="tree-row flex items-center hover:bg-surface-container-low px-1 py-0.5 rounded transition-colors cursor-pointer"
+                      class="tree-row flex cursor-pointer items-center rounded px-1 py-0.5 transition-colors hover:bg-surface-container-low"
                       onclick="this.nextElementSibling.classList.toggle('hidden')"
                     >
-                      <span class="material-symbols-outlined text-[14px] text-outline-variant mr-1"
+                      <span class="material-symbols-outlined mr-1 text-[14px] text-outline-variant"
                         >arrow_drop_down</span
                       >
-                      <span class="text-[#38bdf8] font-medium">"telemetry"</span>
-                      <span class="text-outline mx-1">:</span>
-                      <span class="text-on-surface-variant text-label-sm">{3 keys}</span>
+                      <span class="font-medium text-[#38bdf8]">"telemetry"</span>
+                      <span class="mx-1 text-outline">:</span>
+                      <span class="text-label-sm text-on-surface-variant">{3 keys}</span>
                     </div>
-                    <div class="pl-5 flex flex-col gap-1 mt-0.5">
+                    <div class="mt-0.5 flex flex-col gap-1 pl-5">
                       <div class="flex items-baseline">
                         <span class="text-[#38bdf8]">"sample_rate"</span
-                        ><span class="text-outline mx-1">:</span
+                        ><span class="mx-1 text-outline">:</span
                         ><span class="text-[#c084fc]">0.05</span><span class="text-outline">,</span>
                       </div>
                       <div class="flex items-baseline">
                         <span class="text-[#38bdf8]">"log_level"</span
-                        ><span class="text-outline mx-1">:</span
+                        ><span class="mx-1 text-outline">:</span
                         ><span class="text-[#fb923c]">"info"</span
                         ><span class="text-outline">,</span>
                       </div>
                       <div class="flex items-baseline">
                         <span class="text-[#38bdf8]">"trace_headers"</span
-                        ><span class="text-outline mx-1">:</span
-                        ><span class="text-[#4ade80] font-semibold">true</span>
+                        ><span class="mx-1 text-outline">:</span
+                        ><span class="font-semibold text-[#4ade80]">true</span>
                       </div>
                     </div>
                   </div>
                   <!-- services (Array) -->
                   <div class="collapsible-group">
                     <div
-                      class="tree-row flex items-center hover:bg-surface-container-low px-1 py-0.5 rounded transition-colors cursor-pointer"
+                      class="tree-row flex cursor-pointer items-center rounded px-1 py-0.5 transition-colors hover:bg-surface-container-low"
                       onclick="this.nextElementSibling.classList.toggle('hidden')"
                     >
-                      <span class="material-symbols-outlined text-[14px] text-outline-variant mr-1"
+                      <span class="material-symbols-outlined mr-1 text-[14px] text-outline-variant"
                         >arrow_drop_down</span
                       >
-                      <span class="text-[#38bdf8] font-medium">"services"</span>
-                      <span class="text-outline mx-1">:</span>
-                      <span class="text-on-surface-variant text-label-sm">[2 items]</span>
+                      <span class="font-medium text-[#38bdf8]">"services"</span>
+                      <span class="mx-1 text-outline">:</span>
+                      <span class="text-label-sm text-on-surface-variant">[2 items]</span>
                     </div>
-                    <div class="pl-5 flex flex-col gap-1 mt-0.5">
-                      <div class="flex items-center text-outline-variant font-code-sm text-code-sm">
+                    <div class="mt-0.5 flex flex-col gap-1 pl-5">
+                      <div class="font-code-sm text-code-sm flex items-center text-outline-variant">
                         0: {name: "payload-sanitizer", port: 8080, ...}
                       </div>
-                      <div class="flex items-center text-outline-variant font-code-sm text-code-sm">
+                      <div class="font-code-sm text-code-sm flex items-center text-outline-variant">
                         1: {name: "schema-validator", port: 8081, ...}
                       </div>
                     </div>
@@ -732,26 +732,26 @@
                   <!-- metadata -->
                   <div class="collapsible-group">
                     <div
-                      class="tree-row flex items-center hover:bg-surface-container-low px-1 py-0.5 rounded transition-colors cursor-pointer"
+                      class="tree-row flex cursor-pointer items-center rounded px-1 py-0.5 transition-colors hover:bg-surface-container-low"
                       onclick="this.nextElementSibling.classList.toggle('hidden')"
                     >
-                      <span class="material-symbols-outlined text-[14px] text-outline-variant mr-1"
+                      <span class="material-symbols-outlined mr-1 text-[14px] text-outline-variant"
                         >arrow_drop_down</span
                       >
-                      <span class="text-[#38bdf8] font-medium">"metadata"</span>
-                      <span class="text-outline mx-1">:</span>
-                      <span class="text-on-surface-variant text-label-sm">{2 keys}</span>
+                      <span class="font-medium text-[#38bdf8]">"metadata"</span>
+                      <span class="mx-1 text-outline">:</span>
+                      <span class="text-label-sm text-on-surface-variant">{2 keys}</span>
                     </div>
-                    <div class="pl-5 flex flex-col gap-1 mt-0.5">
+                    <div class="mt-0.5 flex flex-col gap-1 pl-5">
                       <div class="flex items-baseline">
                         <span class="text-[#38bdf8]">"client_isolation"</span
-                        ><span class="text-outline mx-1">:</span
+                        ><span class="mx-1 text-outline">:</span
                         ><span class="text-[#fb923c]">"full"</span
                         ><span class="text-outline">,</span>
                       </div>
                       <div class="flex items-baseline">
                         <span class="text-[#38bdf8]">"cached_keys"</span
-                        ><span class="text-outline mx-1">:</span
+                        ><span class="mx-1 text-outline">:</span
                         ><span class="text-[#c084fc]">42</span>
                       </div>
                     </div>
@@ -760,24 +760,24 @@
               </div>
               <!-- Quick Syntax Legend Indicator -->
               <div
-                class="flex items-center justify-between px-space-md py-1.5 bg-surface-container-high/60 font-code-sm text-code-sm text-on-surface-variant"
+                class="font-code-sm text-code-sm flex items-center justify-between bg-surface-container-high/60 px-space-md py-1.5 text-on-surface-variant"
               >
                 <div class="flex items-center gap-3">
                   <span class="flex items-center gap-1"
-                    ><span class="w-1.5 h-1.5 rounded-full bg-[#38bdf8]"></span>key</span
+                    ><span class="h-1.5 w-1.5 rounded-full bg-[#38bdf8]"></span>key</span
                   >
                   <span class="flex items-center gap-1"
-                    ><span class="w-1.5 h-1.5 rounded-full bg-[#fb923c]"></span>str</span
+                    ><span class="h-1.5 w-1.5 rounded-full bg-[#fb923c]"></span>str</span
                   >
                   <span class="flex items-center gap-1"
-                    ><span class="w-1.5 h-1.5 rounded-full bg-[#c084fc]"></span>num</span
+                    ><span class="h-1.5 w-1.5 rounded-full bg-[#c084fc]"></span>num</span
                   >
                   <span class="flex items-center gap-1"
-                    ><span class="w-1.5 h-1.5 rounded-full bg-[#4ade80]"></span>bool</span
+                    ><span class="h-1.5 w-1.5 rounded-full bg-[#4ade80]"></span>bool</span
                   >
                 </div>
                 <button
-                  class="text-primary hover:underline flex items-center gap-1 font-label-sm text-label-sm"
+                  class="font-label-sm text-label-sm flex items-center gap-1 text-primary hover:underline"
                   id="quickValidateDrawerBtn"
                   type="button"
                 >
@@ -789,13 +789,13 @@
           </div>
           <!-- Schema Drawer (Togglable) -->
           <div
-            class="hidden flex-col bg-surface-container rounded-xl p-space-md gap-space-sm shadow-md transition-all"
+            class="hidden flex-col gap-space-sm rounded-xl bg-surface-container p-space-md shadow-md transition-all"
             id="schemaDrawer"
           >
             <div class="flex items-center justify-between">
               <div class="flex items-center gap-2">
                 <span class="material-symbols-outlined text-[18px] text-tertiary">schema</span>
-                <span class="font-headline-sm text-headline-sm text-on-surface font-semibold"
+                <span class="font-headline-sm text-headline-sm font-semibold text-on-surface"
                   >JSON Schema Validator (Draft-07)</span
                 >
               </div>
@@ -806,52 +806,52 @@
                 <span class="material-symbols-outlined text-[18px]">close</span>
               </button>
             </div>
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-space-sm">
-              <div class="bg-surface-container-lowest p-space-sm rounded-lg flex flex-col gap-1">
-                <span class="text-primary font-label-sm text-label-sm">Required Keys</span>
-                <span class="text-on-surface font-code-sm text-code-sm"
+            <div class="grid grid-cols-1 gap-space-sm md:grid-cols-3">
+              <div class="flex flex-col gap-1 rounded-lg bg-surface-container-lowest p-space-sm">
+                <span class="font-label-sm text-label-sm text-primary">Required Keys</span>
+                <span class="font-code-sm text-code-sm text-on-surface"
                   >cluster_id, version, services</span
                 >
               </div>
-              <div class="bg-surface-container-lowest p-space-sm rounded-lg flex flex-col gap-1">
-                <span class="text-primary font-label-sm text-label-sm">Strict Type Checking</span>
-                <span class="text-[#10b981] font-code-sm text-code-sm flex items-center gap-1">
-                  <span class="w-1.5 h-1.5 rounded-full bg-[#10b981]"></span> Enabled
+              <div class="flex flex-col gap-1 rounded-lg bg-surface-container-lowest p-space-sm">
+                <span class="font-label-sm text-label-sm text-primary">Strict Type Checking</span>
+                <span class="font-code-sm text-code-sm flex items-center gap-1 text-[#10b981]">
+                  <span class="h-1.5 w-1.5 rounded-full bg-[#10b981]"></span> Enabled
                 </span>
               </div>
-              <div class="bg-surface-container-lowest p-space-sm rounded-lg flex flex-col gap-1">
-                <span class="text-primary font-label-sm text-label-sm">Allow Trailing Commas</span>
-                <span class="text-error font-code-sm text-code-sm flex items-center gap-1">
-                  <span class="w-1.5 h-1.5 rounded-full bg-error"></span> Disallowed (RFC strict)
+              <div class="flex flex-col gap-1 rounded-lg bg-surface-container-lowest p-space-sm">
+                <span class="font-label-sm text-label-sm text-primary">Allow Trailing Commas</span>
+                <span class="font-code-sm text-code-sm flex items-center gap-1 text-error">
+                  <span class="h-1.5 w-1.5 rounded-full bg-error"></span> Disallowed (RFC strict)
                 </span>
               </div>
             </div>
           </div>
           <!-- Bottom Tablet Helper Bar -->
           <div
-            class="flex items-center justify-between flex-wrap gap-space-md px-space-md py-2.5 bg-surface-container rounded-xl shadow-sm"
+            class="flex flex-wrap items-center justify-between gap-space-md rounded-xl bg-surface-container px-space-md py-2.5 shadow-sm"
           >
             <!-- Keyboard Accelerators Pill -->
-            <div class="flex items-center gap-space-sm flex-wrap">
+            <div class="flex flex-wrap items-center gap-space-sm">
               <div class="flex items-center gap-1.5">
                 <kbd
-                  class="px-1.5 py-0.5 rounded bg-surface-container-highest text-on-surface font-kbd text-kbd"
+                  class="font-kbd text-kbd rounded bg-surface-container-highest px-1.5 py-0.5 text-on-surface"
                   >⌘+Enter</kbd
                 >
                 <span class="font-label-sm text-label-sm text-on-surface-variant">Prettify</span>
               </div>
-              <span class="text-outline-variant font-code-sm text-code-sm">•</span>
+              <span class="font-code-sm text-code-sm text-outline-variant">•</span>
               <div class="flex items-center gap-1.5">
                 <kbd
-                  class="px-1.5 py-0.5 rounded bg-surface-container-highest text-on-surface font-kbd text-kbd"
+                  class="font-kbd text-kbd rounded bg-surface-container-highest px-1.5 py-0.5 text-on-surface"
                   >⌘+⇧+C</kbd
                 >
                 <span class="font-label-sm text-label-sm text-on-surface-variant">Copy</span>
               </div>
-              <span class="text-outline-variant font-code-sm text-code-sm">•</span>
+              <span class="font-code-sm text-code-sm text-outline-variant">•</span>
               <div class="flex items-center gap-1.5">
                 <kbd
-                  class="px-1.5 py-0.5 rounded bg-surface-container-highest text-on-surface font-kbd text-kbd"
+                  class="font-kbd text-kbd rounded bg-surface-container-highest px-1.5 py-0.5 text-on-surface"
                   >⌘+M</kbd
                 >
                 <span class="font-label-sm text-label-sm text-on-surface-variant">Minify</span>
@@ -860,9 +860,9 @@
             <!-- Privacy & Isolation Pill -->
             <div class="flex items-center gap-2">
               <div
-                class="flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-surface-container-lowest text-on-surface-variant font-label-sm text-label-sm"
+                class="font-label-sm text-label-sm flex items-center gap-1.5 rounded-full bg-surface-container-lowest px-2.5 py-1 text-on-surface-variant"
               >
-                <span class="w-2 h-2 rounded-full bg-[#10b981] animate-pulse"></span>
+                <span class="h-2 w-2 animate-pulse rounded-full bg-[#10b981]"></span>
                 <span>Processed 100% client-side in browser Web Worker thread</span>
               </div>
             </div>

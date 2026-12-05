@@ -32,19 +32,19 @@ export const PortalShell: React.FC = () => {
   };
 
   return (
-    <div className="min-h-screen bg-surface ambient-hero-mesh flex flex-col antialiased selection:bg-primary-container/20 relative">
+    <div className="ambient-hero-mesh relative flex min-h-screen flex-col bg-surface antialiased selection:bg-primary-container/20">
       <ResponsiveFloatingNav
         onOpenCommandPalette={() => handleOpenCommandPalette('')}
         onOpenShortcuts={handleOpenShortcuts}
       />
 
-      <main className="flex-1 w-full max-w-7xl mx-auto pt-4 sm:pt-6 md:pt-20 lg:pt-24 pb-28 md:pb-16 px-4 sm:px-6 lg:px-8 transition-all">
+      <main className="mx-auto w-full max-w-7xl flex-1 px-4 pt-4 pb-28 transition-all sm:px-6 sm:pt-6 md:pt-20 md:pb-16 lg:px-8 lg:pt-24">
         <Suspense
           fallback={
-            <div className="w-full min-h-[50vh] flex items-center justify-center text-outline">
+            <div className="flex min-h-[50vh] w-full items-center justify-center text-outline">
               <div className="flex flex-col items-center gap-2">
-                <div className="w-6 h-6 border-2 border-primary border-t-transparent rounded-full animate-spin" />
-                <span className="text-xs font-mono">Loading workspace...</span>
+                <div className="h-6 w-6 animate-spin rounded-full border-2 border-primary border-t-transparent" />
+                <span className="font-mono text-xs">Loading workspace...</span>
               </div>
             </div>
           }

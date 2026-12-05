@@ -35,13 +35,13 @@ export const CompressionControls: React.FC<CompressionControlsProps> = ({
   disabled = false,
 }) => {
   return (
-    <div className="p-4 sm:p-5 rounded-2xl bg-surface-container-low border border-outline-variant space-y-4">
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+    <div className="space-y-4 rounded-2xl border border-outline-variant bg-surface-container-low p-4 sm:p-5">
+      <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
         {/* Quality Controls */}
         <div className="space-y-2">
           <div className="flex items-center justify-between text-xs">
-            <span className="font-semibold text-on-surface flex items-center gap-1.5">
-              <Sliders className="w-3.5 h-3.5 text-primary" />
+            <span className="flex items-center gap-1.5 font-semibold text-on-surface">
+              <Sliders className="h-3.5 w-3.5 text-primary" />
               <span>Image Quality</span>
             </span>
             <span className="font-mono font-bold text-primary">
@@ -57,20 +57,20 @@ export const CompressionControls: React.FC<CompressionControlsProps> = ({
             disabled={disabled}
             value={Math.round(options.quality * 100)}
             onChange={(e) => onChange({ ...options, quality: Number(e.target.value) / 100 })}
-            className="w-full accent-primary cursor-pointer"
+            className="w-full cursor-pointer accent-primary"
           />
 
-          <div className="flex items-center gap-1 flex-wrap pt-1">
+          <div className="flex flex-wrap items-center gap-1 pt-1">
             {QUALITY_PRESETS.map((p) => (
               <button
                 key={p.label}
                 type="button"
                 disabled={disabled}
                 onClick={() => onChange({ ...options, quality: p.value })}
-                className={`px-2 py-0.5 rounded text-[11px] font-medium border transition-colors cursor-pointer ${
+                className={`cursor-pointer rounded border px-2 py-0.5 text-[11px] font-medium transition-colors ${
                   Math.abs(options.quality - p.value) < 0.02
-                    ? 'bg-primary text-on-primary border-primary'
-                    : 'bg-surface-container hover:bg-surface-container-high border-outline-variant text-on-surface'
+                    ? 'border-primary bg-primary text-on-primary'
+                    : 'border-outline-variant bg-surface-container text-on-surface hover:bg-surface-container-high'
                 }`}
               >
                 {p.label}
@@ -89,10 +89,10 @@ export const CompressionControls: React.FC<CompressionControlsProps> = ({
                 type="button"
                 disabled={disabled}
                 onClick={() => onChange({ ...options, format: f.id })}
-                className={`px-2.5 py-1.5 rounded-lg text-xs font-medium border transition-all text-left truncate cursor-pointer ${
+                className={`cursor-pointer truncate rounded-lg border px-2.5 py-1.5 text-left text-xs font-medium transition-all ${
                   options.format === f.id
-                    ? 'bg-primary text-on-primary border-primary shadow-xs'
-                    : 'bg-surface-container hover:bg-surface-container-high border-outline-variant text-on-surface'
+                    ? 'border-primary bg-primary text-on-primary shadow-xs'
+                    : 'border-outline-variant bg-surface-container text-on-surface hover:bg-surface-container-high'
                 }`}
               >
                 {f.label}
@@ -100,7 +100,7 @@ export const CompressionControls: React.FC<CompressionControlsProps> = ({
             ))}
           </div>
           {options.format === 'image/png' && (
-            <p className="text-[11px] text-amber-500 pt-0.5">
+            <p className="pt-0.5 text-[11px] text-amber-500">
               Notice: PNG is lossless. To reduce PNG file weight, adjust dimensions with Resize
               below.
             </p>
@@ -108,11 +108,11 @@ export const CompressionControls: React.FC<CompressionControlsProps> = ({
         </div>
       </div>
 
-      <div className="pt-3 border-t border-outline-variant/60 flex items-center justify-between flex-wrap gap-3">
+      <div className="flex flex-wrap items-center justify-between gap-3 border-t border-outline-variant/60 pt-3">
         {/* Resize Presets */}
-        <div className="flex items-center gap-1.5 flex-wrap">
-          <span className="text-xs font-semibold text-on-surface flex items-center gap-1">
-            <Maximize2 className="w-3.5 h-3.5 text-primary" />
+        <div className="flex flex-wrap items-center gap-1.5">
+          <span className="flex items-center gap-1 text-xs font-semibold text-on-surface">
+            <Maximize2 className="h-3.5 w-3.5 text-primary" />
             <span>Resize:</span>
           </span>
           {RESIZE_PRESETS.map((r) => {
@@ -123,10 +123,10 @@ export const CompressionControls: React.FC<CompressionControlsProps> = ({
                 type="button"
                 disabled={disabled}
                 onClick={() => onChange({ ...options, maxWidth: r.maxW, maxHeight: r.maxH })}
-                className={`px-2 py-0.5 rounded text-[11px] border transition-colors cursor-pointer ${
+                className={`cursor-pointer rounded border px-2 py-0.5 text-[11px] transition-colors ${
                   isMatch
-                    ? 'bg-primary text-on-primary border-primary font-semibold'
-                    : 'bg-surface-container hover:bg-surface-container-high border-outline-variant text-on-surface'
+                    ? 'border-primary bg-primary font-semibold text-on-primary'
+                    : 'border-outline-variant bg-surface-container text-on-surface hover:bg-surface-container-high'
                 }`}
               >
                 {r.label}
@@ -140,13 +140,13 @@ export const CompressionControls: React.FC<CompressionControlsProps> = ({
           type="button"
           disabled={disabled}
           onClick={() => onChange({ ...options, grayscale: !options.grayscale })}
-          className={`flex items-center gap-1.5 px-3 py-1 rounded-lg text-xs border transition-colors cursor-pointer ${
+          className={`flex cursor-pointer items-center gap-1.5 rounded-lg border px-3 py-1 text-xs transition-colors ${
             options.grayscale
-              ? 'bg-primary text-on-primary border-primary font-semibold'
-              : 'bg-surface-container hover:bg-surface-container-high border-outline-variant text-on-surface'
+              ? 'border-primary bg-primary font-semibold text-on-primary'
+              : 'border-outline-variant bg-surface-container text-on-surface hover:bg-surface-container-high'
           }`}
         >
-          <Moon className="w-3.5 h-3.5" />
+          <Moon className="h-3.5 w-3.5" />
           <span>Grayscale</span>
         </button>
       </div>

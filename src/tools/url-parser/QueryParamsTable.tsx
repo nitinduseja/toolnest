@@ -38,11 +38,11 @@ export const QueryParamsTable: React.FC<QueryParamsTableProps> = ({ params, onCh
   };
 
   return (
-    <div className="p-4 rounded-xl bg-surface-container-low border border-outline-variant space-y-3">
-      <div className="flex items-center justify-between flex-wrap gap-2">
+    <div className="space-y-3 rounded-xl border border-outline-variant bg-surface-container-low p-4">
+      <div className="flex flex-wrap items-center justify-between gap-2">
         <div className="flex items-center gap-2">
-          <Sliders className="w-4 h-4 text-primary" />
-          <span className="text-xs font-semibold text-outline uppercase tracking-wider">
+          <Sliders className="h-4 w-4 text-primary" />
+          <span className="text-xs font-semibold tracking-wider text-outline uppercase">
             Query Parameters ({params.filter((p) => p.enabled).length}/{params.length})
           </span>
         </div>
@@ -52,40 +52,40 @@ export const QueryParamsTable: React.FC<QueryParamsTableProps> = ({ params, onCh
             type="button"
             onClick={handleCopyJson}
             disabled={params.length === 0}
-            className="flex items-center gap-1 px-2.5 py-1 rounded-lg bg-surface-container hover:bg-surface-container-high text-xs font-medium text-on-surface transition-colors disabled:opacity-40"
+            className="flex items-center gap-1 rounded-lg bg-surface-container px-2.5 py-1 text-xs font-medium text-on-surface transition-colors hover:bg-surface-container-high disabled:opacity-40"
           >
             {copiedJson ? (
-              <Check className="w-3.5 h-3.5 text-emerald-500" />
+              <Check className="h-3.5 w-3.5 text-emerald-500" />
             ) : (
-              <FileJson className="w-3.5 h-3.5" />
+              <FileJson className="h-3.5 w-3.5" />
             )}
             <span>Copy JSON</span>
           </button>
           <button
             type="button"
             onClick={handleAdd}
-            className="flex items-center gap-1 px-2.5 py-1 rounded-lg bg-primary text-on-primary hover:bg-primary/90 text-xs font-semibold transition-colors shadow-xs"
+            className="flex items-center gap-1 rounded-lg bg-primary px-2.5 py-1 text-xs font-semibold text-on-primary shadow-xs transition-colors hover:bg-primary/90"
           >
-            <Plus className="w-3.5 h-3.5" />
+            <Plus className="h-3.5 w-3.5" />
             <span>Add Param</span>
           </button>
         </div>
       </div>
 
       {params.length === 0 ? (
-        <div className="p-6 text-center rounded-xl bg-surface-container-lowest border border-dashed border-outline-variant text-xs text-outline">
+        <div className="rounded-xl border border-dashed border-outline-variant bg-surface-container-lowest p-6 text-center text-xs text-outline">
           No query parameters detected. Click &quot;Add Param&quot; or paste a URL with query
           arguments.
         </div>
       ) : (
-        <div className="space-y-2 max-h-72 overflow-y-auto pr-1">
+        <div className="max-h-72 space-y-2 overflow-y-auto pr-1">
           {params.map((p) => (
             <div
               key={p.id}
-              className={`p-2 rounded-lg border transition-colors flex items-center gap-2 text-xs ${
+              className={`flex items-center gap-2 rounded-lg border p-2 text-xs transition-colors ${
                 p.enabled
-                  ? 'bg-surface-container-lowest border-outline-variant/60'
-                  : 'bg-surface-container-lowest/40 border-outline-variant/30 opacity-60'
+                  ? 'border-outline-variant/60 bg-surface-container-lowest'
+                  : 'border-outline-variant/30 bg-surface-container-lowest/40 opacity-60'
               }`}
             >
               <input
@@ -93,30 +93,30 @@ export const QueryParamsTable: React.FC<QueryParamsTableProps> = ({ params, onCh
                 checked={p.enabled}
                 onChange={() => handleToggle(p.id)}
                 title={p.enabled ? 'Disable parameter' : 'Enable parameter'}
-                className="rounded accent-primary cursor-pointer shrink-0"
+                className="shrink-0 cursor-pointer rounded accent-primary"
               />
               <input
                 type="text"
                 value={p.key}
                 placeholder="Key"
                 onChange={(e) => handleUpdate(p.id, 'key', e.target.value)}
-                className="w-1/3 min-w-[80px] p-1.5 rounded-md bg-surface-container border border-outline-variant/50 font-mono text-on-surface focus:outline-hidden focus:border-primary"
+                className="w-1/3 min-w-[80px] rounded-md border border-outline-variant/50 bg-surface-container p-1.5 font-mono text-on-surface focus:border-primary focus:outline-hidden"
               />
-              <span className="text-outline font-mono">=</span>
+              <span className="font-mono text-outline">=</span>
               <input
                 type="text"
                 value={p.value}
                 placeholder="Value"
                 onChange={(e) => handleUpdate(p.id, 'value', e.target.value)}
-                className="flex-1 p-1.5 rounded-md bg-surface-container border border-outline-variant/50 font-mono text-on-surface focus:outline-hidden focus:border-primary"
+                className="flex-1 rounded-md border border-outline-variant/50 bg-surface-container p-1.5 font-mono text-on-surface focus:border-primary focus:outline-hidden"
               />
               <button
                 type="button"
                 onClick={() => handleRemove(p.id)}
                 title="Remove parameter"
-                className="p-1.5 rounded-md hover:bg-surface-container text-on-surface-variant hover:text-error transition-colors shrink-0"
+                className="shrink-0 rounded-md p-1.5 text-on-surface-variant transition-colors hover:bg-surface-container hover:text-error"
               >
-                <Trash2 className="w-3.5 h-3.5" />
+                <Trash2 className="h-3.5 w-3.5" />
               </button>
             </div>
           ))}

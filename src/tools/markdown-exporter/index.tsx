@@ -91,7 +91,7 @@ export const MarkdownExporter: React.FC = () => {
 
       {/* Presets Bar */}
       <div className="flex flex-wrap items-center gap-2 rounded-xl border border-outline-variant/40 bg-surface/60 p-3">
-        <span className="text-xs font-semibold uppercase tracking-wider text-outline">
+        <span className="text-xs font-semibold tracking-wider text-outline uppercase">
           Document Templates:
         </span>
         {EXPORT_PRESETS.map((preset) => (
@@ -124,7 +124,7 @@ export const MarkdownExporter: React.FC = () => {
           <div className="flex items-center justify-between">
             <label
               htmlFor="markdown-source-input"
-              className="text-xs font-semibold uppercase tracking-wider text-outline"
+              className="text-xs font-semibold tracking-wider text-outline uppercase"
             >
               Markdown Source
             </label>
@@ -145,7 +145,7 @@ export const MarkdownExporter: React.FC = () => {
         {/* Live Printable Preview Pane */}
         <div className="flex flex-col gap-2 rounded-xl border border-outline-variant/50 bg-surface/70 p-4">
           <div className="flex items-center justify-between">
-            <span className="text-xs font-semibold uppercase tracking-wider text-outline">
+            <span className="text-xs font-semibold tracking-wider text-outline uppercase">
               Print Sheet Preview ({meta.pageSize.toUpperCase()} · {meta.theme})
             </span>
             <span className="text-xs text-outline">Live Render</span>

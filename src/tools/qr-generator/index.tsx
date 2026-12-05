@@ -170,7 +170,7 @@ export const QrGeneratorTool: React.FC = () => {
   return (
     <div className="space-y-6">
       {/* Template Selector Bar */}
-      <div className="flex flex-wrap items-center gap-1.5 p-1 rounded-xl bg-surface-container-low border border-outline-variant">
+      <div className="flex flex-wrap items-center gap-1.5 rounded-xl border border-outline-variant bg-surface-container-low p-1">
         {[
           { id: 'text', label: 'URL / Plaintext', icon: LinkIcon },
           { id: 'wifi', label: 'Wi-Fi Network', icon: Wifi },
@@ -183,33 +183,33 @@ export const QrGeneratorTool: React.FC = () => {
               key={t.id}
               type="button"
               onClick={() => setTemplate(t.id as QrTemplate)}
-              className={`flex items-center gap-2 px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors ${
+              className={`flex items-center gap-2 rounded-lg px-3 py-1.5 text-xs font-semibold transition-colors ${
                 template === t.id
                   ? 'bg-primary-container text-on-primary-container shadow-xs'
-                  : 'text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high'
+                  : 'text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface'
               }`}
             >
-              <Icon className="w-3.5 h-3.5" />
+              <Icon className="h-3.5 w-3.5" />
               <span>{t.label}</span>
             </button>
           );
         })}
       </div>
 
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+      <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
         {/* Left 2 Cols: Form Inputs & Styling Controls */}
-        <div className="lg:col-span-2 space-y-4">
+        <div className="space-y-4 lg:col-span-2">
           {/* Plaintext Form */}
           {template === 'text' && (
             <div className="space-y-2">
-              <div className="flex items-center justify-between text-xs text-outline px-1">
+              <div className="flex items-center justify-between px-1 text-xs text-outline">
                 <label htmlFor="qr-input" className="font-medium">
                   URL or Plaintext
                 </label>
                 <button
                   type="button"
                   onClick={() => setText('')}
-                  className="hover:text-red-500 transition-colors"
+                  className="transition-colors hover:text-red-500"
                 >
                   Clear
                 </button>
@@ -219,7 +219,7 @@ export const QrGeneratorTool: React.FC = () => {
                 value={text}
                 onChange={(e) => setText(e.target.value)}
                 placeholder="Enter text or URL to generate QR code..."
-                className="w-full h-32 p-4 rounded-xl bg-surface-container-low border border-outline-variant font-mono text-xs text-on-surface placeholder:text-outline focus:outline-none focus:ring-2 focus:ring-primary-container resize-y"
+                className="h-32 w-full resize-y rounded-xl border border-outline-variant bg-surface-container-low p-4 font-mono text-xs text-on-surface placeholder:text-outline focus:ring-2 focus:ring-primary-container focus:outline-none"
               />
             </div>
           )}
@@ -260,8 +260,8 @@ export const QrGeneratorTool: React.FC = () => {
           />
 
           {error && (
-            <div className="p-3 rounded-xl bg-red-500/10 border border-red-500/30 flex items-center gap-2.5 text-xs text-red-400">
-              <AlertTriangle className="w-4 h-4 shrink-0" />
+            <div className="flex items-center gap-2.5 rounded-xl border border-red-500/30 bg-red-500/10 p-3 text-xs text-red-400">
+              <AlertTriangle className="h-4 w-4 shrink-0" />
               <span>{error}</span>
             </div>
           )}

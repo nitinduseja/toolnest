@@ -10,7 +10,7 @@ export const GradientPresetsBar: React.FC<GradientPresetsBarProps> = ({ onSelect
   return (
     <div className="flex flex-col gap-2 rounded-xl border border-outline-variant/40 bg-surface/60 p-4 backdrop-blur-sm">
       <div className="flex items-center justify-between">
-        <span className="text-xs font-semibold uppercase tracking-wider text-outline">
+        <span className="text-xs font-semibold tracking-wider text-outline uppercase">
           Curated Palettes & Presets
         </span>
         <span className="text-xs text-outline">{PRESET_GRADIENTS.length} presets</span>

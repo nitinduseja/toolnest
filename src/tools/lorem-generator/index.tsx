@@ -46,10 +46,10 @@ export const LoremGeneratorTool: React.FC = () => {
   return (
     <div className="space-y-4">
       {/* Configuration Toolbar */}
-      <div className="flex flex-wrap items-center justify-between gap-3 p-3.5 rounded-xl bg-surface-container-low border border-outline-variant">
+      <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-outline-variant bg-surface-container-low p-3.5">
         <div className="flex flex-wrap items-center gap-3">
           {/* Unit selector */}
-          <div className="flex items-center gap-1 p-1 rounded-xl bg-surface-container-high border border-outline-variant/60">
+          <div className="flex items-center gap-1 rounded-xl border border-outline-variant/60 bg-surface-container-high p-1">
             {[
               { id: 'paragraphs', label: 'Paragraphs' },
               { id: 'sentences', label: 'Sentences' },
@@ -60,7 +60,7 @@ export const LoremGeneratorTool: React.FC = () => {
                 key={u.id}
                 type="button"
                 onClick={() => setUnit(u.id as LoremUnit)}
-                className={`px-3 py-1 rounded-lg text-xs font-semibold transition-colors ${
+                className={`rounded-lg px-3 py-1 text-xs font-semibold transition-colors ${
                   unit === u.id
                     ? 'bg-primary-container text-on-primary-container shadow-xs'
                     : 'text-on-surface-variant hover:text-on-surface'
@@ -72,7 +72,7 @@ export const LoremGeneratorTool: React.FC = () => {
           </div>
 
           <div className="flex items-center gap-2">
-            <label htmlFor="lorem-count" className="text-xs text-outline font-medium">
+            <label htmlFor="lorem-count" className="text-xs font-medium text-outline">
               Quantity:
             </label>
             <input
@@ -82,11 +82,11 @@ export const LoremGeneratorTool: React.FC = () => {
               max={100}
               value={count}
               onChange={(e) => setCount(Math.max(1, Math.min(100, Number(e.target.value))))}
-              className="w-16 h-8 px-2 rounded-lg bg-surface border border-outline-variant text-xs font-mono text-center text-on-surface focus:outline-none"
+              className="h-8 w-16 rounded-lg border border-outline-variant bg-surface px-2 text-center font-mono text-xs text-on-surface focus:outline-none"
             />
           </div>
 
-          <label className="flex items-center gap-1.5 text-xs text-on-surface cursor-pointer select-none">
+          <label className="flex cursor-pointer items-center gap-1.5 text-xs text-on-surface select-none">
             <input
               type="checkbox"
               checked={startWithLorem}
@@ -96,7 +96,7 @@ export const LoremGeneratorTool: React.FC = () => {
             <span>Start with &quot;Lorem ipsum...&quot;</span>
           </label>
 
-          <label className="flex items-center gap-1.5 text-xs text-on-surface cursor-pointer select-none">
+          <label className="flex cursor-pointer items-center gap-1.5 text-xs text-on-surface select-none">
             <input
               type="checkbox"
               checked={wrapInHtml}
@@ -111,9 +111,9 @@ export const LoremGeneratorTool: React.FC = () => {
           <button
             type="button"
             onClick={() => setSeed((prev) => prev + 1)}
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-surface hover:bg-surface-container text-xs font-medium text-on-surface border border-outline-variant transition-colors"
+            className="inline-flex items-center gap-1.5 rounded-lg border border-outline-variant bg-surface px-3 py-1.5 text-xs font-medium text-on-surface transition-colors hover:bg-surface-container"
           >
-            <RefreshCw className="w-3.5 h-3.5" />
+            <RefreshCw className="h-3.5 w-3.5" />
             <span>Regenerate</span>
           </button>
           <div className="h-4 w-px bg-outline-variant" />
@@ -121,12 +121,12 @@ export const LoremGeneratorTool: React.FC = () => {
             type="button"
             onClick={handleCopy}
             disabled={!output}
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-surface hover:bg-surface-container text-xs font-medium text-on-surface border border-outline-variant transition-colors disabled:opacity-40"
+            className="inline-flex items-center gap-1.5 rounded-lg border border-outline-variant bg-surface px-3 py-1.5 text-xs font-medium text-on-surface transition-colors hover:bg-surface-container disabled:opacity-40"
           >
             {copied ? (
-              <Check className="w-3.5 h-3.5 text-emerald-500" />
+              <Check className="h-3.5 w-3.5 text-emerald-500" />
             ) : (
-              <Copy className="w-3.5 h-3.5" />
+              <Copy className="h-3.5 w-3.5" />
             )}
             <span>{copied ? 'Copied' : 'Copy'}</span>
           </button>
@@ -134,17 +134,17 @@ export const LoremGeneratorTool: React.FC = () => {
             type="button"
             onClick={handleDownload}
             disabled={!output}
-            className="p-1.5 rounded-lg text-outline hover:text-on-surface hover:bg-surface-container transition-colors disabled:opacity-40"
+            className="rounded-lg p-1.5 text-outline transition-colors hover:bg-surface-container hover:text-on-surface disabled:opacity-40"
             title="Download text file"
           >
-            <Download className="w-4 h-4" />
+            <Download className="h-4 w-4" />
           </button>
         </div>
       </div>
 
       {/* Output Display */}
       <div className="space-y-2">
-        <div className="flex items-center justify-between text-xs text-outline px-1">
+        <div className="flex items-center justify-between px-1 text-xs text-outline">
           <span className="font-medium text-on-surface">Generated Placeholder Text</span>
           <div className="flex items-center gap-3 font-mono text-[11px]">
             <span>
@@ -159,12 +159,12 @@ export const LoremGeneratorTool: React.FC = () => {
         <textarea
           readOnly
           value={output}
-          className="w-full h-80 sm:h-96 p-4 rounded-xl bg-surface-container-lowest border border-outline-variant font-mono text-xs text-on-surface leading-relaxed focus:outline-none resize-y"
+          className="h-80 w-full resize-y rounded-xl border border-outline-variant bg-surface-container-lowest p-4 font-mono text-xs leading-relaxed text-on-surface focus:outline-none sm:h-96"
         />
       </div>
 
-      <div className="flex items-center gap-2 text-[11px] text-outline px-1">
-        <Sparkles className="w-3.5 h-3.5 text-primary shrink-0" />
+      <div className="flex items-center gap-2 px-1 text-[11px] text-outline">
+        <Sparkles className="h-3.5 w-3.5 shrink-0 text-primary" />
         <span>
           Generates standardized pseudo-Latin filler copy for layouts, mockups, design prototypes,
           and typography tests.

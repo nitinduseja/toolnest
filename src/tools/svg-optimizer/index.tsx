@@ -119,17 +119,17 @@ export const SvgOptimizerTool: React.FC = () => {
   };
 
   return (
-    <div className="space-y-6 max-w-5xl mx-auto">
+    <div className="mx-auto max-w-5xl space-y-6">
       {/* Top Banner */}
-      <div className="p-4 rounded-2xl bg-surface-container-low border border-outline-variant flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+      <div className="flex flex-col justify-between gap-3 rounded-2xl border border-outline-variant bg-surface-container-low p-4 sm:flex-row sm:items-center">
         <div>
           <div className="flex items-center gap-2">
             <h2 className="text-base font-bold text-on-surface">SVG Optimizer & Minifier</h2>
-            <span className="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-primary/10 text-primary border border-primary/20">
+            <span className="rounded-full border border-primary/20 bg-primary/10 px-2 py-0.5 text-[10px] font-semibold text-primary">
               Client-Side Clean
             </span>
           </div>
-          <p className="text-xs text-outline mt-0.5">
+          <p className="mt-0.5 text-xs text-outline">
             Strip bloated metadata, comments, editor namespaces, round coordinates, and minify SVG
             markup.
           </p>
@@ -145,17 +145,17 @@ export const SvgOptimizerTool: React.FC = () => {
           <button
             type="button"
             onClick={() => setSvgInput(SAMPLE_RAW_SVG)}
-            className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-surface-container hover:bg-surface-container-high border border-outline-variant text-on-surface cursor-pointer"
+            className="flex cursor-pointer items-center gap-1.5 rounded-lg border border-outline-variant bg-surface-container px-3 py-1.5 text-xs font-semibold text-on-surface hover:bg-surface-container-high"
           >
-            <Sparkles className="w-3.5 h-3.5 text-primary" />
+            <Sparkles className="h-3.5 w-3.5 text-primary" />
             <span>Sample SVG</span>
           </button>
           <button
             type="button"
             onClick={() => fileInputRef.current?.click()}
-            className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-surface-container hover:bg-surface-container-high border border-outline-variant text-on-surface cursor-pointer"
+            className="flex cursor-pointer items-center gap-1.5 rounded-lg border border-outline-variant bg-surface-container px-3 py-1.5 text-xs font-semibold text-on-surface hover:bg-surface-container-high"
           >
-            <Upload className="w-3.5 h-3.5 text-primary" />
+            <Upload className="h-3.5 w-3.5 text-primary" />
             <span>Upload SVG(s)</span>
           </button>
           <input
@@ -172,17 +172,17 @@ export const SvgOptimizerTool: React.FC = () => {
       {/* SVG Input Area */}
       <div className="space-y-1.5">
         <div className="flex items-center justify-between px-1">
-          <label className="text-xs font-semibold text-outline flex items-center gap-1.5">
-            <FileCode2 className="w-3.5 h-3.5 text-primary" />
+          <label className="flex items-center gap-1.5 text-xs font-semibold text-outline">
+            <FileCode2 className="h-3.5 w-3.5 text-primary" />
             <span>RAW SVG MARKUP</span>
           </label>
           {svgInput && (
             <button
               type="button"
               onClick={() => setSvgInput('')}
-              className="text-xs text-outline hover:text-red-500 flex items-center gap-1 cursor-pointer"
+              className="flex cursor-pointer items-center gap-1 text-xs text-outline hover:text-red-500"
             >
-              <Trash2 className="w-3 h-3" />
+              <Trash2 className="h-3 w-3" />
               <span>Clear</span>
             </button>
           )}
@@ -192,7 +192,7 @@ export const SvgOptimizerTool: React.FC = () => {
           placeholder="Paste <svg> markup here or upload an .svg file..."
           value={svgInput}
           onChange={(e) => setSvgInput(e.target.value)}
-          className="w-full p-3.5 rounded-xl bg-surface-container-low border border-outline-variant text-xs font-mono text-on-surface focus:outline-hidden focus:border-primary"
+          className="w-full rounded-xl border border-outline-variant bg-surface-container-low p-3.5 font-mono text-xs text-on-surface focus:border-primary focus:outline-hidden"
         />
       </div>
 
@@ -201,9 +201,9 @@ export const SvgOptimizerTool: React.FC = () => {
 
       {/* Stats Bar */}
       {isValid && (
-        <div className="p-4 rounded-xl bg-primary/5 border border-primary/20 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs">
+        <div className="flex flex-col justify-between gap-3 rounded-xl border border-primary/20 bg-primary/5 p-4 text-xs sm:flex-row sm:items-center">
           <div className="flex items-center gap-2">
-            <CheckCircle2 className="w-4 h-4 text-emerald-500 shrink-0" />
+            <CheckCircle2 className="h-4 w-4 shrink-0 text-emerald-500" />
             <span className="font-semibold text-on-surface">SVG Optimized Successfully</span>
           </div>
           <div className="flex items-center gap-4 font-mono">
@@ -215,7 +215,7 @@ export const SvgOptimizerTool: React.FC = () => {
               <span className="text-outline">Optimized: </span>
               <strong>{stats.optimizedBytes.toLocaleString()} B</strong>
             </span>
-            <span className="px-2 py-0.5 rounded bg-emerald-500/10 text-emerald-600 font-bold">
+            <span className="rounded bg-emerald-500/10 px-2 py-0.5 font-bold text-emerald-600">
               Saved {stats.savedBytes.toLocaleString()} B (-{stats.savingsPercentage}%)
             </span>
           </div>
@@ -239,7 +239,7 @@ export const SvgOptimizerTool: React.FC = () => {
           onDownload={handleDownload}
         />
       ) : (
-        <div className="p-8 text-center text-xs text-outline rounded-xl bg-surface-container-low border border-outline-variant">
+        <div className="rounded-xl border border-outline-variant bg-surface-container-low p-8 text-center text-xs text-outline">
           Please provide valid SVG code containing &lt;svg&gt; tags.
         </div>
       )}

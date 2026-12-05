@@ -60,33 +60,33 @@ export const PaletteExportModal: React.FC<PaletteExportModalProps> = ({
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50 backdrop-blur-xs">
-      <div className="w-full max-w-lg bg-surface border border-outline-variant/80 rounded-2xl shadow-2xl overflow-hidden animate-in fade-in zoom-in-95 duration-150">
-        <div className="flex items-center justify-between p-4 border-b border-outline-variant/40 bg-surface-container-low">
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4 backdrop-blur-xs">
+      <div className="animate-in fade-in zoom-in-95 w-full max-w-lg overflow-hidden rounded-2xl border border-outline-variant/80 bg-surface shadow-2xl duration-150">
+        <div className="flex items-center justify-between border-b border-outline-variant/40 bg-surface-container-low p-4">
           <div className="flex items-center gap-2">
-            <Code2 className="w-4 h-4 text-primary" />
+            <Code2 className="h-4 w-4 text-primary" />
             <h3 className="text-sm font-bold text-on-surface">Export Color Palette</h3>
           </div>
           <button
             type="button"
             onClick={onClose}
             aria-label="Close export modal"
-            className="p-1.5 rounded-lg text-outline hover:text-on-surface hover:bg-surface-container transition-colors"
+            className="rounded-lg p-1.5 text-outline transition-colors hover:bg-surface-container hover:text-on-surface"
           >
-            <X className="w-4 h-4" />
+            <X className="h-4 w-4" />
           </button>
         </div>
 
         {/* Tab Selection */}
-        <div className="flex border-b border-outline-variant/40 px-4 pt-2 gap-2 bg-surface-container-low">
+        <div className="flex gap-2 border-b border-outline-variant/40 bg-surface-container-low px-4 pt-2">
           {(['css', 'tailwind', 'json'] as ExportTab[]).map((tab) => (
             <button
               key={tab}
               type="button"
               onClick={() => setActiveTab(tab)}
-              className={`px-3 py-1.5 text-xs font-semibold rounded-t-lg transition-colors border-b-2 uppercase ${
+              className={`rounded-t-lg border-b-2 px-3 py-1.5 text-xs font-semibold uppercase transition-colors ${
                 activeTab === tab
-                  ? 'border-primary text-primary bg-surface'
+                  ? 'border-primary bg-surface text-primary'
                   : 'border-transparent text-outline hover:text-on-surface'
               }`}
             >
@@ -96,9 +96,9 @@ export const PaletteExportModal: React.FC<PaletteExportModalProps> = ({
         </div>
 
         {/* Code Content */}
-        <div className="p-4 space-y-3">
+        <div className="space-y-3 p-4">
           <div className="relative">
-            <pre className="p-3 bg-surface-container-high rounded-xl text-xs font-mono text-on-surface overflow-x-auto max-h-48 border border-outline-variant/50">
+            <pre className="max-h-48 overflow-x-auto rounded-xl border border-outline-variant/50 bg-surface-container-high p-3 font-mono text-xs text-on-surface">
               <code>{codeText}</code>
             </pre>
           </div>
@@ -107,18 +107,18 @@ export const PaletteExportModal: React.FC<PaletteExportModalProps> = ({
             <button
               type="button"
               onClick={handleDownloadSvg}
-              className="flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold rounded-xl border border-outline-variant hover:bg-surface-container text-on-surface transition-all"
+              className="flex items-center gap-1.5 rounded-xl border border-outline-variant px-3 py-1.5 text-xs font-semibold text-on-surface transition-all hover:bg-surface-container"
             >
-              <Download className="w-3.5 h-3.5" />
+              <Download className="h-3.5 w-3.5" />
               <span>Download SVG</span>
             </button>
 
             <button
               type="button"
               onClick={handleCopy}
-              className="flex items-center gap-1.5 px-4 py-1.5 text-xs font-bold rounded-xl bg-primary text-white shadow-xs hover:bg-primary/90 transition-all"
+              className="flex items-center gap-1.5 rounded-xl bg-primary px-4 py-1.5 text-xs font-bold text-white shadow-xs transition-all hover:bg-primary/90"
             >
-              {copied ? <Check className="w-3.5 h-3.5" /> : <Copy className="w-3.5 h-3.5" />}
+              {copied ? <Check className="h-3.5 w-3.5" /> : <Copy className="h-3.5 w-3.5" />}
               <span>{copied ? 'Copied!' : 'Copy Code'}</span>
             </button>
           </div>

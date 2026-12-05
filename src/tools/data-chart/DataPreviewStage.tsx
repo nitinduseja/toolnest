@@ -71,7 +71,7 @@ export const DataPreviewStage: React.FC<DataPreviewStageProps> = ({ points, conf
   };
 
   return (
-    <div className="bg-surface-container-low border border-outline-variant/60 rounded-xl p-4 space-y-4">
+    <div className="space-y-4 rounded-xl border border-outline-variant/60 bg-surface-container-low p-4">
       <div className="flex items-center justify-between">
         <h3 className="text-sm font-semibold text-on-surface">
           Chart Preview ({points.length} data points)
@@ -80,36 +80,36 @@ export const DataPreviewStage: React.FC<DataPreviewStageProps> = ({ points, conf
           <button
             type="button"
             onClick={handleCopySvg}
-            className="flex items-center gap-1 px-2.5 py-1 text-xs font-medium text-on-surface bg-surface hover:bg-surface-container-high border border-outline-variant rounded-lg transition-colors"
+            className="flex items-center gap-1 rounded-lg border border-outline-variant bg-surface px-2.5 py-1 text-xs font-medium text-on-surface transition-colors hover:bg-surface-container-high"
           >
             {copied ? (
-              <Check className="w-3.5 h-3.5 text-emerald-500" />
+              <Check className="h-3.5 w-3.5 text-emerald-500" />
             ) : (
-              <Copy className="w-3.5 h-3.5" />
+              <Copy className="h-3.5 w-3.5" />
             )}
             {copied ? 'Copied' : 'Copy SVG'}
           </button>
           <button
             type="button"
             onClick={handleDownloadSvg}
-            className="flex items-center gap-1 px-2.5 py-1 text-xs font-medium text-on-surface bg-surface hover:bg-surface-container-high border border-outline-variant rounded-lg transition-colors"
+            className="flex items-center gap-1 rounded-lg border border-outline-variant bg-surface px-2.5 py-1 text-xs font-medium text-on-surface transition-colors hover:bg-surface-container-high"
           >
-            <FileCode className="w-3.5 h-3.5 text-sky-500" />
+            <FileCode className="h-3.5 w-3.5 text-sky-500" />
             SVG
           </button>
           <button
             type="button"
             onClick={handleDownloadPng}
-            className="flex items-center gap-1 px-2.5 py-1 text-xs font-medium text-on-primary bg-primary hover:bg-primary/90 rounded-lg transition-colors"
+            className="flex items-center gap-1 rounded-lg bg-primary px-2.5 py-1 text-xs font-medium text-on-primary transition-colors hover:bg-primary/90"
           >
-            <ImageIcon className="w-3.5 h-3.5" />
+            <ImageIcon className="h-3.5 w-3.5" />
             PNG (2x)
           </button>
         </div>
       </div>
 
       <div
-        className="w-full aspect-[16/9] max-h-[480px] rounded-xl overflow-hidden shadow-2xl border border-outline-variant bg-surface flex items-center justify-center p-2"
+        className="flex aspect-[16/9] max-h-[480px] w-full items-center justify-center overflow-hidden rounded-xl border border-outline-variant bg-surface p-2 shadow-2xl"
         data-testid="chart-svg-container"
         dangerouslySetInnerHTML={{ __html: svgMarkup }}
       />

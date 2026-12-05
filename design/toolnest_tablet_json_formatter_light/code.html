@@ -168,80 +168,80 @@
       };
     </script>
   </head>
-  <body class="bg-background font-body-md text-on-surface antialiased">
+  <body class="font-body-md bg-background text-on-surface antialiased">
     <aside
-      class="fixed left-0 top-0 bottom-0 w-16 bg-surface-container-lowest shadow-[0_1px_8px_rgba(0,0,0,0.04)] z-50 flex flex-col items-center py-space-md justify-between"
+      class="fixed top-0 bottom-0 left-0 z-50 flex w-16 flex-col items-center justify-between bg-surface-container-lowest py-space-md shadow-[0_1px_8px_rgba(0,0,0,0.04)]"
     >
-      <div class="flex flex-col items-center w-full gap-space-lg">
+      <div class="flex w-full flex-col items-center gap-space-lg">
         <div
-          class="w-10 h-10 rounded-lg bg-surface-container-low flex items-center justify-center p-space-xs"
+          class="flex h-10 w-10 items-center justify-center rounded-lg bg-surface-container-low p-space-xs"
         >
-          <div class="grid grid-cols-2 gap-0.5 w-6 h-6">
-            <div class="bg-primary-container rounded-[2px]"></div>
-            <div class="bg-primary-container rounded-[2px]"></div>
-            <div class="bg-primary-container rounded-[2px]"></div>
-            <div class="bg-primary-container rounded-[2px]"></div>
+          <div class="grid h-6 w-6 grid-cols-2 gap-0.5">
+            <div class="rounded-[2px] bg-primary-container"></div>
+            <div class="rounded-[2px] bg-primary-container"></div>
+            <div class="rounded-[2px] bg-primary-container"></div>
+            <div class="rounded-[2px] bg-primary-container"></div>
           </div>
         </div>
         <nav
-          class="flex flex-col items-center gap-space-xs w-full px-space-xs"
+          class="flex w-full flex-col items-center gap-space-xs px-space-xs"
           data-active-classes="bg-primary-fixed text-primary font-bold"
         >
           <a
-            class="w-11 h-11 flex items-center justify-center rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors"
+            class="flex h-11 w-11 items-center justify-center rounded-lg text-on-surface-variant transition-colors hover:bg-surface-container-high hover:text-on-surface"
             data-path="workspace"
             href="#"
             title="Home Workspace"
             ><span class="material-symbols-outlined text-[20px]">home</span></a
           ><a
-            class="w-11 h-11 flex items-center justify-center rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors"
+            class="flex h-11 w-11 items-center justify-center rounded-lg text-on-surface-variant transition-colors hover:bg-surface-container-high hover:text-on-surface"
             data-path="all-tools"
             href="#"
             title="All Tools"
             ><span class="material-symbols-outlined text-[20px]">grid_view</span></a
           ><a
-            class="relative w-11 h-11 flex items-center justify-center rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors"
+            class="relative flex h-11 w-11 items-center justify-center rounded-lg text-on-surface-variant transition-colors hover:bg-surface-container-high hover:text-on-surface"
             data-path="favorites"
             href="#"
             title="Favorites"
             ><span class="material-symbols-outlined text-[20px]">star</span
             ><span
-              class="absolute top-2.5 right-2.5 w-1.5 h-1.5 bg-primary-container rounded-full"
+              class="absolute top-2.5 right-2.5 h-1.5 w-1.5 rounded-full bg-primary-container"
             ></span></a
           ><a
-            class="w-11 h-11 flex items-center justify-center rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors"
+            class="flex h-11 w-11 items-center justify-center rounded-lg text-on-surface-variant transition-colors hover:bg-surface-container-high hover:text-on-surface"
             data-path="recent-history"
             href="#"
             title="Recent History"
             ><span class="material-symbols-outlined text-[20px]">schedule</span></a
           >
         </nav>
-        <div class="w-8 h-px bg-surface-variant"></div>
+        <div class="h-px w-8 bg-surface-variant"></div>
         <nav
-          class="flex flex-col items-center gap-space-xs w-full px-space-xs"
+          class="flex w-full flex-col items-center gap-space-xs px-space-xs"
           data-active-classes="bg-primary-fixed text-primary font-bold"
         >
           <a
             aria-current="page"
-            class="w-11 h-11 flex items-center justify-center rounded-lg transition-colors bg-primary-fixed text-primary font-bold"
+            class="bg-primary-fixed flex h-11 w-11 items-center justify-center rounded-lg font-bold text-primary transition-colors"
             data-path="developer-tools"
             href="#"
             title="Developer Tools"
             ><span class="material-symbols-outlined text-[20px]">code</span></a
           ><a
-            class="w-11 h-11 flex items-center justify-center rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors"
+            class="flex h-11 w-11 items-center justify-center rounded-lg text-on-surface-variant transition-colors hover:bg-surface-container-high hover:text-on-surface"
             data-path="encoders"
             href="#"
             title="Encoders &amp; Decoders"
             ><span class="material-symbols-outlined text-[20px]">sync_alt</span></a
           ><a
-            class="w-11 h-11 flex items-center justify-center rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors"
+            class="flex h-11 w-11 items-center justify-center rounded-lg text-on-surface-variant transition-colors hover:bg-surface-container-high hover:text-on-surface"
             data-path="security-tools"
             href="#"
             title="Security &amp; Keys"
             ><span class="material-symbols-outlined text-[20px]">shield</span></a
           ><a
-            class="w-11 h-11 flex items-center justify-center rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors"
+            class="flex h-11 w-11 items-center justify-center rounded-lg text-on-surface-variant transition-colors hover:bg-surface-container-high hover:text-on-surface"
             data-path="design-colors"
             href="#"
             title="Design &amp; Color Palettes"
@@ -249,21 +249,21 @@
           >
         </nav>
       </div>
-      <div class="flex flex-col items-center gap-space-xs w-full px-space-xs">
+      <div class="flex w-full flex-col items-center gap-space-xs px-space-xs">
         <button
-          class="w-11 h-11 flex items-center justify-center rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors"
+          class="flex h-11 w-11 items-center justify-center rounded-lg text-on-surface-variant transition-colors hover:bg-surface-container-high hover:text-on-surface"
           title="Keyboard Shortcuts"
           type="button"
         >
           <span class="material-symbols-outlined text-[20px]">keyboard</span></button
         ><button
-          class="w-11 h-11 flex items-center justify-center rounded-lg text-tertiary hover:bg-surface-container-high transition-colors"
+          class="flex h-11 w-11 items-center justify-center rounded-lg text-tertiary transition-colors hover:bg-surface-container-high"
           title="Light Theme Active"
           type="button"
         >
           <span class="material-symbols-outlined text-[20px]">light_mode</span></button
         ><a
-          class="w-11 h-11 flex items-center justify-center rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors"
+          class="flex h-11 w-11 items-center justify-center rounded-lg text-on-surface-variant transition-colors hover:bg-surface-container-high hover:text-on-surface"
           data-path="settings"
           href="#"
           title="Workspace Settings"
@@ -271,78 +271,78 @@
         >
       </div>
     </aside>
-    <div class="pl-16 min-h-screen flex flex-col">
+    <div class="flex min-h-screen flex-col pl-16">
       <header
-        class="fixed top-0 left-16 right-0 h-14 bg-surface-container-lowest/90 backdrop-blur-md shadow-[0_1px_8px_rgba(0,0,0,0.04)] z-40 flex items-center justify-between px-space-margin-desktop"
+        class="px-space-margin-desktop fixed top-0 right-0 left-16 z-40 flex h-14 items-center justify-between bg-surface-container-lowest/90 shadow-[0_1px_8px_rgba(0,0,0,0.04)] backdrop-blur-md"
       >
         <div class="flex items-center gap-space-md">
-          <div class="flex items-center gap-space-xs text-on-surface-variant font-label-md">
+          <div class="font-label-md flex items-center gap-space-xs text-on-surface-variant">
             <span class="font-medium text-on-surface">Toolnest</span><span>/</span
             ><span>Tablet Workspace</span>
           </div>
           <div
-            class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-secondary-container/30 text-on-secondary-container font-code-sm font-medium"
+            class="font-code-sm inline-flex items-center gap-1.5 rounded-full bg-secondary-container/30 px-2 py-0.5 font-medium text-on-secondary-container"
           >
-            <span class="w-1.5 h-1.5 rounded-full bg-secondary"></span
+            <span class="h-1.5 w-1.5 rounded-full bg-secondary"></span
             ><span>100% Client-side sandbox</span>
           </div>
         </div>
         <div class="flex items-center gap-space-md">
           <div class="relative flex items-center">
             <span
-              class="material-symbols-outlined absolute left-2.5 text-on-surface-variant text-[18px]"
+              class="material-symbols-outlined absolute left-2.5 text-[18px] text-on-surface-variant"
               >search</span
             ><input
-              class="w-48 md:w-64 h-9 pl-8 pr-12 rounded-lg bg-surface-container-low text-on-surface placeholder:text-on-surface-variant font-body-sm focus:outline-none focus:bg-surface-container-lowest shadow-[0_1px_3px_rgba(17,19,24,0.04)] transition-all"
+              class="font-body-sm h-9 w-48 rounded-lg bg-surface-container-low pr-12 pl-8 text-on-surface shadow-[0_1px_3px_rgba(17,19,24,0.04)] transition-all placeholder:text-on-surface-variant focus:bg-surface-container-lowest focus:outline-none md:w-64"
               placeholder="Search tools..."
               type="text"
             /><span
-              class="absolute right-2 px-1.5 py-0.5 bg-surface-container-high text-on-surface-variant font-code-sm rounded text-[10px]"
+              class="font-code-sm absolute right-2 rounded bg-surface-container-high px-1.5 py-0.5 text-[10px] text-on-surface-variant"
               >⌘K</span
             >
           </div>
           <button
-            class="w-9 h-9 flex items-center justify-center rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors"
+            class="flex h-9 w-9 items-center justify-center rounded-lg text-on-surface-variant transition-colors hover:bg-surface-container-high hover:text-on-surface"
             title="Favorite Workspace"
             type="button"
           >
             <span class="material-symbols-outlined text-[20px]">bookmark_border</span>
           </button>
-          <div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center">
-            <span class="material-symbols-outlined text-on-primary text-[18px]">person</span>
+          <div class="flex h-8 w-8 items-center justify-center rounded-full bg-primary">
+            <span class="material-symbols-outlined text-[18px] text-on-primary">person</span>
           </div>
         </div>
       </header>
-      <main class="flex-1 pt-14 w-full px-space-margin-desktop py-space-xl bg-background">
-        <div class="flex flex-col w-full">
+      <main class="px-space-margin-desktop w-full flex-1 bg-background py-space-xl pt-14">
+        <div class="flex w-full flex-col">
           <!-- Top Command & Breadcrumb Strip -->
           <div
-            class="flex flex-col md:flex-row md:items-center justify-between gap-space-md mb-space-lg"
+            class="mb-space-lg flex flex-col justify-between gap-space-md md:flex-row md:items-center"
           >
-            <div class="flex items-center gap-space-sm flex-wrap">
-              <div class="flex items-center gap-1.5 text-on-surface-variant font-body-sm">
-                <span class="hover:text-on-surface cursor-pointer transition-colors"
+            <div class="flex flex-wrap items-center gap-space-sm">
+              <div class="font-body-sm flex items-center gap-1.5 text-on-surface-variant">
+                <span class="cursor-pointer transition-colors hover:text-on-surface"
                   >Developer Tools</span
                 >
-                <span class="text-outline-variant font-mono text-[10px]">/</span>
+                <span class="font-mono text-[10px] text-outline-variant">/</span>
                 <span class="font-headline-sm text-on-surface">JSON Formatter &amp; Validator</span>
               </div>
               <span
-                class="inline-flex items-center px-2 py-0.5 rounded-full bg-surface-container-high text-on-surface-variant font-code-sm font-semibold tracking-wide"
+                class="font-code-sm inline-flex items-center rounded-full bg-surface-container-high px-2 py-0.5 font-semibold tracking-wide text-on-surface-variant"
               >
                 RFC 8259
               </span>
               <span
-                class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-secondary-container/40 text-on-secondary-container font-code-sm font-medium"
+                class="font-code-sm inline-flex items-center gap-1 rounded-full bg-secondary-container/40 px-2 py-0.5 font-medium text-on-secondary-container"
               >
-                <span class="w-1.5 h-1.5 rounded-full bg-secondary"></span>
+                <span class="h-1.5 w-1.5 rounded-full bg-secondary"></span>
                 Zero Latency Worker
               </span>
             </div>
             <!-- Top Right Utility Actions -->
             <div class="flex items-center gap-1.5 self-start md:self-auto">
               <button
-                class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-surface-container-low text-tertiary font-label-md hover:bg-surface-container transition-colors shadow-sm"
+                class="font-label-md inline-flex items-center gap-1.5 rounded-lg bg-surface-container-low px-2.5 py-1.5 text-tertiary shadow-sm transition-colors hover:bg-surface-container"
                 type="button"
               >
                 <span
@@ -353,7 +353,7 @@
                 <span>Favorited</span>
               </button>
               <button
-                class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-surface-container-lowest text-on-surface font-label-md hover:bg-surface-container-low transition-colors shadow-sm"
+                class="font-label-md inline-flex items-center gap-1.5 rounded-lg bg-surface-container-lowest px-2.5 py-1.5 text-on-surface shadow-sm transition-colors hover:bg-surface-container-low"
                 id="btn-load-sample"
                 type="button"
               >
@@ -363,7 +363,7 @@
                 <span>Sample</span>
               </button>
               <button
-                class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-surface-container-lowest text-on-surface font-label-md hover:bg-surface-container-low transition-colors shadow-sm"
+                class="font-label-md inline-flex items-center gap-1.5 rounded-lg bg-surface-container-lowest px-2.5 py-1.5 text-on-surface shadow-sm transition-colors hover:bg-surface-container-low"
                 id="btn-paste-clipboard"
                 type="button"
               >
@@ -373,7 +373,7 @@
                 <span>Paste</span>
               </button>
               <button
-                class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-surface-container-lowest text-error font-label-md hover:bg-error-container/40 transition-colors shadow-sm"
+                class="font-label-md inline-flex items-center gap-1.5 rounded-lg bg-surface-container-lowest px-2.5 py-1.5 text-error shadow-sm transition-colors hover:bg-error-container/40"
                 id="btn-clear-editor"
                 type="button"
               >
@@ -384,13 +384,13 @@
           </div>
           <!-- Primary Operations Bar -->
           <div
-            class="flex flex-col lg:flex-row lg:items-center justify-between gap-space-md p-space-sm bg-surface-container-lowest rounded-xl shadow-sm mb-space-lg"
+            class="mb-space-lg flex flex-col justify-between gap-space-md rounded-xl bg-surface-container-lowest p-space-sm shadow-sm lg:flex-row lg:items-center"
           >
             <!-- Left Engine Controls -->
-            <div class="flex items-center gap-1.5 flex-wrap">
-              <div class="inline-flex items-center p-0.5 rounded-lg bg-surface-container-low">
+            <div class="flex flex-wrap items-center gap-1.5">
+              <div class="inline-flex items-center rounded-lg bg-surface-container-low p-0.5">
                 <button
-                  class="px-3 py-1.5 rounded-md bg-primary-container text-on-primary-container font-label-md shadow-sm transition-all flex items-center gap-1"
+                  class="font-label-md flex items-center gap-1 rounded-md bg-primary-container px-3 py-1.5 text-on-primary-container shadow-sm transition-all"
                   id="btn-prettify-2"
                   type="button"
                 >
@@ -398,14 +398,14 @@
                   <span>Prettify (2 Sp)</span>
                 </button>
                 <button
-                  class="px-3 py-1.5 rounded-md text-on-surface-variant hover:text-on-surface font-label-md transition-colors"
+                  class="font-label-md rounded-md px-3 py-1.5 text-on-surface-variant transition-colors hover:text-on-surface"
                   id="btn-prettify-4"
                   type="button"
                 >
                   4 Sp
                 </button>
                 <button
-                  class="px-3 py-1.5 rounded-md text-on-surface-variant hover:text-on-surface font-label-md transition-colors flex items-center gap-1"
+                  class="font-label-md flex items-center gap-1 rounded-md px-3 py-1.5 text-on-surface-variant transition-colors hover:text-on-surface"
                   id="btn-minify"
                   type="button"
                 >
@@ -414,7 +414,7 @@
                 </button>
               </div>
               <button
-                class="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-secondary-container/40 text-on-secondary-container hover:bg-secondary-container font-label-md transition-colors"
+                class="font-label-md inline-flex items-center gap-1 rounded-lg bg-secondary-container/40 px-3 py-1.5 text-on-secondary-container transition-colors hover:bg-secondary-container"
                 id="btn-run-validate"
                 type="button"
               >
@@ -422,17 +422,17 @@
                 <span>Validate</span>
               </button>
               <div
-                class="hidden sm:inline-flex items-center px-2.5 py-1 rounded-md bg-surface-container-high/60 text-on-surface-variant font-code-sm"
+                class="font-code-sm hidden items-center rounded-md bg-surface-container-high/60 px-2.5 py-1 text-on-surface-variant sm:inline-flex"
               >
                 <span>Encoding: UTF-8</span>
               </div>
             </div>
             <!-- Right Presentation & Export Controls -->
-            <div class="flex items-center gap-2 self-end lg:self-auto flex-wrap">
+            <div class="flex flex-wrap items-center gap-2 self-end lg:self-auto">
               <!-- Tree / Raw Segmented View Switcher -->
-              <div class="inline-flex items-center p-0.5 rounded-lg bg-surface-container-low">
+              <div class="inline-flex items-center rounded-lg bg-surface-container-low p-0.5">
                 <button
-                  class="inline-flex items-center gap-1 px-3 py-1.5 rounded-md bg-surface-container-lowest text-on-surface font-label-md shadow-sm transition-all"
+                  class="font-label-md inline-flex items-center gap-1 rounded-md bg-surface-container-lowest px-3 py-1.5 text-on-surface shadow-sm transition-all"
                   id="view-tree-btn"
                   type="button"
                 >
@@ -442,7 +442,7 @@
                   <span>Tree</span>
                 </button>
                 <button
-                  class="inline-flex items-center gap-1 px-3 py-1.5 rounded-md text-on-surface-variant hover:text-on-surface font-label-md transition-colors"
+                  class="font-label-md inline-flex items-center gap-1 rounded-md px-3 py-1.5 text-on-surface-variant transition-colors hover:text-on-surface"
                   id="view-raw-btn"
                   type="button"
                 >
@@ -451,7 +451,7 @@
                 </button>
               </div>
               <button
-                class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-surface-container-lowest text-on-surface hover:bg-surface-container-low font-label-md transition-colors shadow-sm"
+                class="font-label-md inline-flex items-center gap-1.5 rounded-lg bg-surface-container-lowest px-3 py-1.5 text-on-surface shadow-sm transition-colors hover:bg-surface-container-low"
                 id="btn-copy-output"
                 type="button"
               >
@@ -461,7 +461,7 @@
                 <span>Copy</span>
               </button>
               <button
-                class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-primary text-on-primary font-label-md hover:bg-primary/90 transition-colors shadow-sm"
+                class="font-label-md inline-flex items-center gap-1.5 rounded-lg bg-primary px-3 py-1.5 text-on-primary shadow-sm transition-colors hover:bg-primary/90"
                 id="btn-download-json"
                 type="button"
               >
@@ -471,20 +471,20 @@
             </div>
           </div>
           <!-- Two-Panel Split Editor Workspace -->
-          <div class="grid grid-cols-1 lg:grid-cols-2 gap-space-lg items-stretch">
+          <div class="grid grid-cols-1 items-stretch gap-space-lg lg:grid-cols-2">
             <!-- LEFT PANEL: Raw Code Editor -->
             <div
-              class="flex flex-col rounded-xl bg-surface-container-lowest shadow-sm overflow-hidden min-h-[580px]"
+              class="flex min-h-[580px] flex-col overflow-hidden rounded-xl bg-surface-container-lowest shadow-sm"
             >
               <!-- Left Panel Header -->
               <div
-                class="flex items-center justify-between px-space-lg py-2.5 bg-surface-container-low"
+                class="flex items-center justify-between bg-surface-container-low px-space-lg py-2.5"
               >
                 <div class="flex items-center gap-space-sm">
                   <span class="material-symbols-outlined text-[18px] text-primary">terminal</span>
                   <span class="font-headline-sm text-on-surface">Input JSON</span>
                   <span
-                    class="px-2 py-0.2 rounded bg-surface-container-high text-on-surface-variant font-code-sm"
+                    class="py-0.2 font-code-sm rounded bg-surface-container-high px-2 text-on-surface-variant"
                   >
                     UTF-8
                   </span>
@@ -494,7 +494,7 @@
                     >701 B • 38 lines</span
                   >
                   <button
-                    class="w-7 h-7 flex items-center justify-center rounded text-on-surface-variant hover:bg-surface-container-high transition-colors"
+                    class="flex h-7 w-7 items-center justify-center rounded text-on-surface-variant transition-colors hover:bg-surface-container-high"
                     title="Wrap lines"
                     type="button"
                   >
@@ -504,11 +504,11 @@
               </div>
               <!-- Editor Canvas: Line Numbers + Monospace Code -->
               <div
-                class="flex-1 flex overflow-x-auto bg-surface-container-lowest font-code-md text-on-surface select-text relative"
+                class="font-code-md relative flex flex-1 overflow-x-auto bg-surface-container-lowest text-on-surface select-text"
               >
                 <!-- Line Numbers Rail -->
                 <div
-                  class="py-space-md px-2.5 bg-surface-container-low/50 select-none text-right font-code-sm text-outline flex flex-col space-y-0.5 min-w-[42px]"
+                  class="font-code-sm flex min-w-[42px] flex-col space-y-0.5 bg-surface-container-low/50 px-2.5 py-space-md text-right text-outline select-none"
                   id="line-gutter"
                 >
                   <span>01</span><span>02</span><span>03</span><span>04</span><span>05</span>
@@ -519,59 +519,59 @@
                 </div>
                 <!-- Syntax Highlighting Overlay & Content Area -->
                 <div
-                  class="py-space-md px-space-md flex-1 overflow-x-auto leading-6 whitespace-pre font-code-md"
+                  class="font-code-md flex-1 overflow-x-auto px-space-md py-space-md leading-6 whitespace-pre"
                 >
                   <span class="text-outline">{</span>
-                  <span class="text-primary font-semibold">"cluster_id"</span>:
-                  <span class="text-secondary font-medium">"us-east-toolnest-01"</span>,
-                  <span class="text-primary font-semibold">"version"</span>:
-                  <span class="text-secondary font-medium">"4.19.2-prod"</span>,
-                  <span class="text-primary font-semibold">"auth_gateway"</span>:
+                  <span class="font-semibold text-primary">"cluster_id"</span>:
+                  <span class="font-medium text-secondary">"us-east-toolnest-01"</span>,
+                  <span class="font-semibold text-primary">"version"</span>:
+                  <span class="font-medium text-secondary">"4.19.2-prod"</span>,
+                  <span class="font-semibold text-primary">"auth_gateway"</span>:
                   <span class="text-outline">{</span>
-                  <span class="text-primary font-semibold">"enabled"</span>:
-                  <span class="text-tertiary font-semibold">true</span>,
-                  <span class="text-primary font-semibold">"strategy"</span>:
-                  <span class="text-secondary font-medium">"oauth2_pkce"</span>,
-                  <span class="text-primary font-semibold">"timeout_ms"</span>:
+                  <span class="font-semibold text-primary">"enabled"</span>:
+                  <span class="font-semibold text-tertiary">true</span>,
+                  <span class="font-semibold text-primary">"strategy"</span>:
+                  <span class="font-medium text-secondary">"oauth2_pkce"</span>,
+                  <span class="font-semibold text-primary">"timeout_ms"</span>:
                   <span class="text-tertiary-fixed-variant font-mono">1250</span>,
-                  <span class="text-primary font-semibold">"allowed_domains"</span>:
+                  <span class="font-semibold text-primary">"allowed_domains"</span>:
                   <span class="text-outline">[</span>
-                  <span class="text-secondary font-medium">"toolnest.internal"</span>,
-                  <span class="text-secondary font-medium">"sandbox.dev"</span>
+                  <span class="font-medium text-secondary">"toolnest.internal"</span>,
+                  <span class="font-medium text-secondary">"sandbox.dev"</span>
                   <span class="text-outline">]</span>
                   <span class="text-outline">}</span>,
-                  <span class="text-primary font-semibold">"replicas"</span>:
+                  <span class="font-semibold text-primary">"replicas"</span>:
                   <span class="text-tertiary-fixed-variant font-mono">3</span>,
-                  <span class="text-primary font-semibold">"telemetry"</span>:
+                  <span class="font-semibold text-primary">"telemetry"</span>:
                   <span class="text-outline">{</span>
-                  <span class="text-primary font-semibold">"sample_rate"</span>:
+                  <span class="font-semibold text-primary">"sample_rate"</span>:
                   <span class="text-tertiary-fixed-variant font-mono">0.05</span>,
-                  <span class="text-primary font-semibold">"log_level"</span>:
-                  <span class="text-secondary font-medium">"info"</span>,
-                  <span class="text-primary font-semibold">"trace_headers"</span>:
-                  <span class="text-tertiary font-semibold">true</span>
+                  <span class="font-semibold text-primary">"log_level"</span>:
+                  <span class="font-medium text-secondary">"info"</span>,
+                  <span class="font-semibold text-primary">"trace_headers"</span>:
+                  <span class="font-semibold text-tertiary">true</span>
                   <span class="text-outline">}</span>,
-                  <span class="text-primary font-semibold">"services"</span>:
+                  <span class="font-semibold text-primary">"services"</span>:
                   <span class="text-outline">[</span> <span class="text-outline">{</span>
-                  <span class="text-primary font-semibold">"id"</span>:
-                  <span class="text-secondary font-medium">"srv-proxy"</span>,
-                  <span class="text-primary font-semibold">"port"</span>:
+                  <span class="font-semibold text-primary">"id"</span>:
+                  <span class="font-medium text-secondary">"srv-proxy"</span>,
+                  <span class="font-semibold text-primary">"port"</span>:
                   <span class="text-tertiary-fixed-variant font-mono">8080</span>,
-                  <span class="text-primary font-semibold">"healthy"</span>:
-                  <span class="text-tertiary font-semibold">true</span>
+                  <span class="font-semibold text-primary">"healthy"</span>:
+                  <span class="font-semibold text-tertiary">true</span>
                   <span class="text-outline">}</span>, <span class="text-outline">{</span>
-                  <span class="text-primary font-semibold">"id"</span>:
-                  <span class="text-secondary font-medium">"srv-cache"</span>,
-                  <span class="text-primary font-semibold">"port"</span>:
+                  <span class="font-semibold text-primary">"id"</span>:
+                  <span class="font-medium text-secondary">"srv-cache"</span>,
+                  <span class="font-semibold text-primary">"port"</span>:
                   <span class="text-tertiary-fixed-variant font-mono">6379</span>,
-                  <span class="text-primary font-semibold">"healthy"</span>:
-                  <span class="text-tertiary font-semibold">true</span>
+                  <span class="font-semibold text-primary">"healthy"</span>:
+                  <span class="font-semibold text-tertiary">true</span>
                   <span class="text-outline">}</span> <span class="text-outline">]</span>,
-                  <span class="text-primary font-semibold">"metadata"</span>:
+                  <span class="font-semibold text-primary">"metadata"</span>:
                   <span class="text-outline">{</span>
-                  <span class="text-primary font-semibold">"client_isolation"</span>:
-                  <span class="text-secondary font-medium">"full"</span>,
-                  <span class="text-primary font-semibold">"cached_keys"</span>:
+                  <span class="font-semibold text-primary">"client_isolation"</span>:
+                  <span class="font-medium text-secondary">"full"</span>,
+                  <span class="font-semibold text-primary">"cached_keys"</span>:
                   <span class="text-tertiary-fixed-variant font-mono">42</span>
                   <span class="text-outline">}</span>
                   <span class="text-outline">}</span>
@@ -579,10 +579,10 @@
               </div>
               <!-- Left Bottom Status Line -->
               <div
-                class="flex items-center justify-between px-space-lg py-2 bg-surface-container-low text-on-surface-variant font-code-sm"
+                class="font-code-sm flex items-center justify-between bg-surface-container-low px-space-lg py-2 text-on-surface-variant"
               >
-                <div class="flex items-center gap-1.5 text-secondary font-medium">
-                  <span class="w-2 h-2 rounded-full bg-secondary animate-pulse"></span>
+                <div class="flex items-center gap-1.5 font-medium text-secondary">
+                  <span class="h-2 w-2 animate-pulse rounded-full bg-secondary"></span>
                   <span>Live parsing enabled</span>
                 </div>
                 <div class="flex items-center gap-3">
@@ -593,15 +593,15 @@
             </div>
             <!-- RIGHT PANEL: Parsed Visual Tree Inspector -->
             <div
-              class="flex flex-col rounded-xl bg-surface-container-lowest shadow-sm overflow-hidden min-h-[580px]"
+              class="flex min-h-[580px] flex-col overflow-hidden rounded-xl bg-surface-container-lowest shadow-sm"
             >
               <!-- Right Panel Header with Validation Badge -->
               <div
-                class="flex items-center justify-between px-space-lg py-2.5 bg-surface-container-low"
+                class="flex items-center justify-between bg-surface-container-low px-space-lg py-2.5"
               >
                 <div class="flex items-center gap-2">
                   <div
-                    class="w-5 h-5 rounded-full bg-secondary-container/40 flex items-center justify-center text-secondary"
+                    class="flex h-5 w-5 items-center justify-center rounded-full bg-secondary-container/40 text-secondary"
                   >
                     <span class="material-symbols-outlined text-[15px]">check_circle</span>
                   </div>
@@ -609,12 +609,12 @@
                 </div>
                 <div class="inline-flex items-center gap-2">
                   <span
-                    class="px-2 py-0.5 rounded bg-surface-container-high text-on-surface-variant font-code-sm"
+                    class="font-code-sm rounded bg-surface-container-high px-2 py-0.5 text-on-surface-variant"
                   >
                     6 root keys • 0.68 KB
                   </span>
                   <button
-                    class="w-7 h-7 flex items-center justify-center rounded text-on-surface-variant hover:bg-surface-container-high transition-colors"
+                    class="flex h-7 w-7 items-center justify-center rounded text-on-surface-variant transition-colors hover:bg-surface-container-high"
                     title="Validation Info"
                     type="button"
                   >
@@ -624,26 +624,26 @@
               </div>
               <!-- Search & Filter Controls -->
               <div
-                class="flex items-center justify-between gap-space-sm px-space-lg py-2.5 bg-surface-container-lowest"
+                class="flex items-center justify-between gap-space-sm bg-surface-container-lowest px-space-lg py-2.5"
               >
-                <div class="relative flex-1 flex items-center">
-                  <span class="material-symbols-outlined absolute left-2.5 text-outline text-[16px]"
+                <div class="relative flex flex-1 items-center">
+                  <span class="material-symbols-outlined absolute left-2.5 text-[16px] text-outline"
                     >filter_list</span
                   >
                   <input
-                    class="w-full h-8 pl-8 pr-12 rounded-lg bg-surface-container-low text-on-surface placeholder:text-outline font-body-sm focus:outline-none focus:bg-surface-container-lowest shadow-sm transition-all"
+                    class="font-body-sm h-8 w-full rounded-lg bg-surface-container-low pr-12 pl-8 text-on-surface shadow-sm transition-all placeholder:text-outline focus:bg-surface-container-lowest focus:outline-none"
                     placeholder="Filter keys or JSONPath (e.g. $.services[0])..."
                     type="text"
                   />
                   <span
-                    class="absolute right-2 px-1.5 py-0.5 bg-surface-container text-outline font-code-sm rounded text-[10px]"
+                    class="font-code-sm absolute right-2 rounded bg-surface-container px-1.5 py-0.5 text-[10px] text-outline"
                   >
                     JSONPath
                   </span>
                 </div>
                 <div class="flex items-center gap-1">
                   <button
-                    class="px-2.5 py-1 rounded bg-surface-container-low hover:bg-surface-container text-on-surface-variant font-label-sm transition-colors flex items-center gap-1"
+                    class="font-label-sm flex items-center gap-1 rounded bg-surface-container-low px-2.5 py-1 text-on-surface-variant transition-colors hover:bg-surface-container"
                     id="tree-expand-all"
                     type="button"
                   >
@@ -651,7 +651,7 @@
                     <span>Expand</span>
                   </button>
                   <button
-                    class="px-2.5 py-1 rounded bg-surface-container-low hover:bg-surface-container text-on-surface-variant font-label-sm transition-colors flex items-center gap-1"
+                    class="font-label-sm flex items-center gap-1 rounded bg-surface-container-low px-2.5 py-1 text-on-surface-variant transition-colors hover:bg-surface-container"
                     id="tree-collapse-all"
                     type="button"
                   >
@@ -662,105 +662,105 @@
               </div>
               <!-- Interactive Parsed Tree Container -->
               <div
-                class="flex-1 p-space-lg overflow-y-auto font-code-md text-on-surface bg-surface-container-lowest/50 select-text"
+                class="font-code-md flex-1 overflow-y-auto bg-surface-container-lowest/50 p-space-lg text-on-surface select-text"
               >
                 <div class="flex flex-col space-y-1.5">
                   <!-- Root Row -->
                   <div
-                    class="flex items-center gap-1.5 py-0.5 group cursor-pointer hover:bg-surface-container-low rounded px-1 -mx-1"
+                    class="group -mx-1 flex cursor-pointer items-center gap-1.5 rounded px-1 py-0.5 hover:bg-surface-container-low"
                   >
                     <span
-                      class="material-symbols-outlined text-[16px] text-outline group-hover:text-primary transition-colors"
+                      class="material-symbols-outlined text-[16px] text-outline transition-colors group-hover:text-primary"
                       >arrow_drop_down</span
                     >
-                    <span class="text-outline font-semibold">root</span>
+                    <span class="font-semibold text-outline">root</span>
                     <span
-                      class="text-on-surface-variant text-[11px] font-mono px-1.5 py-0.5 rounded bg-surface-container-low"
+                      class="rounded bg-surface-container-low px-1.5 py-0.5 font-mono text-[11px] text-on-surface-variant"
                       >Object {6}</span
                     >
                   </div>
                   <!-- Indented Tree Children -->
-                  <div class="pl-5 flex flex-col space-y-1">
+                  <div class="flex flex-col space-y-1 pl-5">
                     <!-- Item 1: cluster_id -->
                     <div
-                      class="flex items-center gap-1.5 py-0.5 group hover:bg-surface-container-low rounded px-1 -mx-1"
+                      class="group -mx-1 flex items-center gap-1.5 rounded px-1 py-0.5 hover:bg-surface-container-low"
                     >
-                      <span class="w-4 text-center text-outline-variant text-[10px]">•</span>
-                      <span class="text-primary font-semibold">"cluster_id"</span>
+                      <span class="w-4 text-center text-[10px] text-outline-variant">•</span>
+                      <span class="font-semibold text-primary">"cluster_id"</span>
                       <span class="text-outline">:</span>
                       <span class="text-secondary">"us-east-toolnest-01"</span>
                     </div>
                     <!-- Item 2: version -->
                     <div
-                      class="flex items-center gap-1.5 py-0.5 group hover:bg-surface-container-low rounded px-1 -mx-1"
+                      class="group -mx-1 flex items-center gap-1.5 rounded px-1 py-0.5 hover:bg-surface-container-low"
                     >
-                      <span class="w-4 text-center text-outline-variant text-[10px]">•</span>
-                      <span class="text-primary font-semibold">"version"</span>
+                      <span class="w-4 text-center text-[10px] text-outline-variant">•</span>
+                      <span class="font-semibold text-primary">"version"</span>
                       <span class="text-outline">:</span>
                       <span class="text-secondary">"4.19.2-prod"</span>
                     </div>
                     <!-- Item 3: auth_gateway (Collapsible Object) -->
                     <div class="flex flex-col space-y-1">
                       <div
-                        class="flex items-center gap-1.5 py-0.5 group cursor-pointer hover:bg-surface-container-low rounded px-1 -mx-1"
+                        class="group -mx-1 flex cursor-pointer items-center gap-1.5 rounded px-1 py-0.5 hover:bg-surface-container-low"
                       >
                         <span
-                          class="material-symbols-outlined text-[16px] text-outline group-hover:text-primary transition-colors"
+                          class="material-symbols-outlined text-[16px] text-outline transition-colors group-hover:text-primary"
                           >arrow_drop_down</span
                         >
-                        <span class="text-primary font-semibold">"auth_gateway"</span>
+                        <span class="font-semibold text-primary">"auth_gateway"</span>
                         <span class="text-outline">:</span>
                         <span
-                          class="text-on-surface-variant text-[11px] font-mono px-1.5 py-0.5 rounded bg-surface-container-low"
+                          class="rounded bg-surface-container-low px-1.5 py-0.5 font-mono text-[11px] text-on-surface-variant"
                           >Object {4}</span
                         >
                       </div>
                       <div
-                        class="pl-5 flex flex-col space-y-1 border-l-2 border-surface-container-high ml-2 py-0.5"
+                        class="ml-2 flex flex-col space-y-1 border-l-2 border-surface-container-high py-0.5 pl-5"
                       >
                         <div
-                          class="flex items-center gap-1.5 py-0.5 pl-2 hover:bg-surface-container-low rounded"
+                          class="flex items-center gap-1.5 rounded py-0.5 pl-2 hover:bg-surface-container-low"
                         >
-                          <span class="text-primary font-semibold">"enabled"</span>
+                          <span class="font-semibold text-primary">"enabled"</span>
                           <span class="text-outline">:</span>
-                          <span class="text-tertiary font-semibold">true</span>
+                          <span class="font-semibold text-tertiary">true</span>
                         </div>
                         <div
-                          class="flex items-center gap-1.5 py-0.5 pl-2 hover:bg-surface-container-low rounded"
+                          class="flex items-center gap-1.5 rounded py-0.5 pl-2 hover:bg-surface-container-low"
                         >
-                          <span class="text-primary font-semibold">"strategy"</span>
+                          <span class="font-semibold text-primary">"strategy"</span>
                           <span class="text-outline">:</span>
                           <span class="text-secondary">"oauth2_pkce"</span>
                         </div>
                         <div
-                          class="flex items-center gap-1.5 py-0.5 pl-2 hover:bg-surface-container-low rounded"
+                          class="flex items-center gap-1.5 rounded py-0.5 pl-2 hover:bg-surface-container-low"
                         >
-                          <span class="text-primary font-semibold">"timeout_ms"</span>
+                          <span class="font-semibold text-primary">"timeout_ms"</span>
                           <span class="text-outline">:</span>
                           <span class="text-tertiary-fixed-variant font-mono">1250</span>
                         </div>
                         <!-- Array child -->
                         <div class="flex flex-col space-y-1 pl-2">
                           <div
-                            class="flex items-center gap-1.5 py-0.5 group cursor-pointer hover:bg-surface-container-low rounded"
+                            class="group flex cursor-pointer items-center gap-1.5 rounded py-0.5 hover:bg-surface-container-low"
                           >
                             <span class="material-symbols-outlined text-[14px] text-outline"
                               >arrow_drop_down</span
                             >
-                            <span class="text-primary font-semibold">"allowed_domains"</span>
+                            <span class="font-semibold text-primary">"allowed_domains"</span>
                             <span class="text-outline">:</span>
                             <span
-                              class="text-on-surface-variant text-[11px] font-mono px-1.5 rounded bg-surface-container-low"
+                              class="rounded bg-surface-container-low px-1.5 font-mono text-[11px] text-on-surface-variant"
                               >Array [2]</span
                             >
                           </div>
-                          <div class="pl-4 flex flex-col space-y-0.5">
-                            <div class="flex items-center gap-2 py-0.2 text-[11px]">
-                              <span class="text-outline font-mono">0:</span>
+                          <div class="flex flex-col space-y-0.5 pl-4">
+                            <div class="py-0.2 flex items-center gap-2 text-[11px]">
+                              <span class="font-mono text-outline">0:</span>
                               <span class="text-secondary">"toolnest.internal"</span>
                             </div>
-                            <div class="flex items-center gap-2 py-0.2 text-[11px]">
-                              <span class="text-outline font-mono">1:</span>
+                            <div class="py-0.2 flex items-center gap-2 text-[11px]">
+                              <span class="font-mono text-outline">1:</span>
                               <span class="text-secondary">"sandbox.dev"</span>
                             </div>
                           </div>
@@ -769,82 +769,82 @@
                     </div>
                     <!-- Item 4: replicas -->
                     <div
-                      class="flex items-center gap-1.5 py-0.5 group hover:bg-surface-container-low rounded px-1 -mx-1"
+                      class="group -mx-1 flex items-center gap-1.5 rounded px-1 py-0.5 hover:bg-surface-container-low"
                     >
-                      <span class="w-4 text-center text-outline-variant text-[10px]">•</span>
-                      <span class="text-primary font-semibold">"replicas"</span>
+                      <span class="w-4 text-center text-[10px] text-outline-variant">•</span>
+                      <span class="font-semibold text-primary">"replicas"</span>
                       <span class="text-outline">:</span>
                       <span class="text-tertiary-fixed-variant font-mono">3</span>
                     </div>
                     <!-- Item 5: telemetry (Expanded Object) -->
                     <div class="flex flex-col space-y-1">
                       <div
-                        class="flex items-center gap-1.5 py-0.5 group cursor-pointer hover:bg-surface-container-low rounded px-1 -mx-1"
+                        class="group -mx-1 flex cursor-pointer items-center gap-1.5 rounded px-1 py-0.5 hover:bg-surface-container-low"
                       >
                         <span
-                          class="material-symbols-outlined text-[16px] text-outline group-hover:text-primary transition-colors"
+                          class="material-symbols-outlined text-[16px] text-outline transition-colors group-hover:text-primary"
                           >arrow_drop_down</span
                         >
-                        <span class="text-primary font-semibold">"telemetry"</span>
+                        <span class="font-semibold text-primary">"telemetry"</span>
                         <span class="text-outline">:</span>
                         <span
-                          class="text-on-surface-variant text-[11px] font-mono px-1.5 py-0.5 rounded bg-surface-container-low"
+                          class="rounded bg-surface-container-low px-1.5 py-0.5 font-mono text-[11px] text-on-surface-variant"
                           >Object {3}</span
                         >
                       </div>
                       <div
-                        class="pl-5 flex flex-col space-y-1 border-l-2 border-surface-container-high ml-2 py-0.5"
+                        class="ml-2 flex flex-col space-y-1 border-l-2 border-surface-container-high py-0.5 pl-5"
                       >
                         <div
-                          class="flex items-center gap-1.5 py-0.5 pl-2 hover:bg-surface-container-low rounded"
+                          class="flex items-center gap-1.5 rounded py-0.5 pl-2 hover:bg-surface-container-low"
                         >
-                          <span class="text-primary font-semibold">"sample_rate"</span>
+                          <span class="font-semibold text-primary">"sample_rate"</span>
                           <span class="text-outline">:</span>
                           <span class="text-tertiary-fixed-variant font-mono">0.05</span>
                         </div>
                         <div
-                          class="flex items-center gap-1.5 py-0.5 pl-2 hover:bg-surface-container-low rounded"
+                          class="flex items-center gap-1.5 rounded py-0.5 pl-2 hover:bg-surface-container-low"
                         >
-                          <span class="text-primary font-semibold">"log_level"</span>
+                          <span class="font-semibold text-primary">"log_level"</span>
                           <span class="text-outline">:</span>
                           <span class="text-secondary">"info"</span>
                         </div>
                         <div
-                          class="flex items-center gap-1.5 py-0.5 pl-2 hover:bg-surface-container-low rounded"
+                          class="flex items-center gap-1.5 rounded py-0.5 pl-2 hover:bg-surface-container-low"
                         >
-                          <span class="text-primary font-semibold">"trace_headers"</span>
+                          <span class="font-semibold text-primary">"trace_headers"</span>
                           <span class="text-outline">:</span>
-                          <span class="text-tertiary font-semibold">true</span>
+                          <span class="font-semibold text-tertiary">true</span>
                         </div>
                       </div>
                     </div>
                     <!-- Item 6: services (Collapsed Array) -->
                     <div
-                      class="flex items-center gap-1.5 py-0.5 group cursor-pointer hover:bg-surface-container-low rounded px-1 -mx-1"
+                      class="group -mx-1 flex cursor-pointer items-center gap-1.5 rounded px-1 py-0.5 hover:bg-surface-container-low"
                     >
                       <span
-                        class="material-symbols-outlined text-[16px] text-outline group-hover:text-primary transition-colors"
+                        class="material-symbols-outlined text-[16px] text-outline transition-colors group-hover:text-primary"
                         >arrow_right</span
                       >
-                      <span class="text-primary font-semibold">"services"</span>
+                      <span class="font-semibold text-primary">"services"</span>
                       <span class="text-outline">:</span>
                       <span
-                        class="text-on-surface-variant text-[11px] font-mono px-1.5 py-0.5 rounded bg-surface-container-low"
+                        class="rounded bg-surface-container-low px-1.5 py-0.5 font-mono text-[11px] text-on-surface-variant"
                         >Array [2 items]</span
                       >
                     </div>
                     <!-- Item 7: metadata (Collapsed Object) -->
                     <div
-                      class="flex items-center gap-1.5 py-0.5 group cursor-pointer hover:bg-surface-container-low rounded px-1 -mx-1"
+                      class="group -mx-1 flex cursor-pointer items-center gap-1.5 rounded px-1 py-0.5 hover:bg-surface-container-low"
                     >
                       <span
-                        class="material-symbols-outlined text-[16px] text-outline group-hover:text-primary transition-colors"
+                        class="material-symbols-outlined text-[16px] text-outline transition-colors group-hover:text-primary"
                         >arrow_right</span
                       >
-                      <span class="text-primary font-semibold">"metadata"</span>
+                      <span class="font-semibold text-primary">"metadata"</span>
                       <span class="text-outline">:</span>
                       <span
-                        class="text-on-surface-variant text-[11px] font-mono px-1.5 py-0.5 rounded bg-surface-container-low"
+                        class="rounded bg-surface-container-low px-1.5 py-0.5 font-mono text-[11px] text-on-surface-variant"
                         >Object {2 keys}</span
                       >
                     </div>
@@ -853,29 +853,29 @@
               </div>
               <!-- Right Bottom Legend & Schema Status -->
               <div
-                class="flex items-center justify-between px-space-lg py-2 bg-surface-container-low text-on-surface-variant font-code-sm"
+                class="font-code-sm flex items-center justify-between bg-surface-container-low px-space-lg py-2 text-on-surface-variant"
               >
                 <!-- Colored token dots legend -->
                 <div class="flex items-center gap-3">
                   <div class="flex items-center gap-1">
-                    <span class="w-2 h-2 rounded-full bg-primary"></span>
+                    <span class="h-2 w-2 rounded-full bg-primary"></span>
                     <span>key</span>
                   </div>
                   <div class="flex items-center gap-1">
-                    <span class="w-2 h-2 rounded-full bg-secondary"></span>
+                    <span class="h-2 w-2 rounded-full bg-secondary"></span>
                     <span>str</span>
                   </div>
                   <div class="flex items-center gap-1">
-                    <span class="w-2 h-2 rounded-full bg-tertiary-fixed-variant"></span>
+                    <span class="bg-tertiary-fixed-variant h-2 w-2 rounded-full"></span>
                     <span>num</span>
                   </div>
                   <div class="flex items-center gap-1">
-                    <span class="w-2 h-2 rounded-full bg-tertiary"></span>
+                    <span class="h-2 w-2 rounded-full bg-tertiary"></span>
                     <span>bool</span>
                   </div>
                 </div>
                 <button
-                  class="inline-flex items-center gap-1 text-on-surface-variant hover:text-on-surface font-label-sm transition-colors"
+                  class="font-label-sm inline-flex items-center gap-1 text-on-surface-variant transition-colors hover:text-on-surface"
                   type="button"
                 >
                   <span>JSON Schema rules</span>
@@ -886,27 +886,27 @@
           </div>
           <!-- Bottom Workspace Status & Hotkeys Strip -->
           <div
-            class="mt-space-lg flex flex-col md:flex-row md:items-center justify-between gap-space-sm p-space-md bg-surface-container-lowest rounded-xl shadow-sm text-on-surface-variant font-body-sm"
+            class="font-body-sm mt-space-lg flex flex-col justify-between gap-space-sm rounded-xl bg-surface-container-lowest p-space-md text-on-surface-variant shadow-sm md:flex-row md:items-center"
           >
             <!-- Left Shortcuts Strip -->
-            <div class="flex items-center gap-space-md flex-wrap font-code-sm">
+            <div class="font-code-sm flex flex-wrap items-center gap-space-md">
               <div class="flex items-center gap-1.5">
                 <kbd
-                  class="px-1.5 py-0.5 rounded bg-surface-container-high text-on-surface text-[11px] font-semibold"
+                  class="rounded bg-surface-container-high px-1.5 py-0.5 text-[11px] font-semibold text-on-surface"
                   >⌘ + Enter</kbd
                 >
                 <span>Prettify</span>
               </div>
               <div class="flex items-center gap-1.5">
                 <kbd
-                  class="px-1.5 py-0.5 rounded bg-surface-container-high text-on-surface text-[11px] font-semibold"
+                  class="rounded bg-surface-container-high px-1.5 py-0.5 text-[11px] font-semibold text-on-surface"
                   >⌘ + ⇧ + C</kbd
                 >
                 <span>Copy</span>
               </div>
               <div class="flex items-center gap-1.5">
                 <kbd
-                  class="px-1.5 py-0.5 rounded bg-surface-container-high text-on-surface text-[11px] font-semibold"
+                  class="rounded bg-surface-container-high px-1.5 py-0.5 text-[11px] font-semibold text-on-surface"
                   >⌘ + M</kbd
                 >
                 <span>Minify</span>
@@ -914,9 +914,9 @@
             </div>
             <!-- Right Privacy & Execution Guarantee -->
             <div
-              class="flex items-center gap-2 text-on-secondary-container font-code-sm font-medium"
+              class="font-code-sm flex items-center gap-2 font-medium text-on-secondary-container"
             >
-              <span class="w-2 h-2 rounded-full bg-secondary"></span>
+              <span class="h-2 w-2 rounded-full bg-secondary"></span>
               <span>Processed 100% client-side in browser Web Worker thread</span>
             </div>
           </div>

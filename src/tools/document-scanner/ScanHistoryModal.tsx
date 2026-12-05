@@ -46,30 +46,30 @@ export const ScanHistoryModal: React.FC<ScanHistoryModalProps> = ({
   if (!isOpen) return null;
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/75 backdrop-blur-xs">
-      <div className="relative w-full max-w-2xl max-h-[85vh] rounded-2xl bg-surface-container-low border border-outline-variant flex flex-col overflow-hidden shadow-2xl">
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 p-4 backdrop-blur-xs">
+      <div className="relative flex max-h-[85vh] w-full max-w-2xl flex-col overflow-hidden rounded-2xl border border-outline-variant bg-surface-container-low shadow-2xl">
         {/* Header */}
-        <div className="p-4 border-b border-outline-variant flex items-center justify-between">
+        <div className="flex items-center justify-between border-b border-outline-variant p-4">
           <div className="flex items-center gap-2">
-            <History className="w-5 h-5 text-primary" />
+            <History className="h-5 w-5 text-primary" />
             <span className="text-sm font-semibold text-on-surface">Local Scan History</span>
           </div>
           <button
             type="button"
             onClick={onClose}
-            className="p-1.5 rounded-lg hover:bg-surface-container text-on-surface-variant hover:text-on-surface transition-colors"
+            className="rounded-lg p-1.5 text-on-surface-variant transition-colors hover:bg-surface-container hover:text-on-surface"
           >
-            <X className="w-4 h-4" />
+            <X className="h-4 w-4" />
           </button>
         </div>
 
         {/* List Content */}
-        <div className="p-4 overflow-y-auto flex-1 space-y-3">
+        <div className="flex-1 space-y-3 overflow-y-auto p-4">
           {loading ? (
             <div className="p-8 text-center text-xs text-outline">Loading saved scans...</div>
           ) : docs.length === 0 ? (
-            <div className="p-10 text-center rounded-xl bg-surface-container-lowest border border-dashed border-outline-variant space-y-2">
-              <FolderOpen className="w-8 h-8 text-outline mx-auto" />
+            <div className="space-y-2 rounded-xl border border-dashed border-outline-variant bg-surface-container-lowest p-10 text-center">
+              <FolderOpen className="mx-auto h-8 w-8 text-outline" />
               <p className="text-xs font-semibold text-on-surface">No saved scan documents found</p>
               <p className="text-[11px] text-outline">
                 Scanned documents are automatically saved to your browser&apos;s local IndexedDB.
@@ -83,32 +83,32 @@ export const ScanHistoryModal: React.FC<ScanHistoryModalProps> = ({
                   onSelectDocument(doc);
                   onClose();
                 }}
-                className="p-3.5 rounded-xl bg-surface-container-lowest border border-outline-variant hover:border-primary/50 transition-colors cursor-pointer flex items-center justify-between gap-3 group"
+                className="group flex cursor-pointer items-center justify-between gap-3 rounded-xl border border-outline-variant bg-surface-container-lowest p-3.5 transition-colors hover:border-primary/50"
               >
-                <div className="flex items-center gap-3 min-w-0">
+                <div className="flex min-w-0 items-center gap-3">
                   {doc.pages[0]?.processedDataUrl ? (
                     <img
                       src={doc.pages[0].processedDataUrl}
                       alt="Thumbnail"
-                      className="w-12 h-16 object-cover rounded border border-outline-variant/60 shrink-0 bg-white"
+                      className="h-16 w-12 shrink-0 rounded border border-outline-variant/60 bg-white object-cover"
                     />
                   ) : (
-                    <div className="w-12 h-16 rounded bg-surface-container flex items-center justify-center shrink-0">
-                      <Layers className="w-5 h-5 text-outline" />
+                    <div className="flex h-16 w-12 shrink-0 items-center justify-center rounded bg-surface-container">
+                      <Layers className="h-5 w-5 text-outline" />
                     </div>
                   )}
 
                   <div className="min-w-0">
-                    <h4 className="text-xs font-semibold text-on-surface truncate group-hover:text-primary transition-colors">
+                    <h4 className="truncate text-xs font-semibold text-on-surface transition-colors group-hover:text-primary">
                       {doc.title || 'Untitled Document'}
                     </h4>
-                    <div className="flex items-center gap-3 text-[11px] text-outline mt-1">
+                    <div className="mt-1 flex items-center gap-3 text-[11px] text-outline">
                       <span className="flex items-center gap-1">
-                        <Layers className="w-3 h-3 text-primary" />
+                        <Layers className="h-3 w-3 text-primary" />
                         {doc.pages.length} {doc.pages.length === 1 ? 'page' : 'pages'}
                       </span>
                       <span className="flex items-center gap-1">
-                        <Calendar className="w-3 h-3" />
+                        <Calendar className="h-3 w-3" />
                         {new Date(doc.updatedAt).toLocaleDateString()}
                       </span>
                     </div>
@@ -119,9 +119,9 @@ export const ScanHistoryModal: React.FC<ScanHistoryModalProps> = ({
                   type="button"
                   onClick={(e) => handleDelete(doc.id, e)}
                   title="Delete from history"
-                  className="p-2 rounded-lg hover:bg-surface-container text-on-surface-variant hover:text-error transition-colors shrink-0"
+                  className="shrink-0 rounded-lg p-2 text-on-surface-variant transition-colors hover:bg-surface-container hover:text-error"
                 >
-                  <Trash2 className="w-4 h-4" />
+                  <Trash2 className="h-4 w-4" />
                 </button>
               </div>
             ))

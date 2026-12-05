@@ -19,16 +19,16 @@ export const ColorPaletteTool: React.FC = () => {
         : ['#635bff', '#10b981', '#f59e0b'];
 
   return (
-    <div className="space-y-6 max-w-5xl mx-auto pb-12">
+    <div className="mx-auto max-w-5xl space-y-6 pb-12">
       {/* Header Banner */}
-      <div className="p-4 sm:p-5 rounded-2xl bg-surface-container-low border border-outline-variant/60 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <div className="flex flex-col justify-between gap-4 rounded-2xl border border-outline-variant/60 bg-surface-container-low p-4 sm:flex-row sm:items-center sm:p-5">
         <div className="flex items-center gap-3">
-          <div className="p-2.5 rounded-xl bg-primary/10 text-primary">
-            <Palette className="w-5 h-5" />
+          <div className="rounded-xl bg-primary/10 p-2.5 text-primary">
+            <Palette className="h-5 w-5" />
           </div>
           <div>
             <h2 className="text-base font-bold text-on-surface">Color Palette & Contrast Studio</h2>
-            <p className="text-xs text-outline mt-0.5">
+            <p className="mt-0.5 text-xs text-outline">
               Extract dominant palettes from images, generate harmonic color schemes, and test WCAG
               contrast.
             </p>
@@ -37,29 +37,29 @@ export const ColorPaletteTool: React.FC = () => {
 
         <div className="flex items-center gap-2">
           {/* Mode Switcher */}
-          <div className="flex bg-surface-container rounded-xl p-1 border border-outline-variant/50">
+          <div className="flex rounded-xl border border-outline-variant/50 bg-surface-container p-1">
             <button
               type="button"
               onClick={() => setActiveTab('image')}
-              className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition-all ${
+              className={`flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold transition-all ${
                 activeTab === 'image'
                   ? 'bg-primary text-white shadow-xs'
                   : 'text-on-surface-variant hover:text-on-surface'
               }`}
             >
-              <ImageIcon className="w-3.5 h-3.5" />
+              <ImageIcon className="h-3.5 w-3.5" />
               <span>Image</span>
             </button>
             <button
               type="button"
               onClick={() => setActiveTab('harmony')}
-              className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition-all ${
+              className={`flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold transition-all ${
                 activeTab === 'harmony'
                   ? 'bg-primary text-white shadow-xs'
                   : 'text-on-surface-variant hover:text-on-surface'
               }`}
             >
-              <Sparkles className="w-3.5 h-3.5" />
+              <Sparkles className="h-3.5 w-3.5" />
               <span>Harmonies</span>
             </button>
           </div>
@@ -67,11 +67,11 @@ export const ColorPaletteTool: React.FC = () => {
           <button
             type="button"
             onClick={() => setIsExportOpen(true)}
-            className="flex items-center gap-1.5 px-3.5 py-1.5 text-xs font-bold rounded-xl border border-outline-variant/80 hover:bg-surface-container text-on-surface transition-all"
+            className="flex items-center gap-1.5 rounded-xl border border-outline-variant/80 px-3.5 py-1.5 text-xs font-bold text-on-surface transition-all hover:bg-surface-container"
             title="Export Palette"
           >
-            <Download className="w-3.5 h-3.5 text-primary" />
-            <span className="hidden xs:inline">Export</span>
+            <Download className="h-3.5 w-3.5 text-primary" />
+            <span className="xs:inline hidden">Export</span>
           </button>
         </div>
       </div>

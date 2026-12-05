@@ -52,25 +52,25 @@ export const RegexCheatSheet: React.FC<RegexCheatSheetProps> = ({ onInsertToken 
   };
 
   return (
-    <div className="bg-surface-container-low border border-outline-variant/60 rounded-2xl overflow-hidden shadow-xs">
+    <div className="overflow-hidden rounded-2xl border border-outline-variant/60 bg-surface-container-low shadow-xs">
       <button
         type="button"
         onClick={() => setIsOpen(!isOpen)}
-        className="w-full p-3.5 flex items-center justify-between text-left hover:bg-surface-container transition-colors"
+        className="flex w-full items-center justify-between p-3.5 text-left transition-colors hover:bg-surface-container"
       >
-        <span className="text-xs font-bold text-on-surface flex items-center gap-2">
-          <BookOpen className="w-4 h-4 text-primary" /> Regex Quick Reference & Cheat Sheet
+        <span className="flex items-center gap-2 text-xs font-bold text-on-surface">
+          <BookOpen className="h-4 w-4 text-primary" /> Regex Quick Reference & Cheat Sheet
         </span>
         <span className="text-outline">
-          {isOpen ? <ChevronUp className="w-4 h-4" /> : <ChevronDown className="w-4 h-4" />}
+          {isOpen ? <ChevronUp className="h-4 w-4" /> : <ChevronDown className="h-4 w-4" />}
         </span>
       </button>
 
       {isOpen && (
-        <div className="p-4 pt-1 grid grid-cols-1 md:grid-cols-3 gap-3 border-t border-outline-variant/40 bg-surface">
+        <div className="grid grid-cols-1 gap-3 border-t border-outline-variant/40 bg-surface p-4 pt-1 md:grid-cols-3">
           {CHEAT_SHEET_CATEGORIES.map(({ category, items }) => (
             <div key={category} className="space-y-1.5">
-              <span className="text-[10px] font-bold uppercase tracking-wider text-outline block">
+              <span className="block text-[10px] font-bold tracking-wider text-outline uppercase">
                 {category}
               </span>
               <div className="space-y-1">
@@ -78,26 +78,26 @@ export const RegexCheatSheet: React.FC<RegexCheatSheetProps> = ({ onInsertToken 
                   <div
                     key={token}
                     onClick={() => onInsertToken(token)}
-                    className="flex items-center justify-between p-1.5 px-2 rounded-lg bg-surface-container-low hover:bg-surface-container border border-outline-variant/30 text-xs cursor-pointer group transition-all"
+                    className="group flex cursor-pointer items-center justify-between rounded-lg border border-outline-variant/30 bg-surface-container-low p-1.5 px-2 text-xs transition-all hover:bg-surface-container"
                   >
                     <div className="flex items-center gap-2">
-                      <code className="font-mono font-bold text-primary text-[11px] bg-primary/10 px-1 rounded">
+                      <code className="rounded bg-primary/10 px-1 font-mono text-[11px] font-bold text-primary">
                         {token}
                       </code>
-                      <span className="text-[11px] text-on-surface-variant truncate max-w-[130px]">
+                      <span className="max-w-[130px] truncate text-[11px] text-on-surface-variant">
                         {desc}
                       </span>
                     </div>
                     <button
                       type="button"
                       onClick={(e) => handleCopy(token, e)}
-                      className="opacity-0 group-hover:opacity-100 p-0.5 text-outline hover:text-on-surface transition-opacity"
+                      className="p-0.5 text-outline opacity-0 transition-opacity group-hover:opacity-100 hover:text-on-surface"
                       title="Copy token"
                     >
                       {copiedToken === token ? (
-                        <Check className="w-3 h-3 text-emerald-500" />
+                        <Check className="h-3 w-3 text-emerald-500" />
                       ) : (
-                        <Copy className="w-3 h-3" />
+                        <Copy className="h-3 w-3" />
                       )}
                     </button>
                   </div>

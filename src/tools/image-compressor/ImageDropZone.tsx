@@ -61,11 +61,11 @@ export const ImageDropZone: React.FC<ImageDropZoneProps> = ({
           triggerUpload();
         }
       }}
-      className={`p-6 sm:p-8 rounded-2xl border-2 border-dashed transition-all text-center cursor-pointer flex flex-col items-center justify-center space-y-2.5 ${
+      className={`flex cursor-pointer flex-col items-center justify-center space-y-2.5 rounded-2xl border-2 border-dashed p-6 text-center transition-all sm:p-8 ${
         isDragOver
-          ? 'border-primary bg-primary/5 scale-[1.005]'
-          : 'border-outline-variant bg-surface-container-low hover:bg-surface-container hover:border-primary/50'
-      } ${disabled ? 'opacity-50 pointer-events-none' : ''}`}
+          ? 'scale-[1.005] border-primary bg-primary/5'
+          : 'border-outline-variant bg-surface-container-low hover:border-primary/50 hover:bg-surface-container'
+      } ${disabled ? 'pointer-events-none opacity-50' : ''}`}
     >
       <input
         ref={fileInputRef}
@@ -77,16 +77,16 @@ export const ImageDropZone: React.FC<ImageDropZoneProps> = ({
         className="hidden"
       />
 
-      <div className="w-12 h-12 rounded-2xl bg-primary/10 flex items-center justify-center text-primary">
+      <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-primary/10 text-primary">
         {isDragOver ? (
-          <Upload className="w-6 h-6 animate-bounce" />
+          <Upload className="h-6 w-6 animate-bounce" />
         ) : (
-          <ImageIcon className="w-6 h-6" />
+          <ImageIcon className="h-6 w-6" />
         )}
       </div>
 
       <div className="space-y-1">
-        <p className="text-xs sm:text-sm font-semibold text-on-surface">
+        <p className="text-xs font-semibold text-on-surface sm:text-sm">
           Drop images here or <span className="text-primary hover:underline">browse</span>
         </p>
         <p className="text-[11px] text-outline">

@@ -181,47 +181,47 @@ export const HashGeneratorTool: React.FC = () => {
   return (
     <div className="space-y-4">
       {/* Mode Switcher */}
-      <div className="flex flex-wrap items-center justify-between gap-3 p-3 rounded-xl bg-surface-container-low border border-outline-variant">
-        <div className="flex items-center gap-1 p-1 rounded-xl bg-surface-container-high border border-outline-variant/60">
+      <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-outline-variant bg-surface-container-low p-3">
+        <div className="flex items-center gap-1 rounded-xl border border-outline-variant/60 bg-surface-container-high p-1">
           <button
             type="button"
             onClick={() => setMode('text')}
-            className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium transition-colors ${
+            className={`flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-medium transition-colors ${
               mode === 'text'
                 ? 'bg-primary-container text-on-primary-container shadow-xs'
-                : 'text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high'
+                : 'text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface'
             }`}
           >
-            <FileText className="w-3.5 h-3.5" />
+            <FileText className="h-3.5 w-3.5" />
             <span>Multi-Hash Digest</span>
           </button>
           <button
             type="button"
             onClick={() => setMode('hmac')}
-            className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium transition-colors ${
+            className={`flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-medium transition-colors ${
               mode === 'hmac'
                 ? 'bg-primary-container text-on-primary-container shadow-xs'
-                : 'text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high'
+                : 'text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface'
             }`}
           >
-            <Key className="w-3.5 h-3.5" />
+            <Key className="h-3.5 w-3.5" />
             <span>HMAC Generator</span>
           </button>
           <button
             type="button"
             onClick={() => setMode('file')}
-            className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium transition-colors ${
+            className={`flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-medium transition-colors ${
               mode === 'file'
                 ? 'bg-primary-container text-on-primary-container shadow-xs'
-                : 'text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high'
+                : 'text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface'
             }`}
           >
-            <ShieldCheck className="w-3.5 h-3.5" />
+            <ShieldCheck className="h-3.5 w-3.5" />
             <span>File Checksum</span>
           </button>
         </div>
 
-        <label className="flex items-center gap-1.5 text-xs text-on-surface cursor-pointer select-none">
+        <label className="flex cursor-pointer items-center gap-1.5 text-xs text-on-surface select-none">
           <input
             type="checkbox"
             checked={uppercase}
@@ -273,8 +273,8 @@ export const HashGeneratorTool: React.FC = () => {
         />
       )}
 
-      <div className="flex items-center gap-2 text-xs text-outline px-1">
-        <Info className="w-4 h-4 shrink-0 text-primary" />
+      <div className="flex items-center gap-2 px-1 text-xs text-outline">
+        <Info className="h-4 w-4 shrink-0 text-primary" />
         <span>
           Cryptographic hashes are calculated directly in your browser using the native Web Crypto
           API and RFC-compliant algorithms.

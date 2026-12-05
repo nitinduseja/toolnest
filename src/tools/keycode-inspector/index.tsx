@@ -60,18 +60,18 @@ export const KeycodeInspectorTool: React.FC = () => {
   const keyDisplay = getKeyDisplay(currentEvent.key);
 
   return (
-    <div className="space-y-6 max-w-5xl mx-auto pb-12">
+    <div className="mx-auto max-w-5xl space-y-6 pb-12">
       {/* Banner */}
-      <div className="p-4 sm:p-5 rounded-2xl bg-surface-container-low border border-outline-variant/60 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <div className="flex flex-col justify-between gap-4 rounded-2xl border border-outline-variant/60 bg-surface-container-low p-4 sm:flex-row sm:items-center sm:p-5">
         <div className="flex items-center gap-3">
-          <div className="p-2.5 rounded-xl bg-primary/10 text-primary">
-            <Keyboard className="w-5 h-5" />
+          <div className="rounded-xl bg-primary/10 p-2.5 text-primary">
+            <Keyboard className="h-5 w-5" />
           </div>
           <div>
             <h2 className="text-base font-bold text-on-surface">
               Keycode & Keyboard Event Inspector
             </h2>
-            <p className="text-xs text-outline mt-0.5">
+            <p className="mt-0.5 text-xs text-outline">
               Press any key on your keyboard to instantly inspect key codes, event properties, and
               modifiers.
             </p>
@@ -82,30 +82,30 @@ export const KeycodeInspectorTool: React.FC = () => {
           <button
             type="button"
             onClick={() => setInterceptMode(!interceptMode)}
-            className={`flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold rounded-xl border transition-all ${
+            className={`flex items-center gap-1.5 rounded-xl border px-3 py-1.5 text-xs font-semibold transition-all ${
               interceptMode
-                ? 'bg-amber-500/10 border-amber-500/40 text-amber-500'
-                : 'border-outline-variant hover:bg-surface-container text-outline'
+                ? 'border-amber-500/40 bg-amber-500/10 text-amber-500'
+                : 'border-outline-variant text-outline hover:bg-surface-container'
             }`}
             title="Prevent default browser actions (e.g. Tab, Space scroll, F5)"
           >
-            <ShieldAlert className="w-3.5 h-3.5" />
+            <ShieldAlert className="h-3.5 w-3.5" />
             <span>Intercept: {interceptMode ? 'ON' : 'OFF'}</span>
           </button>
 
           <button
             type="button"
             onClick={() => setShowModal(true)}
-            className="flex items-center gap-1.5 px-3.5 py-1.5 text-xs font-bold rounded-xl bg-primary text-white shadow-xs hover:bg-primary/90 transition-all"
+            className="flex items-center gap-1.5 rounded-xl bg-primary px-3.5 py-1.5 text-xs font-bold text-white shadow-xs transition-all hover:bg-primary/90"
           >
-            <Code className="w-3.5 h-3.5" />
+            <Code className="h-3.5 w-3.5" />
             <span>Generate Code</span>
           </button>
         </div>
       </div>
 
       {/* Main Big Key Display */}
-      <div className="p-8 sm:p-12 rounded-3xl bg-surface-container-low border border-outline-variant/60 flex flex-col items-center justify-center text-center relative overflow-hidden shadow-xs">
+      <div className="relative flex flex-col items-center justify-center overflow-hidden rounded-3xl border border-outline-variant/60 bg-surface-container-low p-8 text-center shadow-xs sm:p-12">
         <div className="absolute top-4 right-4 flex items-center gap-1.5">
           <button
             type="button"
@@ -113,31 +113,31 @@ export const KeycodeInspectorTool: React.FC = () => {
               setCurrentEvent(DEFAULT_EVENT);
               setHistory([DEFAULT_EVENT]);
             }}
-            className="p-1.5 text-xs text-outline hover:text-on-surface rounded-lg hover:bg-surface-container transition-colors"
+            className="rounded-lg p-1.5 text-xs text-outline transition-colors hover:bg-surface-container hover:text-on-surface"
             title="Reset to default"
           >
-            <RotateCcw className="w-3.5 h-3.5" />
+            <RotateCcw className="h-3.5 w-3.5" />
           </button>
         </div>
 
-        <span className="text-xs uppercase font-bold tracking-widest text-outline mb-2">
+        <span className="mb-2 text-xs font-bold tracking-widest text-outline uppercase">
           JavaScript keyCode / which
         </span>
         <div
           data-testid="hero-keycode"
-          className="text-7xl sm:text-9xl font-black font-mono text-primary tracking-tight transition-transform duration-100"
+          className="font-mono text-7xl font-black tracking-tight text-primary transition-transform duration-100 sm:text-9xl"
         >
           {currentEvent.keyCode}
         </div>
         <div
           data-testid="hero-key-display"
-          className="mt-3 px-4 py-1.5 rounded-full bg-surface-container border border-outline-variant/60 font-mono text-sm sm:text-base font-semibold text-on-surface"
+          className="mt-3 rounded-full border border-outline-variant/60 bg-surface-container px-4 py-1.5 font-mono text-sm font-semibold text-on-surface sm:text-base"
         >
           {keyDisplay}
         </div>
 
         {/* Modifiers Pill Strip */}
-        <div className="flex flex-wrap items-center justify-center gap-2 mt-6">
+        <div className="mt-6 flex flex-wrap items-center justify-center gap-2">
           {[
             { label: 'Control', active: currentEvent.ctrlKey },
             { label: 'Alt / Option', active: currentEvent.altKey },
@@ -147,10 +147,10 @@ export const KeycodeInspectorTool: React.FC = () => {
           ].map((mod) => (
             <span
               key={mod.label}
-              className={`px-3 py-1 rounded-xl text-xs font-semibold border transition-all ${
+              className={`rounded-xl border px-3 py-1 text-xs font-semibold transition-all ${
                 mod.active
-                  ? 'bg-primary text-white border-primary shadow-xs font-bold'
-                  : 'bg-surface-container/50 border-outline-variant/40 text-outline/60'
+                  ? 'border-primary bg-primary font-bold text-white shadow-xs'
+                  : 'border-outline-variant/40 bg-surface-container/50 text-outline/60'
               }`}
             >
               {mod.label}
@@ -160,7 +160,7 @@ export const KeycodeInspectorTool: React.FC = () => {
       </div>
 
       {/* Detailed Properties Grid */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
         {[
           { key: 'event.key', label: 'event.key', val: currentEvent.key },
           { key: 'event.code', label: 'event.code', val: currentEvent.code },
@@ -169,27 +169,27 @@ export const KeycodeInspectorTool: React.FC = () => {
         ].map((item) => (
           <div
             key={item.key}
-            className="p-4 rounded-2xl bg-surface-container-low border border-outline-variant/60 flex flex-col justify-between gap-3"
+            className="flex flex-col justify-between gap-3 rounded-2xl border border-outline-variant/60 bg-surface-container-low p-4"
           >
             <div>
               <span className="text-xs font-medium text-outline uppercase">{item.label}</span>
-              <p className="text-base font-bold font-mono text-on-surface truncate mt-1">
+              <p className="mt-1 truncate font-mono text-base font-bold text-on-surface">
                 {item.val || '""'}
               </p>
             </div>
             <button
               type="button"
               onClick={() => handleCopy(item.key, item.val)}
-              className="flex items-center justify-center gap-1.5 px-3 py-1.5 text-xs font-medium rounded-xl border border-outline-variant/60 bg-surface-container hover:bg-surface-container-high text-on-surface transition-all"
+              className="flex items-center justify-center gap-1.5 rounded-xl border border-outline-variant/60 bg-surface-container px-3 py-1.5 text-xs font-medium text-on-surface transition-all hover:bg-surface-container-high"
             >
               {copiedField === item.key ? (
                 <>
-                  <Check className="w-3.5 h-3.5 text-emerald-500" />
+                  <Check className="h-3.5 w-3.5 text-emerald-500" />
                   <span className="text-emerald-500">Copied</span>
                 </>
               ) : (
                 <>
-                  <Copy className="w-3.5 h-3.5" />
+                  <Copy className="h-3.5 w-3.5" />
                   <span>Copy</span>
                 </>
               )}

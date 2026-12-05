@@ -61,19 +61,19 @@ export const JsonYamlDiffTool: React.FC = () => {
   };
 
   return (
-    <div className="space-y-6 max-w-5xl mx-auto">
+    <div className="mx-auto max-w-5xl space-y-6">
       {/* Top Banner */}
-      <div className="p-4 rounded-2xl bg-surface-container-low border border-outline-variant flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+      <div className="flex flex-col justify-between gap-3 rounded-2xl border border-outline-variant bg-surface-container-low p-4 sm:flex-row sm:items-center">
         <div>
           <div className="flex items-center gap-2">
             <h2 className="text-base font-bold text-on-surface">
               JSON / YAML Structural Diff &amp; Patch
             </h2>
-            <span className="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-primary/10 text-primary border border-primary/20">
+            <span className="rounded-full border border-primary/20 bg-primary/10 px-2 py-0.5 text-[10px] font-semibold text-primary">
               Studio Tool
             </span>
           </div>
-          <p className="text-xs text-outline mt-0.5">
+          <p className="mt-0.5 text-xs text-outline">
             Compare JSON and YAML data structures semantically, inspect key-level additions, and
             export RFC 6902 patches.
           </p>
@@ -83,33 +83,33 @@ export const JsonYamlDiffTool: React.FC = () => {
           <button
             type="button"
             onClick={handleSwap}
-            className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-surface-container hover:bg-surface-container-high border border-outline-variant text-on-surface cursor-pointer"
+            className="flex cursor-pointer items-center gap-1.5 rounded-lg border border-outline-variant bg-surface-container px-3 py-1.5 text-xs font-semibold text-on-surface hover:bg-surface-container-high"
           >
-            <ArrowLeftRight className="w-3.5 h-3.5 text-primary" />
+            <ArrowLeftRight className="h-3.5 w-3.5 text-primary" />
             <span>Swap Panes</span>
           </button>
         </div>
       </div>
 
       {/* Dual Editor Grid */}
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
+      <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
         {/* Left Pane (Original) */}
         <div className="space-y-2">
           <div className="flex items-center justify-between px-1">
             <div className="flex items-center gap-2">
               <span className="text-xs font-bold text-on-surface">Original (Left)</span>
-              <div className="flex items-center rounded-lg bg-surface border border-outline-variant text-[11px]">
+              <div className="flex items-center rounded-lg border border-outline-variant bg-surface text-[11px]">
                 <button
                   type="button"
                   onClick={() => setLeftFormat('json')}
-                  className={`px-2 py-0.5 rounded cursor-pointer ${leftFormat === 'json' ? 'bg-primary-container text-on-primary-container font-semibold' : 'text-outline'}`}
+                  className={`cursor-pointer rounded px-2 py-0.5 ${leftFormat === 'json' ? 'bg-primary-container font-semibold text-on-primary-container' : 'text-outline'}`}
                 >
                   JSON
                 </button>
                 <button
                   type="button"
                   onClick={() => setLeftFormat('yaml')}
-                  className={`px-2 py-0.5 rounded cursor-pointer ${leftFormat === 'yaml' ? 'bg-primary-container text-on-primary-container font-semibold' : 'text-outline'}`}
+                  className={`cursor-pointer rounded px-2 py-0.5 ${leftFormat === 'yaml' ? 'bg-primary-container font-semibold text-on-primary-container' : 'text-outline'}`}
                 >
                   YAML
                 </button>
@@ -119,7 +119,7 @@ export const JsonYamlDiffTool: React.FC = () => {
             <button
               type="button"
               onClick={() => setLeftInput('')}
-              className="text-xs text-outline hover:text-red-500 cursor-pointer"
+              className="cursor-pointer text-xs text-outline hover:text-red-500"
             >
               Clear
             </button>
@@ -130,10 +130,10 @@ export const JsonYamlDiffTool: React.FC = () => {
             value={leftInput}
             onChange={(e) => setLeftInput(e.target.value)}
             placeholder="Paste original JSON or YAML..."
-            className="w-full p-3.5 rounded-xl bg-surface-container-low border border-outline-variant text-xs font-mono text-on-surface focus:outline-hidden focus:border-primary"
+            className="w-full rounded-xl border border-outline-variant bg-surface-container-low p-3.5 font-mono text-xs text-on-surface focus:border-primary focus:outline-hidden"
           />
           {leftParsed.error && (
-            <p className="text-[11px] text-red-500 font-mono">
+            <p className="font-mono text-[11px] text-red-500">
               Left syntax error: {leftParsed.error}
             </p>
           )}
@@ -144,18 +144,18 @@ export const JsonYamlDiffTool: React.FC = () => {
           <div className="flex items-center justify-between px-1">
             <div className="flex items-center gap-2">
               <span className="text-xs font-bold text-on-surface">Modified (Right)</span>
-              <div className="flex items-center rounded-lg bg-surface border border-outline-variant text-[11px]">
+              <div className="flex items-center rounded-lg border border-outline-variant bg-surface text-[11px]">
                 <button
                   type="button"
                   onClick={() => setRightFormat('json')}
-                  className={`px-2 py-0.5 rounded cursor-pointer ${rightFormat === 'json' ? 'bg-primary-container text-on-primary-container font-semibold' : 'text-outline'}`}
+                  className={`cursor-pointer rounded px-2 py-0.5 ${rightFormat === 'json' ? 'bg-primary-container font-semibold text-on-primary-container' : 'text-outline'}`}
                 >
                   JSON
                 </button>
                 <button
                   type="button"
                   onClick={() => setRightFormat('yaml')}
-                  className={`px-2 py-0.5 rounded cursor-pointer ${rightFormat === 'yaml' ? 'bg-primary-container text-on-primary-container font-semibold' : 'text-outline'}`}
+                  className={`cursor-pointer rounded px-2 py-0.5 ${rightFormat === 'yaml' ? 'bg-primary-container font-semibold text-on-primary-container' : 'text-outline'}`}
                 >
                   YAML
                 </button>
@@ -165,7 +165,7 @@ export const JsonYamlDiffTool: React.FC = () => {
             <button
               type="button"
               onClick={() => setRightInput('')}
-              className="text-xs text-outline hover:text-red-500 cursor-pointer"
+              className="cursor-pointer text-xs text-outline hover:text-red-500"
             >
               Clear
             </button>
@@ -176,10 +176,10 @@ export const JsonYamlDiffTool: React.FC = () => {
             value={rightInput}
             onChange={(e) => setRightInput(e.target.value)}
             placeholder="Paste modified JSON or YAML..."
-            className="w-full p-3.5 rounded-xl bg-surface-container-low border border-outline-variant text-xs font-mono text-on-surface focus:outline-hidden focus:border-primary"
+            className="w-full rounded-xl border border-outline-variant bg-surface-container-low p-3.5 font-mono text-xs text-on-surface focus:border-primary focus:outline-hidden"
           />
           {rightParsed.error && (
-            <p className="text-[11px] text-red-500 font-mono">
+            <p className="font-mono text-[11px] text-red-500">
               Right syntax error: {rightParsed.error}
             </p>
           )}

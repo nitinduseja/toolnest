@@ -23,26 +23,26 @@ export const FeaturedToolsSection: React.FC = () => {
   }, [activeTab]);
 
   return (
-    <section className="space-y-6 relative z-10">
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+    <section className="relative z-10 space-y-6">
+      <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
         <div>
-          <div className="flex items-center gap-2 text-primary text-xs font-semibold uppercase tracking-wider mb-1">
-            <Sparkles className="w-3.5 h-3.5" />
+          <div className="mb-1 flex items-center gap-2 text-xs font-semibold tracking-wider text-primary uppercase">
+            <Sparkles className="h-3.5 w-3.5" />
             <span>Featured Spotlight</span>
           </div>
-          <h2 className="text-xl sm:text-2xl font-black text-on-surface tracking-tight">
+          <h2 className="text-xl font-black tracking-tight text-on-surface sm:text-2xl">
             Popular Workstation Utilities
           </h2>
         </div>
 
         {/* Tab Filters */}
-        <div className="flex items-center gap-1.5 p-1 rounded-xl bg-surface-container border border-outline-variant/60 overflow-x-auto">
+        <div className="flex items-center gap-1.5 overflow-x-auto rounded-xl border border-outline-variant/60 bg-surface-container p-1">
           {FILTER_TABS.map((tab) => (
             <button
               key={tab.id}
               type="button"
               onClick={() => setActiveTab(tab.id)}
-              className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-all whitespace-nowrap cursor-pointer ${
+              className={`cursor-pointer rounded-lg px-3 py-1.5 text-xs font-semibold whitespace-nowrap transition-all ${
                 activeTab === tab.id
                   ? 'bg-surface text-primary shadow-xs'
                   : 'text-on-surface-variant hover:text-on-surface'
@@ -55,19 +55,19 @@ export const FeaturedToolsSection: React.FC = () => {
       </div>
 
       {/* Tools Grid */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {displayedTools.map((tool) => (
           <ToolCard key={tool.id} tool={tool} />
         ))}
       </div>
 
-      <div className="text-center pt-2">
+      <div className="pt-2 text-center">
         <Link
           to="/tools"
-          className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl glass-card hover:border-primary/60 text-xs font-bold text-on-surface transition-all group hover:scale-[1.02]"
+          className="glass-card group inline-flex items-center gap-2 rounded-xl px-5 py-2.5 text-xs font-bold text-on-surface transition-all hover:scale-[1.02] hover:border-primary/60"
         >
           <span>Explore Entire Catalog ({ALL_TOOLS.length} Utilities)</span>
-          <ArrowRight className="w-4 h-4 text-primary group-hover:translate-x-1 transition-transform" />
+          <ArrowRight className="h-4 w-4 text-primary transition-transform group-hover:translate-x-1" />
         </Link>
       </div>
     </section>

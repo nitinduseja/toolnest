@@ -5,6 +5,19 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.10.1] - 2026-12-05
+
+### Added
+
+- **Expanded Interactive UI Test Coverage**: Added component interaction tests covering `QueryParamsTable` & `UrlComponentsCard` (`UrlParser.test.tsx`), `SvgControls`, `SvgPreviewStage` & `SvgBatchOptimizer` (`SvgOptimizer.test.tsx`), `PatternControls` (`SvgPatterns.test.tsx`), `VlsmPlanner` (`SubnetCalculator.test.tsx`), and `DiffToolbar` (`TextDiff.test.tsx`), lifting total suite coverage to `166` Vitest suites, `803` tests, and `70.52%` lines (`68.36%` statements).
+
+### Changed
+
+- **Pure CSS-First Tailwind v4 Migration & Class Sorting**: Inlined `@theme` and `@theme inline` tokens into `src/styles/globals.css`, removed `tailwind.config.js`, and enabled `prettier-plugin-tailwindcss` in `.prettierrc` with `tailwindStylesheet` pointing to `./src/styles/globals.css`.
+- **CI TypeScript Check Fix**: Updated `.github/workflows/ci.yml` to run `pnpm exec tsc -b` instead of `pnpm exec tsc --noEmit` so referenced configs (`tsconfig.app.json` and `tsconfig.node.json`) are properly type-checked in the dedicated CI step.
+- **Package & Tooling Updates (`pnpm audit`: 0 vulnerabilities)**: Updated `dompurify` (`3.5.1`), `lucide-react` (`1.87.0`), `prettier` (`3.10.2`), and `lint-staged` (`17.6.3`).
+- Updated `package.json`, `vite.config.ts` precache manifest version, `.ai/SESSION_STATE.md`, and Settings version display to `2.10.1`.
+
 ## [2.10.0] - 2026-12-04
 
 ### Added

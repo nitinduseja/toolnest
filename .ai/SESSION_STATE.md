@@ -2,10 +2,15 @@
 
 ## Current Status
 
-- **Current Version**: 2.10.0
-- **Current Milestone**: Modern Toolchain Stack (Vite 8, Tailwind v4, ESLint 10, TS 6) & Full Verification
-- **Active Task**: All 60 tools, navigation components, registry/PWA/privacy modules, and modernized build/lint/test toolchain verified across all quality gates
+- **Current Version**: 2.10.1
+- **Current Milestone**: Pure CSS-First Tailwind v4, CI Type-Check Fix & >70% Line Coverage
+- **Active Task**: All 60 tools, interactive subcomponents, pure CSS-first Tailwind v4 config, and modernized toolchain verified across all quality gates
 - **Completed**:
+  - **CSS-First Tailwind v4, CI Type-Check Fix & UI Subcomponent Tests (v2.10.1)**:
+    - Updated `.github/workflows/ci.yml` to run `pnpm exec tsc -b` across project references.
+    - Migrated all Tailwind tokens into `@theme` / `@theme inline` inside `src/styles/globals.css`, deleted `tailwind.config.js`, and enabled `prettier-plugin-tailwindcss` in `.prettierrc`.
+    - Updated `dompurify` (`3.5.1`), `lucide-react` (`1.87.0`), `prettier` (`3.10.2`), and `lint-staged` (`17.6.3`) with `0` `pnpm audit` advisories.
+    - Expanded tests for `UrlParser` (`QueryParamsTable` / `UrlComponentsCard`), `SvgOptimizer` (`SvgControls` / `SvgPreviewStage` / `SvgBatchOptimizer`), `SvgPatterns` (`PatternControls`), `SubnetCalculator` (`VlsmPlanner`), and `TextDiff` (`DiffToolbar`) (`803` tests across `166` Vitest suites, `70.52%` lines / `68.36%` statements V8 coverage, `72` Playwright E2E specs).
   - **Toolchain Modernization & Low-Coverage Module Tests (v2.10.0)**:
     - Upgraded core toolchain & dependencies (`diff` `9.0.0`, `vite` `8.4.1`, `@vitejs/plugin-react` `6.3.1`, `tailwindcss` `4.3.5`, `@tailwindcss/postcss` `4.3.5`, `prettier-plugin-tailwindcss` `0.8.1`, `typescript` `6.0.3`, `eslint` `10.16.0`, `@eslint/js` `10.0.1`, `eslint-plugin-react-hooks` `7.1.1`, `eslint-plugin-react-refresh` `0.5.8`, `globals` `17.15.0`, `jsdom` `31.0.1`) and removed `autoprefixer` (`0` peer dependency issues, `0` `pnpm audit` advisories).
     - Migrated `postcss.config.js` and `src/styles/globals.css` to Tailwind CSS v4, updated `vite.config.ts` for Vite 8 / Rolldown (`manualChunks` function, `import.meta.dirname`), updated `tsconfig.app.json` (removed deprecated `baseUrl`) and strict `BlobPart` `Uint8Array` wrappers, and refactored all 38 ESLint 10 / React Hooks v7 violations cleanly.

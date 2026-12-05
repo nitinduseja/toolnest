@@ -36,7 +36,7 @@ export const HmacHasher: React.FC<HmacHasherProps> = ({
 
   return (
     <div className="space-y-4">
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+      <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
         <div className="space-y-1.5">
           <label htmlFor="hmac-key" className="text-xs font-medium text-on-surface">
             Secret Key
@@ -47,7 +47,7 @@ export const HmacHasher: React.FC<HmacHasherProps> = ({
             value={hmacKey}
             onChange={(e) => setHmacKey(e.target.value)}
             placeholder="Enter secret key (e.g. my-secure-salt)..."
-            className="w-full px-3 py-2 rounded-xl bg-surface-container-low border border-outline-variant font-mono text-xs text-on-surface placeholder:text-outline focus:outline-none focus:ring-2 focus:ring-primary-container"
+            className="w-full rounded-xl border border-outline-variant bg-surface-container-low px-3 py-2 font-mono text-xs text-on-surface placeholder:text-outline focus:ring-2 focus:ring-primary-container focus:outline-none"
           />
         </div>
 
@@ -59,7 +59,7 @@ export const HmacHasher: React.FC<HmacHasherProps> = ({
             id="hmac-algo"
             value={hmacAlgo}
             onChange={(e) => setHmacAlgo(e.target.value as 'SHA-256' | 'SHA-512')}
-            className="w-full px-3 py-2 rounded-xl bg-surface-container-low border border-outline-variant font-medium text-xs text-on-surface focus:outline-none focus:ring-2 focus:ring-primary-container"
+            className="w-full rounded-xl border border-outline-variant bg-surface-container-low px-3 py-2 text-xs font-medium text-on-surface focus:ring-2 focus:ring-primary-container focus:outline-none"
           >
             <option value="SHA-256">HMAC-SHA256 (Standard)</option>
             <option value="SHA-512">HMAC-SHA512 (Extended)</option>
@@ -76,24 +76,24 @@ export const HmacHasher: React.FC<HmacHasherProps> = ({
           value={hmacMessage}
           onChange={(e) => setHmacMessage(e.target.value)}
           placeholder="Enter message to authenticate..."
-          className="w-full h-28 p-3 rounded-xl bg-surface-container-low border border-outline-variant font-mono text-xs text-on-surface placeholder:text-outline focus:outline-none focus:ring-2 focus:ring-primary-container resize-y"
+          className="h-28 w-full resize-y rounded-xl border border-outline-variant bg-surface-container-low p-3 font-mono text-xs text-on-surface placeholder:text-outline focus:ring-2 focus:ring-primary-container focus:outline-none"
         />
       </div>
 
-      <div className="p-4 rounded-xl bg-surface-container-low border border-outline-variant space-y-2.5">
+      <div className="space-y-2.5 rounded-xl border border-outline-variant bg-surface-container-low p-4">
         <div className="flex items-center justify-between">
           <span className="text-xs font-bold text-on-surface">HMAC Signature</span>
           <button
             type="button"
             onClick={handleCopy}
             disabled={!hmacResult}
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-primary-container text-on-primary-container text-xs font-semibold hover:opacity-95 transition-opacity disabled:opacity-40"
+            className="inline-flex items-center gap-1.5 rounded-lg bg-primary-container px-3 py-1.5 text-xs font-semibold text-on-primary-container transition-opacity hover:opacity-95 disabled:opacity-40"
           >
-            {hmacCopied ? <Check className="w-3.5 h-3.5" /> : <Copy className="w-3.5 h-3.5" />}
+            {hmacCopied ? <Check className="h-3.5 w-3.5" /> : <Copy className="h-3.5 w-3.5" />}
             <span>{hmacCopied ? 'Copied' : 'Copy HMAC'}</span>
           </button>
         </div>
-        <div className="p-3 rounded-lg bg-surface-container-lowest font-mono text-xs text-on-surface break-all select-all">
+        <div className="rounded-lg bg-surface-container-lowest p-3 font-mono text-xs break-all text-on-surface select-all">
           {formatHash(hmacResult) || (
             <span className="text-outline italic">
               Enter secret key and message to generate HMAC

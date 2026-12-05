@@ -36,17 +36,17 @@ export const VlsmPlanner: React.FC<VlsmPlannerProps> = ({ baseIp, baseCidr }) =>
 
   return (
     <div className="space-y-4">
-      <div className="p-4 rounded-xl bg-surface-container-low border border-outline-variant space-y-3">
-        <span className="text-xs font-semibold text-outline block">
+      <div className="space-y-3 rounded-xl border border-outline-variant bg-surface-container-low p-4">
+        <span className="block text-xs font-semibold text-outline">
           ADD SUBNET PARTITION (VLSM)
         </span>
-        <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2">
+        <div className="flex flex-col items-stretch gap-2 sm:flex-row sm:items-center">
           <input
             type="text"
             placeholder="Subnet Name (e.g. Sales)"
             value={newName}
             onChange={(e) => setNewName(e.target.value)}
-            className="flex-1 px-3 py-1.5 rounded-lg bg-surface-container-lowest border border-outline-variant text-xs text-on-surface"
+            className="flex-1 rounded-lg border border-outline-variant bg-surface-container-lowest px-3 py-1.5 text-xs text-on-surface"
           />
           <div className="flex items-center gap-2">
             <input
@@ -56,14 +56,14 @@ export const VlsmPlanner: React.FC<VlsmPlannerProps> = ({ baseIp, baseCidr }) =>
               placeholder="Needed Hosts"
               value={newHosts}
               onChange={(e) => setNewHosts(Number(e.target.value))}
-              className="w-28 px-3 py-1.5 rounded-lg bg-surface-container-lowest border border-outline-variant text-xs text-on-surface font-mono"
+              className="w-28 rounded-lg border border-outline-variant bg-surface-container-lowest px-3 py-1.5 font-mono text-xs text-on-surface"
             />
             <button
               type="button"
               onClick={handleAdd}
-              className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-primary text-on-primary text-xs font-semibold hover:bg-primary/90 transition-colors cursor-pointer shrink-0"
+              className="flex shrink-0 cursor-pointer items-center gap-1.5 rounded-lg bg-primary px-3 py-1.5 text-xs font-semibold text-on-primary transition-colors hover:bg-primary/90"
             >
-              <Plus className="w-3.5 h-3.5" />
+              <Plus className="h-3.5 w-3.5" />
               <span>Add</span>
             </button>
           </div>
@@ -71,10 +71,10 @@ export const VlsmPlanner: React.FC<VlsmPlannerProps> = ({ baseIp, baseCidr }) =>
       </div>
 
       {allocations.length > 0 && (
-        <div className="rounded-xl border border-outline-variant overflow-hidden bg-surface-container-low">
+        <div className="overflow-hidden rounded-xl border border-outline-variant bg-surface-container-low">
           <div className="overflow-x-auto">
-            <table className="w-full text-left text-xs font-mono">
-              <thead className="bg-surface-container border-b border-outline-variant text-[11px] text-outline">
+            <table className="w-full text-left font-mono text-xs">
+              <thead className="border-b border-outline-variant bg-surface-container text-[11px] text-outline">
                 <tr>
                   <th className="p-3">Subnet</th>
                   <th className="p-3">Needed</th>
@@ -90,11 +90,11 @@ export const VlsmPlanner: React.FC<VlsmPlannerProps> = ({ baseIp, baseCidr }) =>
                   <tr key={sub.id} className="hover:bg-surface-container/50">
                     <td className="p-3 font-sans font-semibold text-on-surface">{sub.name}</td>
                     <td className="p-3 text-outline">{sub.neededHosts}</td>
-                    <td className="p-3 text-emerald-500 font-bold">{sub.allocatedHosts}</td>
-                    <td className="p-3 text-primary font-bold">/{sub.cidr}</td>
+                    <td className="p-3 font-bold text-emerald-500">{sub.allocatedHosts}</td>
+                    <td className="p-3 font-bold text-primary">/{sub.cidr}</td>
                     <td className="p-3">
-                      <span className="text-on-surface font-semibold">{sub.networkAddress}</span>
-                      <span className="text-[10px] text-outline block">
+                      <span className="font-semibold text-on-surface">{sub.networkAddress}</span>
+                      <span className="block text-[10px] text-outline">
                         {sub.firstUsableIp} - {sub.lastUsableIp}
                       </span>
                     </td>
@@ -103,9 +103,9 @@ export const VlsmPlanner: React.FC<VlsmPlannerProps> = ({ baseIp, baseCidr }) =>
                       <button
                         type="button"
                         onClick={() => handleRemove(sub.id)}
-                        className="p-1 rounded hover:bg-surface-container text-outline hover:text-red-500 cursor-pointer"
+                        className="cursor-pointer rounded p-1 text-outline hover:bg-surface-container hover:text-red-500"
                       >
-                        <Trash2 className="w-3.5 h-3.5" />
+                        <Trash2 className="h-3.5 w-3.5" />
                       </button>
                     </td>
                   </tr>

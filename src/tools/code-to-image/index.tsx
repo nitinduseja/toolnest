@@ -26,18 +26,18 @@ export const CodeToImage: React.FC = () => {
   return (
     <div className="space-y-6">
       {/* Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
         <div className="flex items-center gap-3">
-          <div className="w-10 h-10 rounded-xl bg-primary-container text-on-primary-container flex items-center justify-center shrink-0 shadow-2xs">
-            <Camera className="w-5 h-5 text-primary" />
+          <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-primary-container text-on-primary-container shadow-2xs">
+            <Camera className="h-5 w-5 text-primary" />
           </div>
 
           <div>
-            <h1 className="text-xl sm:text-2xl font-bold tracking-tight text-on-surface">
+            <h1 className="text-xl font-bold tracking-tight text-on-surface sm:text-2xl">
               Code Screenshot &amp; Card Studio
             </h1>
 
-            <p className="text-xs sm:text-sm text-on-surface-variant">
+            <p className="text-xs text-on-surface-variant sm:text-sm">
               Generate presentation-ready code snippet cards with themes, window headers, gradient
               backgrounds, and PNG/SVG export.
             </p>
@@ -49,7 +49,7 @@ export const CodeToImage: React.FC = () => {
       <CodePresetsBar onSelect={handleApplyPreset} />
 
       {/* Main Workspace */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+      <div className="grid grid-cols-1 items-start gap-6 lg:grid-cols-12">
         <div className="lg:col-span-5">
           <CodeControls config={config} onChange={setConfig} />
         </div>

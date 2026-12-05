@@ -51,7 +51,7 @@ export const RegexVisualRail: React.FC<RegexVisualRailProps> = ({ tokens }) => {
 
   if (tokens.length === 0) {
     return (
-      <div className="p-6 text-center text-outline text-xs bg-surface-container-low rounded-xl border border-outline-variant/60">
+      <div className="rounded-xl border border-outline-variant/60 bg-surface-container-low p-6 text-center text-xs text-outline">
         Enter a regular expression above to visualize its grammatical structure and tokens.
       </div>
     );
@@ -60,16 +60,16 @@ export const RegexVisualRail: React.FC<RegexVisualRailProps> = ({ tokens }) => {
   return (
     <div className="space-y-4">
       {/* Visual Token Rail */}
-      <div className="bg-surface-container-low border border-outline-variant/60 rounded-2xl p-4 sm:p-5 shadow-xs space-y-3">
+      <div className="space-y-3 rounded-2xl border border-outline-variant/60 bg-surface-container-low p-4 shadow-xs sm:p-5">
         <div className="flex items-center justify-between">
-          <span className="text-xs font-bold text-on-surface flex items-center gap-1.5">
-            <Layers className="w-4 h-4 text-primary" /> Visual Syntax Pipeline
+          <span className="flex items-center gap-1.5 text-xs font-bold text-on-surface">
+            <Layers className="h-4 w-4 text-primary" /> Visual Syntax Pipeline
           </span>
           <span className="text-[11px] text-outline">Click any token to inspect</span>
         </div>
 
         {/* Scrollable Flow Rail */}
-        <div className="flex flex-wrap items-center gap-1.5 p-3 rounded-xl bg-surface border border-outline-variant/40 overflow-x-auto min-h-[58px]">
+        <div className="flex min-h-[58px] flex-wrap items-center gap-1.5 overflow-x-auto rounded-xl border border-outline-variant/40 bg-surface p-3">
           {tokens.map((token, idx) => {
             const style = TYPE_STYLES[token.type] || TYPE_STYLES.literal;
             const isSelected = token.id === selectedToken?.id;
@@ -78,9 +78,9 @@ export const RegexVisualRail: React.FC<RegexVisualRailProps> = ({ tokens }) => {
                 <button
                   type="button"
                   onClick={() => setSelectedTokenId(token.id)}
-                  className={`px-2.5 py-1.5 rounded-lg border text-xs font-mono font-bold transition-all flex items-center gap-1.5 cursor-pointer ${
+                  className={`flex cursor-pointer items-center gap-1.5 rounded-lg border px-2.5 py-1.5 font-mono text-xs font-bold transition-all ${
                     isSelected
-                      ? 'ring-2 ring-primary shadow-xs scale-105 ' +
+                      ? 'scale-105 shadow-xs ring-2 ring-primary ' +
                         style.bg +
                         ' ' +
                         style.text +
@@ -91,13 +91,13 @@ export const RegexVisualRail: React.FC<RegexVisualRailProps> = ({ tokens }) => {
                         style.text +
                         ' ' +
                         style.border +
-                        ' hover:scale-102 opacity-85 hover:opacity-100'
+                        ' opacity-85 hover:scale-102 hover:opacity-100'
                   }`}
                 >
-                  <span className="truncate max-w-[120px]">{token.raw}</span>
+                  <span className="max-w-[120px] truncate">{token.raw}</span>
                 </button>
                 {idx < tokens.length - 1 && (
-                  <ArrowRight className="w-3 h-3 text-outline/30 shrink-0" />
+                  <ArrowRight className="h-3 w-3 shrink-0 text-outline/30" />
                 )}
               </React.Fragment>
             );
@@ -107,56 +107,56 @@ export const RegexVisualRail: React.FC<RegexVisualRailProps> = ({ tokens }) => {
 
       {/* Selected Token Inspector Card */}
       {selectedToken && (
-        <div className="bg-surface-container-low border border-outline-variant/60 rounded-2xl p-4 sm:p-5 shadow-xs space-y-3">
+        <div className="space-y-3 rounded-2xl border border-outline-variant/60 bg-surface-container-low p-4 shadow-xs sm:p-5">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-2">
-              <span className="px-2.5 py-1 rounded-lg font-mono font-extrabold text-sm bg-primary/10 text-primary border border-primary/20">
+              <span className="rounded-lg border border-primary/20 bg-primary/10 px-2.5 py-1 font-mono text-sm font-extrabold text-primary">
                 {selectedToken.raw}
               </span>
               <div>
                 <h4 className="text-xs font-bold text-on-surface">{selectedToken.label}</h4>
-                <span className="text-[10px] text-outline uppercase tracking-wider font-semibold">
+                <span className="text-[10px] font-semibold tracking-wider text-outline uppercase">
                   {selectedToken.type}
                 </span>
               </div>
             </div>
-            <div className="p-1.5 rounded-lg bg-surface border border-outline-variant/40 text-outline">
-              <Info className="w-4 h-4 text-primary" />
+            <div className="rounded-lg border border-outline-variant/40 bg-surface p-1.5 text-outline">
+              <Info className="h-4 w-4 text-primary" />
             </div>
           </div>
 
-          <p className="text-xs text-on-surface-variant leading-relaxed bg-surface p-3 rounded-xl border border-outline-variant/40">
+          <p className="rounded-xl border border-outline-variant/40 bg-surface p-3 text-xs leading-relaxed text-on-surface-variant">
             {selectedToken.explanation}
           </p>
         </div>
       )}
 
       {/* Token Summary Table */}
-      <div className="bg-surface-container-low border border-outline-variant/60 rounded-2xl overflow-hidden shadow-xs">
-        <div className="p-3 border-b border-outline-variant/40 bg-surface flex items-center justify-between">
+      <div className="overflow-hidden rounded-2xl border border-outline-variant/60 bg-surface-container-low shadow-xs">
+        <div className="flex items-center justify-between border-b border-outline-variant/40 bg-surface p-3">
           <span className="text-xs font-bold text-on-surface">Token Breakdown Table</span>
-          <span className="text-[10px] text-outline font-mono">{tokens.length} total tokens</span>
+          <span className="font-mono text-[10px] text-outline">{tokens.length} total tokens</span>
         </div>
-        <div className="divide-y divide-outline-variant/30 max-h-64 overflow-y-auto">
+        <div className="max-h-64 divide-y divide-outline-variant/30 overflow-y-auto">
           {tokens.map((t) => {
             const style = TYPE_STYLES[t.type] || TYPE_STYLES.literal;
             return (
               <div
                 key={t.id}
                 onClick={() => setSelectedTokenId(t.id)}
-                className={`p-2.5 px-3.5 flex items-center justify-between text-xs cursor-pointer transition-colors hover:bg-surface-container ${
+                className={`flex cursor-pointer items-center justify-between p-2.5 px-3.5 text-xs transition-colors hover:bg-surface-container ${
                   t.id === selectedToken?.id ? 'bg-primary/5 font-semibold' : ''
                 }`}
               >
                 <div className="flex items-center gap-2.5">
                   <span
-                    className={`font-mono text-xs px-2 py-0.5 rounded border ${style.bg} ${style.text} ${style.border}`}
+                    className={`rounded border px-2 py-0.5 font-mono text-xs ${style.bg} ${style.text} ${style.border}`}
                   >
                     {t.raw}
                   </span>
-                  <span className="text-on-surface text-[11px]">{t.label}</span>
+                  <span className="text-[11px] text-on-surface">{t.label}</span>
                 </div>
-                <span className="text-[10px] text-outline truncate max-w-[200px] sm:max-w-xs">
+                <span className="max-w-[200px] truncate text-[10px] text-outline sm:max-w-xs">
                   {t.explanation}
                 </span>
               </div>

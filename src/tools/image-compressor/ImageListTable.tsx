@@ -20,7 +20,7 @@ export const ImageListTable: React.FC<ImageListTableProps> = ({
 
   return (
     <div className="space-y-2">
-      <div className="flex items-center justify-between text-xs font-semibold text-outline px-1">
+      <div className="flex items-center justify-between px-1 text-xs font-semibold text-outline">
         <span>IMAGES ({items.length})</span>
       </div>
 
@@ -31,13 +31,13 @@ export const ImageListTable: React.FC<ImageListTableProps> = ({
           return (
             <div
               key={item.id}
-              className="p-3 rounded-xl bg-surface-container-low border border-outline-variant flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 text-xs"
+              className="flex flex-col items-stretch justify-between gap-3 rounded-xl border border-outline-variant bg-surface-container-low p-3 text-xs sm:flex-row sm:items-center"
             >
               {/* Thumbnail & File Name */}
-              <div className="flex items-center gap-3 min-w-0 flex-1">
+              <div className="flex min-w-0 flex-1 items-center gap-3">
                 <div
                   onClick={() => item.compressedUrl && onCompare(item)}
-                  className={`w-14 h-14 rounded-lg bg-surface-container-lowest border border-outline-variant/60 overflow-hidden shrink-0 flex items-center justify-center ${
+                  className={`flex h-14 w-14 shrink-0 items-center justify-center overflow-hidden rounded-lg border border-outline-variant/60 bg-surface-container-lowest ${
                     item.compressedUrl ? 'cursor-pointer hover:opacity-80' : ''
                   }`}
                   title={item.compressedUrl ? 'Click to inspect comparison' : undefined}
@@ -45,13 +45,13 @@ export const ImageListTable: React.FC<ImageListTableProps> = ({
                   <img
                     src={item.compressedUrl || item.originalUrl}
                     alt={item.name}
-                    className="w-full h-full object-cover"
+                    className="h-full w-full object-cover"
                   />
                 </div>
 
                 <div className="min-w-0 flex-1 space-y-0.5">
-                  <p className="font-semibold text-on-surface truncate">{item.name}</p>
-                  <p className="text-[11px] text-outline font-mono">
+                  <p className="truncate font-semibold text-on-surface">{item.name}</p>
+                  <p className="font-mono text-[11px] text-outline">
                     {item.originalWidth > 0 && (
                       <span>
                         {item.originalWidth}×{item.originalHeight}
@@ -73,32 +73,32 @@ export const ImageListTable: React.FC<ImageListTableProps> = ({
               </div>
 
               {/* Status and Size Metrics */}
-              <div className="flex items-center justify-between sm:justify-end gap-3 shrink-0">
+              <div className="flex shrink-0 items-center justify-between gap-3 sm:justify-end">
                 <div className="text-right">
                   {item.status === 'processing' && (
-                    <span className="flex items-center gap-1.5 text-primary text-[11px]">
-                      <Loader2 className="w-3.5 h-3.5 animate-spin" />
+                    <span className="flex items-center gap-1.5 text-[11px] text-primary">
+                      <Loader2 className="h-3.5 w-3.5 animate-spin" />
                       <span>Compressing...</span>
                     </span>
                   )}
 
                   {item.status === 'error' && (
-                    <span className="flex items-center gap-1 text-red-500 text-[11px]">
-                      <AlertCircle className="w-3.5 h-3.5" />
+                    <span className="flex items-center gap-1 text-[11px] text-red-500">
+                      <AlertCircle className="h-3.5 w-3.5" />
                       <span>Failed</span>
                     </span>
                   )}
 
                   {item.status === 'done' && (
                     <div className="flex items-center gap-2 font-mono">
-                      <span className="text-outline line-through text-[11px]">
+                      <span className="text-[11px] text-outline line-through">
                         {formatBytes(item.originalSize)}
                       </span>
-                      <span className="text-on-surface font-bold">
+                      <span className="font-bold text-on-surface">
                         {formatBytes(item.compressedSize)}
                       </span>
                       <span
-                        className={`px-1.5 py-0.5 rounded text-[10px] font-bold ${
+                        className={`rounded px-1.5 py-0.5 text-[10px] font-bold ${
                           savings.isSmaller
                             ? 'bg-emerald-500/10 text-emerald-600'
                             : 'bg-amber-500/10 text-amber-600'
@@ -120,17 +120,17 @@ export const ImageListTable: React.FC<ImageListTableProps> = ({
                         type="button"
                         onClick={() => onCompare(item)}
                         title="Compare Before & After"
-                        className="p-1.5 rounded-lg bg-surface-container hover:bg-surface-container-high border border-outline-variant text-on-surface cursor-pointer"
+                        className="cursor-pointer rounded-lg border border-outline-variant bg-surface-container p-1.5 text-on-surface hover:bg-surface-container-high"
                       >
-                        <SplitSquareVertical className="w-3.5 h-3.5 text-primary" />
+                        <SplitSquareVertical className="h-3.5 w-3.5 text-primary" />
                       </button>
                       <button
                         type="button"
                         onClick={() => onDownload(item)}
                         title="Download compressed image"
-                        className="p-1.5 rounded-lg bg-surface-container hover:bg-surface-container-high border border-outline-variant text-on-surface cursor-pointer"
+                        className="cursor-pointer rounded-lg border border-outline-variant bg-surface-container p-1.5 text-on-surface hover:bg-surface-container-high"
                       >
-                        <Download className="w-3.5 h-3.5 text-primary" />
+                        <Download className="h-3.5 w-3.5 text-primary" />
                       </button>
                     </>
                   )}
@@ -138,9 +138,9 @@ export const ImageListTable: React.FC<ImageListTableProps> = ({
                     type="button"
                     onClick={() => onRemove(item.id)}
                     title="Remove image"
-                    className="p-1.5 rounded-lg hover:bg-surface-container text-outline hover:text-red-500 cursor-pointer"
+                    className="cursor-pointer rounded-lg p-1.5 text-outline hover:bg-surface-container hover:text-red-500"
                   >
-                    <Trash2 className="w-3.5 h-3.5" />
+                    <Trash2 className="h-3.5 w-3.5" />
                   </button>
                 </div>
               </div>

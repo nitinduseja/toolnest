@@ -41,12 +41,12 @@ export const BcryptHasher: React.FC = () => {
   const badge = getRoundsBadge(rounds);
 
   return (
-    <div className="p-5 rounded-2xl bg-surface-container-low border border-outline-variant/60 space-y-5">
+    <div className="space-y-5 rounded-2xl border border-outline-variant/60 bg-surface-container-low p-5">
       {/* Password Input */}
       <div className="space-y-1.5">
         <label
           htmlFor="bcrypt-password"
-          className="text-xs font-bold text-on-surface uppercase tracking-wider"
+          className="text-xs font-bold tracking-wider text-on-surface uppercase"
         >
           Plain Text Password
         </label>
@@ -57,14 +57,14 @@ export const BcryptHasher: React.FC = () => {
             value={password}
             onChange={(e) => setPassword(e.target.value)}
             placeholder="Enter password to hash..."
-            className="w-full pl-3.5 pr-10 py-2.5 text-xs font-mono rounded-xl bg-surface-container border border-outline-variant/60 text-on-surface focus:outline-hidden focus:ring-2 focus:ring-primary/40"
+            className="w-full rounded-xl border border-outline-variant/60 bg-surface-container py-2.5 pr-10 pl-3.5 font-mono text-xs text-on-surface focus:ring-2 focus:ring-primary/40 focus:outline-hidden"
           />
           <button
             type="button"
             onClick={() => setShowPassword(!showPassword)}
-            className="absolute right-3 top-1/2 -translate-y-1/2 text-outline hover:text-on-surface transition-colors"
+            className="absolute top-1/2 right-3 -translate-y-1/2 text-outline transition-colors hover:text-on-surface"
           >
-            {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
+            {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
           </button>
         </div>
       </div>
@@ -73,14 +73,14 @@ export const BcryptHasher: React.FC = () => {
       <div className="space-y-2">
         <div className="flex items-center justify-between text-xs">
           <div className="flex items-center gap-2">
-            <span className="font-bold text-on-surface uppercase tracking-wider">
+            <span className="font-bold tracking-wider text-on-surface uppercase">
               Cost Factor (Rounds)
             </span>
-            <span className={`text-[10px] font-bold px-2 py-0.5 rounded-full ${badge.color}`}>
+            <span className={`rounded-full px-2 py-0.5 text-[10px] font-bold ${badge.color}`}>
               {badge.label}
             </span>
           </div>
-          <span className="font-mono text-primary font-bold">
+          <span className="font-mono font-bold text-primary">
             {rounds} (2^{rounds} = {Math.pow(2, rounds)} iterations)
           </span>
         </div>
@@ -90,9 +90,9 @@ export const BcryptHasher: React.FC = () => {
           max={12}
           value={rounds}
           onChange={(e) => setRounds(Number(e.target.value))}
-          className="w-full accent-primary h-1.5 bg-surface-container-highest rounded-lg cursor-pointer"
+          className="h-1.5 w-full cursor-pointer rounded-lg bg-surface-container-highest accent-primary"
         />
-        <div className="flex justify-between text-[10px] text-outline font-mono">
+        <div className="flex justify-between font-mono text-[10px] text-outline">
           <span>4 (Fast)</span>
           <span>8 (Medium)</span>
           <span>10 (Standard)</span>
@@ -105,31 +105,31 @@ export const BcryptHasher: React.FC = () => {
         type="button"
         disabled={loading || !password}
         onClick={handleHash}
-        className="w-full flex items-center justify-center gap-2 py-2.5 text-xs font-bold rounded-xl bg-primary text-white shadow-xs hover:bg-primary/90 disabled:opacity-50 transition-all cursor-pointer"
+        className="flex w-full cursor-pointer items-center justify-center gap-2 rounded-xl bg-primary py-2.5 text-xs font-bold text-white shadow-xs transition-all hover:bg-primary/90 disabled:opacity-50"
       >
-        <KeyRound className="w-4 h-4" />
+        <KeyRound className="h-4 w-4" />
         <span>{loading ? 'Computing Bcrypt Hash...' : 'Generate Bcrypt Hash'}</span>
       </button>
 
       {/* Result Display */}
       {result && (
-        <div className="p-4 rounded-xl bg-surface-container border border-outline-variant/60 space-y-3 animate-in fade-in duration-150">
+        <div className="animate-in fade-in space-y-3 rounded-xl border border-outline-variant/60 bg-surface-container p-4 duration-150">
           <div className="flex items-center justify-between">
-            <span className="text-xs font-bold text-on-surface uppercase tracking-wider flex items-center gap-1.5">
-              <ShieldCheck className="w-4 h-4 text-emerald-500" />
+            <span className="flex items-center gap-1.5 text-xs font-bold tracking-wider text-on-surface uppercase">
+              <ShieldCheck className="h-4 w-4 text-emerald-500" />
               <span>Generated Bcrypt Hash</span>
             </span>
             <div className="flex items-center gap-2">
-              <span className="flex items-center gap-1 text-[11px] text-outline font-mono">
-                <Clock className="w-3 h-3" />
+              <span className="flex items-center gap-1 font-mono text-[11px] text-outline">
+                <Clock className="h-3 w-3" />
                 <span>{result.durationMs}ms</span>
               </span>
               <button
                 type="button"
                 onClick={handleCopy}
-                className="flex items-center gap-1 px-2.5 py-1 text-xs font-semibold rounded-lg bg-primary/10 text-primary hover:bg-primary/20 transition-colors"
+                className="flex items-center gap-1 rounded-lg bg-primary/10 px-2.5 py-1 text-xs font-semibold text-primary transition-colors hover:bg-primary/20"
               >
-                {copied ? <Check className="w-3 h-3" /> : <Copy className="w-3 h-3" />}
+                {copied ? <Check className="h-3 w-3" /> : <Copy className="h-3 w-3" />}
                 <span>{copied ? 'Copied' : 'Copy'}</span>
               </button>
             </div>
@@ -137,21 +137,21 @@ export const BcryptHasher: React.FC = () => {
 
           <div
             data-testid="bcrypt-hash-output"
-            className="p-3 rounded-lg bg-surface-container-highest/80 font-mono text-xs text-on-surface break-all select-all leading-relaxed"
+            className="rounded-lg bg-surface-container-highest/80 p-3 font-mono text-xs leading-relaxed break-all text-on-surface select-all"
           >
             {result.hash}
           </div>
 
           {/* Breakdown Badges */}
-          <div className="flex flex-wrap gap-2 text-[11px] font-mono">
-            <div className="px-2 py-0.5 rounded bg-surface border border-outline-variant/40 text-outline">
-              Algo: <span className="text-on-surface font-semibold">{result.algorithm}</span>
+          <div className="flex flex-wrap gap-2 font-mono text-[11px]">
+            <div className="rounded border border-outline-variant/40 bg-surface px-2 py-0.5 text-outline">
+              Algo: <span className="font-semibold text-on-surface">{result.algorithm}</span>
             </div>
-            <div className="px-2 py-0.5 rounded bg-surface border border-outline-variant/40 text-outline">
-              Cost: <span className="text-on-surface font-semibold">{result.rounds}</span>
+            <div className="rounded border border-outline-variant/40 bg-surface px-2 py-0.5 text-outline">
+              Cost: <span className="font-semibold text-on-surface">{result.rounds}</span>
             </div>
-            <div className="px-2 py-0.5 rounded bg-surface border border-outline-variant/40 text-outline truncate max-w-xs">
-              Salt: <span className="text-on-surface font-semibold">{result.salt}</span>
+            <div className="max-w-xs truncate rounded border border-outline-variant/40 bg-surface px-2 py-0.5 text-outline">
+              Salt: <span className="font-semibold text-on-surface">{result.salt}</span>
             </div>
           </div>
         </div>

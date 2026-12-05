@@ -66,15 +66,15 @@ export const ImageComparisonModal: React.FC<ImageComparisonModalProps> = ({ item
     <div
       onMouseMove={handleMouseMove}
       onMouseUp={handleMouseUp}
-      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-xs select-none"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4 backdrop-blur-xs select-none"
     >
-      <div className="w-full max-w-4xl max-h-[90vh] rounded-2xl bg-surface-container-low border border-outline-variant overflow-hidden shadow-2xl flex flex-col">
+      <div className="flex max-h-[90vh] w-full max-w-4xl flex-col overflow-hidden rounded-2xl border border-outline-variant bg-surface-container-low shadow-2xl">
         {/* Header */}
-        <div className="p-4 border-b border-outline-variant flex items-center justify-between gap-3">
-          <div className="flex items-center gap-2 min-w-0">
-            <SplitSquareVertical className="w-5 h-5 text-primary shrink-0" />
+        <div className="flex items-center justify-between gap-3 border-b border-outline-variant p-4">
+          <div className="flex min-w-0 items-center gap-2">
+            <SplitSquareVertical className="h-5 w-5 shrink-0 text-primary" />
             <div className="min-w-0">
-              <span className="text-sm font-semibold text-on-surface truncate block">
+              <span className="block truncate text-sm font-semibold text-on-surface">
                 {item.name}
               </span>
               <span className="text-xs text-outline">
@@ -83,13 +83,13 @@ export const ImageComparisonModal: React.FC<ImageComparisonModalProps> = ({ item
             </div>
           </div>
 
-          <div className="flex items-center gap-3 shrink-0">
-            <span className="text-xs font-mono">
+          <div className="flex shrink-0 items-center gap-3">
+            <span className="font-mono text-xs">
               <span className="text-outline">Original: </span>
               <strong className="text-on-surface">{formatBytes(item.originalSize)}</strong>
               <span className="mx-1 text-outline">→</span>
-              <span className="text-primary font-bold">{formatBytes(item.compressedSize)}</span>
-              <span className="ml-1 px-1.5 py-0.5 rounded bg-emerald-500/10 text-emerald-600 font-bold text-[11px]">
+              <span className="font-bold text-primary">{formatBytes(item.compressedSize)}</span>
+              <span className="ml-1 rounded bg-emerald-500/10 px-1.5 py-0.5 text-[11px] font-bold text-emerald-600">
                 -{savings.percent}%
               </span>
             </span>
@@ -97,24 +97,24 @@ export const ImageComparisonModal: React.FC<ImageComparisonModalProps> = ({ item
             <button
               type="button"
               onClick={onClose}
-              className="p-1.5 rounded-lg hover:bg-surface-container text-on-surface-variant hover:text-on-surface cursor-pointer"
+              className="cursor-pointer rounded-lg p-1.5 text-on-surface-variant hover:bg-surface-container hover:text-on-surface"
             >
-              <X className="w-4 h-4" />
+              <X className="h-4 w-4" />
             </button>
           </div>
         </div>
 
         {/* Comparison Stage */}
-        <div className="relative flex-1 bg-surface-container-lowest flex items-center justify-center overflow-hidden p-4 min-h-[360px]">
+        <div className="relative flex min-h-[360px] flex-1 items-center justify-center overflow-hidden bg-surface-container-lowest p-4">
           <div
             ref={handleContainerRef}
-            className="relative max-w-full max-h-[70vh] overflow-hidden rounded-xl border border-outline-variant shadow-lg"
+            className="relative max-h-[70vh] max-w-full overflow-hidden rounded-xl border border-outline-variant shadow-lg"
           >
             {/* Compressed Background (Right Side) */}
             <img
               src={item.compressedUrl}
               alt="Compressed"
-              className="block max-w-full max-h-[70vh] object-contain"
+              className="block max-h-[70vh] max-w-full object-contain"
             />
 
             {/* Original Overlay (Left Side) */}
@@ -122,7 +122,7 @@ export const ImageComparisonModal: React.FC<ImageComparisonModalProps> = ({ item
               <img
                 src={item.originalUrl}
                 alt="Original"
-                className="absolute inset-0 max-w-none h-full object-cover"
+                className="absolute inset-0 h-full max-w-none object-cover"
                 style={{
                   width: containerWidth ?? '100%',
                 }}
@@ -130,10 +130,10 @@ export const ImageComparisonModal: React.FC<ImageComparisonModalProps> = ({ item
             </div>
 
             {/* Labels */}
-            <span className="absolute top-3 left-3 px-2 py-0.5 rounded bg-black/70 text-white text-[11px] font-semibold pointer-events-none">
+            <span className="pointer-events-none absolute top-3 left-3 rounded bg-black/70 px-2 py-0.5 text-[11px] font-semibold text-white">
               Original ({item.originalWidth}×{item.originalHeight})
             </span>
-            <span className="absolute top-3 right-3 px-2 py-0.5 rounded bg-primary/90 text-on-primary text-[11px] font-semibold pointer-events-none">
+            <span className="pointer-events-none absolute top-3 right-3 rounded bg-primary/90 px-2 py-0.5 text-[11px] font-semibold text-on-primary">
               Compressed ({item.compressedWidth}×{item.compressedHeight})
             </span>
 
@@ -141,10 +141,10 @@ export const ImageComparisonModal: React.FC<ImageComparisonModalProps> = ({ item
             <div
               onMouseDown={handleMouseDown}
               onTouchMove={handleTouchMove}
-              className="absolute top-0 bottom-0 w-1 bg-white cursor-ew-resize flex items-center justify-center shadow-2xl"
+              className="absolute top-0 bottom-0 flex w-1 cursor-ew-resize items-center justify-center bg-white shadow-2xl"
               style={{ left: `${sliderPos}%` }}
             >
-              <div className="w-7 h-7 rounded-full bg-white text-black shadow-md flex items-center justify-center text-xs font-bold pointer-events-none">
+              <div className="pointer-events-none flex h-7 w-7 items-center justify-center rounded-full bg-white text-xs font-bold text-black shadow-md">
                 ↔
               </div>
             </div>

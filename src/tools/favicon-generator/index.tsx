@@ -83,17 +83,17 @@ export const FaviconGeneratorTool: React.FC = () => {
   };
 
   return (
-    <div className="space-y-6 max-w-5xl mx-auto">
+    <div className="mx-auto max-w-5xl space-y-6">
       {/* Top Banner */}
-      <div className="p-4 rounded-2xl bg-surface-container-low border border-outline-variant flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+      <div className="flex flex-col justify-between gap-3 rounded-2xl border border-outline-variant bg-surface-container-low p-4 sm:flex-row sm:items-center">
         <div>
           <div className="flex items-center gap-2">
             <h2 className="text-base font-bold text-on-surface">Favicon & App Icon Generator</h2>
-            <span className="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-primary/10 text-primary border border-primary/20">
+            <span className="rounded-full border border-primary/20 bg-primary/10 px-2 py-0.5 text-[10px] font-semibold text-primary">
               Multi-Size Suite
             </span>
           </div>
-          <p className="text-xs text-outline mt-0.5">
+          <p className="mt-0.5 text-xs text-outline">
             Generate standard multi-resolution .ico, Apple Touch, Android PWA icons, and
             manifest.json.
           </p>
@@ -104,18 +104,18 @@ export const FaviconGeneratorTool: React.FC = () => {
             type="button"
             onClick={handleLoadSample}
             disabled={isProcessing}
-            className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-surface-container hover:bg-surface-container-high border border-outline-variant text-on-surface cursor-pointer"
+            className="flex cursor-pointer items-center gap-1.5 rounded-lg border border-outline-variant bg-surface-container px-3 py-1.5 text-xs font-semibold text-on-surface hover:bg-surface-container-high"
           >
-            <Sparkles className="w-3.5 h-3.5 text-primary" />
+            <Sparkles className="h-3.5 w-3.5 text-primary" />
             <span>Sample Logo</span>
           </button>
           <button
             type="button"
             onClick={() => fileInputRef.current?.click()}
             disabled={isProcessing}
-            className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-primary text-on-primary hover:bg-primary/90 cursor-pointer shadow-xs"
+            className="flex cursor-pointer items-center gap-1.5 rounded-lg bg-primary px-3 py-1.5 text-xs font-semibold text-on-primary shadow-xs hover:bg-primary/90"
           >
-            <Upload className="w-3.5 h-3.5" />
+            <Upload className="h-3.5 w-3.5" />
             <span>Upload Logo / Icon</span>
           </button>
           <input
@@ -141,43 +141,43 @@ export const FaviconGeneratorTool: React.FC = () => {
 
       {/* Action Bar */}
       {icons.length > 0 && (
-        <div className="flex items-center justify-between p-4 rounded-xl bg-primary/5 border border-primary/20 flex-wrap gap-3">
+        <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-primary/20 bg-primary/5 p-4">
           <span className="text-xs font-semibold text-on-surface">
             Ready to deploy to your static web root (`/`)
           </span>
           <button
             type="button"
             onClick={handleDownloadAll}
-            className="flex items-center gap-1.5 px-4 py-2 rounded-xl bg-primary text-on-primary text-xs font-semibold hover:bg-primary/90 cursor-pointer shadow-xs"
+            className="flex cursor-pointer items-center gap-1.5 rounded-xl bg-primary px-4 py-2 text-xs font-semibold text-on-primary shadow-xs hover:bg-primary/90"
           >
-            <Archive className="w-3.5 h-3.5" />
+            <Archive className="h-3.5 w-3.5" />
             <span>Download ZIP Suite ({icons.length + 1} assets)</span>
           </button>
         </div>
       )}
 
       {/* HTML Snippet Card */}
-      <div className="p-4 sm:p-5 rounded-2xl bg-surface-container-low border border-outline-variant space-y-3">
+      <div className="space-y-3 rounded-2xl border border-outline-variant bg-surface-container-low p-4 sm:p-5">
         <div className="flex items-center justify-between">
-          <span className="text-xs font-semibold text-outline flex items-center gap-1.5">
-            <FileCode className="w-3.5 h-3.5 text-primary" />
+          <span className="flex items-center gap-1.5 text-xs font-semibold text-outline">
+            <FileCode className="h-3.5 w-3.5 text-primary" />
             <span>HTML &lt;HEAD&gt; TAGS</span>
           </span>
           <button
             type="button"
             onClick={handleCopyHtml}
-            className="flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-surface-container hover:bg-surface-container-high border border-outline-variant text-xs font-semibold text-on-surface cursor-pointer"
+            className="flex cursor-pointer items-center gap-1.5 rounded-lg border border-outline-variant bg-surface-container px-2.5 py-1 text-xs font-semibold text-on-surface hover:bg-surface-container-high"
           >
             {copiedHtml ? (
-              <Check className="w-3.5 h-3.5 text-emerald-500" />
+              <Check className="h-3.5 w-3.5 text-emerald-500" />
             ) : (
-              <Copy className="w-3.5 h-3.5 text-primary" />
+              <Copy className="h-3.5 w-3.5 text-primary" />
             )}
             <span>{copiedHtml ? 'Copied' : 'Copy HTML'}</span>
           </button>
         </div>
 
-        <pre className="p-3 rounded-xl bg-surface-container-lowest border border-outline-variant/60 text-xs font-mono text-on-surface overflow-x-auto">
+        <pre className="overflow-x-auto rounded-xl border border-outline-variant/60 bg-surface-container-lowest p-3 font-mono text-xs text-on-surface">
           {generateHtmlSnippet()}
         </pre>
       </div>

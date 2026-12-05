@@ -72,19 +72,19 @@ export const ChmodCalculatorTool: React.FC = () => {
   };
 
   return (
-    <div className="space-y-6 max-w-5xl mx-auto pb-12">
+    <div className="mx-auto max-w-5xl space-y-6 pb-12">
       {/* Top Banner & Fast Interactive Inputs */}
-      <div className="p-4 sm:p-5 rounded-2xl bg-surface-container-low border border-outline-variant/60 flex flex-col md:flex-row md:items-center justify-between gap-4">
+      <div className="flex flex-col justify-between gap-4 rounded-2xl border border-outline-variant/60 bg-surface-container-low p-4 sm:p-5 md:flex-row md:items-center">
         <div>
           <div className="flex items-center gap-2">
-            <div className="p-2 rounded-xl bg-primary/10 text-primary">
-              <Key className="w-5 h-5" />
+            <div className="rounded-xl bg-primary/10 p-2 text-primary">
+              <Key className="h-5 w-5" />
             </div>
             <div>
               <h2 className="text-base font-bold text-on-surface">
                 Chmod / Linux Permissions Calculator
               </h2>
-              <p className="text-xs text-outline mt-0.5">
+              <p className="mt-0.5 text-xs text-outline">
                 Calculate octal permissions, symbolic flags, command strings, and security audits.
               </p>
             </div>
@@ -93,8 +93,8 @@ export const ChmodCalculatorTool: React.FC = () => {
 
         <div className="flex flex-wrap items-center gap-3">
           {/* Octal Input Box */}
-          <div className="bg-surface border border-outline-variant/60 rounded-xl px-3 py-1.5 flex items-center gap-2 shadow-2xs">
-            <span className="text-[10px] font-semibold text-outline uppercase tracking-wider">
+          <div className="flex items-center gap-2 rounded-xl border border-outline-variant/60 bg-surface px-3 py-1.5 shadow-2xs">
+            <span className="text-[10px] font-semibold tracking-wider text-outline uppercase">
               Octal
             </span>
             <input
@@ -102,26 +102,26 @@ export const ChmodCalculatorTool: React.FC = () => {
               maxLength={4}
               value={octalText}
               onChange={(e) => handleOctalChange(e.target.value)}
-              className="w-14 font-mono font-bold text-sm text-primary bg-transparent focus:outline-none"
+              className="w-14 bg-transparent font-mono text-sm font-bold text-primary focus:outline-none"
               title="Type octal permission code (e.g., 755 or 1777)"
             />
             <button
               type="button"
               onClick={() => handleCopy(currentOctal, 'octal')}
-              className="text-on-surface-variant hover:text-on-surface p-1 transition-colors"
+              className="p-1 text-on-surface-variant transition-colors hover:text-on-surface"
               title="Copy octal"
             >
               {copiedKey === 'octal' ? (
-                <Check className="w-3.5 h-3.5 text-emerald-500" />
+                <Check className="h-3.5 w-3.5 text-emerald-500" />
               ) : (
-                <Copy className="w-3.5 h-3.5" />
+                <Copy className="h-3.5 w-3.5" />
               )}
             </button>
           </div>
 
           {/* Symbolic Input Box */}
-          <div className="bg-surface border border-outline-variant/60 rounded-xl px-3 py-1.5 flex items-center gap-2 shadow-2xs">
-            <span className="text-[10px] font-semibold text-outline uppercase tracking-wider">
+          <div className="flex items-center gap-2 rounded-xl border border-outline-variant/60 bg-surface px-3 py-1.5 shadow-2xs">
+            <span className="text-[10px] font-semibold tracking-wider text-outline uppercase">
               Symbolic
             </span>
             <input
@@ -129,19 +129,19 @@ export const ChmodCalculatorTool: React.FC = () => {
               maxLength={10}
               value={symbolicText}
               onChange={(e) => handleSymbolicChange(e.target.value)}
-              className="w-24 font-mono font-bold text-sm text-on-surface bg-transparent focus:outline-none"
+              className="w-24 bg-transparent font-mono text-sm font-bold text-on-surface focus:outline-none"
               title="Type symbolic permissions (e.g., -rwxr-xr-x or drwxrwxrwt)"
             />
             <button
               type="button"
               onClick={() => handleCopy(currentSymbolic, 'symbolic')}
-              className="text-on-surface-variant hover:text-on-surface p-1 transition-colors"
+              className="p-1 text-on-surface-variant transition-colors hover:text-on-surface"
               title="Copy symbolic string"
             >
               {copiedKey === 'symbolic' ? (
-                <Check className="w-3.5 h-3.5 text-emerald-500" />
+                <Check className="h-3.5 w-3.5 text-emerald-500" />
               ) : (
-                <Copy className="w-3.5 h-3.5" />
+                <Copy className="h-3.5 w-3.5" />
               )}
             </button>
           </div>
@@ -149,10 +149,10 @@ export const ChmodCalculatorTool: React.FC = () => {
           <button
             type="button"
             onClick={handleReset}
-            className="p-2 rounded-xl border border-outline-variant hover:bg-surface-container text-on-surface-variant hover:text-on-surface transition-colors"
+            className="rounded-xl border border-outline-variant p-2 text-on-surface-variant transition-colors hover:bg-surface-container hover:text-on-surface"
             title="Reset to default (755)"
           >
-            <RotateCcw className="w-4 h-4" />
+            <RotateCcw className="h-4 w-4" />
           </button>
         </div>
       </div>

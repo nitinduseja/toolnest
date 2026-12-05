@@ -7,18 +7,18 @@ interface SideBySideDiffTableProps {
 
 export const SideBySideDiffTable: React.FC<SideBySideDiffTableProps> = ({ rows }) => {
   return (
-    <div className="border border-outline-variant rounded-xl overflow-x-auto bg-surface font-mono text-xs">
+    <div className="overflow-x-auto rounded-xl border border-outline-variant bg-surface font-mono text-xs">
       <table className="w-full border-collapse">
         <thead>
-          <tr className="bg-surface-container text-outline text-[11px] border-b border-outline-variant">
-            <th className="w-12 py-1 px-2 text-right border-r border-outline-variant font-normal">
+          <tr className="border-b border-outline-variant bg-surface-container text-[11px] text-outline">
+            <th className="w-12 border-r border-outline-variant px-2 py-1 text-right font-normal">
               #
             </th>
-            <th className="py-1 px-3 text-left w-1/2 border-r border-outline-variant">Original</th>
-            <th className="w-12 py-1 px-2 text-right border-r border-outline-variant font-normal">
+            <th className="w-1/2 border-r border-outline-variant px-3 py-1 text-left">Original</th>
+            <th className="w-12 border-r border-outline-variant px-2 py-1 text-right font-normal">
               #
             </th>
-            <th className="py-1 px-3 text-left w-1/2">Modified</th>
+            <th className="w-1/2 px-3 py-1 text-left">Modified</th>
           </tr>
         </thead>
         <tbody>
@@ -28,11 +28,11 @@ export const SideBySideDiffTable: React.FC<SideBySideDiffTableProps> = ({ rows }
                 return (
                   <tr
                     key={idx}
-                    className="bg-surface-container-low/60 border-b border-outline-variant/30"
+                    className="border-b border-outline-variant/30 bg-surface-container-low/60"
                   >
                     <td
                       colSpan={4}
-                      className="py-1.5 px-4 text-center text-[11px] text-outline font-sans"
+                      className="px-4 py-1.5 text-center font-sans text-[11px] text-outline"
                     >
                       ··· {row.foldedCount} unchanged lines collapsed ···
                     </td>
@@ -53,12 +53,12 @@ export const SideBySideDiffTable: React.FC<SideBySideDiffTableProps> = ({ rows }
                   className="border-b border-outline-variant/30 hover:bg-surface-container/50"
                 >
                   {/* Left Line Num */}
-                  <td className="py-0.5 px-2 text-right select-none text-outline border-r border-outline-variant/50 text-[11px] bg-surface-container-low/40">
+                  <td className="border-r border-outline-variant/50 bg-surface-container-low/40 px-2 py-0.5 text-right text-[11px] text-outline select-none">
                     {row.left?.lineNum ?? ''}
                   </td>
                   {/* Left Text */}
                   <td
-                    className={`py-0.5 px-3 border-r border-outline-variant/50 whitespace-pre font-mono ${leftBg}`}
+                    className={`border-r border-outline-variant/50 px-3 py-0.5 font-mono whitespace-pre ${leftBg}`}
                   >
                     {row.left?.words
                       ? row.left.words.map((w, wIdx) => (
@@ -66,7 +66,7 @@ export const SideBySideDiffTable: React.FC<SideBySideDiffTableProps> = ({ rows }
                             key={wIdx}
                             className={
                               w.changed
-                                ? 'bg-red-500/35 text-red-600 dark:text-red-300 font-bold px-0.5 rounded-xs'
+                                ? 'rounded-xs bg-red-500/35 px-0.5 font-bold text-red-600 dark:text-red-300'
                                 : ''
                             }
                           >
@@ -76,18 +76,18 @@ export const SideBySideDiffTable: React.FC<SideBySideDiffTableProps> = ({ rows }
                       : (row.left?.text ?? '')}
                   </td>
                   {/* Right Line Num */}
-                  <td className="py-0.5 px-2 text-right select-none text-outline border-r border-outline-variant/50 text-[11px] bg-surface-container-low/40">
+                  <td className="border-r border-outline-variant/50 bg-surface-container-low/40 px-2 py-0.5 text-right text-[11px] text-outline select-none">
                     {row.right?.lineNum ?? ''}
                   </td>
                   {/* Right Text */}
-                  <td className={`py-0.5 px-3 whitespace-pre font-mono ${rightBg}`}>
+                  <td className={`px-3 py-0.5 font-mono whitespace-pre ${rightBg}`}>
                     {row.right?.words
                       ? row.right.words.map((w, wIdx) => (
                           <span
                             key={wIdx}
                             className={
                               w.changed
-                                ? 'bg-emerald-500/35 text-emerald-600 dark:text-emerald-300 font-bold px-0.5 rounded-xs'
+                                ? 'rounded-xs bg-emerald-500/35 px-0.5 font-bold text-emerald-600 dark:text-emerald-300'
                                 : ''
                             }
                           >

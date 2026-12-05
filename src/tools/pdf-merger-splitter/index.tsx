@@ -81,9 +81,9 @@ export const PdfMergerSplitterTool: React.FC = () => {
   return (
     <div className="space-y-6">
       {/* Privacy Notice Ribbon */}
-      <div className="p-3.5 rounded-xl bg-surface-container-low border border-outline-variant flex items-center justify-between flex-wrap gap-2 text-xs text-on-surface-variant">
+      <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-outline-variant bg-surface-container-low p-3.5 text-xs text-on-surface-variant">
         <div className="flex items-center gap-2">
-          <ShieldCheck className="w-4 h-4 text-emerald-500 shrink-0" />
+          <ShieldCheck className="h-4 w-4 shrink-0 text-emerald-500" />
           <span>
             <strong>100% Client-Side PDF Engine:</strong> All page extraction, merging, and rotation
             occur in browser memory. Documents never touch an external server.
@@ -93,46 +93,46 @@ export const PdfMergerSplitterTool: React.FC = () => {
           <button
             type="button"
             onClick={handleLoadSample}
-            className="flex items-center gap-1 px-2.5 py-1 rounded-lg bg-surface-container hover:bg-surface-container-high text-on-surface text-xs font-medium transition-colors"
+            className="flex items-center gap-1 rounded-lg bg-surface-container px-2.5 py-1 text-xs font-medium text-on-surface transition-colors hover:bg-surface-container-high"
           >
-            <Sparkles className="w-3.5 h-3.5 text-primary" />
+            <Sparkles className="h-3.5 w-3.5 text-primary" />
             <span>Load Samples</span>
           </button>
           <button
             type="button"
             onClick={handleReset}
-            className="flex items-center gap-1 px-2.5 py-1 rounded-lg bg-surface-container hover:bg-surface-container-high text-on-surface text-xs font-medium transition-colors"
+            className="flex items-center gap-1 rounded-lg bg-surface-container px-2.5 py-1 text-xs font-medium text-on-surface transition-colors hover:bg-surface-container-high"
           >
-            <RotateCcw className="w-3.5 h-3.5" />
+            <RotateCcw className="h-3.5 w-3.5" />
             <span>Reset</span>
           </button>
         </div>
       </div>
 
       {/* Main Mode Tabs */}
-      <div className="flex bg-surface-container-low rounded-xl p-1 border border-outline-variant max-w-md">
+      <div className="flex max-w-md rounded-xl border border-outline-variant bg-surface-container-low p-1">
         <button
           type="button"
           onClick={() => setTab('merge')}
-          className={`flex-1 flex items-center justify-center gap-1.5 py-2 rounded-lg text-xs font-semibold transition-colors ${
+          className={`flex flex-1 items-center justify-center gap-1.5 rounded-lg py-2 text-xs font-semibold transition-colors ${
             tab === 'merge'
               ? 'bg-primary text-on-primary shadow-xs'
               : 'text-on-surface-variant hover:text-on-surface'
           }`}
         >
-          <FileStack className="w-3.5 h-3.5" />
+          <FileStack className="h-3.5 w-3.5" />
           <span>Merge Documents ({mergeFiles.length})</span>
         </button>
         <button
           type="button"
           onClick={() => setTab('split')}
-          className={`flex-1 flex items-center justify-center gap-1.5 py-2 rounded-lg text-xs font-semibold transition-colors ${
+          className={`flex flex-1 items-center justify-center gap-1.5 rounded-lg py-2 text-xs font-semibold transition-colors ${
             tab === 'split'
               ? 'bg-primary text-on-primary shadow-xs'
               : 'text-on-surface-variant hover:text-on-surface'
           }`}
         >
-          <Scissors className="w-3.5 h-3.5" />
+          <Scissors className="h-3.5 w-3.5" />
           <span>Split / Extract / Rotate</span>
         </button>
       </div>

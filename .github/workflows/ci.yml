@@ -33,7 +33,7 @@ jobs:
         run: pnpm lint
 
       - name: TypeScript Check
-        run: pnpm exec tsc --noEmit
+        run: pnpm exec tsc -b
 
       - name: Unit & Component Tests with Coverage
         run: pnpm test:coverage

@@ -57,4 +57,28 @@ describe('SvgPatterns Component', () => {
     fireEvent.click(twBtn);
     expect(screen.getByText(/bg-\[url\(/i)).toBeInTheDocument();
   });
+
+  it('updates foreground/background colors, transparent background, and sliders', () => {
+    render(<SvgPatterns />);
+
+    const fgHex = screen.getByLabelText('Foreground hex') as HTMLInputElement;
+    fireEvent.change(fgHex, { target: { value: '#10b981' } });
+    expect(fgHex.value).toBe('#10b981');
+
+    const bgHex = screen.getByLabelText('Background hex') as HTMLInputElement;
+    fireEvent.change(bgHex, { target: { value: '#09090b' } });
+    expect(bgHex.value).toBe('#09090b');
+
+    const transparentCheckbox = screen.getByRole('checkbox');
+    fireEvent.click(transparentCheckbox);
+    expect(bgHex).toBeDisabled();
+
+    fireEvent.change(screen.getByLabelText('Scale'), { target: { value: '48' } });
+    fireEvent.change(screen.getByLabelText('Stroke Width'), { target: { value: '3' } });
+    fireEvent.change(screen.getByLabelText('Opacity'), { target: { value: '0.5' } });
+
+    expect(screen.getByText('48px')).toBeInTheDocument();
+    expect(screen.getByText('3px')).toBeInTheDocument();
+    expect(screen.getByText('50%')).toBeInTheDocument();
+  });
 });

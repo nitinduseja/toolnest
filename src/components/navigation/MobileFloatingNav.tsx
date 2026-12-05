@@ -50,27 +50,27 @@ export const MobileFloatingNav: React.FC<MobileFloatingNavProps> = ({
   return (
     <nav
       aria-label="Mobile bottom navigation dock"
-      className="fixed bottom-4 left-4 right-4 max-w-sm mx-auto z-40 md:hidden glass-dock rounded-2xl p-1.5 shadow-2xl shadow-black/15 flex items-center justify-around"
+      className="glass-dock fixed right-4 bottom-4 left-4 z-40 mx-auto flex max-w-sm items-center justify-around rounded-2xl p-1.5 shadow-2xl shadow-black/15 md:hidden"
     >
       {/* 1. Home Link */}
       <Link
         to="/"
-        className={`flex flex-col items-center justify-center p-2 rounded-xl text-[10px] font-medium transition-colors ${
-          isHome ? 'text-primary font-bold' : 'text-on-surface-variant hover:text-on-surface'
+        className={`flex flex-col items-center justify-center rounded-xl p-2 text-[10px] font-medium transition-colors ${
+          isHome ? 'font-bold text-primary' : 'text-on-surface-variant hover:text-on-surface'
         }`}
       >
-        <Home className="w-5 h-5 mb-0.5" />
+        <Home className="mb-0.5 h-5 w-5" />
         <span>Home</span>
       </Link>
 
       {/* 2. Explore Catalog Link */}
       <Link
         to="/tools"
-        className={`flex flex-col items-center justify-center p-2 rounded-xl text-[10px] font-medium transition-colors ${
-          isExplore ? 'text-primary font-bold' : 'text-on-surface-variant hover:text-on-surface'
+        className={`flex flex-col items-center justify-center rounded-xl p-2 text-[10px] font-medium transition-colors ${
+          isExplore ? 'font-bold text-primary' : 'text-on-surface-variant hover:text-on-surface'
         }`}
       >
-        <Compass className="w-5 h-5 mb-0.5" />
+        <Compass className="mb-0.5 h-5 w-5" />
         <span>Explore</span>
       </Link>
 
@@ -79,11 +79,11 @@ export const MobileFloatingNav: React.FC<MobileFloatingNavProps> = ({
         <button
           type="button"
           onClick={onOpenCommandPalette}
-          className="w-12 h-12 rounded-2xl bg-gradient-to-tr from-primary to-indigo-600 text-white shadow-xl shadow-primary/35 ring-4 ring-surface dark:ring-surface flex items-center justify-center hover:scale-105 active:scale-95 transition-all -translate-y-1"
+          className="flex h-12 w-12 -translate-y-1 items-center justify-center rounded-2xl bg-gradient-to-tr from-primary to-indigo-600 text-white shadow-xl ring-4 shadow-primary/35 ring-surface transition-all hover:scale-105 active:scale-95 dark:ring-surface"
           aria-label="Search tools with command palette"
           title="Search tools (⌘K)"
         >
-          <Search className="w-5 h-5" />
+          <Search className="h-5 w-5" />
         </button>
       </div>
 
@@ -91,9 +91,9 @@ export const MobileFloatingNav: React.FC<MobileFloatingNavProps> = ({
       <button
         type="button"
         onClick={onOpenCategories}
-        className="flex flex-col items-center justify-center p-2 rounded-xl text-[10px] font-medium text-on-surface-variant hover:text-on-surface transition-colors cursor-pointer"
+        className="flex cursor-pointer flex-col items-center justify-center rounded-xl p-2 text-[10px] font-medium text-on-surface-variant transition-colors hover:text-on-surface"
       >
-        <Layers className="w-5 h-5 mb-0.5" />
+        <Layers className="mb-0.5 h-5 w-5" />
         <span>Categories</span>
       </button>
 
@@ -104,45 +104,45 @@ export const MobileFloatingNav: React.FC<MobileFloatingNavProps> = ({
           onClick={() => setMoreOpen(!moreOpen)}
           aria-expanded={moreOpen}
           aria-label="More navigation options"
-          className={`relative flex flex-col items-center justify-center p-2 rounded-xl text-[10px] font-medium transition-colors cursor-pointer ${
+          className={`relative flex cursor-pointer flex-col items-center justify-center rounded-xl p-2 text-[10px] font-medium transition-colors ${
             isMoreActive
-              ? 'text-primary font-bold'
+              ? 'font-bold text-primary'
               : 'text-on-surface-variant hover:text-on-surface'
           }`}
         >
-          <MoreHorizontal className="w-5 h-5 mb-0.5" />
+          <MoreHorizontal className="mb-0.5 h-5 w-5" />
           <span>More</span>
           {favoriteCount > 0 && (
-            <span className="absolute top-1.5 right-2 w-2 h-2 rounded-full bg-amber-400" />
+            <span className="absolute top-1.5 right-2 h-2 w-2 rounded-full bg-amber-400" />
           )}
         </button>
 
         {/* More Popover Menu */}
         {moreOpen && (
-          <div className="absolute bottom-full right-0 mb-3 w-48 rounded-2xl bg-surface dark:bg-surface-container-lowest border border-outline-variant/80 shadow-2xl shadow-black/25 p-1.5 space-y-1 z-50 animate-in fade-in slide-in-from-bottom-2 duration-150 select-none">
-            <div className="px-3 py-1.5 text-[10px] font-mono uppercase tracking-wider text-outline border-b border-outline-variant/40 flex items-center justify-between">
+          <div className="animate-in fade-in slide-in-from-bottom-2 absolute right-0 bottom-full z-50 mb-3 w-48 space-y-1 rounded-2xl border border-outline-variant/80 bg-surface p-1.5 shadow-2xl shadow-black/25 duration-150 select-none dark:bg-surface-container-lowest">
+            <div className="flex items-center justify-between border-b border-outline-variant/40 px-3 py-1.5 font-mono text-[10px] tracking-wider text-outline uppercase">
               <span>Quick Library</span>
             </div>
 
             <Link
               to="/favorites"
               onClick={() => setMoreOpen(false)}
-              className={`flex items-center justify-between px-3 py-2 rounded-xl text-xs font-medium transition-colors ${
+              className={`flex items-center justify-between rounded-xl px-3 py-2 text-xs font-medium transition-colors ${
                 isFavorites
-                  ? 'bg-primary-container text-on-primary-container font-semibold'
+                  ? 'bg-primary-container font-semibold text-on-primary-container'
                   : 'text-on-surface hover:bg-surface-container'
               }`}
             >
               <div className="flex items-center gap-2.5">
                 <Star
-                  className={`w-4 h-4 ${
-                    favoriteCount > 0 ? 'text-amber-500 fill-amber-400' : 'text-outline'
+                  className={`h-4 w-4 ${
+                    favoriteCount > 0 ? 'fill-amber-400 text-amber-500' : 'text-outline'
                   }`}
                 />
                 <span>Favorites</span>
               </div>
               {favoriteCount > 0 && (
-                <span className="px-1.5 py-0.5 rounded-full bg-surface-container text-[10px] font-mono font-bold text-on-surface-variant">
+                <span className="rounded-full bg-surface-container px-1.5 py-0.5 font-mono text-[10px] font-bold text-on-surface-variant">
                   {favoriteCount}
                 </span>
               )}
@@ -151,18 +151,18 @@ export const MobileFloatingNav: React.FC<MobileFloatingNavProps> = ({
             <Link
               to="/recent"
               onClick={() => setMoreOpen(false)}
-              className={`flex items-center justify-between px-3 py-2 rounded-xl text-xs font-medium transition-colors ${
+              className={`flex items-center justify-between rounded-xl px-3 py-2 text-xs font-medium transition-colors ${
                 isRecent
-                  ? 'bg-primary-container text-on-primary-container font-semibold'
+                  ? 'bg-primary-container font-semibold text-on-primary-container'
                   : 'text-on-surface hover:bg-surface-container'
               }`}
             >
               <div className="flex items-center gap-2.5">
-                <Clock className="w-4 h-4 text-outline" />
+                <Clock className="h-4 w-4 text-outline" />
                 <span>Recent Tools</span>
               </div>
               {recentCount > 0 && (
-                <span className="px-1.5 py-0.5 rounded-full bg-surface-container text-[10px] font-mono font-bold text-on-surface-variant">
+                <span className="rounded-full bg-surface-container px-1.5 py-0.5 font-mono text-[10px] font-bold text-on-surface-variant">
                   {recentCount}
                 </span>
               )}

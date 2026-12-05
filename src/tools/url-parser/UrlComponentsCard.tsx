@@ -34,26 +34,26 @@ export const UrlComponentsCard: React.FC<UrlComponentsCardProps> = ({ parsed }) 
   ];
 
   return (
-    <div className="p-4 rounded-xl bg-surface-container-low border border-outline-variant space-y-3">
-      <div className="flex items-center gap-2 text-xs font-semibold text-outline uppercase tracking-wider">
-        <Globe className="w-4 h-4 text-primary" />
+    <div className="space-y-3 rounded-xl border border-outline-variant bg-surface-container-low p-4">
+      <div className="flex items-center gap-2 text-xs font-semibold tracking-wider text-outline uppercase">
+        <Globe className="h-4 w-4 text-primary" />
         <span>URL Components</span>
       </div>
 
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-2 text-xs">
+      <div className="grid grid-cols-1 gap-2 text-xs md:grid-cols-2">
         {components.map((item) => {
           const displayVal = item.value || item.fallback || '-';
           const canCopy = Boolean(item.value);
           return (
             <div
               key={item.label}
-              className="p-2.5 rounded-lg bg-surface-container-lowest border border-outline-variant/60 flex items-center justify-between gap-2"
+              className="flex items-center justify-between gap-2 rounded-lg border border-outline-variant/60 bg-surface-container-lowest p-2.5"
             >
               <div className="min-w-0">
-                <span className="block text-[10px] text-outline font-semibold uppercase">
+                <span className="block text-[10px] font-semibold text-outline uppercase">
                   {item.label}
                 </span>
-                <span className="font-mono text-on-surface truncate block" title={displayVal}>
+                <span className="block truncate font-mono text-on-surface" title={displayVal}>
                   {displayVal}
                 </span>
               </div>
@@ -62,12 +62,12 @@ export const UrlComponentsCard: React.FC<UrlComponentsCardProps> = ({ parsed }) 
                   type="button"
                   onClick={() => handleCopy(item.value, item.label)}
                   title={`Copy ${item.label}`}
-                  className="p-1 rounded hover:bg-surface-container text-on-surface-variant hover:text-on-surface transition-colors shrink-0"
+                  className="shrink-0 rounded p-1 text-on-surface-variant transition-colors hover:bg-surface-container hover:text-on-surface"
                 >
                   {copiedKey === item.label ? (
-                    <Check className="w-3.5 h-3.5 text-emerald-500" />
+                    <Check className="h-3.5 w-3.5 text-emerald-500" />
                   ) : (
-                    <Copy className="w-3.5 h-3.5" />
+                    <Copy className="h-3.5 w-3.5" />
                   )}
                 </button>
               )}

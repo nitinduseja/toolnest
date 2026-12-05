@@ -40,8 +40,8 @@ export const Base64Tool: React.FC = () => {
   return (
     <div className="space-y-4">
       {/* Notice Ribbon */}
-      <div className="p-3 rounded-xl bg-surface-container-low border border-outline-variant flex items-center gap-2.5 text-xs text-on-surface-variant">
-        <Info className="w-4 h-4 text-primary shrink-0" />
+      <div className="flex items-center gap-2.5 rounded-xl border border-outline-variant bg-surface-container-low p-3 text-xs text-on-surface-variant">
+        <Info className="h-4 w-4 shrink-0 text-primary" />
         <span>
           <strong>Encoding vs Encryption:</strong> Base64 is a binary-to-text encoding format used
           for transport, not a cryptographic security measure. It can be trivially reversed without
@@ -50,13 +50,13 @@ export const Base64Tool: React.FC = () => {
       </div>
 
       {/* Mode Controls */}
-      <div className="flex flex-wrap items-center justify-between gap-2 p-3 rounded-xl bg-surface-container-low border border-outline-variant">
+      <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-outline-variant bg-surface-container-low p-3">
         <div className="flex items-center gap-2">
-          <div className="flex bg-surface-container rounded-lg p-0.5 border border-outline-variant/40">
+          <div className="flex rounded-lg border border-outline-variant/40 bg-surface-container p-0.5">
             <button
               type="button"
               onClick={() => setMode('encode')}
-              className={`px-3 py-1.5 rounded-md text-xs font-semibold transition-colors ${
+              className={`rounded-md px-3 py-1.5 text-xs font-semibold transition-colors ${
                 mode === 'encode'
                   ? 'bg-primary text-on-primary shadow-xs'
                   : 'text-on-surface-variant hover:text-on-surface'
@@ -67,7 +67,7 @@ export const Base64Tool: React.FC = () => {
             <button
               type="button"
               onClick={() => setMode('decode')}
-              className={`px-3 py-1.5 rounded-md text-xs font-semibold transition-colors ${
+              className={`rounded-md px-3 py-1.5 text-xs font-semibold transition-colors ${
                 mode === 'decode'
                   ? 'bg-primary text-on-primary shadow-xs'
                   : 'text-on-surface-variant hover:text-on-surface'
@@ -81,10 +81,10 @@ export const Base64Tool: React.FC = () => {
             type="button"
             onClick={handleSwap}
             disabled={!output}
-            className="p-1.5 rounded-lg text-outline hover:text-on-surface hover:bg-surface-container transition-colors disabled:opacity-40"
+            className="rounded-lg p-1.5 text-outline transition-colors hover:bg-surface-container hover:text-on-surface disabled:opacity-40"
             title="Swap Input & Output"
           >
-            <ArrowUpDown className="w-4 h-4" />
+            <ArrowUpDown className="h-4 w-4" />
           </button>
         </div>
 
@@ -92,22 +92,22 @@ export const Base64Tool: React.FC = () => {
           <button
             type="button"
             onClick={() => setInput('')}
-            className="p-1.5 rounded-lg text-outline hover:text-red-500 hover:bg-surface-container transition-colors"
+            className="rounded-lg p-1.5 text-outline transition-colors hover:bg-surface-container hover:text-red-500"
             title="Clear Input"
           >
-            <Trash2 className="w-4 h-4" />
+            <Trash2 className="h-4 w-4" />
           </button>
           <div className="h-4 w-px bg-outline-variant" />
           <button
             type="button"
             onClick={handleCopy}
             disabled={!output}
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-surface hover:bg-surface-container text-xs font-medium text-on-surface border border-outline-variant/60 transition-colors disabled:opacity-40"
+            className="inline-flex items-center gap-1.5 rounded-lg border border-outline-variant/60 bg-surface px-3 py-1.5 text-xs font-medium text-on-surface transition-colors hover:bg-surface-container disabled:opacity-40"
           >
             {copied ? (
-              <Check className="w-3.5 h-3.5 text-emerald-500" />
+              <Check className="h-3.5 w-3.5 text-emerald-500" />
             ) : (
-              <Copy className="w-3.5 h-3.5" />
+              <Copy className="h-3.5 w-3.5" />
             )}
             <span>{copied ? 'Copied' : 'Copy Result'}</span>
           </button>
@@ -115,16 +115,16 @@ export const Base64Tool: React.FC = () => {
       </div>
 
       {error && (
-        <div className="p-3 rounded-xl bg-red-500/10 border border-red-500/30 flex items-center gap-2.5 text-xs text-red-400">
-          <AlertTriangle className="w-4 h-4 shrink-0" />
+        <div className="flex items-center gap-2.5 rounded-xl border border-red-500/30 bg-red-500/10 p-3 text-xs text-red-400">
+          <AlertTriangle className="h-4 w-4 shrink-0" />
           <span>{error}</span>
         </div>
       )}
 
       {/* Side-by-side or stacked panels */}
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
+      <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
         <div className="space-y-2">
-          <label className="text-xs font-medium text-outline px-1 block">
+          <label className="block px-1 text-xs font-medium text-outline">
             {mode === 'encode' ? 'Plaintext (Input)' : 'Base64 String (Input)'}
           </label>
           <textarea
@@ -133,19 +133,19 @@ export const Base64Tool: React.FC = () => {
             placeholder={
               mode === 'encode' ? 'Enter text to encode...' : 'Paste Base64 string to decode...'
             }
-            className="w-full h-72 sm:h-80 p-4 rounded-xl bg-surface-container-low border border-outline-variant font-mono text-xs text-on-surface placeholder:text-outline focus:outline-none focus:ring-2 focus:ring-primary-container resize-y"
+            className="h-72 w-full resize-y rounded-xl border border-outline-variant bg-surface-container-low p-4 font-mono text-xs text-on-surface placeholder:text-outline focus:ring-2 focus:ring-primary-container focus:outline-none sm:h-80"
           />
         </div>
 
         <div className="space-y-2">
-          <label className="text-xs font-medium text-outline px-1 block">
+          <label className="block px-1 text-xs font-medium text-outline">
             {mode === 'encode' ? 'Base64 Encoded (Output)' : 'Decoded Plaintext (Output)'}
           </label>
           <textarea
             readOnly
             value={output}
             placeholder="Result will appear here..."
-            className="w-full h-72 sm:h-80 p-4 rounded-xl bg-surface-container-lowest border border-outline-variant font-mono text-xs text-on-surface placeholder:text-outline focus:outline-none resize-y"
+            className="h-72 w-full resize-y rounded-xl border border-outline-variant bg-surface-container-lowest p-4 font-mono text-xs text-on-surface placeholder:text-outline focus:outline-none sm:h-80"
           />
         </div>
       </div>

@@ -23,23 +23,23 @@ export const PaletteToolItem: React.FC<ToolItemProps> = ({ tool, prefix = 'tool'
       onSelect={onSelect}
       className={ITEM_SELECTION_CLASSES}
     >
-      <div className="flex items-center gap-3 min-w-0">
-        <div className="w-8 h-8 rounded-lg bg-surface-container-high flex items-center justify-center text-primary shrink-0">
-          <Icon name={tool.iconName} className="w-4 h-4" />
+      <div className="flex min-w-0 items-center gap-3">
+        <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-surface-container-high text-primary">
+          <Icon name={tool.iconName} className="h-4 w-4" />
         </div>
         <div className="min-w-0">
-          <p className="text-xs sm:text-sm font-medium truncate">{tool.name}</p>
-          <p className="text-[11px] text-on-surface-variant truncate opacity-80">
+          <p className="truncate text-xs font-medium sm:text-sm">{tool.name}</p>
+          <p className="truncate text-[11px] text-on-surface-variant opacity-80">
             {tool.description}
           </p>
         </div>
       </div>
 
-      <div className="flex items-center gap-2 shrink-0 ml-3">
-        <span className="text-[10px] font-mono px-2 py-0.5 rounded-md bg-surface-container border border-outline-variant/50 text-on-surface-variant uppercase">
+      <div className="ml-3 flex shrink-0 items-center gap-2">
+        <span className="rounded-md border border-outline-variant/50 bg-surface-container px-2 py-0.5 font-mono text-[10px] text-on-surface-variant uppercase">
           {tool.category}
         </span>
-        <CornerDownLeft className="w-3.5 h-3.5 opacity-60" />
+        <CornerDownLeft className="h-3.5 w-3.5 opacity-60" />
       </div>
     </Command.Item>
   );
@@ -58,15 +58,15 @@ export const PaletteCategoryItem: React.FC<CategoryItemProps> = ({ category, onS
       className={ITEM_SELECTION_CLASSES}
     >
       <div className="flex items-center gap-3">
-        <div className="w-8 h-8 rounded-lg bg-surface-container-high flex items-center justify-center text-primary shrink-0">
-          <Icon name={category.iconName} className="w-4 h-4" />
+        <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-surface-container-high text-primary">
+          <Icon name={category.iconName} className="h-4 w-4" />
         </div>
         <div>
-          <p className="text-xs sm:text-sm font-medium">{category.name}</p>
-          <p className="text-[11px] text-on-surface-variant line-clamp-1">{category.description}</p>
+          <p className="text-xs font-medium sm:text-sm">{category.name}</p>
+          <p className="line-clamp-1 text-[11px] text-on-surface-variant">{category.description}</p>
         </div>
       </div>
-      <ChevronRight className="w-4 h-4 opacity-60 shrink-0" />
+      <ChevronRight className="h-4 w-4 shrink-0 opacity-60" />
     </Command.Item>
   );
 };
@@ -86,15 +86,15 @@ export const PaletteActionItem: React.FC<ActionItemProps> = ({
 }) => {
   return (
     <Command.Item value={value} onSelect={onSelect} className={ITEM_SELECTION_CLASSES}>
-      <div className="flex flex-col min-w-0 pr-2">
-        <span className="text-xs sm:text-sm font-medium">{label}</span>
+      <div className="flex min-w-0 flex-col pr-2">
+        <span className="text-xs font-medium sm:text-sm">{label}</span>
         {description && (
-          <span className="text-[11px] text-on-surface-variant truncate opacity-75">
+          <span className="truncate text-[11px] text-on-surface-variant opacity-75">
             {description}
           </span>
         )}
       </div>
-      <ArrowRight className="w-3.5 h-3.5 opacity-60 shrink-0 ml-auto" />
+      <ArrowRight className="ml-auto h-3.5 w-3.5 shrink-0 opacity-60" />
     </Command.Item>
   );
 };

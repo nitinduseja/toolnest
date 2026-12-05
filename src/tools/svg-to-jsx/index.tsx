@@ -87,10 +87,10 @@ export const SvgToJsxTool: React.FC = () => {
       />
 
       {/* Toolbar */}
-      <div className="flex flex-wrap items-center justify-between gap-3 p-3 rounded-xl bg-surface-container-low border border-outline-variant">
+      <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-outline-variant bg-surface-container-low p-3">
         <div className="flex flex-wrap items-center gap-3">
           <div className="flex items-center gap-2">
-            <label htmlFor="comp-name" className="text-xs text-outline font-medium">
+            <label htmlFor="comp-name" className="text-xs font-medium text-outline">
               Component Name:
             </label>
             <input
@@ -99,11 +99,11 @@ export const SvgToJsxTool: React.FC = () => {
               value={componentName}
               onChange={(e) => setComponentName(e.target.value)}
               placeholder="e.g. ShieldCheckIcon"
-              className="w-36 h-8 px-2.5 rounded-lg bg-surface border border-outline-variant text-xs font-mono text-on-surface focus:outline-none focus:ring-1 focus:ring-primary"
+              className="h-8 w-36 rounded-lg border border-outline-variant bg-surface px-2.5 font-mono text-xs text-on-surface focus:ring-1 focus:ring-primary focus:outline-none"
             />
           </div>
 
-          <label className="flex items-center gap-1.5 text-xs text-on-surface cursor-pointer select-none">
+          <label className="flex cursor-pointer items-center gap-1.5 text-xs text-on-surface select-none">
             <input
               type="checkbox"
               checked={useTypescript}
@@ -113,7 +113,7 @@ export const SvgToJsxTool: React.FC = () => {
             <span>TypeScript Props</span>
           </label>
 
-          <label className="flex items-center gap-1.5 text-xs text-on-surface cursor-pointer select-none">
+          <label className="flex cursor-pointer items-center gap-1.5 text-xs text-on-surface select-none">
             <input
               type="checkbox"
               checked={forwardRef}
@@ -123,7 +123,7 @@ export const SvgToJsxTool: React.FC = () => {
             <span>forwardRef</span>
           </label>
 
-          <label className="flex items-center gap-1.5 text-xs text-on-surface cursor-pointer select-none">
+          <label className="flex cursor-pointer items-center gap-1.5 text-xs text-on-surface select-none">
             <input
               type="checkbox"
               checked={removeDimensions}
@@ -136,7 +136,7 @@ export const SvgToJsxTool: React.FC = () => {
             <span>Remove Width/Height</span>
           </label>
 
-          <label className="flex items-center gap-1.5 text-xs text-on-surface cursor-pointer select-none">
+          <label className="flex cursor-pointer items-center gap-1.5 text-xs text-on-surface select-none">
             <input
               type="checkbox"
               checked={iconMode}
@@ -159,38 +159,38 @@ export const SvgToJsxTool: React.FC = () => {
           <button
             type="button"
             onClick={() => fileInputRef.current?.click()}
-            className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs text-on-surface-variant hover:bg-surface-container transition-colors"
+            className="inline-flex items-center gap-1 rounded-lg px-2.5 py-1.5 text-xs text-on-surface-variant transition-colors hover:bg-surface-container"
             title="Upload SVG file"
           >
-            <Upload className="w-3.5 h-3.5" />
+            <Upload className="h-3.5 w-3.5" />
             <span className="hidden sm:inline">Upload</span>
           </button>
           <button
             type="button"
             onClick={() => setSvgInput(SAMPLE_SVG)}
-            className="px-2.5 py-1.5 rounded-lg text-xs text-on-surface-variant hover:bg-surface-container transition-colors"
+            className="rounded-lg px-2.5 py-1.5 text-xs text-on-surface-variant transition-colors hover:bg-surface-container"
           >
             Sample
           </button>
           <button
             type="button"
             onClick={() => setSvgInput('')}
-            className="p-1.5 rounded-lg text-outline hover:text-red-500 hover:bg-surface-container transition-colors"
+            className="rounded-lg p-1.5 text-outline transition-colors hover:bg-surface-container hover:text-red-500"
             title="Clear SVG"
           >
-            <Trash2 className="w-4 h-4" />
+            <Trash2 className="h-4 w-4" />
           </button>
           <div className="h-4 w-px bg-outline-variant" />
           <button
             type="button"
             onClick={handleCopy}
             disabled={!result.code}
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-surface hover:bg-surface-container text-xs font-medium text-on-surface border border-outline-variant transition-colors disabled:opacity-40"
+            className="inline-flex items-center gap-1.5 rounded-lg border border-outline-variant bg-surface px-3 py-1.5 text-xs font-medium text-on-surface transition-colors hover:bg-surface-container disabled:opacity-40"
           >
             {copied ? (
-              <Check className="w-3.5 h-3.5 text-emerald-500" />
+              <Check className="h-3.5 w-3.5 text-emerald-500" />
             ) : (
-              <Copy className="w-3.5 h-3.5" />
+              <Copy className="h-3.5 w-3.5" />
             )}
             <span>{copied ? 'Copied' : 'Copy JSX'}</span>
           </button>
@@ -198,30 +198,30 @@ export const SvgToJsxTool: React.FC = () => {
             type="button"
             onClick={handleDownload}
             disabled={!result.code}
-            className="p-1.5 rounded-lg text-outline hover:text-on-surface hover:bg-surface-container transition-colors disabled:opacity-40"
+            className="rounded-lg p-1.5 text-outline transition-colors hover:bg-surface-container hover:text-on-surface disabled:opacity-40"
             title="Download TSX/JSX file"
           >
-            <Download className="w-4 h-4" />
+            <Download className="h-4 w-4" />
           </button>
         </div>
       </div>
 
       {result.error && (
-        <div className="p-3 rounded-xl bg-red-500/10 border border-red-500/30 flex items-center gap-2 text-xs text-red-400">
-          <AlertTriangle className="w-4 h-4 shrink-0" />
+        <div className="flex items-center gap-2 rounded-xl border border-red-500/30 bg-red-500/10 p-3 text-xs text-red-400">
+          <AlertTriangle className="h-4 w-4 shrink-0" />
           <span>{result.error}</span>
         </div>
       )}
 
       {/* Live Preview Bar if SVG is valid */}
       {!result.error && svgInput.includes('<svg') && (
-        <div className="p-3 rounded-xl bg-surface-container-low border border-outline-variant flex items-center gap-4 text-xs text-on-surface">
+        <div className="flex items-center gap-4 rounded-xl border border-outline-variant bg-surface-container-low p-3 text-xs text-on-surface">
           <div className="flex items-center gap-1.5 font-semibold text-outline">
-            <Eye className="w-3.5 h-3.5" />
+            <Eye className="h-3.5 w-3.5" />
             <span>Render Preview:</span>
           </div>
           <div
-            className="p-2 bg-surface-container-high rounded-lg text-primary flex items-center justify-center max-w-[64px] max-h-[64px] overflow-hidden [&>svg]:w-8 [&>svg]:h-8"
+            className="flex max-h-[64px] max-w-[64px] items-center justify-center overflow-hidden rounded-lg bg-surface-container-high p-2 text-primary [&>svg]:h-8 [&>svg]:w-8"
             dangerouslySetInnerHTML={{ __html: svgInput }}
           />
           <span className="text-[11px] text-outline">
@@ -231,9 +231,9 @@ export const SvgToJsxTool: React.FC = () => {
       )}
 
       {/* Split Editors */}
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
+      <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
         <div className="space-y-2">
-          <div className="flex items-center justify-between text-xs text-outline px-1">
+          <div className="flex items-center justify-between px-1 text-xs text-outline">
             <span className="font-medium text-on-surface">Raw SVG Input</span>
             <span className="font-mono text-[11px]">{svgInput.length} chars</span>
           </div>
@@ -241,15 +241,15 @@ export const SvgToJsxTool: React.FC = () => {
             value={svgInput}
             onChange={(e) => setSvgInput(e.target.value)}
             placeholder="Paste raw <svg>...</svg> markup here..."
-            className="w-full h-80 sm:h-96 p-4 rounded-xl bg-surface-container-low border border-outline-variant font-mono text-xs text-on-surface placeholder:text-outline focus:outline-none focus:ring-2 focus:ring-primary-container resize-y"
+            className="h-80 w-full resize-y rounded-xl border border-outline-variant bg-surface-container-low p-4 font-mono text-xs text-on-surface placeholder:text-outline focus:ring-2 focus:ring-primary-container focus:outline-none sm:h-96"
           />
         </div>
 
         <div className="space-y-2">
-          <div className="flex items-center justify-between text-xs text-outline px-1">
+          <div className="flex items-center justify-between px-1 text-xs text-outline">
             <span className="font-medium text-on-surface">React Component Output</span>
-            <div className="flex items-center gap-1.5 text-[11px] font-mono text-outline">
-              <FileCode2 className="w-3.5 h-3.5 text-primary" />
+            <div className="flex items-center gap-1.5 font-mono text-[11px] text-outline">
+              <FileCode2 className="h-3.5 w-3.5 text-primary" />
               <span>{useTypescript ? 'TSX' : 'JSX'}</span>
             </div>
           </div>
@@ -257,7 +257,7 @@ export const SvgToJsxTool: React.FC = () => {
             readOnly
             value={result.code}
             placeholder="Converted React component will appear here..."
-            className="w-full h-80 sm:h-96 p-4 rounded-xl bg-surface-container-lowest border border-outline-variant font-mono text-xs text-on-surface placeholder:text-outline focus:outline-none resize-y"
+            className="h-80 w-full resize-y rounded-xl border border-outline-variant bg-surface-container-lowest p-4 font-mono text-xs text-on-surface placeholder:text-outline focus:outline-none sm:h-96"
           />
         </div>
       </div>

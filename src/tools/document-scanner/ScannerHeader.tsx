@@ -36,9 +36,9 @@ export const ScannerHeader: React.FC<ScannerHeaderProps> = ({
   return (
     <div className="space-y-4">
       {/* Privacy Notice Ribbon */}
-      <div className="p-3.5 rounded-xl bg-surface-container-low border border-outline-variant flex items-center justify-between flex-wrap gap-2 text-xs text-on-surface-variant">
+      <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-outline-variant bg-surface-container-low p-3.5 text-xs text-on-surface-variant">
         <div className="flex items-center gap-2">
-          <ShieldCheck className="w-4 h-4 text-emerald-500 shrink-0" />
+          <ShieldCheck className="h-4 w-4 shrink-0 text-emerald-500" />
           <span>
             <strong>Client-Side Document Scanner:</strong> Camera capture, 4-point perspective warp,
             OCR text extraction, and PDF generation occur 100% in local browser memory.
@@ -48,67 +48,67 @@ export const ScannerHeader: React.FC<ScannerHeaderProps> = ({
           <button
             type="button"
             onClick={onOpenHistory}
-            className="flex items-center gap-1 px-2.5 py-1 rounded-lg bg-surface-container hover:bg-surface-container-high text-on-surface text-xs font-medium transition-colors"
+            className="flex items-center gap-1 rounded-lg bg-surface-container px-2.5 py-1 text-xs font-medium text-on-surface transition-colors hover:bg-surface-container-high"
           >
-            <History className="w-3.5 h-3.5 text-primary" />
+            <History className="h-3.5 w-3.5 text-primary" />
             <span>Scan History</span>
           </button>
           <button
             type="button"
             onClick={onSave}
             disabled={isSaving}
-            className="flex items-center gap-1 px-2.5 py-1 rounded-lg bg-surface-container hover:bg-surface-container-high text-on-surface text-xs font-medium transition-colors"
+            className="flex items-center gap-1 rounded-lg bg-surface-container px-2.5 py-1 text-xs font-medium text-on-surface transition-colors hover:bg-surface-container-high"
           >
-            <Save className="w-3.5 h-3.5 text-primary" />
+            <Save className="h-3.5 w-3.5 text-primary" />
             <span>{isSaving ? 'Saved!' : 'Save Scan'}</span>
           </button>
         </div>
       </div>
 
       {/* Document Title & Action Bar */}
-      <div className="p-4 rounded-xl bg-surface-container-low border border-outline-variant flex items-center justify-between flex-wrap gap-3">
-        <div className="flex items-center gap-2 min-w-[240px]">
-          <FileText className="w-5 h-5 text-primary shrink-0" />
+      <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-outline-variant bg-surface-container-low p-4">
+        <div className="flex min-w-[240px] items-center gap-2">
+          <FileText className="h-5 w-5 shrink-0 text-primary" />
           <input
             type="text"
             value={title}
             onChange={(e) => onTitleChange(e.target.value)}
-            className="font-semibold text-sm text-on-surface bg-transparent border-b border-transparent hover:border-outline-variant focus:border-primary focus:outline-hidden px-1 py-0.5"
+            className="border-b border-transparent bg-transparent px-1 py-0.5 text-sm font-semibold text-on-surface hover:border-outline-variant focus:border-primary focus:outline-hidden"
             placeholder="Document Name..."
           />
         </div>
 
-        <div className="flex items-center gap-2 flex-wrap">
+        <div className="flex flex-wrap items-center gap-2">
           <button
             type="button"
             onClick={onOpenCam}
-            className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-surface-container hover:bg-surface-container-high text-xs font-semibold text-on-surface transition-colors"
+            className="flex items-center gap-1.5 rounded-lg bg-surface-container px-3 py-1.5 text-xs font-semibold text-on-surface transition-colors hover:bg-surface-container-high"
           >
-            <Camera className="w-3.5 h-3.5 text-primary" />
+            <Camera className="h-3.5 w-3.5 text-primary" />
             <span>Camera</span>
           </button>
           <button
             type="button"
             onClick={onUploadClick}
-            className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-surface-container hover:bg-surface-container-high text-xs font-semibold text-on-surface transition-colors"
+            className="flex items-center gap-1.5 rounded-lg bg-surface-container px-3 py-1.5 text-xs font-semibold text-on-surface transition-colors hover:bg-surface-container-high"
           >
-            <Upload className="w-3.5 h-3.5 text-primary" />
+            <Upload className="h-3.5 w-3.5 text-primary" />
             <span>Upload</span>
           </button>
           <button
             type="button"
             onClick={onExportJpg}
-            className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-surface-container hover:bg-surface-container-high text-xs font-semibold text-on-surface transition-colors"
+            className="flex items-center gap-1.5 rounded-lg bg-surface-container px-3 py-1.5 text-xs font-semibold text-on-surface transition-colors hover:bg-surface-container-high"
           >
-            <FileImage className="w-3.5 h-3.5 text-primary" />
+            <FileImage className="h-3.5 w-3.5 text-primary" />
             <span>Export JPG</span>
           </button>
           <button
             type="button"
             onClick={onExportPdf}
-            className="flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-primary text-on-primary hover:bg-primary/90 text-xs font-semibold transition-colors shadow-xs"
+            className="flex items-center gap-1.5 rounded-lg bg-primary px-3.5 py-1.5 text-xs font-semibold text-on-primary shadow-xs transition-colors hover:bg-primary/90"
           >
-            <Download className="w-3.5 h-3.5" />
+            <Download className="h-3.5 w-3.5" />
             <span>Export PDF</span>
           </button>
         </div>

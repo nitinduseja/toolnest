@@ -21,7 +21,7 @@ export const PatternControls: React.FC<PatternControlsProps> = ({ config, onChan
     <div className="flex flex-col gap-4 rounded-xl border border-outline-variant/40 bg-surface/60 p-4">
       {/* Pattern Type Selector */}
       <div>
-        <span className="text-xs font-semibold uppercase tracking-wider text-outline">
+        <span className="text-xs font-semibold tracking-wider text-outline uppercase">
           Pattern Type
         </span>
         <div className="mt-2 grid grid-cols-2 gap-1.5 sm:grid-cols-4">

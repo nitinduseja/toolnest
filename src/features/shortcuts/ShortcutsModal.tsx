@@ -55,46 +55,46 @@ export const ShortcutsModal: React.FC<ShortcutsModalProps> = ({ isOpen, onClose 
   return (
     <div
       onClick={onClose}
-      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-xs select-none"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4 backdrop-blur-xs select-none"
     >
       <div
         onClick={(e) => e.stopPropagation()}
-        className="w-full max-w-lg rounded-2xl bg-surface-container border border-outline-variant shadow-2xl overflow-hidden flex flex-col"
+        className="flex w-full max-w-lg flex-col overflow-hidden rounded-2xl border border-outline-variant bg-surface-container shadow-2xl"
       >
         {/* Header */}
-        <div className="p-4 border-b border-outline-variant flex items-center justify-between">
+        <div className="flex items-center justify-between border-b border-outline-variant p-4">
           <div className="flex items-center gap-2">
-            <Keyboard className="w-5 h-5 text-primary" />
+            <Keyboard className="h-5 w-5 text-primary" />
             <h3 className="text-sm font-bold text-on-surface">Keyboard Shortcuts</h3>
           </div>
           <button
             type="button"
             onClick={onClose}
-            className="p-1 rounded-lg hover:bg-surface-container-high text-outline hover:text-on-surface cursor-pointer"
+            className="cursor-pointer rounded-lg p-1 text-outline hover:bg-surface-container-high hover:text-on-surface"
           >
-            <X className="w-4 h-4" />
+            <X className="h-4 w-4" />
           </button>
         </div>
 
         {/* Groups */}
-        <div className="p-4 space-y-4 max-h-[70vh] overflow-y-auto">
+        <div className="max-h-[70vh] space-y-4 overflow-y-auto p-4">
           {SHORTCUT_GROUPS.map((group) => (
             <div key={group.category} className="space-y-2">
-              <span className="text-[11px] font-semibold text-outline uppercase tracking-wider block">
+              <span className="block text-[11px] font-semibold tracking-wider text-outline uppercase">
                 {group.category}
               </span>
               <div className="space-y-1.5">
                 {group.items.map((item) => (
                   <div
                     key={item.description}
-                    className="p-2.5 rounded-xl bg-surface-container-low border border-outline-variant/60 flex items-center justify-between text-xs"
+                    className="flex items-center justify-between rounded-xl border border-outline-variant/60 bg-surface-container-low p-2.5 text-xs"
                   >
                     <span className="text-on-surface">{item.description}</span>
-                    <div className="flex items-center gap-1 shrink-0 font-mono">
+                    <div className="flex shrink-0 items-center gap-1 font-mono">
                       {item.keys.map((k) => (
                         <kbd
                           key={k}
-                          className="px-2 py-0.5 rounded bg-surface-container-high border border-outline-variant text-[11px] text-on-surface font-semibold shadow-2xs"
+                          className="rounded border border-outline-variant bg-surface-container-high px-2 py-0.5 text-[11px] font-semibold text-on-surface shadow-2xs"
                         >
                           {k}
                         </kbd>
@@ -108,9 +108,9 @@ export const ShortcutsModal: React.FC<ShortcutsModalProps> = ({ isOpen, onClose 
         </div>
 
         {/* Footer */}
-        <div className="p-3 bg-surface-container-low border-t border-outline-variant text-center text-[11px] text-outline">
+        <div className="border-t border-outline-variant bg-surface-container-low p-3 text-center text-[11px] text-outline">
           Tip: Press{' '}
-          <kbd className="px-1.5 py-0.5 rounded bg-surface-container-high border text-on-surface">
+          <kbd className="rounded border bg-surface-container-high px-1.5 py-0.5 text-on-surface">
             ?
           </kbd>{' '}
           anywhere outside text fields to reopen this menu.

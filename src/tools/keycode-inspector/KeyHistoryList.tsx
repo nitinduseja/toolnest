@@ -21,24 +21,24 @@ export const KeyHistoryList: React.FC<KeyHistoryListProps> = ({
   }
 
   return (
-    <div className="p-4 rounded-2xl bg-surface-container-low border border-outline-variant/60 space-y-3">
+    <div className="space-y-3 rounded-2xl border border-outline-variant/60 bg-surface-container-low p-4">
       <div className="flex items-center justify-between">
-        <div className="flex items-center gap-2 text-xs font-bold text-on-surface uppercase tracking-wider">
-          <History className="w-3.5 h-3.5 text-primary" />
+        <div className="flex items-center gap-2 text-xs font-bold tracking-wider text-on-surface uppercase">
+          <History className="h-3.5 w-3.5 text-primary" />
           <span>Recent Key Events ({history.length})</span>
         </div>
         <button
           type="button"
           onClick={onClear}
-          className="text-xs text-outline hover:text-error flex items-center gap-1 transition-colors"
+          className="flex items-center gap-1 text-xs text-outline transition-colors hover:text-error"
           title="Clear history"
         >
-          <Trash2 className="w-3.5 h-3.5" />
+          <Trash2 className="h-3.5 w-3.5" />
           <span>Clear</span>
         </button>
       </div>
 
-      <div className="flex flex-wrap gap-2 max-h-48 overflow-y-auto p-1">
+      <div className="flex max-h-48 flex-wrap gap-2 overflow-y-auto p-1">
         {history.map((item) => {
           const isActive = item.id === activeId;
           const display = getKeyDisplay(item.key);
@@ -49,14 +49,14 @@ export const KeyHistoryList: React.FC<KeyHistoryListProps> = ({
               key={item.id}
               type="button"
               onClick={() => onSelect(item)}
-              className={`flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl border text-xs font-mono transition-all ${
+              className={`flex items-center gap-1.5 rounded-xl border px-2.5 py-1.5 font-mono text-xs transition-all ${
                 isActive
-                  ? 'bg-primary text-white border-primary shadow-xs'
-                  : 'bg-surface-container hover:bg-surface-container-high border-outline-variant/60 text-on-surface'
+                  ? 'border-primary bg-primary text-white shadow-xs'
+                  : 'border-outline-variant/60 bg-surface-container text-on-surface hover:bg-surface-container-high'
               }`}
             >
               {hasModifiers && (
-                <span className="text-[10px] opacity-75 font-sans font-semibold">
+                <span className="font-sans text-[10px] font-semibold opacity-75">
                   {[
                     item.ctrlKey && 'Ctrl',
                     item.altKey && 'Alt',
@@ -70,7 +70,7 @@ export const KeyHistoryList: React.FC<KeyHistoryListProps> = ({
               )}
               <span className="font-bold">{display}</span>
               <span
-                className={`text-[10px] px-1 py-0.2 rounded ${
+                className={`py-0.2 rounded px-1 text-[10px] ${
                   isActive ? 'bg-white/20 text-white' : 'bg-surface-container-highest text-outline'
                 }`}
               >

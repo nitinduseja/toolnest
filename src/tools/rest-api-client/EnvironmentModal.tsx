@@ -51,12 +51,12 @@ export const EnvironmentModal: React.FC<EnvironmentModalProps> = ({
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-xs">
-      <div className="w-full max-w-2xl rounded-2xl bg-surface-container-low border border-outline-variant overflow-hidden shadow-2xl flex flex-col max-h-[85vh]">
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4 backdrop-blur-xs">
+      <div className="flex max-h-[85vh] w-full max-w-2xl flex-col overflow-hidden rounded-2xl border border-outline-variant bg-surface-container-low shadow-2xl">
         {/* Header */}
-        <div className="p-4 border-b border-outline-variant flex items-center justify-between">
+        <div className="flex items-center justify-between border-b border-outline-variant p-4">
           <div className="flex items-center gap-2">
-            <Settings className="w-5 h-5 text-primary" />
+            <Settings className="h-5 w-5 text-primary" />
             <span className="text-sm font-semibold text-on-surface">
               Manage Environments & Secrets
             </span>
@@ -64,30 +64,30 @@ export const EnvironmentModal: React.FC<EnvironmentModalProps> = ({
           <button
             type="button"
             onClick={onClose}
-            className="p-1.5 rounded-lg hover:bg-surface-container text-on-surface-variant hover:text-on-surface"
+            className="rounded-lg p-1.5 text-on-surface-variant hover:bg-surface-container hover:text-on-surface"
           >
-            <X className="w-4 h-4" />
+            <X className="h-4 w-4" />
           </button>
         </div>
 
         {/* Content */}
-        <div className="flex-1 flex flex-col sm:flex-row overflow-hidden min-h-[300px]">
+        <div className="flex min-h-[300px] flex-1 flex-col overflow-hidden sm:flex-row">
           {/* Environments Sidebar */}
-          <div className="w-full sm:w-48 border-b sm:border-b-0 sm:border-r border-outline-variant p-3 space-y-2 bg-surface-container-lowest shrink-0 max-h-36 sm:max-h-none overflow-y-auto">
+          <div className="max-h-36 w-full shrink-0 space-y-2 overflow-y-auto border-b border-outline-variant bg-surface-container-lowest p-3 sm:max-h-none sm:w-48 sm:border-r sm:border-b-0">
             <div className="flex items-center justify-between text-xs font-semibold text-outline">
               <span>ENVIRONMENTS</span>
               <button type="button" onClick={handleAddEnv} className="p-1 hover:text-primary">
-                <Plus className="w-3.5 h-3.5" />
+                <Plus className="h-3.5 w-3.5" />
               </button>
             </div>
             {envs.map((e) => (
               <div
                 key={e.id}
                 onClick={() => setSelectedEnvId(e.id)}
-                className={`p-2 rounded-lg text-xs font-medium flex items-center justify-between cursor-pointer ${
+                className={`flex cursor-pointer items-center justify-between rounded-lg p-2 text-xs font-medium ${
                   selectedEnvId === e.id
                     ? 'bg-primary text-on-primary'
-                    : 'hover:bg-surface-container text-on-surface'
+                    : 'text-on-surface hover:bg-surface-container'
                 }`}
               >
                 <span className="truncate">{e.name}</span>
@@ -100,7 +100,7 @@ export const EnvironmentModal: React.FC<EnvironmentModalProps> = ({
                     }}
                     className="p-0.5 hover:text-red-400"
                   >
-                    <Trash2 className="w-3 h-3" />
+                    <Trash2 className="h-3 w-3" />
                   </button>
                 )}
               </div>
@@ -108,7 +108,7 @@ export const EnvironmentModal: React.FC<EnvironmentModalProps> = ({
           </div>
 
           {/* Variables Table */}
-          <div className="flex-1 p-4 overflow-y-auto space-y-3">
+          <div className="flex-1 space-y-3 overflow-y-auto p-4">
             {activeEnv ? (
               <>
                 <div className="space-y-1">
@@ -119,7 +119,7 @@ export const EnvironmentModal: React.FC<EnvironmentModalProps> = ({
                     type="text"
                     value={activeEnv.name}
                     onChange={(e) => handleUpdateActiveEnv({ name: e.target.value })}
-                    className="w-full px-2.5 py-1.5 rounded-lg bg-surface-container border border-outline-variant text-xs font-semibold text-on-surface focus:outline-hidden"
+                    className="w-full rounded-lg border border-outline-variant bg-surface-container px-2.5 py-1.5 text-xs font-semibold text-on-surface focus:outline-hidden"
                   />
                 </div>
 
@@ -138,9 +138,9 @@ export const EnvironmentModal: React.FC<EnvironmentModalProps> = ({
                       };
                       handleUpdateActiveEnv({ variables: [...activeEnv.variables, newVar] });
                     }}
-                    className="flex items-center gap-1 text-primary text-xs font-medium hover:underline"
+                    className="flex items-center gap-1 text-xs font-medium text-primary hover:underline"
                   >
-                    <Plus className="w-3.5 h-3.5" />
+                    <Plus className="h-3.5 w-3.5" />
                     <span>Add Variable</span>
                   </button>
                 </div>
@@ -157,7 +157,7 @@ export const EnvironmentModal: React.FC<EnvironmentModalProps> = ({
                           );
                           handleUpdateActiveEnv({ variables: updated });
                         }}
-                        className="w-4 h-4 rounded border-outline-variant text-primary"
+                        className="h-4 w-4 rounded border-outline-variant text-primary"
                       />
                       <input
                         type="text"
@@ -169,7 +169,7 @@ export const EnvironmentModal: React.FC<EnvironmentModalProps> = ({
                           handleUpdateActiveEnv({ variables: updated });
                         }}
                         placeholder="Variable Name"
-                        className="flex-1 min-w-0 px-2 py-1 rounded-lg bg-surface-container border border-outline-variant text-xs font-mono text-on-surface"
+                        className="min-w-0 flex-1 rounded-lg border border-outline-variant bg-surface-container px-2 py-1 font-mono text-xs text-on-surface"
                       />
                       <input
                         type="text"
@@ -181,7 +181,7 @@ export const EnvironmentModal: React.FC<EnvironmentModalProps> = ({
                           handleUpdateActiveEnv({ variables: updated });
                         }}
                         placeholder="Value"
-                        className="flex-1 min-w-0 px-2 py-1 rounded-lg bg-surface-container border border-outline-variant text-xs font-mono text-on-surface"
+                        className="min-w-0 flex-1 rounded-lg border border-outline-variant bg-surface-container px-2 py-1 font-mono text-xs text-on-surface"
                       />
                       <button
                         type="button"
@@ -189,9 +189,9 @@ export const EnvironmentModal: React.FC<EnvironmentModalProps> = ({
                           const updated = activeEnv.variables.filter((v) => v.id !== item.id);
                           handleUpdateActiveEnv({ variables: updated });
                         }}
-                        className="p-1 hover:text-red-500 text-outline"
+                        className="p-1 text-outline hover:text-red-500"
                       >
-                        <Trash2 className="w-3.5 h-3.5" />
+                        <Trash2 className="h-3.5 w-3.5" />
                       </button>
                     </div>
                   ))}

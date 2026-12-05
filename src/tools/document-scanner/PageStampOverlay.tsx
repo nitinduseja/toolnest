@@ -64,22 +64,22 @@ export const PageStampOverlay: React.FC<PageStampOverlayProps> = ({ stamp, onUpd
         e.stopPropagation();
         setIsSelected(true);
       }}
-      className={`group absolute cursor-grab active:cursor-grabbing select-none touch-none p-1.5 border-2 rounded transition-colors ${
+      className={`group absolute cursor-grab touch-none rounded border-2 p-1.5 transition-colors select-none active:cursor-grabbing ${
         isSelected
           ? 'border-primary bg-primary/10 shadow-lg'
-          : 'border-dashed border-primary/40 hover:border-primary bg-white/20'
+          : 'border-dashed border-primary/40 bg-white/20 hover:border-primary'
       }`}
     >
       <div
         onPointerDown={handlePointerDown}
         onPointerMove={handlePointerMove}
         onPointerUp={() => setIsDragging(false)}
-        className="w-full h-full"
+        className="h-full w-full"
       >
         <img
           src={stamp.dataUrl}
           alt="Stamp or signature"
-          className="w-32 h-auto pointer-events-none drop-shadow block"
+          className="pointer-events-none block h-auto w-32 drop-shadow"
         />
       </div>
 
@@ -91,19 +91,19 @@ export const PageStampOverlay: React.FC<PageStampOverlayProps> = ({ stamp, onUpd
           onUpdate(null);
         }}
         title="Remove signature"
-        className="absolute -top-3 -right-3 w-6 h-6 rounded-full bg-red-600 hover:bg-red-700 text-white flex items-center justify-center shadow-lg transition-transform hover:scale-110 cursor-pointer z-30"
+        className="absolute -top-3 -right-3 z-30 flex h-6 w-6 cursor-pointer items-center justify-center rounded-full bg-red-600 text-white shadow-lg transition-transform hover:scale-110 hover:bg-red-700"
       >
-        <X className="w-3.5 h-3.5" />
+        <X className="h-3.5 w-3.5" />
       </button>
 
       {/* Floating Scale & Move Toolbar (Directly attached with no hover gap) */}
       <div
-        className={`absolute right-0 flex items-center gap-1 bg-surface-container-highest/95 text-on-surface border border-outline-variant rounded-md px-2 py-1 text-[11px] shadow-xl z-20 transition-opacity ${
+        className={`absolute right-0 z-20 flex items-center gap-1 rounded-md border border-outline-variant bg-surface-container-highest/95 px-2 py-1 text-[11px] text-on-surface shadow-xl transition-opacity ${
           isNearTop ? 'top-full mt-1.5' : 'bottom-full mb-1.5'
         } ${isSelected ? 'opacity-100' : 'opacity-0 group-hover:opacity-100'}`}
       >
-        <Move className="w-3 h-3 text-on-surface-variant shrink-0" />
-        <span className="text-[10px] text-on-surface-variant mr-1">Drag</span>
+        <Move className="h-3 w-3 shrink-0 text-on-surface-variant" />
+        <span className="mr-1 text-[10px] text-on-surface-variant">Drag</span>
         <button
           type="button"
           onClick={(e) => {
@@ -111,9 +111,9 @@ export const PageStampOverlay: React.FC<PageStampOverlayProps> = ({ stamp, onUpd
             adjustScale(-0.15);
           }}
           title="Make smaller"
-          className="p-0.5 hover:text-primary transition-colors cursor-pointer"
+          className="cursor-pointer p-0.5 transition-colors hover:text-primary"
         >
-          <ZoomOut className="w-3.5 h-3.5" />
+          <ZoomOut className="h-3.5 w-3.5" />
         </button>
         <button
           type="button"
@@ -122,9 +122,9 @@ export const PageStampOverlay: React.FC<PageStampOverlayProps> = ({ stamp, onUpd
             adjustScale(0.15);
           }}
           title="Make larger"
-          className="p-0.5 hover:text-primary transition-colors cursor-pointer"
+          className="cursor-pointer p-0.5 transition-colors hover:text-primary"
         >
-          <ZoomIn className="w-3.5 h-3.5" />
+          <ZoomIn className="h-3.5 w-3.5" />
         </button>
       </div>
     </div>

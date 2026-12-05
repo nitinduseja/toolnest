@@ -24,26 +24,26 @@ export const TabletFloatingNav: React.FC<TabletFloatingNavProps> = ({
   const isFavoritesActive = location.pathname === '/favorites';
 
   return (
-    <header className="fixed top-3 left-4 right-4 max-w-2xl mx-auto z-40 hidden md:flex lg:hidden">
+    <header className="fixed top-3 right-4 left-4 z-40 mx-auto hidden max-w-2xl md:flex lg:hidden">
       <nav
         aria-label="Tablet primary navigation"
-        className="w-full glass-dock rounded-2xl px-4 py-2 shadow-xl shadow-black/5 dark:shadow-black/40 flex items-center justify-between transition-all"
+        className="glass-dock flex w-full items-center justify-between rounded-2xl px-4 py-2 shadow-xl shadow-black/5 transition-all dark:shadow-black/40"
       >
         <Link
           to="/"
-          className="flex items-center gap-2 group focus:outline-none"
+          className="group flex items-center gap-2 focus:outline-none"
           title="Toolnest Home"
         >
-          <BrandLogo className="w-7 h-7 rounded-lg shadow-xs group-hover:scale-105 transition-transform shrink-0" />
-          <span className="font-extrabold text-xs tracking-tight text-on-surface">TOOLNEST</span>
+          <BrandLogo className="h-7 w-7 shrink-0 rounded-lg shadow-xs transition-transform group-hover:scale-105" />
+          <span className="text-xs font-extrabold tracking-tight text-on-surface">TOOLNEST</span>
         </Link>
 
         <div className="flex items-center gap-1.5 text-xs">
           <Link
             to="/tools"
-            className={`px-3 py-1.5 rounded-xl font-medium transition-colors ${
+            className={`rounded-xl px-3 py-1.5 font-medium transition-colors ${
               isToolsActive
-                ? 'bg-primary-container text-on-primary-container font-semibold'
+                ? 'bg-primary-container font-semibold text-on-primary-container'
                 : 'text-on-surface-variant hover:bg-surface-container'
             }`}
           >
@@ -53,21 +53,21 @@ export const TabletFloatingNav: React.FC<TabletFloatingNavProps> = ({
           <button
             type="button"
             onClick={onOpenCategories}
-            className="flex items-center gap-1 px-3 py-1.5 rounded-xl text-on-surface-variant hover:bg-surface-container transition-colors"
+            className="flex items-center gap-1 rounded-xl px-3 py-1.5 text-on-surface-variant transition-colors hover:bg-surface-container"
           >
-            <Layers className="w-3.5 h-3.5" />
+            <Layers className="h-3.5 w-3.5" />
             <span>Categories</span>
           </button>
 
           <Link
             to="/favorites"
-            className={`flex items-center gap-1 px-3 py-1.5 rounded-xl font-medium transition-colors ${
+            className={`flex items-center gap-1 rounded-xl px-3 py-1.5 font-medium transition-colors ${
               isFavoritesActive
-                ? 'bg-primary-container text-on-primary-container font-semibold'
+                ? 'bg-primary-container font-semibold text-on-primary-container'
                 : 'text-on-surface-variant hover:bg-surface-container'
             }`}
           >
-            <Star className="w-3.5 h-3.5" />
+            <Star className="h-3.5 w-3.5" />
             {favoriteCount > 0 && <span>({favoriteCount})</span>}
           </Link>
         </div>
@@ -77,11 +77,11 @@ export const TabletFloatingNav: React.FC<TabletFloatingNavProps> = ({
             <button
               type="button"
               onClick={onOpenCommandPalette}
-              className="p-2 rounded-xl bg-surface-container hover:bg-surface-container-high border border-outline-variant/60 text-on-surface-variant"
+              className="rounded-xl border border-outline-variant/60 bg-surface-container p-2 text-on-surface-variant hover:bg-surface-container-high"
               title="Search (⌘K)"
               aria-label="Search tools"
             >
-              <Search className="w-4 h-4" />
+              <Search className="h-4 w-4" />
             </button>
           )}
           <ThemeToggle />

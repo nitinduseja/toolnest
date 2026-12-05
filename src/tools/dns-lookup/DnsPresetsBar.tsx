@@ -15,7 +15,7 @@ interface DnsPresetsBarProps {
 export const DnsPresetsBar: React.FC<DnsPresetsBarProps> = ({ onSelect }) => {
   return (
     <div className="flex flex-wrap items-center gap-2 rounded-xl border border-outline-variant/40 bg-surface/60 p-3">
-      <span className="text-xs font-semibold uppercase tracking-wider text-outline">
+      <span className="text-xs font-semibold tracking-wider text-outline uppercase">
         Quick Domains:
       </span>
       {PRESET_DOMAINS.map((domain) => (

@@ -55,7 +55,7 @@ export const GradientGenerator: React.FC = () => {
           {/* Gradient Type & Geometry */}
           <div className="flex flex-col gap-4 rounded-xl border border-outline-variant/40 bg-surface/60 p-4">
             <div>
-              <span className="text-xs font-semibold uppercase tracking-wider text-outline">
+              <span className="text-xs font-semibold tracking-wider text-outline uppercase">
                 Gradient Type
               </span>
               <div className="mt-2 grid grid-cols-3 gap-2">

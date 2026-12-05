@@ -23,7 +23,7 @@ export const CommandPaletteTabs: React.FC<CommandPaletteTabsProps> = ({
   const allTabs = hasRecent ? [{ id: 'recent' as PaletteTab, label: 'Recent' }, ...TABS] : TABS;
 
   return (
-    <div className="px-4 sm:px-6 py-2 bg-surface-container-low dark:bg-surface-container-lowest border-b border-outline-variant/40 flex items-center gap-1.5 overflow-x-auto text-xs select-none">
+    <div className="flex items-center gap-1.5 overflow-x-auto border-b border-outline-variant/40 bg-surface-container-low px-4 py-2 text-xs select-none sm:px-6 dark:bg-surface-container-lowest">
       {allTabs.map((tab) => {
         const isActive = activeTab === tab.id;
         return (
@@ -32,9 +32,9 @@ export const CommandPaletteTabs: React.FC<CommandPaletteTabsProps> = ({
             type="button"
             tabIndex={-1}
             onClick={() => onTabChange(tab.id)}
-            className={`px-3 py-1 rounded-lg text-xs font-medium transition-all ${
+            className={`rounded-lg px-3 py-1 text-xs font-medium transition-all ${
               isActive
-                ? 'bg-primary text-on-primary font-semibold shadow-xs'
+                ? 'bg-primary font-semibold text-on-primary shadow-xs'
                 : 'text-on-surface-variant hover:bg-surface-container hover:text-on-surface'
             }`}
           >

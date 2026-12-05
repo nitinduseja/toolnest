@@ -23,10 +23,10 @@ export const ShadowLayerCard: React.FC<ShadowLayerCardProps> = ({
 
   return (
     <div
-      className={`p-4 rounded-2xl border transition-all space-y-3 ${
+      className={`space-y-3 rounded-2xl border p-4 transition-all ${
         layer.enabled
-          ? 'bg-surface-container-low border-outline-variant/60 shadow-xs'
-          : 'bg-surface-container/40 border-outline-variant/30 opacity-60'
+          ? 'border-outline-variant/60 bg-surface-container-low shadow-xs'
+          : 'border-outline-variant/30 bg-surface-container/40 opacity-60'
       }`}
     >
       {/* Header */}
@@ -35,25 +35,25 @@ export const ShadowLayerCard: React.FC<ShadowLayerCardProps> = ({
           <button
             type="button"
             onClick={() => handleChange('enabled', !layer.enabled)}
-            className="p-1 rounded-lg text-outline hover:text-on-surface hover:bg-surface-container transition-colors"
+            className="rounded-lg p-1 text-outline transition-colors hover:bg-surface-container hover:text-on-surface"
             title={layer.enabled ? 'Disable layer' : 'Enable layer'}
           >
             {layer.enabled ? (
-              <Eye className="w-4 h-4 text-primary" />
+              <Eye className="h-4 w-4 text-primary" />
             ) : (
-              <EyeOff className="w-4 h-4" />
+              <EyeOff className="h-4 w-4" />
             )}
           </button>
           <span className="text-xs font-bold text-on-surface uppercase">Layer #{index + 1}</span>
           {layer.inset && (
-            <span className="text-[10px] font-bold px-1.5 py-0.5 rounded bg-amber-500/10 text-amber-500">
+            <span className="rounded bg-amber-500/10 px-1.5 py-0.5 text-[10px] font-bold text-amber-500">
               INSET
             </span>
           )}
         </div>
 
         <div className="flex items-center gap-2">
-          <label className="flex items-center gap-1.5 text-xs text-outline cursor-pointer select-none">
+          <label className="flex cursor-pointer items-center gap-1.5 text-xs text-outline select-none">
             <input
               type="checkbox"
               checked={layer.inset}
@@ -67,20 +67,20 @@ export const ShadowLayerCard: React.FC<ShadowLayerCardProps> = ({
             <button
               type="button"
               onClick={() => onDelete(layer.id)}
-              className="p-1 text-outline hover:text-error rounded-lg hover:bg-surface-container transition-colors"
+              className="rounded-lg p-1 text-outline transition-colors hover:bg-surface-container hover:text-error"
               title="Delete layer"
             >
-              <Trash2 className="w-4 h-4" />
+              <Trash2 className="h-4 w-4" />
             </button>
           )}
         </div>
       </div>
 
       {/* Sliders Grid */}
-      <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
+      <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
         {/* X Offset */}
         <div className="space-y-1">
-          <div className="flex justify-between text-[11px] text-outline font-medium">
+          <div className="flex justify-between text-[11px] font-medium text-outline">
             <span>X Offset</span>
             <span className="font-mono">{layer.x}px</span>
           </div>
@@ -90,13 +90,13 @@ export const ShadowLayerCard: React.FC<ShadowLayerCardProps> = ({
             max={100}
             value={layer.x}
             onChange={(e) => handleChange('x', Number(e.target.value))}
-            className="w-full accent-primary h-1.5 bg-surface-container-highest rounded-lg cursor-pointer"
+            className="h-1.5 w-full cursor-pointer rounded-lg bg-surface-container-highest accent-primary"
           />
         </div>
 
         {/* Y Offset */}
         <div className="space-y-1">
-          <div className="flex justify-between text-[11px] text-outline font-medium">
+          <div className="flex justify-between text-[11px] font-medium text-outline">
             <span>Y Offset</span>
             <span className="font-mono">{layer.y}px</span>
           </div>
@@ -106,13 +106,13 @@ export const ShadowLayerCard: React.FC<ShadowLayerCardProps> = ({
             max={100}
             value={layer.y}
             onChange={(e) => handleChange('y', Number(e.target.value))}
-            className="w-full accent-primary h-1.5 bg-surface-container-highest rounded-lg cursor-pointer"
+            className="h-1.5 w-full cursor-pointer rounded-lg bg-surface-container-highest accent-primary"
           />
         </div>
 
         {/* Blur */}
         <div className="space-y-1">
-          <div className="flex justify-between text-[11px] text-outline font-medium">
+          <div className="flex justify-between text-[11px] font-medium text-outline">
             <span>Blur</span>
             <span className="font-mono">{layer.blur}px</span>
           </div>
@@ -122,13 +122,13 @@ export const ShadowLayerCard: React.FC<ShadowLayerCardProps> = ({
             max={100}
             value={layer.blur}
             onChange={(e) => handleChange('blur', Number(e.target.value))}
-            className="w-full accent-primary h-1.5 bg-surface-container-highest rounded-lg cursor-pointer"
+            className="h-1.5 w-full cursor-pointer rounded-lg bg-surface-container-highest accent-primary"
           />
         </div>
 
         {/* Spread */}
         <div className="space-y-1">
-          <div className="flex justify-between text-[11px] text-outline font-medium">
+          <div className="flex justify-between text-[11px] font-medium text-outline">
             <span>Spread</span>
             <span className="font-mono">{layer.spread}px</span>
           </div>
@@ -138,32 +138,32 @@ export const ShadowLayerCard: React.FC<ShadowLayerCardProps> = ({
             max={50}
             value={layer.spread}
             onChange={(e) => handleChange('spread', Number(e.target.value))}
-            className="w-full accent-primary h-1.5 bg-surface-container-highest rounded-lg cursor-pointer"
+            className="h-1.5 w-full cursor-pointer rounded-lg bg-surface-container-highest accent-primary"
           />
         </div>
       </div>
 
       {/* Color & Opacity Row */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1 border-t border-outline-variant/40">
+      <div className="grid grid-cols-1 gap-3 border-t border-outline-variant/40 pt-1 sm:grid-cols-2">
         {/* Color picker */}
         <div className="flex items-center gap-2">
           <input
             type="color"
             value={layer.color}
             onChange={(e) => handleChange('color', e.target.value)}
-            className="w-7 h-7 rounded-lg border border-outline-variant cursor-pointer bg-transparent"
+            className="h-7 w-7 cursor-pointer rounded-lg border border-outline-variant bg-transparent"
           />
           <input
             type="text"
             value={layer.color}
             onChange={(e) => handleChange('color', e.target.value)}
-            className="px-2 py-1 text-xs font-mono rounded-lg border border-outline-variant bg-surface-container text-on-surface w-24"
+            className="w-24 rounded-lg border border-outline-variant bg-surface-container px-2 py-1 font-mono text-xs text-on-surface"
           />
         </div>
 
         {/* Opacity */}
         <div className="space-y-1">
-          <div className="flex justify-between text-[11px] text-outline font-medium">
+          <div className="flex justify-between text-[11px] font-medium text-outline">
             <span>Opacity</span>
             <span className="font-mono">{layer.opacity}%</span>
           </div>
@@ -173,7 +173,7 @@ export const ShadowLayerCard: React.FC<ShadowLayerCardProps> = ({
             max={100}
             value={layer.opacity}
             onChange={(e) => handleChange('opacity', Number(e.target.value))}
-            className="w-full accent-primary h-1.5 bg-surface-container-highest rounded-lg cursor-pointer"
+            className="h-1.5 w-full cursor-pointer rounded-lg bg-surface-container-highest accent-primary"
           />
         </div>
       </div>

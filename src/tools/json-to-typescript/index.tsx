@@ -89,14 +89,14 @@ export const JsonToTypescriptTool: React.FC = () => {
   return (
     <div className="space-y-4">
       {/* Controls & Configuration Toolbar */}
-      <div className="flex flex-wrap items-center justify-between gap-3 p-3 rounded-xl bg-surface-container-low border border-outline-variant">
+      <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-outline-variant bg-surface-container-low p-3">
         <div className="flex flex-wrap items-center gap-3">
           {/* Format selector */}
-          <div className="flex items-center gap-1 p-1 rounded-xl bg-surface-container-high border border-outline-variant/60">
+          <div className="flex items-center gap-1 rounded-xl border border-outline-variant/60 bg-surface-container-high p-1">
             <button
               type="button"
               onClick={() => setFormat('interface')}
-              className={`px-3 py-1 rounded-lg text-xs font-semibold transition-colors ${
+              className={`rounded-lg px-3 py-1 text-xs font-semibold transition-colors ${
                 format === 'interface'
                   ? 'bg-primary-container text-on-primary-container shadow-xs'
                   : 'text-on-surface-variant hover:text-on-surface'
@@ -107,7 +107,7 @@ export const JsonToTypescriptTool: React.FC = () => {
             <button
               type="button"
               onClick={() => setFormat('type')}
-              className={`px-3 py-1 rounded-lg text-xs font-semibold transition-colors ${
+              className={`rounded-lg px-3 py-1 text-xs font-semibold transition-colors ${
                 format === 'type'
                   ? 'bg-primary-container text-on-primary-container shadow-xs'
                   : 'text-on-surface-variant hover:text-on-surface'
@@ -118,7 +118,7 @@ export const JsonToTypescriptTool: React.FC = () => {
             <button
               type="button"
               onClick={() => setFormat('zod')}
-              className={`px-3 py-1 rounded-lg text-xs font-semibold transition-colors ${
+              className={`rounded-lg px-3 py-1 text-xs font-semibold transition-colors ${
                 format === 'zod'
                   ? 'bg-primary-container text-on-primary-container shadow-xs'
                   : 'text-on-surface-variant hover:text-on-surface'
@@ -129,7 +129,7 @@ export const JsonToTypescriptTool: React.FC = () => {
           </div>
 
           <div className="flex items-center gap-2">
-            <label htmlFor="root-name" className="text-xs text-outline font-medium">
+            <label htmlFor="root-name" className="text-xs font-medium text-outline">
               Root Name:
             </label>
             <input
@@ -138,11 +138,11 @@ export const JsonToTypescriptTool: React.FC = () => {
               value={rootName}
               onChange={(e) => setRootName(e.target.value)}
               placeholder="e.g. User"
-              className="w-28 h-8 px-2.5 rounded-lg bg-surface border border-outline-variant text-xs font-mono text-on-surface focus:outline-none focus:ring-1 focus:ring-primary"
+              className="h-8 w-28 rounded-lg border border-outline-variant bg-surface px-2.5 font-mono text-xs text-on-surface focus:ring-1 focus:ring-primary focus:outline-none"
             />
           </div>
 
-          <label className="flex items-center gap-1.5 text-xs text-on-surface cursor-pointer select-none">
+          <label className="flex cursor-pointer items-center gap-1.5 text-xs text-on-surface select-none">
             <input
               type="checkbox"
               checked={exportTypes}
@@ -162,29 +162,29 @@ export const JsonToTypescriptTool: React.FC = () => {
           <button
             type="button"
             onClick={() => setJsonInput(SAMPLE_JSON)}
-            className="px-2.5 py-1.5 rounded-lg text-xs text-on-surface-variant hover:bg-surface-container transition-colors"
+            className="rounded-lg px-2.5 py-1.5 text-xs text-on-surface-variant transition-colors hover:bg-surface-container"
           >
             Sample
           </button>
           <button
             type="button"
             onClick={() => setJsonInput('')}
-            className="p-1.5 rounded-lg text-outline hover:text-red-500 hover:bg-surface-container transition-colors"
+            className="rounded-lg p-1.5 text-outline transition-colors hover:bg-surface-container hover:text-red-500"
             title="Clear Input"
           >
-            <Trash2 className="w-4 h-4" />
+            <Trash2 className="h-4 w-4" />
           </button>
           <div className="h-4 w-px bg-outline-variant" />
           <button
             type="button"
             onClick={handleCopy}
             disabled={!result.code}
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-surface hover:bg-surface-container text-xs font-medium text-on-surface border border-outline-variant transition-colors disabled:opacity-40"
+            className="inline-flex items-center gap-1.5 rounded-lg border border-outline-variant bg-surface px-3 py-1.5 text-xs font-medium text-on-surface transition-colors hover:bg-surface-container disabled:opacity-40"
           >
             {copied ? (
-              <Check className="w-3.5 h-3.5 text-emerald-500" />
+              <Check className="h-3.5 w-3.5 text-emerald-500" />
             ) : (
-              <Copy className="w-3.5 h-3.5" />
+              <Copy className="h-3.5 w-3.5" />
             )}
             <span>{copied ? 'Copied' : 'Copy Code'}</span>
           </button>
@@ -192,25 +192,25 @@ export const JsonToTypescriptTool: React.FC = () => {
             type="button"
             onClick={handleDownload}
             disabled={!result.code}
-            className="p-1.5 rounded-lg text-outline hover:text-on-surface hover:bg-surface-container transition-colors disabled:opacity-40"
+            className="rounded-lg p-1.5 text-outline transition-colors hover:bg-surface-container hover:text-on-surface disabled:opacity-40"
             title="Download Typescript file"
           >
-            <Download className="w-4 h-4" />
+            <Download className="h-4 w-4" />
           </button>
         </div>
       </div>
 
       {result.error && (
-        <div className="p-3 rounded-xl bg-red-500/10 border border-red-500/30 flex items-center gap-2 text-xs text-red-400">
-          <AlertTriangle className="w-4 h-4 shrink-0" />
+        <div className="flex items-center gap-2 rounded-xl border border-red-500/30 bg-red-500/10 p-3 text-xs text-red-400">
+          <AlertTriangle className="h-4 w-4 shrink-0" />
           <span>{result.error}</span>
         </div>
       )}
 
       {/* Split Editors */}
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
+      <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
         <div className="space-y-2">
-          <div className="flex items-center justify-between text-xs text-outline px-1">
+          <div className="flex items-center justify-between px-1 text-xs text-outline">
             <span className="font-medium text-on-surface">JSON Input Payload</span>
             <span className="font-mono text-[11px]">{jsonInput.length} chars</span>
           </div>
@@ -218,17 +218,17 @@ export const JsonToTypescriptTool: React.FC = () => {
             value={jsonInput}
             onChange={(e) => setJsonInput(e.target.value)}
             placeholder="Paste raw JSON object or array here..."
-            className="w-full h-80 sm:h-96 p-4 rounded-xl bg-surface-container-low border border-outline-variant font-mono text-xs text-on-surface placeholder:text-outline focus:outline-none focus:ring-2 focus:ring-primary-container resize-y"
+            className="h-80 w-full resize-y rounded-xl border border-outline-variant bg-surface-container-low p-4 font-mono text-xs text-on-surface placeholder:text-outline focus:ring-2 focus:ring-primary-container focus:outline-none sm:h-96"
           />
         </div>
 
         <div className="space-y-2">
-          <div className="flex items-center justify-between text-xs text-outline px-1">
+          <div className="flex items-center justify-between px-1 text-xs text-outline">
             <span className="font-medium text-on-surface">
               {format === 'zod' ? 'Generated Zod Schema' : 'Generated TypeScript'}
             </span>
-            <div className="flex items-center gap-1.5 text-[11px] font-mono text-outline">
-              <FileCode2 className="w-3.5 h-3.5 text-primary" />
+            <div className="flex items-center gap-1.5 font-mono text-[11px] text-outline">
+              <FileCode2 className="h-3.5 w-3.5 text-primary" />
               <span>{format.toUpperCase()}</span>
             </div>
           </div>
@@ -236,14 +236,14 @@ export const JsonToTypescriptTool: React.FC = () => {
             readOnly
             value={result.code}
             placeholder="Generated TypeScript interfaces or Zod schema will appear here..."
-            className="w-full h-80 sm:h-96 p-4 rounded-xl bg-surface-container-lowest border border-outline-variant font-mono text-xs text-on-surface placeholder:text-outline focus:outline-none resize-y"
+            className="h-80 w-full resize-y rounded-xl border border-outline-variant bg-surface-container-lowest p-4 font-mono text-xs text-on-surface placeholder:text-outline focus:outline-none sm:h-96"
           />
         </div>
       </div>
 
       {/* Tip footer */}
-      <div className="flex items-center gap-2 text-[11px] text-outline px-1">
-        <Sparkles className="w-3.5 h-3.5 text-primary shrink-0" />
+      <div className="flex items-center gap-2 px-1 text-[11px] text-outline">
+        <Sparkles className="h-3.5 w-3.5 shrink-0 text-primary" />
         <span>
           Schema generator recursively maps object properties, arrays, and primitive datatypes into
           clean, idiomatic TypeScript definitions.

@@ -15,13 +15,13 @@ export const RecentPage: React.FC = () => {
 
   return (
     <div className="space-y-6">
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
         <div className="space-y-1">
           <div className="flex items-center gap-2">
-            <History className="w-5 h-5 text-primary" />
+            <History className="h-5 w-5 text-primary" />
             <h1 className="text-2xl font-bold tracking-tight text-on-surface">Recent History</h1>
           </div>
-          <p className="text-xs sm:text-sm text-on-surface-variant">
+          <p className="text-xs text-on-surface-variant sm:text-sm">
             Recently opened tools during your sessions. Stored strictly in local browser memory.
           </p>
         </div>
@@ -30,16 +30,16 @@ export const RecentPage: React.FC = () => {
           <button
             type="button"
             onClick={clearRecentTools}
-            className="self-start sm:self-center inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-outline-variant hover:bg-surface-container-high text-xs text-on-surface-variant hover:text-red-500 transition-colors"
+            className="inline-flex items-center gap-1.5 self-start rounded-lg border border-outline-variant px-3 py-1.5 text-xs text-on-surface-variant transition-colors hover:bg-surface-container-high hover:text-red-500 sm:self-center"
           >
-            <Trash2 className="w-3.5 h-3.5" />
+            <Trash2 className="h-3.5 w-3.5" />
             <span>Clear History</span>
           </button>
         )}
       </div>
 
       {recentTools.length > 0 ? (
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
           {recentTools.map((tool) => (
             <ToolCard
               key={tool.id}
@@ -50,21 +50,21 @@ export const RecentPage: React.FC = () => {
           ))}
         </div>
       ) : (
-        <div className="py-20 text-center rounded-2xl border border-dashed border-outline-variant bg-surface-container-lowest/50 space-y-3">
-          <div className="w-12 h-12 rounded-full bg-surface-container-high text-outline flex items-center justify-center mx-auto">
-            <History className="w-6 h-6" />
+        <div className="space-y-3 rounded-2xl border border-dashed border-outline-variant bg-surface-container-lowest/50 py-20 text-center">
+          <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-surface-container-high text-outline">
+            <History className="h-6 w-6" />
           </div>
-          <h3 className="font-semibold text-sm text-on-surface">No recent tools visited</h3>
-          <p className="text-xs text-on-surface-variant max-w-sm mx-auto">
+          <h3 className="text-sm font-semibold text-on-surface">No recent tools visited</h3>
+          <p className="mx-auto max-w-sm text-xs text-on-surface-variant">
             Your recently used tools will automatically appear here as you navigate the toolbox.
           </p>
           <div className="pt-2">
             <Link
               to="/tools"
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-primary-container text-on-primary-container text-xs font-semibold hover:opacity-95 transition-opacity"
+              className="inline-flex items-center gap-1.5 rounded-lg bg-primary-container px-3 py-1.5 text-xs font-semibold text-on-primary-container transition-opacity hover:opacity-95"
             >
               <span>Browse Catalog</span>
-              <ArrowRight className="w-3.5 h-3.5" />
+              <ArrowRight className="h-3.5 w-3.5" />
             </Link>
           </div>
         </div>

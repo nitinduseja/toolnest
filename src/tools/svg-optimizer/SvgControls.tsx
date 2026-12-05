@@ -46,10 +46,10 @@ export const SvgControls: React.FC<SvgControlsProps> = ({ options, onChange }) =
   ];
 
   return (
-    <div className="p-4 sm:p-5 rounded-2xl bg-surface-container-low border border-outline-variant space-y-4">
+    <div className="space-y-4 rounded-2xl border border-outline-variant bg-surface-container-low p-4 sm:p-5">
       <div className="flex items-center justify-between">
-        <span className="text-xs font-semibold text-outline flex items-center gap-1.5">
-          <Settings2 className="w-3.5 h-3.5 text-primary" />
+        <span className="flex items-center gap-1.5 text-xs font-semibold text-outline">
+          <Settings2 className="h-3.5 w-3.5 text-primary" />
           <span>OPTIMIZATION PASSES</span>
         </span>
 
@@ -64,12 +64,12 @@ export const SvgControls: React.FC<SvgControlsProps> = ({ options, onChange }) =
             step="1"
             value={options.precision}
             onChange={(e) => onChange({ ...options, precision: Number(e.target.value) })}
-            className="w-24 accent-primary cursor-pointer"
+            className="w-24 cursor-pointer accent-primary"
           />
         </div>
       </div>
 
-      <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-2.5">
+      <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2 md:grid-cols-3">
         {toggles.map((t) => {
           const active = Boolean(options[t.key]);
           return (
@@ -77,19 +77,19 @@ export const SvgControls: React.FC<SvgControlsProps> = ({ options, onChange }) =
               key={t.key}
               type="button"
               onClick={() => toggle(t.key)}
-              className={`p-2.5 rounded-xl border text-left transition-all cursor-pointer ${
+              className={`cursor-pointer rounded-xl border p-2.5 text-left transition-all ${
                 active
-                  ? 'bg-primary/10 border-primary/40 text-on-surface'
-                  : 'bg-surface-container hover:bg-surface-container-high border-outline-variant text-outline'
+                  ? 'border-primary/40 bg-primary/10 text-on-surface'
+                  : 'border-outline-variant bg-surface-container text-outline hover:bg-surface-container-high'
               }`}
             >
               <div className="flex items-center justify-between">
                 <span className="text-xs font-semibold text-on-surface">{t.label}</span>
                 <span
-                  className={`w-2 h-2 rounded-full ${active ? 'bg-primary' : 'bg-outline-variant'}`}
+                  className={`h-2 w-2 rounded-full ${active ? 'bg-primary' : 'bg-outline-variant'}`}
                 />
               </div>
-              <span className="text-[10px] text-outline mt-0.5 block">{t.desc}</span>
+              <span className="mt-0.5 block text-[10px] text-outline">{t.desc}</span>
             </button>
           );
         })}

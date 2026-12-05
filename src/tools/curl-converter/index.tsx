@@ -74,9 +74,9 @@ export const CurlConverterTool: React.FC = () => {
   return (
     <div className="space-y-4">
       {/* Target Language Toolbar */}
-      <div className="flex flex-wrap items-center justify-between gap-3 p-3 rounded-xl bg-surface-container-low border border-outline-variant">
+      <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-outline-variant bg-surface-container-low p-3">
         <div className="flex flex-wrap items-center gap-3">
-          <div className="flex items-center gap-1 p-1 rounded-xl bg-surface-container-high border border-outline-variant/60">
+          <div className="flex items-center gap-1 rounded-xl border border-outline-variant/60 bg-surface-container-high p-1">
             {[
               { id: 'fetch', label: 'JS Fetch' },
               { id: 'axios', label: 'Axios' },
@@ -90,7 +90,7 @@ export const CurlConverterTool: React.FC = () => {
                 key={lang.id}
                 type="button"
                 onClick={() => setTargetLang(lang.id as TargetLanguage)}
-                className={`px-3 py-1 rounded-lg text-xs font-semibold transition-colors ${
+                className={`rounded-lg px-3 py-1 text-xs font-semibold transition-colors ${
                   targetLang === lang.id
                     ? 'bg-primary-container text-on-primary-container shadow-xs'
                     : 'text-on-surface-variant hover:text-on-surface'
@@ -106,21 +106,21 @@ export const CurlConverterTool: React.FC = () => {
             <button
               type="button"
               onClick={() => setCurlInput(SAMPLES.post)}
-              className="px-2 py-1 rounded bg-surface hover:bg-surface-container border border-outline-variant text-[11px] text-on-surface transition-colors"
+              className="rounded border border-outline-variant bg-surface px-2 py-1 text-[11px] text-on-surface transition-colors hover:bg-surface-container"
             >
               POST JSON
             </button>
             <button
               type="button"
               onClick={() => setCurlInput(SAMPLES.get)}
-              className="px-2 py-1 rounded bg-surface hover:bg-surface-container border border-outline-variant text-[11px] text-on-surface transition-colors"
+              className="rounded border border-outline-variant bg-surface px-2 py-1 text-[11px] text-on-surface transition-colors hover:bg-surface-container"
             >
               GET Query
             </button>
             <button
               type="button"
               onClick={() => setCurlInput(SAMPLES.auth)}
-              className="px-2 py-1 rounded bg-surface hover:bg-surface-container border border-outline-variant text-[11px] text-on-surface transition-colors"
+              className="rounded border border-outline-variant bg-surface px-2 py-1 text-[11px] text-on-surface transition-colors hover:bg-surface-container"
             >
               Basic Auth
             </button>
@@ -136,22 +136,22 @@ export const CurlConverterTool: React.FC = () => {
           <button
             type="button"
             onClick={() => setCurlInput('')}
-            className="p-1.5 rounded-lg text-outline hover:text-red-500 hover:bg-surface-container transition-colors"
+            className="rounded-lg p-1.5 text-outline transition-colors hover:bg-surface-container hover:text-red-500"
             title="Clear cURL command"
           >
-            <Trash2 className="w-4 h-4" />
+            <Trash2 className="h-4 w-4" />
           </button>
           <div className="h-4 w-px bg-outline-variant" />
           <button
             type="button"
             onClick={handleCopy}
             disabled={!result.code}
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-surface hover:bg-surface-container text-xs font-medium text-on-surface border border-outline-variant transition-colors disabled:opacity-40"
+            className="inline-flex items-center gap-1.5 rounded-lg border border-outline-variant bg-surface px-3 py-1.5 text-xs font-medium text-on-surface transition-colors hover:bg-surface-container disabled:opacity-40"
           >
             {copied ? (
-              <Check className="w-3.5 h-3.5 text-emerald-500" />
+              <Check className="h-3.5 w-3.5 text-emerald-500" />
             ) : (
-              <Copy className="w-3.5 h-3.5" />
+              <Copy className="h-3.5 w-3.5" />
             )}
             <span>{copied ? 'Copied' : 'Copy Code'}</span>
           </button>
@@ -159,25 +159,25 @@ export const CurlConverterTool: React.FC = () => {
             type="button"
             onClick={handleDownload}
             disabled={!result.code}
-            className="p-1.5 rounded-lg text-outline hover:text-on-surface hover:bg-surface-container transition-colors disabled:opacity-40"
+            className="rounded-lg p-1.5 text-outline transition-colors hover:bg-surface-container hover:text-on-surface disabled:opacity-40"
             title="Download code snippet"
           >
-            <Download className="w-4 h-4" />
+            <Download className="h-4 w-4" />
           </button>
         </div>
       </div>
 
       {result.error && (
-        <div className="p-3 rounded-xl bg-red-500/10 border border-red-500/30 flex items-center gap-2 text-xs text-red-400">
-          <AlertTriangle className="w-4 h-4 shrink-0" />
+        <div className="flex items-center gap-2 rounded-xl border border-red-500/30 bg-red-500/10 p-3 text-xs text-red-400">
+          <AlertTriangle className="h-4 w-4 shrink-0" />
           <span>{result.error}</span>
         </div>
       )}
 
       {/* Split Editors */}
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
+      <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
         <div className="space-y-2">
-          <div className="flex items-center justify-between text-xs text-outline px-1">
+          <div className="flex items-center justify-between px-1 text-xs text-outline">
             <span className="font-medium text-on-surface">cURL Command</span>
             <span className="font-mono text-[11px]">{curlInput.length} chars</span>
           </div>
@@ -185,15 +185,15 @@ export const CurlConverterTool: React.FC = () => {
             value={curlInput}
             onChange={(e) => setCurlInput(e.target.value)}
             placeholder="Paste curl command here (e.g. curl -X POST https://...)..."
-            className="w-full h-80 sm:h-96 p-4 rounded-xl bg-surface-container-low border border-outline-variant font-mono text-xs text-on-surface placeholder:text-outline focus:outline-none focus:ring-2 focus:ring-primary-container resize-y"
+            className="h-80 w-full resize-y rounded-xl border border-outline-variant bg-surface-container-low p-4 font-mono text-xs text-on-surface placeholder:text-outline focus:ring-2 focus:ring-primary-container focus:outline-none sm:h-96"
           />
         </div>
 
         <div className="space-y-2">
-          <div className="flex items-center justify-between text-xs text-outline px-1">
+          <div className="flex items-center justify-between px-1 text-xs text-outline">
             <span className="font-medium text-on-surface">Generated Code Snippet</span>
-            <div className="flex items-center gap-1.5 text-[11px] font-mono text-outline">
-              <Code2 className="w-3.5 h-3.5 text-primary" />
+            <div className="flex items-center gap-1.5 font-mono text-[11px] text-outline">
+              <Code2 className="h-3.5 w-3.5 text-primary" />
               <span className="uppercase">{targetLang}</span>
             </div>
           </div>
@@ -201,14 +201,14 @@ export const CurlConverterTool: React.FC = () => {
             readOnly
             value={result.code}
             placeholder="Parsed code snippet will appear here..."
-            className="w-full h-80 sm:h-96 p-4 rounded-xl bg-surface-container-lowest border border-outline-variant font-mono text-xs text-on-surface placeholder:text-outline focus:outline-none resize-y"
+            className="h-80 w-full resize-y rounded-xl border border-outline-variant bg-surface-container-lowest p-4 font-mono text-xs text-on-surface placeholder:text-outline focus:outline-none sm:h-96"
           />
         </div>
       </div>
 
       {/* Security notice */}
-      <div className="flex items-center gap-2 text-[11px] text-outline px-1">
-        <Sparkles className="w-3.5 h-3.5 text-primary shrink-0" />
+      <div className="flex items-center gap-2 px-1 text-[11px] text-outline">
+        <Sparkles className="h-3.5 w-3.5 shrink-0 text-primary" />
         <span>
           cURL parsing is executed 100% locally in browser memory. API tokens, authorization
           headers, and cookies never leave your machine.

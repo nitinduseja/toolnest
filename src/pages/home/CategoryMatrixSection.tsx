@@ -7,49 +7,49 @@ import { Icon } from '@/components/atoms/Icon';
 
 export const CategoryMatrixSection: React.FC = () => {
   return (
-    <section className="space-y-6 relative z-10">
+    <section className="relative z-10 space-y-6">
       <div className="flex items-center justify-between">
         <div>
-          <div className="flex items-center gap-2 text-primary text-xs font-semibold uppercase tracking-wider mb-1">
-            <Layers className="w-3.5 h-3.5" />
+          <div className="mb-1 flex items-center gap-2 text-xs font-semibold tracking-wider text-primary uppercase">
+            <Layers className="h-3.5 w-3.5" />
             <span>Architecture & Disciplines</span>
           </div>
-          <h2 className="text-xl sm:text-2xl font-black text-on-surface tracking-tight">
+          <h2 className="text-xl font-black tracking-tight text-on-surface sm:text-2xl">
             Browse by Domain
           </h2>
         </div>
       </div>
 
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
         {CATEGORIES.map((cat) => {
           const count = ALL_TOOLS.filter((t) => t.category === cat.id).length;
           return (
             <Link
               key={cat.id}
               to={`/categories/${cat.slug}`}
-              className="group p-4 rounded-2xl glass-card hover:border-primary/50 hover:-translate-y-1 hover:shadow-lg transition-all duration-200 flex flex-col justify-between"
+              className="group glass-card flex flex-col justify-between rounded-2xl p-4 transition-all duration-200 hover:-translate-y-1 hover:border-primary/50 hover:shadow-lg"
             >
               <div>
-                <div className="flex items-center justify-between mb-3">
-                  <div className="w-10 h-10 rounded-xl bg-surface-container-high border border-outline-variant/60 flex items-center justify-center text-primary group-hover:scale-105 group-hover:border-primary/40 transition-all">
-                    <Icon name={cat.iconName} className="w-5 h-5" />
+                <div className="mb-3 flex items-center justify-between">
+                  <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-outline-variant/60 bg-surface-container-high text-primary transition-all group-hover:scale-105 group-hover:border-primary/40">
+                    <Icon name={cat.iconName} className="h-5 w-5" />
                   </div>
-                  <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-surface-container text-outline">
+                  <span className="rounded-full bg-surface-container px-2 py-0.5 font-mono text-[10px] text-outline">
                     {count} tools
                   </span>
                 </div>
 
-                <h3 className="font-bold text-sm text-on-surface group-hover:text-primary transition-colors mb-1">
+                <h3 className="mb-1 text-sm font-bold text-on-surface transition-colors group-hover:text-primary">
                   {cat.name}
                 </h3>
-                <p className="text-xs text-on-surface-variant line-clamp-2 leading-relaxed">
+                <p className="line-clamp-2 text-xs leading-relaxed text-on-surface-variant">
                   {cat.description}
                 </p>
               </div>
 
-              <div className="mt-4 pt-3 border-t border-outline-variant/40 flex items-center justify-between text-xs text-outline group-hover:text-primary transition-colors">
+              <div className="mt-4 flex items-center justify-between border-t border-outline-variant/40 pt-3 text-xs text-outline transition-colors group-hover:text-primary">
                 <span className="text-[11px] font-medium">Explore Domain</span>
-                <ChevronRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
+                <ChevronRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-1" />
               </div>
             </Link>
           );

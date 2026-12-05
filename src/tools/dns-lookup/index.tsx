@@ -113,7 +113,7 @@ export const DnsLookup: React.FC = () => {
 
         {/* Record Type Buttons */}
         <div className="flex flex-wrap items-center gap-1.5">
-          <span className="mr-1 text-xs font-semibold uppercase tracking-wider text-outline">
+          <span className="mr-1 text-xs font-semibold tracking-wider text-outline uppercase">
             Record Type:
           </span>
           {RECORD_TYPES.map((type) => (

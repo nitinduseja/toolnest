@@ -32,21 +32,21 @@ export const CommandPreview: React.FC<CommandPreviewProps> = ({ state }) => {
   };
 
   return (
-    <div className="bg-surface-container-low border border-outline-variant/60 rounded-2xl p-4 sm:p-5 shadow-xs space-y-4">
+    <div className="space-y-4 rounded-2xl border border-outline-variant/60 bg-surface-container-low p-4 shadow-xs sm:p-5">
       <div className="flex items-center justify-between">
-        <h3 className="text-sm font-bold text-on-surface flex items-center gap-2">
-          <Terminal className="w-4 h-4 text-primary" />
+        <h3 className="flex items-center gap-2 text-sm font-bold text-on-surface">
+          <Terminal className="h-4 w-4 text-primary" />
           Terminal Command Generator
         </h3>
-        <span className="text-[11px] text-outline font-mono">Bash / Zsh / POSIX</span>
+        <span className="font-mono text-[11px] text-outline">Bash / Zsh / POSIX</span>
       </div>
 
       {/* Target Path & Options Strip */}
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-3 pt-1">
+      <div className="grid grid-cols-1 gap-3 pt-1 md:grid-cols-2">
         <div>
           <label
             htmlFor="target-path-input"
-            className="block text-xs font-semibold text-on-surface-variant mb-1"
+            className="mb-1 block text-xs font-semibold text-on-surface-variant"
           >
             Target File or Directory Path
           </label>
@@ -56,13 +56,13 @@ export const CommandPreview: React.FC<CommandPreviewProps> = ({ state }) => {
             value={options.path}
             onChange={(e) => setOptions({ ...options, path: e.target.value })}
             placeholder="e.g., /var/www/html or script.sh"
-            className="w-full px-3 py-2 rounded-xl text-xs font-mono bg-surface border border-outline-variant focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary text-on-surface transition-colors"
+            className="w-full rounded-xl border border-outline-variant bg-surface px-3 py-2 font-mono text-xs text-on-surface transition-colors focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none"
           />
         </div>
 
         <div>
-          <span className="block text-xs font-semibold text-on-surface-variant mb-1 flex items-center gap-1">
-            <Sliders className="w-3 h-3" /> Execution Modifiers
+          <span className="mb-1 block flex items-center gap-1 text-xs font-semibold text-on-surface-variant">
+            <Sliders className="h-3 w-3" /> Execution Modifiers
           </span>
           <div className="flex flex-wrap gap-1.5">
             {[
@@ -78,10 +78,10 @@ export const CommandPreview: React.FC<CommandPreviewProps> = ({ state }) => {
                   key={key}
                   type="button"
                   onClick={() => toggleOption(key)}
-                  className={`px-2.5 py-1 text-[11px] font-mono rounded-lg border transition-all ${
+                  className={`rounded-lg border px-2.5 py-1 font-mono text-[11px] transition-all ${
                     active
-                      ? 'bg-primary text-white border-primary shadow-xs font-bold'
-                      : 'bg-surface border-outline-variant text-on-surface-variant hover:text-on-surface hover:bg-surface-container'
+                      ? 'border-primary bg-primary font-bold text-white shadow-xs'
+                      : 'border-outline-variant bg-surface text-on-surface-variant hover:bg-surface-container hover:text-on-surface'
                   }`}
                 >
                   {label}
@@ -116,24 +116,24 @@ export const CommandPreview: React.FC<CommandPreviewProps> = ({ state }) => {
         ].map(({ key, title, cmd, desc }) => (
           <div
             key={key}
-            className="bg-surface border border-outline-variant/50 rounded-xl p-3 space-y-1.5"
+            className="space-y-1.5 rounded-xl border border-outline-variant/50 bg-surface p-3"
           >
             <div className="flex items-center justify-between">
               <span className="text-[11px] font-bold text-on-surface">{title}</span>
               <span className="text-[10px] text-outline">{desc}</span>
             </div>
-            <div className="flex items-center justify-between gap-2 bg-surface-container-high/60 rounded-lg p-2 font-mono text-xs text-on-surface overflow-x-auto">
-              <code className="select-all text-primary dark:text-indigo-400">{cmd}</code>
+            <div className="flex items-center justify-between gap-2 overflow-x-auto rounded-lg bg-surface-container-high/60 p-2 font-mono text-xs text-on-surface">
+              <code className="text-primary select-all dark:text-indigo-400">{cmd}</code>
               <button
                 type="button"
                 onClick={() => handleCopy(cmd, key)}
-                className="p-1.5 rounded-md hover:bg-surface-container text-on-surface-variant hover:text-on-surface transition-colors shrink-0"
+                className="shrink-0 rounded-md p-1.5 text-on-surface-variant transition-colors hover:bg-surface-container hover:text-on-surface"
                 title="Copy command"
               >
                 {copiedKey === key ? (
-                  <Check className="w-3.5 h-3.5 text-emerald-500" />
+                  <Check className="h-3.5 w-3.5 text-emerald-500" />
                 ) : (
-                  <Copy className="w-3.5 h-3.5" />
+                  <Copy className="h-3.5 w-3.5" />
                 )}
               </button>
             </div>

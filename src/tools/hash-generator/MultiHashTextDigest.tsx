@@ -30,14 +30,14 @@ export const MultiHashTextDigest: React.FC<MultiHashTextDigestProps> = ({
   return (
     <div className="space-y-4">
       <div className="space-y-2">
-        <div className="flex items-center justify-between text-xs text-outline px-1">
+        <div className="flex items-center justify-between px-1 text-xs text-outline">
           <label htmlFor="hash-input" className="font-medium text-on-surface">
             Input Plaintext ({textInput.length} characters)
           </label>
           <button
             type="button"
             onClick={() => setTextInput('')}
-            className="hover:text-red-500 transition-colors"
+            className="transition-colors hover:text-red-500"
           >
             Clear
           </button>
@@ -47,12 +47,12 @@ export const MultiHashTextDigest: React.FC<MultiHashTextDigestProps> = ({
           value={textInput}
           onChange={(e) => setTextInput(e.target.value)}
           placeholder="Type or paste text to compute digests in real-time..."
-          className="w-full h-28 p-3.5 rounded-xl bg-surface-container-low border border-outline-variant font-mono text-xs text-on-surface placeholder:text-outline focus:outline-none focus:ring-2 focus:ring-primary-container resize-y"
+          className="h-28 w-full resize-y rounded-xl border border-outline-variant bg-surface-container-low p-3.5 font-mono text-xs text-on-surface placeholder:text-outline focus:ring-2 focus:ring-primary-container focus:outline-none"
         />
       </div>
 
       <div className="space-y-2.5">
-        <span className="text-xs font-semibold text-on-surface-variant uppercase tracking-wider px-1">
+        <span className="px-1 text-xs font-semibold tracking-wider text-on-surface-variant uppercase">
           Available Digests {textLoading && '(computing...)'}
         </span>
 
@@ -63,12 +63,12 @@ export const MultiHashTextDigest: React.FC<MultiHashTextDigestProps> = ({
             return (
               <div
                 key={item.id}
-                className="p-3 rounded-xl bg-surface-container-low border border-outline-variant space-y-1.5 hover:border-outline transition-colors"
+                className="space-y-1.5 rounded-xl border border-outline-variant bg-surface-container-low p-3 transition-colors hover:border-outline"
               >
                 <div className="flex items-center justify-between gap-2">
                   <div className="flex items-center gap-2">
                     <span className="text-xs font-bold text-on-surface">{item.name}</span>
-                    <span className="text-[10px] font-mono px-1.5 py-0.5 rounded bg-surface-container-high text-on-surface-variant">
+                    <span className="rounded bg-surface-container-high px-1.5 py-0.5 font-mono text-[10px] text-on-surface-variant">
                       {item.bits}
                     </span>
                   </div>
@@ -76,18 +76,18 @@ export const MultiHashTextDigest: React.FC<MultiHashTextDigestProps> = ({
                     type="button"
                     onClick={() => handleCopyHash(item.id, item.value)}
                     disabled={!item.value}
-                    className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-surface-container-high hover:bg-surface-container-highest text-on-surface text-xs font-medium transition-colors disabled:opacity-40"
+                    className="inline-flex items-center gap-1 rounded-lg bg-surface-container-high px-2.5 py-1 text-xs font-medium text-on-surface transition-colors hover:bg-surface-container-highest disabled:opacity-40"
                   >
                     {isCopied ? (
-                      <Check className="w-3.5 h-3.5 text-green-500" />
+                      <Check className="h-3.5 w-3.5 text-green-500" />
                     ) : (
-                      <Copy className="w-3.5 h-3.5" />
+                      <Copy className="h-3.5 w-3.5" />
                     )}
                     <span>{isCopied ? 'Copied' : 'Copy'}</span>
                   </button>
                 </div>
 
-                <div className="p-2.5 rounded-lg bg-surface-container-lowest font-mono text-xs text-on-surface break-all select-all">
+                <div className="rounded-lg bg-surface-container-lowest p-2.5 font-mono text-xs break-all text-on-surface select-all">
                   {formatted || <span className="text-outline italic">No input provided</span>}
                 </div>
               </div>

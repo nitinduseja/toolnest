@@ -34,11 +34,11 @@ export const DnsRecordCard: React.FC<DnsRecordCardProps> = ({ answers }) => {
         <table className="w-full text-left text-xs">
           <thead className="border-b border-outline-variant/50 bg-surface-container-low/50 text-outline">
             <tr>
-              <th className="px-4 py-3 font-semibold uppercase tracking-wider">Type</th>
-              <th className="px-4 py-3 font-semibold uppercase tracking-wider">Host / Name</th>
-              <th className="px-4 py-3 font-semibold uppercase tracking-wider">TTL</th>
-              <th className="px-4 py-3 font-semibold uppercase tracking-wider">Value / Target</th>
-              <th className="px-4 py-3 text-right font-semibold uppercase tracking-wider">
+              <th className="px-4 py-3 font-semibold tracking-wider uppercase">Type</th>
+              <th className="px-4 py-3 font-semibold tracking-wider uppercase">Host / Name</th>
+              <th className="px-4 py-3 font-semibold tracking-wider uppercase">TTL</th>
+              <th className="px-4 py-3 font-semibold tracking-wider uppercase">Value / Target</th>
+              <th className="px-4 py-3 text-right font-semibold tracking-wider uppercase">
                 Action
               </th>
             </tr>
@@ -56,7 +56,7 @@ export const DnsRecordCard: React.FC<DnsRecordCardProps> = ({ answers }) => {
                 </td>
                 <td className="max-w-xs truncate px-4 py-3 text-on-surface-variant">{ans.name}</td>
                 <td className="px-4 py-3 text-outline">{formatTtl(ans.TTL)}</td>
-                <td className="max-w-md break-all px-4 py-3 font-medium text-on-surface">
+                <td className="max-w-md px-4 py-3 font-medium break-all text-on-surface">
                   {ans.data}
                 </td>
                 <td className="px-4 py-3 text-right">

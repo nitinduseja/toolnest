@@ -154,15 +154,15 @@ export const CameraScannerModal: React.FC<CameraScannerModalProps> = ({
   if (!isOpen) return null;
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/75 backdrop-blur-xs">
-      <div className="relative w-full max-w-2xl rounded-2xl bg-surface-container-low border border-outline-variant overflow-hidden shadow-2xl flex flex-col">
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 p-4 backdrop-blur-xs">
+      <div className="relative flex w-full max-w-2xl flex-col overflow-hidden rounded-2xl border border-outline-variant bg-surface-container-low shadow-2xl">
         {/* Header */}
-        <div className="p-4 border-b border-outline-variant flex items-center justify-between">
+        <div className="flex items-center justify-between border-b border-outline-variant p-4">
           <div className="flex items-center gap-2">
-            <Camera className="w-5 h-5 text-primary" />
+            <Camera className="h-5 w-5 text-primary" />
             <span className="text-sm font-semibold text-on-surface">Camera Scanner</span>
             {batchMode && (
-              <span className="px-2 py-0.5 rounded-full bg-primary/20 text-primary text-[11px] font-semibold">
+              <span className="rounded-full bg-primary/20 px-2 py-0.5 text-[11px] font-semibold text-primary">
                 Batch Mode ({batchCount})
               </span>
             )}
@@ -173,13 +173,13 @@ export const CameraScannerModal: React.FC<CameraScannerModalProps> = ({
                 type="button"
                 onClick={toggleTorch}
                 title={torchOn ? 'Turn off flash' : 'Turn on flash'}
-                className={`p-1.5 rounded-lg border transition-colors cursor-pointer ${
+                className={`cursor-pointer rounded-lg border p-1.5 transition-colors ${
                   torchOn
-                    ? 'bg-amber-500/20 border-amber-500/40 text-amber-500'
-                    : 'bg-surface-container border-outline-variant text-on-surface hover:bg-surface-container-high'
+                    ? 'border-amber-500/40 bg-amber-500/20 text-amber-500'
+                    : 'border-outline-variant bg-surface-container text-on-surface hover:bg-surface-container-high'
                 }`}
               >
-                {torchOn ? <Zap className="w-4 h-4" /> : <ZapOff className="w-4 h-4" />}
+                {torchOn ? <Zap className="h-4 w-4" /> : <ZapOff className="h-4 w-4" />}
               </button>
             )}
             {!errorInfo && (
@@ -188,13 +188,13 @@ export const CameraScannerModal: React.FC<CameraScannerModalProps> = ({
                   type="button"
                   onClick={() => setBatchMode((b) => !b)}
                   title={batchMode ? 'Switch to single photo' : 'Switch to batch scanning'}
-                  className={`flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-medium border transition-colors cursor-pointer ${
+                  className={`flex cursor-pointer items-center gap-1 rounded-lg border px-2.5 py-1 text-xs font-medium transition-colors ${
                     batchMode
-                      ? 'bg-primary text-on-primary border-primary'
-                      : 'bg-surface-container border-outline-variant text-on-surface hover:bg-surface-container-high'
+                      ? 'border-primary bg-primary text-on-primary'
+                      : 'border-outline-variant bg-surface-container text-on-surface hover:bg-surface-container-high'
                   }`}
                 >
-                  <Layers className="w-3.5 h-3.5" />
+                  <Layers className="h-3.5 w-3.5" />
                   <span>{batchMode ? 'Batch' : 'Single'}</span>
                 </button>
                 <button
@@ -203,24 +203,24 @@ export const CameraScannerModal: React.FC<CameraScannerModalProps> = ({
                     setFacingMode((prev) => (prev === 'environment' ? 'user' : 'environment'))
                   }
                   title="Flip camera"
-                  className="p-1.5 rounded-lg bg-surface-container hover:bg-surface-container-high text-on-surface transition-colors cursor-pointer"
+                  className="cursor-pointer rounded-lg bg-surface-container p-1.5 text-on-surface transition-colors hover:bg-surface-container-high"
                 >
-                  <RefreshCw className="w-4 h-4" />
+                  <RefreshCw className="h-4 w-4" />
                 </button>
               </>
             )}
             <button
               type="button"
               onClick={onClose}
-              className="p-1.5 rounded-lg hover:bg-surface-container text-on-surface-variant hover:text-on-surface transition-colors cursor-pointer"
+              className="cursor-pointer rounded-lg p-1.5 text-on-surface-variant transition-colors hover:bg-surface-container hover:text-on-surface"
             >
-              <X className="w-4 h-4" />
+              <X className="h-4 w-4" />
             </button>
           </div>
         </div>
 
         {/* Video Canvas Stage */}
-        <div className="relative bg-black aspect-4/3 flex items-center justify-center overflow-hidden">
+        <div className="relative flex aspect-4/3 items-center justify-center overflow-hidden bg-black">
           {errorInfo ? (
             <CameraErrorView
               errorType={errorInfo.type}
@@ -234,21 +234,21 @@ export const CameraScannerModal: React.FC<CameraScannerModalProps> = ({
               playsInline
               autoPlay
               muted
-              className="w-full h-full object-cover"
+              className="h-full w-full object-cover"
             />
           )}
 
           {!errorInfo && (
-            <div className="absolute inset-8 border-2 border-dashed border-white/60 pointer-events-none rounded-xl" />
+            <div className="pointer-events-none absolute inset-8 rounded-xl border-2 border-dashed border-white/60" />
           )}
 
           {flashActive && (
-            <div className="absolute inset-0 bg-white pointer-events-none animate-fade-out" />
+            <div className="animate-fade-out pointer-events-none absolute inset-0 bg-white" />
           )}
         </div>
 
         {/* Capture Bar */}
-        <div className="p-4 bg-surface-container-lowest border-t border-outline-variant flex items-center justify-between">
+        <div className="flex items-center justify-between border-t border-outline-variant bg-surface-container-lowest p-4">
           <div className="w-24">
             {batchMode && batchCount > 0 && (
               <span className="text-xs font-semibold text-outline">
@@ -260,18 +260,18 @@ export const CameraScannerModal: React.FC<CameraScannerModalProps> = ({
             type="button"
             onClick={handleCapture}
             disabled={Boolean(errorInfo)}
-            className="w-14 h-14 rounded-full border-4 border-white bg-primary hover:bg-primary/90 flex items-center justify-center text-on-primary transition-all shadow-lg active:scale-95 disabled:opacity-40 cursor-pointer"
+            className="flex h-14 w-14 cursor-pointer items-center justify-center rounded-full border-4 border-white bg-primary text-on-primary shadow-lg transition-all hover:bg-primary/90 active:scale-95 disabled:opacity-40"
           >
-            <Camera className="w-6 h-6" />
+            <Camera className="h-6 w-6" />
           </button>
-          <div className="w-24 flex justify-end">
+          <div className="flex w-24 justify-end">
             {batchMode && batchCount > 0 && (
               <button
                 type="button"
                 onClick={onClose}
-                className="flex items-center gap-1 px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-semibold shadow-xs transition-colors cursor-pointer"
+                className="flex cursor-pointer items-center gap-1 rounded-lg bg-emerald-600 px-3 py-1.5 text-xs font-semibold text-white shadow-xs transition-colors hover:bg-emerald-500"
               >
-                <Check className="w-3.5 h-3.5" />
+                <Check className="h-3.5 w-3.5" />
                 <span>Done</span>
               </button>
             )}

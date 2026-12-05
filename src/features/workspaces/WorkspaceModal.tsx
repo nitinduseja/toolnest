@@ -67,13 +67,13 @@ export const WorkspaceModal: React.FC<WorkspaceModalProps> = ({
   const getToolName = (slug?: string) => (slug ? TOOL_SLUG_MAP.get(slug)?.name || slug : '');
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-xs select-none">
-      <div className="w-full max-w-2xl max-h-[90vh] rounded-2xl bg-surface-container-low border border-outline-variant overflow-hidden shadow-2xl flex flex-col">
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4 backdrop-blur-xs select-none">
+      <div className="flex max-h-[90vh] w-full max-w-2xl flex-col overflow-hidden rounded-2xl border border-outline-variant bg-surface-container-low shadow-2xl">
         {/* Header */}
-        <div className="p-4 border-b border-outline-variant flex items-center justify-between">
+        <div className="flex items-center justify-between border-b border-outline-variant p-4">
           <div className="flex items-center gap-2">
-            <div className="p-2 rounded-xl bg-primary/10 text-primary">
-              <Layers className="w-5 h-5" />
+            <div className="rounded-xl bg-primary/10 p-2 text-primary">
+              <Layers className="h-5 w-5" />
             </div>
             <div>
               <h2 className="text-sm font-bold text-on-surface">Multi-Tool Workspaces</h2>
@@ -85,27 +85,27 @@ export const WorkspaceModal: React.FC<WorkspaceModalProps> = ({
           <button
             type="button"
             onClick={onClose}
-            className="p-1.5 rounded-lg hover:bg-surface-container text-on-surface-variant hover:text-on-surface"
+            className="rounded-lg p-1.5 text-on-surface-variant hover:bg-surface-container hover:text-on-surface"
           >
-            <X className="w-4 h-4" />
+            <X className="h-4 w-4" />
           </button>
         </div>
 
         {/* Modal Body */}
-        <div className="p-4 overflow-y-auto space-y-5 flex-1">
+        <div className="flex-1 space-y-5 overflow-y-auto p-4">
           {/* Save Current Session Form */}
           {currentToolSlug && (
-            <div className="p-3.5 rounded-xl bg-surface-container border border-outline-variant/60">
+            <div className="rounded-xl border border-outline-variant/60 bg-surface-container p-3.5">
               {!isCreating ? (
                 <div className="flex items-center justify-between">
                   <div className="text-xs">
                     <span className="font-semibold text-on-surface">Current Active Layout: </span>
-                    <span className="text-primary font-mono">{getToolName(currentToolSlug)}</span>
+                    <span className="font-mono text-primary">{getToolName(currentToolSlug)}</span>
                     {isSplit && currentSecondarySlug && (
                       <span className="text-outline">
                         {' '}
                         +{' '}
-                        <span className="text-primary font-mono">
+                        <span className="font-mono text-primary">
                           {getToolName(currentSecondarySlug)}
                         </span>{' '}
                         (Split View)
@@ -120,9 +120,9 @@ export const WorkspaceModal: React.FC<WorkspaceModalProps> = ({
                         `${getToolName(currentToolSlug)}${isSplit ? ` & ${getToolName(currentSecondarySlug)}` : ''} Workspace`
                       );
                     }}
-                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-primary text-on-primary text-xs font-semibold shadow-xs hover:opacity-95 transition-opacity"
+                    className="inline-flex items-center gap-1.5 rounded-lg bg-primary px-3 py-1.5 text-xs font-semibold text-on-primary shadow-xs transition-opacity hover:opacity-95"
                   >
-                    <Plus className="w-3.5 h-3.5" />
+                    <Plus className="h-3.5 w-3.5" />
                     <span>Save Layout</span>
                   </button>
                 </div>
@@ -136,7 +136,7 @@ export const WorkspaceModal: React.FC<WorkspaceModalProps> = ({
                     value={newName}
                     onChange={(e) => setNewName(e.target.value)}
                     placeholder="Workspace Name (e.g. My API Testing Suite)"
-                    className="w-full px-3 py-1.5 rounded-lg bg-surface border border-outline-variant text-xs text-on-surface focus:outline-none focus:ring-1 focus:ring-primary"
+                    className="w-full rounded-lg border border-outline-variant bg-surface px-3 py-1.5 text-xs text-on-surface focus:ring-1 focus:ring-primary focus:outline-none"
                     required
                   />
                   <input
@@ -144,19 +144,19 @@ export const WorkspaceModal: React.FC<WorkspaceModalProps> = ({
                     value={newDesc}
                     onChange={(e) => setNewDesc(e.target.value)}
                     placeholder="Brief description (optional)"
-                    className="w-full px-3 py-1.5 rounded-lg bg-surface border border-outline-variant text-xs text-on-surface focus:outline-none focus:ring-1 focus:ring-primary"
+                    className="w-full rounded-lg border border-outline-variant bg-surface px-3 py-1.5 text-xs text-on-surface focus:ring-1 focus:ring-primary focus:outline-none"
                   />
                   <div className="flex justify-end gap-2">
                     <button
                       type="button"
                       onClick={() => setIsCreating(false)}
-                      className="px-2.5 py-1 rounded-lg text-xs text-outline hover:text-on-surface"
+                      className="rounded-lg px-2.5 py-1 text-xs text-outline hover:text-on-surface"
                     >
                       Cancel
                     </button>
                     <button
                       type="submit"
-                      className="px-3 py-1 rounded-lg bg-primary text-on-primary text-xs font-semibold shadow-xs hover:opacity-95"
+                      className="rounded-lg bg-primary px-3 py-1 text-xs font-semibold text-on-primary shadow-xs hover:opacity-95"
                     >
                       Save Workspace
                     </button>
@@ -169,37 +169,37 @@ export const WorkspaceModal: React.FC<WorkspaceModalProps> = ({
           {/* User Custom Workspaces */}
           {customList.length > 0 && (
             <div className="space-y-2">
-              <div className="text-xs font-bold uppercase tracking-wider text-outline px-1">
+              <div className="px-1 text-xs font-bold tracking-wider text-outline uppercase">
                 Your Saved Workspaces ({customList.length})
               </div>
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
                 {customList.map((ws) => (
                   <div
                     key={ws.id}
                     onClick={() => handleLaunch(ws)}
-                    className="group p-3 rounded-xl bg-surface-container border border-outline-variant/60 hover:border-primary/50 transition-all cursor-pointer flex flex-col justify-between"
+                    className="group flex cursor-pointer flex-col justify-between rounded-xl border border-outline-variant/60 bg-surface-container p-3 transition-all hover:border-primary/50"
                   >
                     <div className="space-y-1">
                       <div className="flex items-start justify-between gap-2">
-                        <span className="font-semibold text-xs text-on-surface group-hover:text-primary transition-colors">
+                        <span className="text-xs font-semibold text-on-surface transition-colors group-hover:text-primary">
                           {ws.name}
                         </span>
                         <button
                           type="button"
                           onClick={(e) => handleDelete(ws.id, e)}
                           title="Delete workspace"
-                          className="p-1 rounded text-outline hover:text-red-500 hover:bg-surface-container-high transition-colors"
+                          className="rounded p-1 text-outline transition-colors hover:bg-surface-container-high hover:text-red-500"
                         >
-                          <Trash2 className="w-3.5 h-3.5" />
+                          <Trash2 className="h-3.5 w-3.5" />
                         </button>
                       </div>
-                      <p className="text-[11px] text-outline line-clamp-1">{ws.description}</p>
+                      <p className="line-clamp-1 text-[11px] text-outline">{ws.description}</p>
                     </div>
-                    <div className="mt-2.5 pt-2 border-t border-outline-variant/30 flex items-center justify-between text-[10px] text-outline font-mono">
+                    <div className="mt-2.5 flex items-center justify-between border-t border-outline-variant/30 pt-2 font-mono text-[10px] text-outline">
                       <span>
                         {getToolName(ws.primaryToolSlug)} + {getToolName(ws.secondaryToolSlug)}
                       </span>
-                      <ArrowUpRight className="w-3 h-3 text-primary group-hover:translate-x-0.5 transition-transform" />
+                      <ArrowUpRight className="h-3 w-3 text-primary transition-transform group-hover:translate-x-0.5" />
                     </div>
                   </div>
                 ))}
@@ -209,35 +209,35 @@ export const WorkspaceModal: React.FC<WorkspaceModalProps> = ({
 
           {/* Curated Presets */}
           <div className="space-y-2">
-            <div className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-outline px-1">
-              <Sparkles className="w-3.5 h-3.5 text-primary" />
+            <div className="flex items-center gap-1.5 px-1 text-xs font-bold tracking-wider text-outline uppercase">
+              <Sparkles className="h-3.5 w-3.5 text-primary" />
               <span>Curated Presets ({CURATED_WORKSPACES.length})</span>
             </div>
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
               {CURATED_WORKSPACES.map((ws) => (
                 <div
                   key={ws.id}
                   onClick={() => handleLaunch(ws)}
-                  className="group p-3 rounded-xl bg-surface hover:bg-surface-container border border-outline-variant/60 hover:border-primary/50 transition-all cursor-pointer flex flex-col justify-between"
+                  className="group flex cursor-pointer flex-col justify-between rounded-xl border border-outline-variant/60 bg-surface p-3 transition-all hover:border-primary/50 hover:bg-surface-container"
                 >
                   <div className="space-y-1">
                     <div className="flex items-center justify-between">
-                      <span className="font-semibold text-xs text-on-surface group-hover:text-primary transition-colors">
+                      <span className="text-xs font-semibold text-on-surface transition-colors group-hover:text-primary">
                         {ws.name}
                       </span>
-                      <span className="px-1.5 py-0.5 rounded text-[9px] font-semibold bg-primary/10 text-primary">
+                      <span className="rounded bg-primary/10 px-1.5 py-0.5 text-[9px] font-semibold text-primary">
                         PRESET
                       </span>
                     </div>
-                    <p className="text-[11px] text-outline line-clamp-2 leading-relaxed">
+                    <p className="line-clamp-2 text-[11px] leading-relaxed text-outline">
                       {ws.description}
                     </p>
                   </div>
-                  <div className="mt-2.5 pt-2 border-t border-outline-variant/30 flex items-center justify-between text-[10px] text-outline font-mono">
+                  <div className="mt-2.5 flex items-center justify-between border-t border-outline-variant/30 pt-2 font-mono text-[10px] text-outline">
                     <span>
                       {getToolName(ws.primaryToolSlug)} + {getToolName(ws.secondaryToolSlug)}
                     </span>
-                    <ArrowUpRight className="w-3 h-3 text-primary group-hover:translate-x-0.5 transition-transform" />
+                    <ArrowUpRight className="h-3 w-3 text-primary transition-transform group-hover:translate-x-0.5" />
                   </div>
                 </div>
               ))}

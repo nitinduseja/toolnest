@@ -54,9 +54,9 @@ export const ColorConverterTool: React.FC = () => {
   return (
     <div className="space-y-6">
       {/* Visual Swatch and Direct Color Picker */}
-      <div className="p-6 rounded-2xl bg-surface-container-low border border-outline-variant flex flex-col md:flex-row items-center gap-6 shadow-sm">
+      <div className="flex flex-col items-center gap-6 rounded-2xl border border-outline-variant bg-surface-container-low p-6 shadow-sm md:flex-row">
         <div
-          className="w-32 h-32 rounded-2xl border border-white/20 shadow-md flex items-center justify-center transition-all relative overflow-hidden group cursor-pointer"
+          className="group relative flex h-32 w-32 cursor-pointer items-center justify-center overflow-hidden rounded-2xl border border-white/20 shadow-md transition-all"
           style={{ backgroundColor: parsed.isValid ? parsed.hex : '#222' }}
         >
           <input
@@ -64,15 +64,15 @@ export const ColorConverterTool: React.FC = () => {
             value={parsed.isValid ? parsed.hex : '#000000'}
             onChange={(e) => setHexInput(e.target.value.toUpperCase())}
             aria-label="Color Picker"
-            className="absolute inset-0 opacity-0 cursor-pointer w-full h-full"
+            className="absolute inset-0 h-full w-full cursor-pointer opacity-0"
           />
-          <span className="text-[11px] font-mono font-semibold px-2 py-1 rounded bg-black/60 text-white backdrop-blur-xs group-hover:opacity-100 transition-opacity">
+          <span className="rounded bg-black/60 px-2 py-1 font-mono text-[11px] font-semibold text-white backdrop-blur-xs transition-opacity group-hover:opacity-100">
             Click to Pick
           </span>
         </div>
 
         <div className="flex-1 space-y-2 text-center md:text-left">
-          <h2 className="text-xl font-bold font-mono tracking-wide text-on-surface">
+          <h2 className="font-mono text-xl font-bold tracking-wide text-on-surface">
             {parsed.isValid ? parsed.hex : 'Invalid Color'}
           </h2>
           <p className="text-xs text-on-surface-variant">
@@ -82,27 +82,27 @@ export const ColorConverterTool: React.FC = () => {
       </div>
 
       {parsed.error && (
-        <div className="p-3 rounded-xl bg-red-500/10 border border-red-500/30 flex items-center gap-2.5 text-xs text-red-400">
-          <AlertTriangle className="w-4 h-4 shrink-0" />
+        <div className="flex items-center gap-2.5 rounded-xl border border-red-500/30 bg-red-500/10 p-3 text-xs text-red-400">
+          <AlertTriangle className="h-4 w-4 shrink-0" />
           <span>{parsed.error}</span>
         </div>
       )}
 
       {/* Formats Grid */}
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+      <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
         {/* HEX */}
-        <div className="p-4 rounded-xl bg-surface-container-low border border-outline-variant space-y-2">
+        <div className="space-y-2 rounded-xl border border-outline-variant bg-surface-container-low p-4">
           <div className="flex items-center justify-between text-xs text-outline">
             <span className="font-semibold uppercase">HEX Format</span>
             <button
               type="button"
               onClick={() => handleCopy(parsed.hex, 'hex')}
-              className="text-primary hover:underline flex items-center gap-1"
+              className="flex items-center gap-1 text-primary hover:underline"
             >
               {copiedKey === 'hex' ? (
-                <Check className="w-3.5 h-3.5 text-emerald-500" />
+                <Check className="h-3.5 w-3.5 text-emerald-500" />
               ) : (
-                <Copy className="w-3.5 h-3.5" />
+                <Copy className="h-3.5 w-3.5" />
               )}
               <span>{copiedKey === 'hex' ? 'Copied' : 'Copy'}</span>
             </button>
@@ -111,23 +111,23 @@ export const ColorConverterTool: React.FC = () => {
             type="text"
             value={hexInput}
             onChange={(e) => setHexInput(e.target.value)}
-            className="w-full h-10 px-3 rounded-lg bg-surface border border-outline-variant font-mono text-xs text-on-surface focus:outline-none focus:ring-2 focus:ring-primary-container"
+            className="h-10 w-full rounded-lg border border-outline-variant bg-surface px-3 font-mono text-xs text-on-surface focus:ring-2 focus:ring-primary-container focus:outline-none"
           />
         </div>
 
         {/* RGB */}
-        <div className="p-4 rounded-xl bg-surface-container-low border border-outline-variant space-y-2">
+        <div className="space-y-2 rounded-xl border border-outline-variant bg-surface-container-low p-4">
           <div className="flex items-center justify-between text-xs text-outline">
             <span className="font-semibold uppercase">RGB Format</span>
             <button
               type="button"
               onClick={() => handleCopy(parsed.rgbString, 'rgb')}
-              className="text-primary hover:underline flex items-center gap-1"
+              className="flex items-center gap-1 text-primary hover:underline"
             >
               {copiedKey === 'rgb' ? (
-                <Check className="w-3.5 h-3.5 text-emerald-500" />
+                <Check className="h-3.5 w-3.5 text-emerald-500" />
               ) : (
-                <Copy className="w-3.5 h-3.5" />
+                <Copy className="h-3.5 w-3.5" />
               )}
               <span>{copiedKey === 'rgb' ? 'Copied' : 'Copy'}</span>
             </button>
@@ -136,23 +136,23 @@ export const ColorConverterTool: React.FC = () => {
             type="text"
             readOnly
             value={parsed.rgbString}
-            className="w-full h-10 px-3 rounded-lg bg-surface border border-outline-variant font-mono text-xs text-on-surface focus:outline-none"
+            className="h-10 w-full rounded-lg border border-outline-variant bg-surface px-3 font-mono text-xs text-on-surface focus:outline-none"
           />
         </div>
 
         {/* HSL */}
-        <div className="p-4 rounded-xl bg-surface-container-low border border-outline-variant space-y-2">
+        <div className="space-y-2 rounded-xl border border-outline-variant bg-surface-container-low p-4">
           <div className="flex items-center justify-between text-xs text-outline">
             <span className="font-semibold uppercase">HSL Format</span>
             <button
               type="button"
               onClick={() => handleCopy(parsed.hslString, 'hsl')}
-              className="text-primary hover:underline flex items-center gap-1"
+              className="flex items-center gap-1 text-primary hover:underline"
             >
               {copiedKey === 'hsl' ? (
-                <Check className="w-3.5 h-3.5 text-emerald-500" />
+                <Check className="h-3.5 w-3.5 text-emerald-500" />
               ) : (
-                <Copy className="w-3.5 h-3.5" />
+                <Copy className="h-3.5 w-3.5" />
               )}
               <span>{copiedKey === 'hsl' ? 'Copied' : 'Copy'}</span>
             </button>
@@ -161,32 +161,32 @@ export const ColorConverterTool: React.FC = () => {
             type="text"
             readOnly
             value={parsed.hslString}
-            className="w-full h-10 px-3 rounded-lg bg-surface border border-outline-variant font-mono text-xs text-on-surface focus:outline-none"
+            className="h-10 w-full rounded-lg border border-outline-variant bg-surface px-3 font-mono text-xs text-on-surface focus:outline-none"
           />
         </div>
       </div>
 
       {/* WCAG 2.2 Accessibility Contrast Analysis */}
-      <div className="p-5 rounded-xl bg-surface-container-low border border-outline-variant space-y-4">
+      <div className="space-y-4 rounded-xl border border-outline-variant bg-surface-container-low p-5">
         <div className="flex items-center gap-2">
-          <ShieldCheck className="w-4 h-4 text-primary" />
-          <h3 className="text-xs font-semibold uppercase tracking-wider text-on-surface">
+          <ShieldCheck className="h-4 w-4 text-primary" />
+          <h3 className="text-xs font-semibold tracking-wider text-on-surface uppercase">
             WCAG 2.2 AA / AAA Contrast Analysis
           </h3>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
           {/* Contrast with White */}
-          <div className="p-4 rounded-lg bg-surface border border-outline-variant flex items-center justify-between">
+          <div className="flex items-center justify-between rounded-lg border border-outline-variant bg-surface p-4">
             <div className="space-y-1">
-              <span className="text-xs text-outline font-medium">Against White (#FFFFFF)</span>
-              <div className="text-lg font-bold font-mono text-on-surface">
+              <span className="text-xs font-medium text-outline">Against White (#FFFFFF)</span>
+              <div className="font-mono text-lg font-bold text-on-surface">
                 {parsed.contrastWhite}:1
               </div>
             </div>
             <div className="flex flex-col items-end gap-1">
               <span
-                className={`px-2 py-0.5 rounded text-[10px] font-mono font-semibold ${
+                className={`rounded px-2 py-0.5 font-mono text-[10px] font-semibold ${
                   parsed.contrastWhite >= 4.5
                     ? 'bg-emerald-500/10 text-emerald-500'
                     : 'bg-red-500/10 text-red-500'
@@ -195,7 +195,7 @@ export const ColorConverterTool: React.FC = () => {
                 {parsed.contrastWhite >= 4.5 ? 'Passes AA' : 'Fails AA'}
               </span>
               <span
-                className={`px-2 py-0.5 rounded text-[10px] font-mono font-semibold ${
+                className={`rounded px-2 py-0.5 font-mono text-[10px] font-semibold ${
                   parsed.contrastWhite >= 7.0
                     ? 'bg-emerald-500/10 text-emerald-500'
                     : 'bg-surface-container text-outline'
@@ -207,16 +207,16 @@ export const ColorConverterTool: React.FC = () => {
           </div>
 
           {/* Contrast with Black */}
-          <div className="p-4 rounded-lg bg-surface border border-outline-variant flex items-center justify-between">
+          <div className="flex items-center justify-between rounded-lg border border-outline-variant bg-surface p-4">
             <div className="space-y-1">
-              <span className="text-xs text-outline font-medium">Against Black (#000000)</span>
-              <div className="text-lg font-bold font-mono text-on-surface">
+              <span className="text-xs font-medium text-outline">Against Black (#000000)</span>
+              <div className="font-mono text-lg font-bold text-on-surface">
                 {parsed.contrastBlack}:1
               </div>
             </div>
             <div className="flex flex-col items-end gap-1">
               <span
-                className={`px-2 py-0.5 rounded text-[10px] font-mono font-semibold ${
+                className={`rounded px-2 py-0.5 font-mono text-[10px] font-semibold ${
                   parsed.contrastBlack >= 4.5
                     ? 'bg-emerald-500/10 text-emerald-500'
                     : 'bg-red-500/10 text-red-500'
@@ -225,7 +225,7 @@ export const ColorConverterTool: React.FC = () => {
                 {parsed.contrastBlack >= 4.5 ? 'Passes AA' : 'Fails AA'}
               </span>
               <span
-                className={`px-2 py-0.5 rounded text-[10px] font-mono font-semibold ${
+                className={`rounded px-2 py-0.5 font-mono text-[10px] font-semibold ${
                   parsed.contrastBlack >= 7.0
                     ? 'bg-emerald-500/10 text-emerald-500'
                     : 'bg-surface-container text-outline'

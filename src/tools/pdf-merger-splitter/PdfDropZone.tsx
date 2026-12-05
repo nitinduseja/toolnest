@@ -48,7 +48,7 @@ export const PdfDropZone: React.FC<PdfDropZoneProps> = ({
       onDragOver={handleDragOver}
       onDrop={handleDrop}
       onClick={() => inputRef.current?.click()}
-      className="p-6 rounded-2xl border-2 border-dashed border-outline-variant hover:border-primary/60 bg-surface-container-low/60 hover:bg-surface-container-low transition-all cursor-pointer text-center group"
+      className="group cursor-pointer rounded-2xl border-2 border-dashed border-outline-variant bg-surface-container-low/60 p-6 text-center transition-all hover:border-primary/60 hover:bg-surface-container-low"
     >
       <input
         ref={inputRef}
@@ -59,12 +59,12 @@ export const PdfDropZone: React.FC<PdfDropZoneProps> = ({
         className="hidden"
       />
       <div className="flex flex-col items-center justify-center gap-2">
-        <div className="p-3 rounded-full bg-surface-container group-hover:bg-primary/10 transition-colors">
-          <UploadCloud className="w-6 h-6 text-primary" />
+        <div className="rounded-full bg-surface-container p-3 transition-colors group-hover:bg-primary/10">
+          <UploadCloud className="h-6 w-6 text-primary" />
         </div>
         <p className="text-xs font-semibold text-on-surface">{label}</p>
         <div className="flex items-center gap-1.5 text-[11px] text-outline">
-          <FileText className="w-3.5 h-3.5" />
+          <FileText className="h-3.5 w-3.5" />
           <span>
             Local client-side execution. Supports {multiple ? 'multiple files' : 'single file'}.
           </span>

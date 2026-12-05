@@ -57,10 +57,10 @@ export const PdfMergeView: React.FC<PdfMergeViewProps> = ({
       <PdfDropZone onFilesSelected={onAddFiles} multiple label="Add PDF files to merge" />
 
       {files.length > 0 && (
-        <div className="p-4 rounded-xl bg-surface-container-low border border-outline-variant space-y-3">
-          <div className="flex items-center justify-between text-xs font-semibold text-outline uppercase tracking-wider">
+        <div className="space-y-3 rounded-xl border border-outline-variant bg-surface-container-low p-4">
+          <div className="flex items-center justify-between text-xs font-semibold tracking-wider text-outline uppercase">
             <span className="flex items-center gap-1.5">
-              <Layers className="w-4 h-4 text-primary" />
+              <Layers className="h-4 w-4 text-primary" />
               <span>
                 Queue ({files.length} documents • {totalPages} pages total)
               </span>
@@ -69,29 +69,29 @@ export const PdfMergeView: React.FC<PdfMergeViewProps> = ({
               type="button"
               onClick={handleMergeDownload}
               disabled={isMerging || files.length < 1}
-              className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-primary text-on-primary hover:bg-primary/90 text-xs font-semibold transition-colors shadow-xs disabled:opacity-40"
+              className="flex items-center gap-1.5 rounded-lg bg-primary px-3 py-1.5 text-xs font-semibold text-on-primary shadow-xs transition-colors hover:bg-primary/90 disabled:opacity-40"
             >
               {isMerging ? (
-                <Loader2 className="w-3.5 h-3.5 animate-spin" />
+                <Loader2 className="h-3.5 w-3.5 animate-spin" />
               ) : (
-                <Download className="w-3.5 h-3.5" />
+                <Download className="h-3.5 w-3.5" />
               )}
               <span>{isMerging ? 'Merging...' : 'Merge & Download'}</span>
             </button>
           </div>
 
-          <div className="space-y-2 max-h-80 overflow-y-auto pr-1">
+          <div className="max-h-80 space-y-2 overflow-y-auto pr-1">
             {files.map((item, idx) => (
               <div
                 key={item.id}
-                className="p-3 rounded-lg bg-surface-container-lowest border border-outline-variant/60 flex items-center justify-between gap-3 text-xs"
+                className="flex items-center justify-between gap-3 rounded-lg border border-outline-variant/60 bg-surface-container-lowest p-3 text-xs"
               >
-                <div className="min-w-0 flex items-center gap-2">
-                  <span className="w-5 h-5 rounded-full bg-surface-container text-outline flex items-center justify-center text-[10px] font-bold shrink-0">
+                <div className="flex min-w-0 items-center gap-2">
+                  <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-surface-container text-[10px] font-bold text-outline">
                     {idx + 1}
                   </span>
                   <div className="min-w-0">
-                    <p className="font-medium text-on-surface truncate" title={item.name}>
+                    <p className="truncate font-medium text-on-surface" title={item.name}>
                       {item.name}
                     </p>
                     <p className="text-[11px] text-outline">
@@ -100,32 +100,32 @@ export const PdfMergeView: React.FC<PdfMergeViewProps> = ({
                   </div>
                 </div>
 
-                <div className="flex items-center gap-1 shrink-0">
+                <div className="flex shrink-0 items-center gap-1">
                   <button
                     type="button"
                     onClick={() => moveItem(idx, 'up')}
                     disabled={idx === 0}
                     title="Move up"
-                    className="p-1.5 rounded-md hover:bg-surface-container text-on-surface-variant hover:text-on-surface disabled:opacity-30 transition-colors"
+                    className="rounded-md p-1.5 text-on-surface-variant transition-colors hover:bg-surface-container hover:text-on-surface disabled:opacity-30"
                   >
-                    <ArrowUp className="w-3.5 h-3.5" />
+                    <ArrowUp className="h-3.5 w-3.5" />
                   </button>
                   <button
                     type="button"
                     onClick={() => moveItem(idx, 'down')}
                     disabled={idx === files.length - 1}
                     title="Move down"
-                    className="p-1.5 rounded-md hover:bg-surface-container text-on-surface-variant hover:text-on-surface disabled:opacity-30 transition-colors"
+                    className="rounded-md p-1.5 text-on-surface-variant transition-colors hover:bg-surface-container hover:text-on-surface disabled:opacity-30"
                   >
-                    <ArrowDown className="w-3.5 h-3.5" />
+                    <ArrowDown className="h-3.5 w-3.5" />
                   </button>
                   <button
                     type="button"
                     onClick={() => onRemove(item.id)}
                     title="Remove from queue"
-                    className="p-1.5 rounded-md hover:bg-surface-container text-on-surface-variant hover:text-error transition-colors"
+                    className="rounded-md p-1.5 text-on-surface-variant transition-colors hover:bg-surface-container hover:text-error"
                   >
-                    <Trash2 className="w-3.5 h-3.5" />
+                    <Trash2 className="h-3.5 w-3.5" />
                   </button>
                 </div>
               </div>

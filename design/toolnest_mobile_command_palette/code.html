@@ -171,23 +171,23 @@
       }
     </style>
   </head>
-  <body class="bg-surface font-body-md text-on-surface flex flex-col min-h-screen pt-safe pb-safe">
-    <main class="flex-1 flex flex-col relative w-full bg-surface px-margin">
-      <div class="flex flex-col w-full pb-6 space-y-4 select-none">
+  <body class="font-body-md pt-safe pb-safe flex min-h-screen flex-col bg-surface text-on-surface">
+    <main class="relative flex w-full flex-1 flex-col bg-surface px-margin">
+      <div class="flex w-full flex-col space-y-4 pb-6 select-none">
         <!-- Drag Handle Affordance -->
-        <div class="w-full flex justify-center pt-2 pb-1">
-          <div class="w-12 h-1.5 rounded-full bg-surface-container-highest"></div>
+        <div class="flex w-full justify-center pt-2 pb-1">
+          <div class="h-1.5 w-12 rounded-full bg-surface-container-highest"></div>
         </div>
         <!-- Search Header Container -->
         <div class="flex flex-col gap-3">
           <div class="flex items-center gap-2">
             <div
-              class="flex-1 flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl bg-surface-container-high transition-all shadow-sm"
+              class="flex flex-1 items-center gap-2.5 rounded-xl bg-surface-container-high px-3.5 py-2.5 shadow-sm transition-all"
             >
-              <span class="material-symbols-outlined text-outline text-[20px]">search</span>
+              <span class="material-symbols-outlined text-[20px] text-outline">search</span>
               <input
                 autocomplete="off"
-                class="flex-1 bg-transparent border-0 outline-none font-body-md text-on-surface placeholder:text-outline text-[15px] p-0"
+                class="font-body-md flex-1 border-0 bg-transparent p-0 text-[15px] text-on-surface outline-none placeholder:text-outline"
                 id="cmd-search-input"
                 placeholder="Search tools, commands, actions..."
                 spellcheck="false"
@@ -195,20 +195,20 @@
               />
               <button
                 aria-label="Clear search"
-                class="hidden p-1 rounded-full text-outline active:bg-surface-container-highest"
+                class="hidden rounded-full p-1 text-outline active:bg-surface-container-highest"
                 id="search-clear-btn"
                 type="button"
               >
                 <span class="material-symbols-outlined text-[18px]">cancel</span>
               </button>
               <span
-                class="hidden sm:inline-flex items-center px-1.5 py-0.5 rounded bg-surface-container-lowest text-on-surface-variant font-kbd text-kbd"
+                class="font-kbd text-kbd hidden items-center rounded bg-surface-container-lowest px-1.5 py-0.5 text-on-surface-variant sm:inline-flex"
               >
                 ESC
               </span>
             </div>
             <button
-              class="px-3 py-2.5 rounded-xl font-label-md text-label-md text-primary hover:text-on-surface transition-colors active:scale-95"
+              class="font-label-md text-label-md rounded-xl px-3 py-2.5 text-primary transition-colors hover:text-on-surface active:scale-95"
               type="button"
             >
               Cancel
@@ -216,61 +216,61 @@
           </div>
           <!-- Filter Chips Horizontal Scroll -->
           <div
-            class="flex items-center gap-2 overflow-x-auto no-scrollbar py-0.5"
+            class="no-scrollbar flex items-center gap-2 overflow-x-auto py-0.5"
             id="chip-filter-group"
           >
             <button
-              class="filter-chip active flex items-center gap-1 px-3 py-1.5 rounded-lg bg-primary-container text-on-primary-container font-label-md text-label-md shadow-sm transition-all"
+              class="filter-chip active font-label-md text-label-md flex items-center gap-1 rounded-lg bg-primary-container px-3 py-1.5 text-on-primary-container shadow-sm transition-all"
               data-filter="all"
               type="button"
             >
               <span>All</span>
               <span
-                class="px-1.5 py-0.2 rounded-full bg-surface-container-lowest text-on-primary font-code-sm text-code-sm"
+                class="py-0.2 font-code-sm text-code-sm rounded-full bg-surface-container-lowest px-1.5 text-on-primary"
                 >32</span
               >
             </button>
             <button
-              class="filter-chip flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-surface-container-high text-on-surface-variant font-label-md text-label-md transition-all active:bg-surface-container-highest"
+              class="filter-chip font-label-md text-label-md flex items-center gap-1.5 rounded-lg bg-surface-container-high px-3 py-1.5 text-on-surface-variant transition-all active:bg-surface-container-highest"
               data-filter="tool"
               type="button"
             >
               <span>Tools</span>
               <span
-                class="px-1.5 py-0.2 rounded-full bg-surface-container-low text-outline font-code-sm text-code-sm"
+                class="py-0.2 font-code-sm text-code-sm rounded-full bg-surface-container-low px-1.5 text-outline"
                 >18</span
               >
             </button>
             <button
-              class="filter-chip flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-surface-container-high text-on-surface-variant font-label-md text-label-md transition-all active:bg-surface-container-highest"
+              class="filter-chip font-label-md text-label-md flex items-center gap-1.5 rounded-lg bg-surface-container-high px-3 py-1.5 text-on-surface-variant transition-all active:bg-surface-container-highest"
               data-filter="action"
               type="button"
             >
               <span>Actions</span>
               <span
-                class="px-1.5 py-0.2 rounded-full bg-surface-container-low text-outline font-code-sm text-code-sm"
+                class="py-0.2 font-code-sm text-code-sm rounded-full bg-surface-container-low px-1.5 text-outline"
                 >6</span
               >
             </button>
             <button
-              class="filter-chip flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-surface-container-high text-on-surface-variant font-label-md text-label-md transition-all active:bg-surface-container-highest"
+              class="filter-chip font-label-md text-label-md flex items-center gap-1.5 rounded-lg bg-surface-container-high px-3 py-1.5 text-on-surface-variant transition-all active:bg-surface-container-highest"
               data-filter="category"
               type="button"
             >
               <span>Categories</span>
               <span
-                class="px-1.5 py-0.2 rounded-full bg-surface-container-low text-outline font-code-sm text-code-sm"
+                class="py-0.2 font-code-sm text-code-sm rounded-full bg-surface-container-low px-1.5 text-outline"
                 >8</span
               >
             </button>
           </div>
         </div>
         <!-- Search Results Body -->
-        <div class="flex flex-col gap-4 mt-1" id="palette-results-wrapper">
+        <div class="mt-1 flex flex-col gap-4" id="palette-results-wrapper">
           <!-- SECTION 1: RECENT & POPULAR TOOLS -->
           <div class="flex flex-col gap-1.5" data-category="tools">
             <div class="flex items-center justify-between px-1 py-1">
-              <span class="font-label-sm text-label-sm text-outline uppercase tracking-wider"
+              <span class="font-label-sm text-label-sm tracking-wider text-outline uppercase"
                 >Recent &amp; Popular Tools</span
               >
               <span class="font-kbd text-kbd text-outline">SORT: FREQUENCY</span>
@@ -278,13 +278,13 @@
             <div class="flex flex-col gap-1.5" id="tools-list">
               <!-- Row 1: Active JSON Formatter -->
               <div
-                class="result-row group relative flex items-center justify-between p-3 rounded-xl bg-surface-container-high transition-all active:scale-[0.99] cursor-pointer"
+                class="result-row group relative flex cursor-pointer items-center justify-between rounded-xl bg-surface-container-high p-3 transition-all active:scale-[0.99]"
                 data-keywords="json format prettify parse validate"
                 data-type="tool"
               >
-                <div class="flex items-start gap-3 min-w-0">
+                <div class="flex min-w-0 items-start gap-3">
                   <div
-                    class="flex items-center justify-center w-10 h-10 rounded-lg bg-primary-container text-on-primary-container shrink-0 mt-0.5 shadow-sm"
+                    class="mt-0.5 flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-primary-container text-on-primary-container shadow-sm"
                   >
                     <span
                       class="material-symbols-outlined text-[20px]"
@@ -292,156 +292,156 @@
                       >data_object</span
                     >
                   </div>
-                  <div class="flex flex-col min-w-0">
+                  <div class="flex min-w-0 flex-col">
                     <div class="flex items-center gap-2">
-                      <span class="font-headline-sm text-headline-sm text-on-surface truncate"
+                      <span class="font-headline-sm text-headline-sm truncate text-on-surface"
                         >JSON Formatter</span
                       >
                       <span
-                        class="px-1.5 py-0.5 rounded bg-surface-container-highest text-primary font-label-sm text-label-sm"
+                        class="font-label-sm text-label-sm rounded bg-surface-container-highest px-1.5 py-0.5 text-primary"
                         >Developer</span
                       >
                     </div>
-                    <p class="font-body-sm text-body-sm text-on-surface-variant truncate mt-0.5">
+                    <p class="font-body-sm text-body-sm mt-0.5 truncate text-on-surface-variant">
                       Prettify, minify, and validate JSON payloads
                     </p>
                   </div>
                 </div>
-                <div class="flex items-center gap-2 pl-2 shrink-0">
+                <div class="flex shrink-0 items-center gap-2 pl-2">
                   <span
-                    class="px-2.5 py-1 rounded-lg bg-primary-container text-on-primary font-label-md text-label-md shadow-sm"
+                    class="font-label-md text-label-md rounded-lg bg-primary-container px-2.5 py-1 text-on-primary shadow-sm"
                     >Open</span
                   >
                 </div>
               </div>
               <!-- Row 2: Base64 Encoder / Decoder -->
               <div
-                class="result-row group flex items-center justify-between p-3 rounded-xl bg-surface-container hover:bg-surface-container-high transition-all active:scale-[0.99] cursor-pointer"
+                class="result-row group flex cursor-pointer items-center justify-between rounded-xl bg-surface-container p-3 transition-all hover:bg-surface-container-high active:scale-[0.99]"
                 data-keywords="base64 encode decode binary string"
                 data-type="tool"
               >
-                <div class="flex items-start gap-3 min-w-0">
+                <div class="flex min-w-0 items-start gap-3">
                   <div
-                    class="flex items-center justify-center w-10 h-10 rounded-lg bg-surface-container-highest text-secondary shrink-0 mt-0.5"
+                    class="mt-0.5 flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-surface-container-highest text-secondary"
                   >
                     <span class="material-symbols-outlined text-[20px]">transform</span>
                   </div>
-                  <div class="flex flex-col min-w-0">
+                  <div class="flex min-w-0 flex-col">
                     <div class="flex items-center gap-2">
-                      <span class="font-headline-sm text-headline-sm text-on-surface truncate"
+                      <span class="font-headline-sm text-headline-sm truncate text-on-surface"
                         >Base64 Encoder / Decoder</span
                       >
                       <span
-                        class="px-1.5 py-0.5 rounded bg-surface-container-low text-on-surface-variant font-label-sm text-label-sm"
+                        class="font-label-sm text-label-sm rounded bg-surface-container-low px-1.5 py-0.5 text-on-surface-variant"
                         >Encoders</span
                       >
                     </div>
-                    <p class="font-body-sm text-body-sm text-on-surface-variant truncate mt-0.5">
+                    <p class="font-body-sm text-body-sm mt-0.5 truncate text-on-surface-variant">
                       Encode or decode text and binary data
                     </p>
                   </div>
                 </div>
                 <div
-                  class="flex items-center pl-2 shrink-0 text-outline group-hover:text-on-surface"
+                  class="flex shrink-0 items-center pl-2 text-outline group-hover:text-on-surface"
                 >
                   <span class="material-symbols-outlined text-[20px]">chevron_right</span>
                 </div>
               </div>
               <!-- Row 3: Regex Tester -->
               <div
-                class="result-row group flex items-center justify-between p-3 rounded-xl bg-surface-container hover:bg-surface-container-high transition-all active:scale-[0.99] cursor-pointer"
+                class="result-row group flex cursor-pointer items-center justify-between rounded-xl bg-surface-container p-3 transition-all hover:bg-surface-container-high active:scale-[0.99]"
                 data-keywords="regex pattern match regular expression tester"
                 data-type="tool"
               >
-                <div class="flex items-start gap-3 min-w-0">
+                <div class="flex min-w-0 items-start gap-3">
                   <div
-                    class="flex items-center justify-center w-10 h-10 rounded-lg bg-surface-container-highest text-secondary shrink-0 mt-0.5"
+                    class="mt-0.5 flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-surface-container-highest text-secondary"
                   >
                     <span class="material-symbols-outlined text-[20px]">regular_expression</span>
                   </div>
-                  <div class="flex flex-col min-w-0">
+                  <div class="flex min-w-0 flex-col">
                     <div class="flex items-center gap-2">
-                      <span class="font-headline-sm text-headline-sm text-on-surface truncate"
+                      <span class="font-headline-sm text-headline-sm truncate text-on-surface"
                         >Regex Tester</span
                       >
                       <span
-                        class="px-1.5 py-0.5 rounded bg-surface-container-low text-on-surface-variant font-label-sm text-label-sm"
+                        class="font-label-sm text-label-sm rounded bg-surface-container-low px-1.5 py-0.5 text-on-surface-variant"
                         >Dev</span
                       >
                     </div>
-                    <p class="font-body-sm text-body-sm text-on-surface-variant truncate mt-0.5">
+                    <p class="font-body-sm text-body-sm mt-0.5 truncate text-on-surface-variant">
                       Real-time regex tester with capture breakdown
                     </p>
                   </div>
                 </div>
                 <div
-                  class="flex items-center pl-2 shrink-0 text-outline group-hover:text-on-surface"
+                  class="flex shrink-0 items-center pl-2 text-outline group-hover:text-on-surface"
                 >
                   <span class="material-symbols-outlined text-[20px]">chevron_right</span>
                 </div>
               </div>
               <!-- Row 4: SHA-256 Multi-Hasher -->
               <div
-                class="result-row group flex items-center justify-between p-3 rounded-xl bg-surface-container hover:bg-surface-container-high transition-all active:scale-[0.99] cursor-pointer"
+                class="result-row group flex cursor-pointer items-center justify-between rounded-xl bg-surface-container p-3 transition-all hover:bg-surface-container-high active:scale-[0.99]"
                 data-keywords="sha256 hash crypto md5 digest"
                 data-type="tool"
               >
-                <div class="flex items-start gap-3 min-w-0">
+                <div class="flex min-w-0 items-start gap-3">
                   <div
-                    class="flex items-center justify-center w-10 h-10 rounded-lg bg-surface-container-highest text-secondary shrink-0 mt-0.5"
+                    class="mt-0.5 flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-surface-container-highest text-secondary"
                   >
                     <span class="material-symbols-outlined text-[20px]">security</span>
                   </div>
-                  <div class="flex flex-col min-w-0">
+                  <div class="flex min-w-0 flex-col">
                     <div class="flex items-center gap-2">
-                      <span class="font-headline-sm text-headline-sm text-on-surface truncate"
+                      <span class="font-headline-sm text-headline-sm truncate text-on-surface"
                         >SHA-256 Multi-Hasher</span
                       >
                       <span
-                        class="px-1.5 py-0.5 rounded bg-surface-container-low text-on-surface-variant font-label-sm text-label-sm"
+                        class="font-label-sm text-label-sm rounded bg-surface-container-low px-1.5 py-0.5 text-on-surface-variant"
                         >Security</span
                       >
                     </div>
-                    <p class="font-body-sm text-body-sm text-on-surface-variant truncate mt-0.5">
+                    <p class="font-body-sm text-body-sm mt-0.5 truncate text-on-surface-variant">
                       Client-side cryptographic hash calculator
                     </p>
                   </div>
                 </div>
                 <div
-                  class="flex items-center pl-2 shrink-0 text-outline group-hover:text-on-surface"
+                  class="flex shrink-0 items-center pl-2 text-outline group-hover:text-on-surface"
                 >
                   <span class="material-symbols-outlined text-[20px]">chevron_right</span>
                 </div>
               </div>
               <!-- Row 5: UUID Generator -->
               <div
-                class="result-row group flex items-center justify-between p-3 rounded-xl bg-surface-container hover:bg-surface-container-high transition-all active:scale-[0.99] cursor-pointer"
+                class="result-row group flex cursor-pointer items-center justify-between rounded-xl bg-surface-container p-3 transition-all hover:bg-surface-container-high active:scale-[0.99]"
                 data-keywords="uuid guid v4 v7 generator identifier"
                 data-type="tool"
               >
-                <div class="flex items-start gap-3 min-w-0">
+                <div class="flex min-w-0 items-start gap-3">
                   <div
-                    class="flex items-center justify-center w-10 h-10 rounded-lg bg-surface-container-highest text-secondary shrink-0 mt-0.5"
+                    class="mt-0.5 flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-surface-container-highest text-secondary"
                   >
                     <span class="material-symbols-outlined text-[20px]">tag</span>
                   </div>
-                  <div class="flex flex-col min-w-0">
+                  <div class="flex min-w-0 flex-col">
                     <div class="flex items-center gap-2">
-                      <span class="font-headline-sm text-headline-sm text-on-surface truncate"
+                      <span class="font-headline-sm text-headline-sm truncate text-on-surface"
                         >UUID Generator</span
                       >
                       <span
-                        class="px-1.5 py-0.5 rounded bg-surface-container-low text-on-surface-variant font-label-sm text-label-sm"
+                        class="font-label-sm text-label-sm rounded bg-surface-container-low px-1.5 py-0.5 text-on-surface-variant"
                         >Dev</span
                       >
                     </div>
-                    <p class="font-body-sm text-body-sm text-on-surface-variant truncate mt-0.5">
+                    <p class="font-body-sm text-body-sm mt-0.5 truncate text-on-surface-variant">
                       v4/v7 cryptographically secure generator
                     </p>
                   </div>
                 </div>
                 <div
-                  class="flex items-center pl-2 shrink-0 text-outline group-hover:text-on-surface"
+                  class="flex shrink-0 items-center pl-2 text-outline group-hover:text-on-surface"
                 >
                   <span class="material-symbols-outlined text-[20px]">chevron_right</span>
                 </div>
@@ -451,7 +451,7 @@
           <!-- SECTION 2: QUICK ACTIONS -->
           <div class="flex flex-col gap-1.5 pt-1" data-category="actions">
             <div class="flex items-center justify-between px-1 py-1">
-              <span class="font-label-sm text-label-sm text-outline uppercase tracking-wider"
+              <span class="font-label-sm text-label-sm tracking-wider text-outline uppercase"
                 >Quick Actions</span
               >
               <span class="font-kbd text-kbd text-outline">SYSTEM</span>
@@ -459,84 +459,84 @@
             <div class="flex flex-col gap-1.5" id="actions-list">
               <!-- Row 6: Toggle Dark/Light Theme -->
               <div
-                class="result-row group flex items-center justify-between p-3 rounded-xl bg-surface-container hover:bg-surface-container-high transition-all active:scale-[0.99] cursor-pointer"
+                class="result-row group flex cursor-pointer items-center justify-between rounded-xl bg-surface-container p-3 transition-all hover:bg-surface-container-high active:scale-[0.99]"
                 data-keywords="theme dark light appearance toggle switch"
                 data-type="action"
               >
-                <div class="flex items-start gap-3 min-w-0">
+                <div class="flex min-w-0 items-start gap-3">
                   <div
-                    class="flex items-center justify-center w-10 h-10 rounded-lg bg-surface-container-highest text-tertiary shrink-0 mt-0.5"
+                    class="mt-0.5 flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-surface-container-highest text-tertiary"
                   >
                     <span class="material-symbols-outlined text-[20px]">light_mode</span>
                   </div>
-                  <div class="flex flex-col min-w-0">
-                    <span class="font-headline-sm text-headline-sm text-on-surface truncate"
+                  <div class="flex min-w-0 flex-col">
+                    <span class="font-headline-sm text-headline-sm truncate text-on-surface"
                       >Toggle Dark/Light Theme</span
                     >
-                    <p class="font-body-sm text-body-sm text-on-surface-variant truncate mt-0.5">
+                    <p class="font-body-sm text-body-sm mt-0.5 truncate text-on-surface-variant">
                       Switch workspace appearance
                     </p>
                   </div>
                 </div>
-                <div class="flex items-center gap-1.5 pl-2 shrink-0">
+                <div class="flex shrink-0 items-center gap-1.5 pl-2">
                   <span
-                    class="px-1.5 py-0.5 rounded bg-surface-container-lowest font-kbd text-kbd text-on-surface-variant"
+                    class="font-kbd text-kbd rounded bg-surface-container-lowest px-1.5 py-0.5 text-on-surface-variant"
                     >⌘⇧T</span
                   >
                 </div>
               </div>
               <!-- Row 7: Clear Recent History -->
               <div
-                class="result-row group flex items-center justify-between p-3 rounded-xl bg-surface-container hover:bg-surface-container-high transition-all active:scale-[0.99] cursor-pointer"
+                class="result-row group flex cursor-pointer items-center justify-between rounded-xl bg-surface-container p-3 transition-all hover:bg-surface-container-high active:scale-[0.99]"
                 data-keywords="clear history purge recent cache wipe delete"
                 data-type="action"
               >
-                <div class="flex items-start gap-3 min-w-0">
+                <div class="flex min-w-0 items-start gap-3">
                   <div
-                    class="flex items-center justify-center w-10 h-10 rounded-lg bg-surface-container-highest text-error shrink-0 mt-0.5"
+                    class="mt-0.5 flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-surface-container-highest text-error"
                   >
                     <span class="material-symbols-outlined text-[20px]">delete_sweep</span>
                   </div>
-                  <div class="flex flex-col min-w-0">
-                    <span class="font-headline-sm text-headline-sm text-on-surface truncate"
+                  <div class="flex min-w-0 flex-col">
+                    <span class="font-headline-sm text-headline-sm truncate text-on-surface"
                       >Clear Recent History</span
                     >
-                    <p class="font-body-sm text-body-sm text-on-surface-variant truncate mt-0.5">
+                    <p class="font-body-sm text-body-sm mt-0.5 truncate text-on-surface-variant">
                       Remove locally cached sessions
                     </p>
                   </div>
                 </div>
-                <div class="flex items-center gap-1.5 pl-2 shrink-0">
+                <div class="flex shrink-0 items-center gap-1.5 pl-2">
                   <span
-                    class="px-1.5 py-0.5 rounded bg-surface-container-lowest font-kbd text-kbd text-on-surface-variant"
+                    class="font-kbd text-kbd rounded bg-surface-container-lowest px-1.5 py-0.5 text-on-surface-variant"
                     >⌘DEL</span
                   >
                 </div>
               </div>
               <!-- Row 8: Open All Tools Directory -->
               <div
-                class="result-row group flex items-center justify-between p-3 rounded-xl bg-surface-container hover:bg-surface-container-high transition-all active:scale-[0.99] cursor-pointer"
+                class="result-row group flex cursor-pointer items-center justify-between rounded-xl bg-surface-container p-3 transition-all hover:bg-surface-container-high active:scale-[0.99]"
                 data-keywords="directory all tools catalog explore browse list"
                 data-type="action"
               >
-                <div class="flex items-start gap-3 min-w-0">
+                <div class="flex min-w-0 items-start gap-3">
                   <div
-                    class="flex items-center justify-center w-10 h-10 rounded-lg bg-surface-container-highest text-primary shrink-0 mt-0.5"
+                    class="mt-0.5 flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-surface-container-highest text-primary"
                   >
                     <span class="material-symbols-outlined text-[20px]">apps</span>
                   </div>
-                  <div class="flex flex-col min-w-0">
-                    <span class="font-headline-sm text-headline-sm text-on-surface truncate"
+                  <div class="flex min-w-0 flex-col">
+                    <span class="font-headline-sm text-headline-sm truncate text-on-surface"
                       >Open All Tools Directory</span
                     >
-                    <p class="font-body-sm text-body-sm text-on-surface-variant truncate mt-0.5">
+                    <p class="font-body-sm text-body-sm mt-0.5 truncate text-on-surface-variant">
                       Browse full 78 utility directory
                     </p>
                   </div>
                 </div>
-                <div class="flex items-center gap-1.5 pl-2 shrink-0">
+                <div class="flex shrink-0 items-center gap-1.5 pl-2">
                   <span
-                    class="px-1.5 py-0.5 rounded bg-surface-container-lowest font-kbd text-kbd text-on-surface-variant"
+                    class="font-kbd text-kbd rounded bg-surface-container-lowest px-1.5 py-0.5 text-on-surface-variant"
                     >⌘/</span
                   >
                 </div>
@@ -546,22 +546,22 @@
         </div>
         <!-- Interactive Empty State (Hidden initially) -->
         <div
-          class="hidden flex-col items-center justify-center py-10 px-4 text-center rounded-2xl bg-surface-container-low"
+          class="hidden flex-col items-center justify-center rounded-2xl bg-surface-container-low px-4 py-10 text-center"
           id="palette-empty-state"
         >
           <div
-            class="w-12 h-12 rounded-full bg-surface-container-highest flex items-center justify-center text-outline mb-3"
+            class="mb-3 flex h-12 w-12 items-center justify-center rounded-full bg-surface-container-highest text-outline"
           >
             <span class="material-symbols-outlined text-[24px]">search_off</span>
           </div>
           <span class="font-headline-sm text-headline-sm text-on-surface"
             >No local tools found</span
           >
-          <p class="font-body-sm text-body-sm text-outline mt-1 max-w-xs">
+          <p class="font-body-sm text-body-sm mt-1 max-w-xs text-outline">
             Try searching for keywords like "jwt", "hash", "format", or "css".
           </p>
           <button
-            class="mt-4 px-3 py-1.5 rounded-lg bg-surface-container-highest text-primary font-label-md text-label-md"
+            class="font-label-md text-label-md mt-4 rounded-lg bg-surface-container-highest px-3 py-1.5 text-primary"
             id="reset-search-btn"
             type="button"
           >
@@ -569,27 +569,27 @@
           </button>
         </div>
         <!-- Sheet Footer -->
-        <div class="pt-3 pb-1 flex flex-col gap-2.5">
+        <div class="flex flex-col gap-2.5 pt-3 pb-1">
           <div
-            class="flex items-center justify-between px-2 py-2 rounded-xl bg-surface-container-lowest"
+            class="flex items-center justify-between rounded-xl bg-surface-container-lowest px-2 py-2"
           >
             <!-- Privacy Badge -->
-            <div class="flex items-center gap-2 min-w-0">
-              <span class="w-2 h-2 rounded-full bg-[#10b981] animate-pulse shrink-0"></span>
-              <span class="font-code-sm text-code-sm text-on-surface-variant truncate">
+            <div class="flex min-w-0 items-center gap-2">
+              <span class="h-2 w-2 shrink-0 animate-pulse rounded-full bg-[#10b981]"></span>
+              <span class="font-code-sm text-code-sm truncate text-on-surface-variant">
                 100% Client-side sandbox • Zero telemetry
               </span>
             </div>
             <!-- External Hardware Keyboard Hint -->
-            <div class="hidden sm:flex items-center gap-1 shrink-0">
+            <div class="hidden shrink-0 items-center gap-1 sm:flex">
               <span class="font-kbd text-kbd text-outline">Navigate</span>
               <span
-                class="px-1 py-0.5 rounded bg-surface-container-high font-kbd text-kbd text-on-surface-variant"
+                class="font-kbd text-kbd rounded bg-surface-container-high px-1 py-0.5 text-on-surface-variant"
                 >↑↓</span
               >
-              <span class="font-kbd text-kbd text-outline ml-1">Select</span>
+              <span class="font-kbd text-kbd ml-1 text-outline">Select</span>
               <span
-                class="px-1 py-0.5 rounded bg-surface-container-high font-kbd text-kbd text-on-surface-variant"
+                class="font-kbd text-kbd rounded bg-surface-container-high px-1 py-0.5 text-on-surface-variant"
                 >↵</span
               >
             </div>

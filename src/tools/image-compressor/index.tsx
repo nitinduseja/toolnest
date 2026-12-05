@@ -174,30 +174,30 @@ export const ImageCompressorTool: React.FC = () => {
   const doneCount = items.filter((i) => i.status === 'done').length;
 
   return (
-    <div className="space-y-6 max-w-5xl mx-auto">
+    <div className="mx-auto max-w-5xl space-y-6">
       {/* Top Banner and Quick Actions */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-4 rounded-2xl bg-surface-container-low border border-outline-variant">
+      <div className="flex flex-col justify-between gap-3 rounded-2xl border border-outline-variant bg-surface-container-low p-4 sm:flex-row sm:items-center">
         <div>
           <div className="flex items-center gap-2">
             <h2 className="text-base font-bold text-on-surface">Image Compressor & Converter</h2>
-            <span className="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-primary/10 text-primary border border-primary/20">
+            <span className="rounded-full border border-primary/20 bg-primary/10 px-2 py-0.5 text-[10px] font-semibold text-primary">
               100% In-Browser
             </span>
           </div>
-          <p className="text-xs text-outline mt-0.5">
+          <p className="mt-0.5 text-xs text-outline">
             Lossy and lossless compression, dimension resizing, and WebP conversion with zero cloud
             uploads.
           </p>
         </div>
 
-        <div className="flex items-center gap-2 flex-wrap">
+        <div className="flex flex-wrap items-center gap-2">
           <button
             type="button"
             onClick={handleLoadSample}
             disabled={isProcessing}
-            className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium bg-surface-container hover:bg-surface-container-high border border-outline-variant text-on-surface cursor-pointer"
+            className="flex cursor-pointer items-center gap-1.5 rounded-lg border border-outline-variant bg-surface-container px-3 py-1.5 text-xs font-medium text-on-surface hover:bg-surface-container-high"
           >
-            <Sparkles className="w-3.5 h-3.5 text-primary" />
+            <Sparkles className="h-3.5 w-3.5 text-primary" />
             <span>Sample Image</span>
           </button>
 
@@ -206,9 +206,9 @@ export const ImageCompressorTool: React.FC = () => {
               type="button"
               onClick={handleClearAll}
               disabled={isProcessing}
-              className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium bg-surface-container hover:bg-surface-container-high border border-outline-variant text-outline hover:text-red-500 cursor-pointer"
+              className="flex cursor-pointer items-center gap-1.5 rounded-lg border border-outline-variant bg-surface-container px-3 py-1.5 text-xs font-medium text-outline hover:bg-surface-container-high hover:text-red-500"
             >
-              <Trash2 className="w-3.5 h-3.5" />
+              <Trash2 className="h-3.5 w-3.5" />
               <span>Clear</span>
             </button>
           )}
@@ -219,8 +219,8 @@ export const ImageCompressorTool: React.FC = () => {
 
       <div className="space-y-2">
         <div className="flex items-center justify-between px-1">
-          <span className="text-xs font-semibold text-outline flex items-center gap-1.5">
-            <SlidersHorizontal className="w-3.5 h-3.5 text-primary" />
+          <span className="flex items-center gap-1.5 text-xs font-semibold text-outline">
+            <SlidersHorizontal className="h-3.5 w-3.5 text-primary" />
             <span>COMPRESSION & CONVERSION SETTINGS</span>
           </span>
           {items.length > 0 && (
@@ -228,9 +228,9 @@ export const ImageCompressorTool: React.FC = () => {
               type="button"
               onClick={() => handleRecompressAll(options)}
               disabled={isProcessing}
-              className="text-xs text-primary hover:underline flex items-center gap-1 cursor-pointer"
+              className="flex cursor-pointer items-center gap-1 text-xs text-primary hover:underline"
             >
-              <RefreshCw className={`w-3 h-3 ${isProcessing ? 'animate-spin' : ''}`} />
+              <RefreshCw className={`h-3 w-3 ${isProcessing ? 'animate-spin' : ''}`} />
               <span>Recompress All</span>
             </button>
           )}

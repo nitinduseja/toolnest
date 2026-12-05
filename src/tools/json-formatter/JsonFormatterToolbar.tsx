@@ -50,26 +50,26 @@ export const JsonFormatterToolbar: React.FC<JsonFormatterToolbarProps> = ({
   getHandoffData,
 }) => {
   return (
-    <div className="flex flex-wrap items-center justify-between gap-2 p-3 rounded-xl bg-surface-container-low border border-outline-variant">
+    <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-outline-variant bg-surface-container-low p-3">
       <div className="flex flex-wrap items-center gap-2">
         <button
           type="button"
           onClick={onPrettify}
-          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-primary-container text-on-primary-container text-xs font-semibold hover:opacity-95 shadow-sm transition-opacity"
+          className="inline-flex items-center gap-1.5 rounded-lg bg-primary-container px-3 py-1.5 text-xs font-semibold text-on-primary-container shadow-sm transition-opacity hover:opacity-95"
         >
-          <Wand2 className="w-3.5 h-3.5" />
+          <Wand2 className="h-3.5 w-3.5" />
           <span>Prettify</span>
         </button>
 
-        <div className="flex items-center bg-surface-container rounded-lg p-0.5 border border-outline-variant/40 text-xs">
+        <div className="flex items-center rounded-lg border border-outline-variant/40 bg-surface-container p-0.5 text-xs">
           {([2, 4, 'tab'] as const).map((opt) => (
             <button
               key={opt}
               type="button"
               onClick={() => onIndentChange(opt)}
-              className={`px-2 py-1 rounded text-[11px] font-mono transition-colors ${
+              className={`rounded px-2 py-1 font-mono text-[11px] transition-colors ${
                 indent === opt
-                  ? 'bg-primary text-on-primary font-semibold shadow-xs'
+                  ? 'bg-primary font-semibold text-on-primary shadow-xs'
                   : 'text-on-surface-variant hover:text-on-surface'
               }`}
             >
@@ -81,18 +81,18 @@ export const JsonFormatterToolbar: React.FC<JsonFormatterToolbarProps> = ({
         <button
           type="button"
           onClick={onMinify}
-          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-surface hover:bg-surface-container text-xs text-on-surface border border-outline-variant/60 transition-colors"
+          className="inline-flex items-center gap-1.5 rounded-lg border border-outline-variant/60 bg-surface px-3 py-1.5 text-xs text-on-surface transition-colors hover:bg-surface-container"
         >
-          <Minimize2 className="w-3.5 h-3.5" />
+          <Minimize2 className="h-3.5 w-3.5" />
           <span>Compact</span>
         </button>
 
         <button
           type="button"
           onClick={onValidate}
-          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-surface hover:bg-surface-container text-xs text-on-surface border border-outline-variant/60 transition-colors"
+          className="inline-flex items-center gap-1.5 rounded-lg border border-outline-variant/60 bg-surface px-3 py-1.5 text-xs text-on-surface transition-colors hover:bg-surface-container"
         >
-          <CheckCircle className="w-3.5 h-3.5 text-emerald-500" />
+          <CheckCircle className="h-3.5 w-3.5 text-emerald-500" />
           <span>Validate</span>
         </button>
       </div>
@@ -107,47 +107,47 @@ export const JsonFormatterToolbar: React.FC<JsonFormatterToolbarProps> = ({
         <button
           type="button"
           onClick={onUploadClick}
-          className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors"
+          className="inline-flex items-center gap-1 rounded-lg px-2.5 py-1.5 text-xs text-on-surface-variant transition-colors hover:bg-surface-container hover:text-on-surface"
           title="Upload JSON File"
         >
-          <Upload className="w-3.5 h-3.5" />
+          <Upload className="h-3.5 w-3.5" />
           <span className="hidden sm:inline">Upload</span>
         </button>
         <button
           type="button"
           onClick={onSample}
-          className="px-2.5 py-1.5 rounded-lg text-xs text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors"
+          className="rounded-lg px-2.5 py-1.5 text-xs text-on-surface-variant transition-colors hover:bg-surface-container hover:text-on-surface"
         >
           Sample
         </button>
         <button
           type="button"
           onClick={onClear}
-          className="p-1.5 rounded-lg text-outline hover:text-red-500 hover:bg-surface-container transition-colors"
+          className="rounded-lg p-1.5 text-outline transition-colors hover:bg-surface-container hover:text-red-500"
           title="Clear All"
         >
-          <Trash2 className="w-4 h-4" />
+          <Trash2 className="h-4 w-4" />
         </button>
         <div className="h-4 w-px bg-outline-variant" />
         <button
           type="button"
           onClick={onCopy}
-          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-surface hover:bg-surface-container text-xs font-medium text-on-surface border border-outline-variant/60 transition-colors"
+          className="inline-flex items-center gap-1.5 rounded-lg border border-outline-variant/60 bg-surface px-3 py-1.5 text-xs font-medium text-on-surface transition-colors hover:bg-surface-container"
         >
           {copied ? (
-            <Check className="w-3.5 h-3.5 text-emerald-500" />
+            <Check className="h-3.5 w-3.5 text-emerald-500" />
           ) : (
-            <Copy className="w-3.5 h-3.5" />
+            <Copy className="h-3.5 w-3.5" />
           )}
           <span>{copied ? 'Copied' : 'Copy'}</span>
         </button>
         <button
           type="button"
           onClick={onDownload}
-          className="p-1.5 rounded-lg text-outline hover:text-on-surface hover:bg-surface-container transition-colors"
+          className="rounded-lg p-1.5 text-outline transition-colors hover:bg-surface-container hover:text-on-surface"
           title="Download JSON"
         >
-          <Download className="w-4 h-4" />
+          <Download className="h-4 w-4" />
         </button>
       </div>
     </div>

@@ -35,12 +35,12 @@ export const CodeSnippetModal: React.FC<CodeSnippetModalProps> = ({ isOpen, requ
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-xs">
-      <div className="w-full max-w-2xl rounded-2xl bg-surface-container-low border border-outline-variant overflow-hidden shadow-2xl flex flex-col max-h-[85vh]">
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4 backdrop-blur-xs">
+      <div className="flex max-h-[85vh] w-full max-w-2xl flex-col overflow-hidden rounded-2xl border border-outline-variant bg-surface-container-low shadow-2xl">
         {/* Header */}
-        <div className="p-4 border-b border-outline-variant flex items-center justify-between">
+        <div className="flex items-center justify-between border-b border-outline-variant p-4">
           <div className="flex items-center gap-2">
-            <Code className="w-5 h-5 text-primary" />
+            <Code className="h-5 w-5 text-primary" />
             <span className="text-sm font-semibold text-on-surface">
               Generate Client Code Snippet
             </span>
@@ -48,24 +48,24 @@ export const CodeSnippetModal: React.FC<CodeSnippetModalProps> = ({ isOpen, requ
           <button
             type="button"
             onClick={onClose}
-            className="p-1.5 rounded-lg hover:bg-surface-container text-on-surface-variant hover:text-on-surface"
+            className="rounded-lg p-1.5 text-on-surface-variant hover:bg-surface-container hover:text-on-surface"
           >
-            <X className="w-4 h-4" />
+            <X className="h-4 w-4" />
           </button>
         </div>
 
         {/* Language Tabs */}
-        <div className="p-3 bg-surface-container-lowest border-b border-outline-variant/60 flex items-center justify-between flex-wrap gap-2">
-          <div className="flex items-center gap-1.5 flex-wrap">
+        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-outline-variant/60 bg-surface-container-lowest p-3">
+          <div className="flex flex-wrap items-center gap-1.5">
             {LANGUAGES.map((l) => (
               <button
                 key={l.id}
                 type="button"
                 onClick={() => setLang(l.id)}
-                className={`px-2.5 py-1 rounded-lg text-xs font-semibold border transition-all ${
+                className={`rounded-lg border px-2.5 py-1 text-xs font-semibold transition-all ${
                   lang === l.id
-                    ? 'bg-primary text-on-primary border-primary shadow-xs'
-                    : 'bg-surface-container hover:bg-surface-container-high border-outline-variant text-on-surface'
+                    ? 'border-primary bg-primary text-on-primary shadow-xs'
+                    : 'border-outline-variant bg-surface-container text-on-surface hover:bg-surface-container-high'
                 }`}
               >
                 {l.label}
@@ -76,20 +76,20 @@ export const CodeSnippetModal: React.FC<CodeSnippetModalProps> = ({ isOpen, requ
           <button
             type="button"
             onClick={handleCopy}
-            className="flex items-center gap-1 px-3 py-1.5 rounded-lg bg-surface-container hover:bg-surface-container-high text-xs font-semibold text-on-surface border border-outline-variant"
+            className="flex items-center gap-1 rounded-lg border border-outline-variant bg-surface-container px-3 py-1.5 text-xs font-semibold text-on-surface hover:bg-surface-container-high"
           >
             {copied ? (
-              <Check className="w-3.5 h-3.5 text-emerald-500" />
+              <Check className="h-3.5 w-3.5 text-emerald-500" />
             ) : (
-              <Copy className="w-3.5 h-3.5 text-primary" />
+              <Copy className="h-3.5 w-3.5 text-primary" />
             )}
             <span>{copied ? 'Copied' : 'Copy Code'}</span>
           </button>
         </div>
 
         {/* Code Content */}
-        <div className="p-4 overflow-auto flex-1 bg-surface-container-lowest">
-          <pre className="font-mono text-xs text-on-surface leading-relaxed overflow-x-auto whitespace-pre">
+        <div className="flex-1 overflow-auto bg-surface-container-lowest p-4">
+          <pre className="overflow-x-auto font-mono text-xs leading-relaxed whitespace-pre text-on-surface">
             {snippet}
           </pre>
         </div>

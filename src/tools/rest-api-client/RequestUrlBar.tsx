@@ -67,14 +67,14 @@ export const RequestUrlBar: React.FC<RequestUrlBarProps> = ({
   return (
     <div className="space-y-3">
       {/* Top action row */}
-      <div className="flex items-center justify-between flex-wrap gap-2 text-xs">
-        <div className="flex items-center gap-1.5 flex-wrap">
+      <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
+        <div className="flex flex-wrap items-center gap-1.5">
           <button
             type="button"
             onClick={onOpenHistory}
-            className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-surface-container hover:bg-surface-container-high text-on-surface border border-outline-variant font-medium transition-colors cursor-pointer"
+            className="flex cursor-pointer items-center gap-1.5 rounded-lg border border-outline-variant bg-surface-container px-2.5 py-1.5 font-medium text-on-surface transition-colors hover:bg-surface-container-high"
           >
-            <History className="w-3.5 h-3.5 text-primary shrink-0" />
+            <History className="h-3.5 w-3.5 shrink-0 text-primary" />
             <span>
               History<span className="hidden sm:inline"> & Collections</span>
             </span>
@@ -82,17 +82,17 @@ export const RequestUrlBar: React.FC<RequestUrlBarProps> = ({
           <button
             type="button"
             onClick={onOpenImport}
-            className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-surface-container hover:bg-surface-container-high text-on-surface border border-outline-variant font-medium transition-colors cursor-pointer"
+            className="flex cursor-pointer items-center gap-1.5 rounded-lg border border-outline-variant bg-surface-container px-2.5 py-1.5 font-medium text-on-surface transition-colors hover:bg-surface-container-high"
           >
-            <Upload className="w-3.5 h-3.5 text-primary shrink-0" />
+            <Upload className="h-3.5 w-3.5 shrink-0 text-primary" />
             <span>Import</span>
           </button>
           <button
             type="button"
             onClick={onOpenCodeSnippet}
-            className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-surface-container hover:bg-surface-container-high text-on-surface border border-outline-variant font-medium transition-colors cursor-pointer"
+            className="flex cursor-pointer items-center gap-1.5 rounded-lg border border-outline-variant bg-surface-container px-2.5 py-1.5 font-medium text-on-surface transition-colors hover:bg-surface-container-high"
           >
-            <Code className="w-3.5 h-3.5 text-primary shrink-0" />
+            <Code className="h-3.5 w-3.5 shrink-0 text-primary" />
             <span>
               Code<span className="hidden sm:inline"> Snippet</span>
             </span>
@@ -100,9 +100,9 @@ export const RequestUrlBar: React.FC<RequestUrlBarProps> = ({
           <button
             type="button"
             onClick={onOpenWebhookSigner}
-            className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-surface-container hover:bg-surface-container-high text-on-surface border border-outline-variant font-medium transition-colors cursor-pointer"
+            className="flex cursor-pointer items-center gap-1.5 rounded-lg border border-outline-variant bg-surface-container px-2.5 py-1.5 font-medium text-on-surface transition-colors hover:bg-surface-container-high"
           >
-            <ShieldCheck className="w-3.5 h-3.5 text-emerald-500 shrink-0" />
+            <ShieldCheck className="h-3.5 w-3.5 shrink-0 text-emerald-500" />
             <span>
               <span className="hidden sm:inline">Sign </span>Webhook
             </span>
@@ -110,13 +110,13 @@ export const RequestUrlBar: React.FC<RequestUrlBarProps> = ({
         </div>
 
         {/* Environment & Sample Dropdown */}
-        <div className="flex items-center gap-2 flex-wrap w-full sm:w-auto justify-between sm:justify-start">
+        <div className="flex w-full flex-wrap items-center justify-between gap-2 sm:w-auto sm:justify-start">
           {/* Environment dropdown */}
-          <div className="flex items-center gap-1 flex-1 sm:flex-initial">
+          <div className="flex flex-1 items-center gap-1 sm:flex-initial">
             <select
               value={activeEnvId}
               onChange={(e) => onSelectEnv(e.target.value)}
-              className="text-xs bg-surface-container border border-outline-variant rounded-lg px-2 py-1.5 text-on-surface focus:outline-hidden w-full sm:w-auto"
+              className="w-full rounded-lg border border-outline-variant bg-surface-container px-2 py-1.5 text-xs text-on-surface focus:outline-hidden sm:w-auto"
             >
               <option value="">No Environment</option>
               {environments.map((e) => (
@@ -129,14 +129,14 @@ export const RequestUrlBar: React.FC<RequestUrlBarProps> = ({
               type="button"
               onClick={onOpenEnvModal}
               title="Manage environments"
-              className="p-1.5 rounded-lg bg-surface-container hover:bg-surface-container-high border border-outline-variant text-on-surface cursor-pointer shrink-0"
+              className="shrink-0 cursor-pointer rounded-lg border border-outline-variant bg-surface-container p-1.5 text-on-surface hover:bg-surface-container-high"
             >
-              <Settings className="w-3.5 h-3.5" />
+              <Settings className="h-3.5 w-3.5" />
             </button>
           </div>
 
-          <div className="flex items-center gap-1 flex-1 sm:flex-initial">
-            <Sparkles className="w-3.5 h-3.5 text-primary shrink-0" />
+          <div className="flex flex-1 items-center gap-1 sm:flex-initial">
+            <Sparkles className="h-3.5 w-3.5 shrink-0 text-primary" />
             <select
               defaultValue=""
               onChange={(e) => {
@@ -144,7 +144,7 @@ export const RequestUrlBar: React.FC<RequestUrlBarProps> = ({
                 if (sample) onSelectSample(sample.req);
                 e.target.value = '';
               }}
-              className="text-xs bg-surface-container border border-outline-variant rounded-lg px-2 py-1.5 text-on-surface focus:outline-hidden w-full sm:w-auto"
+              className="w-full rounded-lg border border-outline-variant bg-surface-container px-2 py-1.5 text-xs text-on-surface focus:outline-hidden sm:w-auto"
             >
               <option value="" disabled>
                 Samples...
@@ -160,12 +160,12 @@ export const RequestUrlBar: React.FC<RequestUrlBarProps> = ({
       </div>
 
       {/* Main Bar */}
-      <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2 p-1.5 rounded-xl bg-surface-container-low border border-outline-variant shadow-xs">
-        <div className="flex items-center gap-2 flex-1 min-w-0">
+      <div className="flex flex-col items-stretch gap-2 rounded-xl border border-outline-variant bg-surface-container-low p-1.5 shadow-xs sm:flex-row sm:items-center">
+        <div className="flex min-w-0 flex-1 items-center gap-2">
           <select
             value={method}
             onChange={(e) => onMethodChange(e.target.value as HttpMethod)}
-            className={`font-mono font-bold text-xs uppercase px-2.5 sm:px-3 py-2 rounded-lg border focus:outline-hidden cursor-pointer shrink-0 ${METHOD_COLORS[method]}`}
+            className={`shrink-0 cursor-pointer rounded-lg border px-2.5 py-2 font-mono text-xs font-bold uppercase focus:outline-hidden sm:px-3 ${METHOD_COLORS[method]}`}
           >
             {(['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'HEAD', 'OPTIONS'] as HttpMethod[]).map(
               (m) => (
@@ -182,7 +182,7 @@ export const RequestUrlBar: React.FC<RequestUrlBarProps> = ({
             onChange={(e) => onUrlChange(e.target.value)}
             onKeyDown={handleKeyDown}
             placeholder="https://api.example.com/v1/resource or {{baseUrl}}/posts"
-            className="flex-1 bg-transparent px-2 py-2 text-xs font-mono text-on-surface focus:outline-hidden min-w-0"
+            className="min-w-0 flex-1 bg-transparent px-2 py-2 font-mono text-xs text-on-surface focus:outline-hidden"
           />
         </div>
 
@@ -190,12 +190,12 @@ export const RequestUrlBar: React.FC<RequestUrlBarProps> = ({
           type="button"
           onClick={onSend}
           disabled={isLoading || !url.trim()}
-          className="flex items-center justify-center gap-2 px-5 py-2 rounded-lg bg-primary text-on-primary hover:bg-primary/90 text-xs font-semibold shadow-xs disabled:opacity-40 transition-all active:scale-95 cursor-pointer shrink-0"
+          className="flex shrink-0 cursor-pointer items-center justify-center gap-2 rounded-lg bg-primary px-5 py-2 text-xs font-semibold text-on-primary shadow-xs transition-all hover:bg-primary/90 active:scale-95 disabled:opacity-40"
         >
           {isLoading ? (
-            <Loader2 className="w-3.5 h-3.5 animate-spin" />
+            <Loader2 className="h-3.5 w-3.5 animate-spin" />
           ) : (
-            <Send className="w-3.5 h-3.5" />
+            <Send className="h-3.5 w-3.5" />
           )}
           <span>Send</span>
         </button>

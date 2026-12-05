@@ -12,10 +12,10 @@ export const FlexControls: React.FC<FlexControlsProps> = ({ config, onChange }) 
   };
 
   return (
-    <div className="p-4 rounded-2xl bg-surface-container-low border border-outline-variant/60 space-y-4">
+    <div className="space-y-4 rounded-2xl border border-outline-variant/60 bg-surface-container-low p-4">
       {/* Direction */}
       <div className="space-y-1.5">
-        <label className="text-xs font-semibold text-outline uppercase tracking-wider">
+        <label className="text-xs font-semibold tracking-wider text-outline uppercase">
           flex-direction
         </label>
         <div className="grid grid-cols-2 gap-1.5">
@@ -24,10 +24,10 @@ export const FlexControls: React.FC<FlexControlsProps> = ({ config, onChange }) 
               key={dir}
               type="button"
               onClick={() => handleChange('direction', dir)}
-              className={`px-2.5 py-1.5 text-xs font-mono font-medium rounded-xl border transition-all ${
+              className={`rounded-xl border px-2.5 py-1.5 font-mono text-xs font-medium transition-all ${
                 config.direction === dir
-                  ? 'bg-primary text-white border-primary shadow-xs'
-                  : 'bg-surface-container border-outline-variant/60 text-outline hover:text-on-surface'
+                  ? 'border-primary bg-primary text-white shadow-xs'
+                  : 'border-outline-variant/60 bg-surface-container text-outline hover:text-on-surface'
               }`}
             >
               {dir}
@@ -38,7 +38,7 @@ export const FlexControls: React.FC<FlexControlsProps> = ({ config, onChange }) 
 
       {/* Justify Content */}
       <div className="space-y-1.5">
-        <label className="text-xs font-semibold text-outline uppercase tracking-wider">
+        <label className="text-xs font-semibold tracking-wider text-outline uppercase">
           justify-content
         </label>
         <select
@@ -46,7 +46,7 @@ export const FlexControls: React.FC<FlexControlsProps> = ({ config, onChange }) 
           onChange={(e) =>
             handleChange('justifyContent', e.target.value as FlexConfig['justifyContent'])
           }
-          className="w-full px-3 py-1.5 text-xs font-mono rounded-xl bg-surface-container border border-outline-variant/60 text-on-surface"
+          className="w-full rounded-xl border border-outline-variant/60 bg-surface-container px-3 py-1.5 font-mono text-xs text-on-surface"
         >
           <option value="flex-start">flex-start (Start)</option>
           <option value="center">center (Center)</option>
@@ -59,13 +59,13 @@ export const FlexControls: React.FC<FlexControlsProps> = ({ config, onChange }) 
 
       {/* Align Items */}
       <div className="space-y-1.5">
-        <label className="text-xs font-semibold text-outline uppercase tracking-wider">
+        <label className="text-xs font-semibold tracking-wider text-outline uppercase">
           align-items
         </label>
         <select
           value={config.alignItems}
           onChange={(e) => handleChange('alignItems', e.target.value as FlexConfig['alignItems'])}
-          className="w-full px-3 py-1.5 text-xs font-mono rounded-xl bg-surface-container border border-outline-variant/60 text-on-surface"
+          className="w-full rounded-xl border border-outline-variant/60 bg-surface-container px-3 py-1.5 font-mono text-xs text-on-surface"
         >
           <option value="stretch">stretch (Stretch)</option>
           <option value="flex-start">flex-start (Start)</option>
@@ -77,7 +77,7 @@ export const FlexControls: React.FC<FlexControlsProps> = ({ config, onChange }) 
 
       {/* Flex Wrap */}
       <div className="space-y-1.5">
-        <label className="text-xs font-semibold text-outline uppercase tracking-wider">
+        <label className="text-xs font-semibold tracking-wider text-outline uppercase">
           flex-wrap
         </label>
         <div className="grid grid-cols-3 gap-1.5">
@@ -86,10 +86,10 @@ export const FlexControls: React.FC<FlexControlsProps> = ({ config, onChange }) 
               key={w}
               type="button"
               onClick={() => handleChange('wrap', w)}
-              className={`px-2 py-1.5 text-xs font-mono font-medium rounded-xl border transition-all ${
+              className={`rounded-xl border px-2 py-1.5 font-mono text-xs font-medium transition-all ${
                 config.wrap === w
-                  ? 'bg-primary text-white border-primary shadow-xs'
-                  : 'bg-surface-container border-outline-variant/60 text-outline hover:text-on-surface'
+                  ? 'border-primary bg-primary text-white shadow-xs'
+                  : 'border-outline-variant/60 bg-surface-container text-outline hover:text-on-surface'
               }`}
             >
               {w}
@@ -101,7 +101,7 @@ export const FlexControls: React.FC<FlexControlsProps> = ({ config, onChange }) 
       {/* Gap Slider */}
       <div className="space-y-1.5">
         <div className="flex justify-between text-xs">
-          <span className="font-semibold text-outline uppercase tracking-wider">gap</span>
+          <span className="font-semibold tracking-wider text-outline uppercase">gap</span>
           <span className="font-mono text-outline">{config.gap}px</span>
         </div>
         <input
@@ -110,7 +110,7 @@ export const FlexControls: React.FC<FlexControlsProps> = ({ config, onChange }) 
           max={64}
           value={config.gap}
           onChange={(e) => handleChange('gap', Number(e.target.value))}
-          className="w-full accent-primary h-1.5 bg-surface-container-highest rounded-lg cursor-pointer"
+          className="h-1.5 w-full cursor-pointer rounded-lg bg-surface-container-highest accent-primary"
         />
       </div>
     </div>

@@ -98,7 +98,7 @@ export default function CronTimelineTool() {
   };
 
   return (
-    <div className="max-w-7xl mx-auto space-y-6">
+    <div className="mx-auto max-w-7xl space-y-6">
       <TimelineHeader
         timezone={timezone}
         onTimezoneChange={setTimezone}
@@ -112,39 +112,39 @@ export default function CronTimelineTool() {
       <TimelineStatsBar stats={stats} />
 
       {/* Tabs */}
-      <div className="flex border-b border-outline-variant gap-4 text-xs font-medium">
+      <div className="flex gap-4 border-b border-outline-variant text-xs font-medium">
         <button
           type="button"
           onClick={() => setActiveTab('timeline')}
-          className={`pb-2 flex items-center gap-1.5 transition-colors ${
+          className={`flex items-center gap-1.5 pb-2 transition-colors ${
             activeTab === 'timeline'
-              ? 'text-primary border-b-2 border-primary font-semibold'
+              ? 'border-b-2 border-primary font-semibold text-primary'
               : 'text-on-surface-variant hover:text-on-surface'
           }`}
         >
-          <Clock className="w-4 h-4" /> Timeline Gantt
+          <Clock className="h-4 w-4" /> Timeline Gantt
         </button>
         <button
           type="button"
           onClick={() => setActiveTab('density')}
-          className={`pb-2 flex items-center gap-1.5 transition-colors ${
+          className={`flex items-center gap-1.5 pb-2 transition-colors ${
             activeTab === 'density'
-              ? 'text-primary border-b-2 border-primary font-semibold'
+              ? 'border-b-2 border-primary font-semibold text-primary'
               : 'text-on-surface-variant hover:text-on-surface'
           }`}
         >
-          <Flame className="w-4 h-4" /> Load Heatmap & Collisions ({collisions.length})
+          <Flame className="h-4 w-4" /> Load Heatmap & Collisions ({collisions.length})
         </button>
         <button
           type="button"
           onClick={() => setActiveTab('upcoming')}
-          className={`pb-2 flex items-center gap-1.5 transition-colors ${
+          className={`flex items-center gap-1.5 pb-2 transition-colors ${
             activeTab === 'upcoming'
-              ? 'text-primary border-b-2 border-primary font-semibold'
+              ? 'border-b-2 border-primary font-semibold text-primary'
               : 'text-on-surface-variant hover:text-on-surface'
           }`}
         >
-          <ListOrdered className="w-4 h-4" /> Upcoming Stream
+          <ListOrdered className="h-4 w-4" /> Upcoming Stream
         </button>
       </div>
 

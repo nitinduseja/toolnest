@@ -18,16 +18,16 @@ export const AuthEditor: React.FC<AuthEditorProps> = ({ auth, onChange }) => {
   return (
     <div className="space-y-4">
       {/* Auth Type Tabs */}
-      <div className="flex items-center gap-1.5 flex-wrap">
+      <div className="flex flex-wrap items-center gap-1.5">
         {AUTH_TYPES.map((t) => (
           <button
             key={t.id}
             type="button"
             onClick={() => onChange({ ...auth, type: t.id })}
-            className={`px-3 py-1.5 rounded-lg text-xs font-semibold border transition-all ${
+            className={`rounded-lg border px-3 py-1.5 text-xs font-semibold transition-all ${
               auth.type === t.id
-                ? 'bg-primary text-on-primary border-primary shadow-xs'
-                : 'bg-surface-container hover:bg-surface-container-high border-outline-variant text-on-surface'
+                ? 'border-primary bg-primary text-on-primary shadow-xs'
+                : 'border-outline-variant bg-surface-container text-on-surface hover:bg-surface-container-high'
             }`}
           >
             {t.label}
@@ -37,24 +37,24 @@ export const AuthEditor: React.FC<AuthEditorProps> = ({ auth, onChange }) => {
 
       {/* None */}
       {auth.type === 'none' && (
-        <div className="p-4 rounded-xl bg-surface-container-lowest border border-outline-variant/60 flex items-center gap-2 text-xs text-outline">
-          <Shield className="w-4 h-4 text-emerald-500 shrink-0" />
+        <div className="flex items-center gap-2 rounded-xl border border-outline-variant/60 bg-surface-container-lowest p-4 text-xs text-outline">
+          <Shield className="h-4 w-4 shrink-0 text-emerald-500" />
           <span>This request does not include any authorization credentials.</span>
         </div>
       )}
 
       {/* Bearer */}
       {auth.type === 'bearer' && (
-        <div className="space-y-2 max-w-md">
+        <div className="max-w-md space-y-2">
           <label className="block text-xs font-semibold text-outline">Token</label>
-          <div className="flex items-center gap-2 p-2 rounded-lg bg-surface-container border border-outline-variant">
-            <KeyRound className="w-4 h-4 text-primary shrink-0" />
+          <div className="flex items-center gap-2 rounded-lg border border-outline-variant bg-surface-container p-2">
+            <KeyRound className="h-4 w-4 shrink-0 text-primary" />
             <input
               type="text"
               value={auth.bearerToken || ''}
               onChange={(e) => onChange({ ...auth, bearerToken: e.target.value })}
               placeholder="e.g. eyJhbGciOiJIUzI1NiIs..."
-              className="w-full bg-transparent text-xs font-mono text-on-surface focus:outline-hidden"
+              className="w-full bg-transparent font-mono text-xs text-on-surface focus:outline-hidden"
             />
           </div>
           <p className="text-[11px] text-outline">
@@ -65,7 +65,7 @@ export const AuthEditor: React.FC<AuthEditorProps> = ({ auth, onChange }) => {
 
       {/* Basic */}
       {auth.type === 'basic' && (
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 max-w-lg">
+        <div className="grid max-w-lg grid-cols-1 gap-3 sm:grid-cols-2">
           <div className="space-y-1">
             <label className="block text-xs font-semibold text-outline">Username</label>
             <input
@@ -73,7 +73,7 @@ export const AuthEditor: React.FC<AuthEditorProps> = ({ auth, onChange }) => {
               value={auth.basicUser || ''}
               onChange={(e) => onChange({ ...auth, basicUser: e.target.value })}
               placeholder="admin"
-              className="w-full p-2 rounded-lg bg-surface-container border border-outline-variant text-xs font-mono text-on-surface focus:outline-hidden"
+              className="w-full rounded-lg border border-outline-variant bg-surface-container p-2 font-mono text-xs text-on-surface focus:outline-hidden"
             />
           </div>
           <div className="space-y-1">
@@ -83,7 +83,7 @@ export const AuthEditor: React.FC<AuthEditorProps> = ({ auth, onChange }) => {
               value={auth.basicPassword || ''}
               onChange={(e) => onChange({ ...auth, basicPassword: e.target.value })}
               placeholder="••••••••"
-              className="w-full p-2 rounded-lg bg-surface-container border border-outline-variant text-xs font-mono text-on-surface focus:outline-hidden"
+              className="w-full rounded-lg border border-outline-variant bg-surface-container p-2 font-mono text-xs text-on-surface focus:outline-hidden"
             />
           </div>
         </div>
@@ -91,7 +91,7 @@ export const AuthEditor: React.FC<AuthEditorProps> = ({ auth, onChange }) => {
 
       {/* API Key */}
       {auth.type === 'apikey' && (
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 max-w-xl">
+        <div className="grid max-w-xl grid-cols-1 gap-3 sm:grid-cols-3">
           <div className="space-y-1">
             <label className="block text-xs font-semibold text-outline">Key Name</label>
             <input
@@ -99,7 +99,7 @@ export const AuthEditor: React.FC<AuthEditorProps> = ({ auth, onChange }) => {
               value={auth.apiKeyName || ''}
               onChange={(e) => onChange({ ...auth, apiKeyName: e.target.value })}
               placeholder="X-API-Key"
-              className="w-full p-2 rounded-lg bg-surface-container border border-outline-variant text-xs font-mono text-on-surface focus:outline-hidden"
+              className="w-full rounded-lg border border-outline-variant bg-surface-container p-2 font-mono text-xs text-on-surface focus:outline-hidden"
             />
           </div>
           <div className="space-y-1">
@@ -109,7 +109,7 @@ export const AuthEditor: React.FC<AuthEditorProps> = ({ auth, onChange }) => {
               value={auth.apiKeyValue || ''}
               onChange={(e) => onChange({ ...auth, apiKeyValue: e.target.value })}
               placeholder="secret_key_..."
-              className="w-full p-2 rounded-lg bg-surface-container border border-outline-variant text-xs font-mono text-on-surface focus:outline-hidden"
+              className="w-full rounded-lg border border-outline-variant bg-surface-container p-2 font-mono text-xs text-on-surface focus:outline-hidden"
             />
           </div>
           <div className="space-y-1">
@@ -119,7 +119,7 @@ export const AuthEditor: React.FC<AuthEditorProps> = ({ auth, onChange }) => {
               onChange={(e) =>
                 onChange({ ...auth, apiKeyLocation: e.target.value as 'header' | 'query' })
               }
-              className="w-full p-2 rounded-lg bg-surface-container border border-outline-variant text-xs text-on-surface focus:outline-hidden"
+              className="w-full rounded-lg border border-outline-variant bg-surface-container p-2 text-xs text-on-surface focus:outline-hidden"
             >
               <option value="header">Header</option>
               <option value="query">Query Parameter</option>

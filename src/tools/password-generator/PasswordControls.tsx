@@ -32,13 +32,13 @@ export const PasswordControls: React.FC<PasswordControlsProps> = ({
   onQuantityChange,
 }) => {
   return (
-    <div className="p-4 rounded-xl bg-surface-container-low border border-outline-variant space-y-4">
+    <div className="space-y-4 rounded-xl border border-outline-variant bg-surface-container-low p-4">
       {/* Mode Switcher */}
-      <div className="flex bg-surface-container rounded-lg p-0.5 border border-outline-variant/40">
+      <div className="flex rounded-lg border border-outline-variant/40 bg-surface-container p-0.5">
         <button
           type="button"
           onClick={() => onModeChange('password')}
-          className={`flex-1 py-1.5 rounded-md text-xs font-semibold transition-colors ${
+          className={`flex-1 rounded-md py-1.5 text-xs font-semibold transition-colors ${
             mode === 'password'
               ? 'bg-primary text-on-primary shadow-xs'
               : 'text-on-surface-variant hover:text-on-surface'
@@ -49,7 +49,7 @@ export const PasswordControls: React.FC<PasswordControlsProps> = ({
         <button
           type="button"
           onClick={() => onModeChange('passphrase')}
-          className={`flex-1 py-1.5 rounded-md text-xs font-semibold transition-colors ${
+          className={`flex-1 rounded-md py-1.5 text-xs font-semibold transition-colors ${
             mode === 'passphrase'
               ? 'bg-primary text-on-primary shadow-xs'
               : 'text-on-surface-variant hover:text-on-surface'
@@ -63,7 +63,7 @@ export const PasswordControls: React.FC<PasswordControlsProps> = ({
         <div className="space-y-3">
           {/* Length Slider */}
           <div>
-            <div className="flex justify-between text-xs font-medium text-on-surface mb-1">
+            <div className="mb-1 flex justify-between text-xs font-medium text-on-surface">
               <span>Password Length</span>
               <span className="font-mono font-bold text-primary">{pwdOptions.length}</span>
             </div>
@@ -75,13 +75,13 @@ export const PasswordControls: React.FC<PasswordControlsProps> = ({
               onChange={(e) =>
                 onPwdOptionsChange({ ...pwdOptions, length: Number(e.target.value) })
               }
-              className="w-full accent-primary cursor-pointer"
+              className="w-full cursor-pointer accent-primary"
             />
           </div>
 
           {/* Charset Checkboxes */}
           <div className="grid grid-cols-2 gap-2 text-xs">
-            <label className="flex items-center gap-2 text-on-surface cursor-pointer select-none">
+            <label className="flex cursor-pointer items-center gap-2 text-on-surface select-none">
               <input
                 type="checkbox"
                 checked={pwdOptions.useUpper}
@@ -90,7 +90,7 @@ export const PasswordControls: React.FC<PasswordControlsProps> = ({
               />
               <span>Uppercase (A-Z)</span>
             </label>
-            <label className="flex items-center gap-2 text-on-surface cursor-pointer select-none">
+            <label className="flex cursor-pointer items-center gap-2 text-on-surface select-none">
               <input
                 type="checkbox"
                 checked={pwdOptions.useLower}
@@ -99,7 +99,7 @@ export const PasswordControls: React.FC<PasswordControlsProps> = ({
               />
               <span>Lowercase (a-z)</span>
             </label>
-            <label className="flex items-center gap-2 text-on-surface cursor-pointer select-none">
+            <label className="flex cursor-pointer items-center gap-2 text-on-surface select-none">
               <input
                 type="checkbox"
                 checked={pwdOptions.useNumbers}
@@ -110,7 +110,7 @@ export const PasswordControls: React.FC<PasswordControlsProps> = ({
               />
               <span>Numbers (0-9)</span>
             </label>
-            <label className="flex items-center gap-2 text-on-surface cursor-pointer select-none">
+            <label className="flex cursor-pointer items-center gap-2 text-on-surface select-none">
               <input
                 type="checkbox"
                 checked={pwdOptions.useSymbols}
@@ -123,7 +123,7 @@ export const PasswordControls: React.FC<PasswordControlsProps> = ({
             </label>
           </div>
 
-          <label className="flex items-center gap-2 text-xs text-on-surface-variant cursor-pointer select-none pt-1 border-t border-outline-variant/40">
+          <label className="flex cursor-pointer items-center gap-2 border-t border-outline-variant/40 pt-1 text-xs text-on-surface-variant select-none">
             <input
               type="checkbox"
               checked={pwdOptions.excludeAmbiguous}
@@ -139,7 +139,7 @@ export const PasswordControls: React.FC<PasswordControlsProps> = ({
         <div className="space-y-3">
           {/* Word Count Slider */}
           <div>
-            <div className="flex justify-between text-xs font-medium text-on-surface mb-1">
+            <div className="mb-1 flex justify-between text-xs font-medium text-on-surface">
               <span>Word Count</span>
               <span className="font-mono font-bold text-primary">
                 {passOptions.wordCount} words
@@ -153,23 +153,23 @@ export const PasswordControls: React.FC<PasswordControlsProps> = ({
               onChange={(e) =>
                 onPassOptionsChange({ ...passOptions, wordCount: Number(e.target.value) })
               }
-              className="w-full accent-primary cursor-pointer"
+              className="w-full cursor-pointer accent-primary"
             />
           </div>
 
           {/* Separator */}
           <div>
-            <span className="block text-xs font-medium text-on-surface mb-1">Word Separator</span>
+            <span className="mb-1 block text-xs font-medium text-on-surface">Word Separator</span>
             <div className="grid grid-cols-2 gap-1.5">
               {SEPARATORS.map((sep) => (
                 <button
                   key={sep.val}
                   type="button"
                   onClick={() => onPassOptionsChange({ ...passOptions, separator: sep.val })}
-                  className={`py-1 px-2 rounded-lg text-xs font-medium border text-left transition-colors ${
+                  className={`rounded-lg border px-2 py-1 text-left text-xs font-medium transition-colors ${
                     passOptions.separator === sep.val
-                      ? 'bg-primary text-on-primary border-primary'
-                      : 'bg-surface-container border-outline-variant/60 text-on-surface hover:bg-surface-container-high'
+                      ? 'border-primary bg-primary text-on-primary'
+                      : 'border-outline-variant/60 bg-surface-container text-on-surface hover:bg-surface-container-high'
                   }`}
                 >
                   {sep.label}
@@ -179,8 +179,8 @@ export const PasswordControls: React.FC<PasswordControlsProps> = ({
           </div>
 
           {/* Capitalization & Number */}
-          <div className="flex items-center justify-between gap-2 pt-1 border-t border-outline-variant/40 text-xs">
-            <label className="flex items-center gap-2 cursor-pointer select-none text-on-surface">
+          <div className="flex items-center justify-between gap-2 border-t border-outline-variant/40 pt-1 text-xs">
+            <label className="flex cursor-pointer items-center gap-2 text-on-surface select-none">
               <input
                 type="checkbox"
                 checked={passOptions.capitalize === 'title'}
@@ -194,7 +194,7 @@ export const PasswordControls: React.FC<PasswordControlsProps> = ({
               />
               <span>Capitalize Words</span>
             </label>
-            <label className="flex items-center gap-2 cursor-pointer select-none text-on-surface">
+            <label className="flex cursor-pointer items-center gap-2 text-on-surface select-none">
               <input
                 type="checkbox"
                 checked={passOptions.includeNumber}
@@ -210,15 +210,15 @@ export const PasswordControls: React.FC<PasswordControlsProps> = ({
       )}
 
       {/* Batch Quantity */}
-      <div className="flex items-center justify-between pt-2 border-t border-outline-variant/40">
+      <div className="flex items-center justify-between border-t border-outline-variant/40 pt-2">
         <span className="text-xs font-medium text-on-surface">Generate Batch</span>
-        <div className="flex bg-surface-container rounded-lg p-0.5 border border-outline-variant/40">
+        <div className="flex rounded-lg border border-outline-variant/40 bg-surface-container p-0.5">
           {QUANTITIES.map((q) => (
             <button
               key={q}
               type="button"
               onClick={() => onQuantityChange(q)}
-              className={`px-2.5 py-0.5 rounded-md text-xs font-semibold transition-colors ${
+              className={`rounded-md px-2.5 py-0.5 text-xs font-semibold transition-colors ${
                 quantity === q
                   ? 'bg-primary text-on-primary shadow-xs'
                   : 'text-on-surface-variant hover:text-on-surface'

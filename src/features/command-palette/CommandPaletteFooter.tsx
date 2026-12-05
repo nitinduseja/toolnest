@@ -3,35 +3,35 @@ import { ShieldCheck, CornerDownLeft } from 'lucide-react';
 
 export const CommandPaletteFooter: React.FC = () => {
   return (
-    <div className="px-4 sm:px-6 py-2.5 border-t border-outline-variant/60 bg-surface-container-low dark:bg-surface-container-lowest text-[11px] text-outline flex items-center justify-between select-none">
+    <div className="flex items-center justify-between border-t border-outline-variant/60 bg-surface-container-low px-4 py-2.5 text-[11px] text-outline select-none sm:px-6 dark:bg-surface-container-lowest">
       <div className="flex items-center gap-3">
         <span className="flex items-center gap-1">
-          <kbd className="px-1.5 py-0.5 rounded bg-surface-container font-mono text-[10px] border border-outline-variant/60 text-on-surface-variant">
+          <kbd className="rounded border border-outline-variant/60 bg-surface-container px-1.5 py-0.5 font-mono text-[10px] text-on-surface-variant">
             ↑
           </kbd>
-          <kbd className="px-1.5 py-0.5 rounded bg-surface-container font-mono text-[10px] border border-outline-variant/60 text-on-surface-variant">
+          <kbd className="rounded border border-outline-variant/60 bg-surface-container px-1.5 py-0.5 font-mono text-[10px] text-on-surface-variant">
             ↓
           </kbd>
-          <span className="hidden sm:inline ml-0.5">Navigate</span>
+          <span className="ml-0.5 hidden sm:inline">Navigate</span>
         </span>
 
         <span className="flex items-center gap-1">
-          <kbd className="px-1.5 py-0.5 rounded bg-surface-container font-mono text-[10px] border border-outline-variant/60 text-on-surface-variant">
-            <CornerDownLeft className="w-2.5 h-2.5" />
+          <kbd className="rounded border border-outline-variant/60 bg-surface-container px-1.5 py-0.5 font-mono text-[10px] text-on-surface-variant">
+            <CornerDownLeft className="h-2.5 w-2.5" />
           </kbd>
-          <span className="hidden sm:inline ml-0.5">Select</span>
+          <span className="ml-0.5 hidden sm:inline">Select</span>
         </span>
 
         <span className="flex items-center gap-1">
-          <kbd className="px-1.5 py-0.5 rounded bg-surface-container font-mono text-[10px] border border-outline-variant/60 text-on-surface-variant">
+          <kbd className="rounded border border-outline-variant/60 bg-surface-container px-1.5 py-0.5 font-mono text-[10px] text-on-surface-variant">
             Esc
           </kbd>
-          <span className="hidden sm:inline ml-0.5">Close</span>
+          <span className="ml-0.5 hidden sm:inline">Close</span>
         </span>
       </div>
 
-      <div className="flex items-center gap-1.5 text-on-surface-variant font-mono text-[10px]">
-        <ShieldCheck className="w-3.5 h-3.5 text-emerald-500" />
+      <div className="flex items-center gap-1.5 font-mono text-[10px] text-on-surface-variant">
+        <ShieldCheck className="h-3.5 w-3.5 text-emerald-500" />
         <span className="hidden sm:inline">100% In-Browser Engine</span>
       </div>
     </div>

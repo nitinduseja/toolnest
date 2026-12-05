@@ -90,9 +90,9 @@ export const MockDataGeneratorTool: React.FC = () => {
   return (
     <div className="space-y-6">
       {/* Notice Ribbon */}
-      <div className="p-3.5 rounded-xl bg-surface-container-low border border-outline-variant flex items-center justify-between flex-wrap gap-2 text-xs text-on-surface-variant">
+      <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-outline-variant bg-surface-container-low p-3.5 text-xs text-on-surface-variant">
         <div className="flex items-center gap-2">
-          <Sparkles className="w-4 h-4 text-primary shrink-0" />
+          <Sparkles className="h-4 w-4 shrink-0 text-primary" />
           <span>
             <strong>Client-Side Mock Data Engine:</strong> Generates synthetic test records in
             browser memory. Zero external API calls.
@@ -101,16 +101,16 @@ export const MockDataGeneratorTool: React.FC = () => {
         <button
           type="button"
           onClick={handleReset}
-          className="flex items-center gap-1 px-2.5 py-1 rounded-lg bg-surface-container hover:bg-surface-container-high text-on-surface text-xs font-medium transition-colors"
+          className="flex items-center gap-1 rounded-lg bg-surface-container px-2.5 py-1 text-xs font-medium text-on-surface transition-colors hover:bg-surface-container-high"
         >
-          <RotateCcw className="w-3.5 h-3.5" />
+          <RotateCcw className="h-3.5 w-3.5" />
           <span>Reset</span>
         </button>
       </div>
 
       {/* Preset Schemas Chips */}
       <div className="flex flex-wrap items-center gap-2">
-        <span className="text-xs font-semibold text-outline uppercase tracking-wider">
+        <span className="text-xs font-semibold tracking-wider text-outline uppercase">
           Templates:
         </span>
         {presets.map((preset) => {
@@ -120,10 +120,10 @@ export const MockDataGeneratorTool: React.FC = () => {
               key={preset.name}
               type="button"
               onClick={() => handleSelectPreset(preset)}
-              className={`px-3 py-1 rounded-lg text-xs font-medium transition-all ${
+              className={`rounded-lg px-3 py-1 text-xs font-medium transition-all ${
                 isActive
-                  ? 'bg-primary text-on-primary border border-primary shadow-xs font-semibold'
-                  : 'bg-surface-container-low hover:bg-surface-container border border-outline-variant text-on-surface'
+                  ? 'border border-primary bg-primary font-semibold text-on-primary shadow-xs'
+                  : 'border border-outline-variant bg-surface-container-low text-on-surface hover:bg-surface-container'
               }`}
             >
               {preset.name}
@@ -133,9 +133,9 @@ export const MockDataGeneratorTool: React.FC = () => {
       </div>
 
       {/* Two Column Workspace */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
+      <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
         {/* Schema & Options Column (5 cols) */}
-        <div className="lg:col-span-5 space-y-4">
+        <div className="space-y-4 lg:col-span-5">
           <SchemaEditor
             fields={fields}
             onAddField={handleAddField}
@@ -144,18 +144,18 @@ export const MockDataGeneratorTool: React.FC = () => {
           />
 
           {/* Generator Controls */}
-          <div className="p-4 rounded-xl bg-surface-container-low border border-outline-variant space-y-3">
+          <div className="space-y-3 rounded-xl border border-outline-variant bg-surface-container-low p-4">
             <div className="flex items-center justify-between">
-              <span className="text-xs font-semibold text-outline uppercase tracking-wider">
+              <span className="text-xs font-semibold tracking-wider text-outline uppercase">
                 Rows Count
               </span>
-              <div className="flex bg-surface-container rounded-lg p-0.5 border border-outline-variant/40">
+              <div className="flex rounded-lg border border-outline-variant/40 bg-surface-container p-0.5">
                 {ROW_COUNTS.map((c) => (
                   <button
                     key={c}
                     type="button"
                     onClick={() => setCount(c)}
-                    className={`px-2 py-0.5 rounded-md text-xs font-semibold transition-colors ${
+                    className={`rounded-md px-2 py-0.5 text-xs font-semibold transition-colors ${
                       count === c
                         ? 'bg-primary text-on-primary shadow-xs'
                         : 'text-on-surface-variant hover:text-on-surface'
@@ -168,14 +168,14 @@ export const MockDataGeneratorTool: React.FC = () => {
             </div>
 
             <div className="flex items-center justify-between">
-              <span className="text-xs font-semibold text-outline uppercase tracking-wider">
+              <span className="text-xs font-semibold tracking-wider text-outline uppercase">
                 Format
               </span>
-              <div className="flex bg-surface-container rounded-lg p-0.5 border border-outline-variant/40">
+              <div className="flex rounded-lg border border-outline-variant/40 bg-surface-container p-0.5">
                 <button
                   type="button"
                   onClick={() => setFormat('json')}
-                  className={`px-3 py-1 rounded-md text-xs font-semibold transition-colors ${
+                  className={`rounded-md px-3 py-1 text-xs font-semibold transition-colors ${
                     format === 'json'
                       ? 'bg-primary text-on-primary shadow-xs'
                       : 'text-on-surface-variant hover:text-on-surface'
@@ -186,7 +186,7 @@ export const MockDataGeneratorTool: React.FC = () => {
                 <button
                   type="button"
                   onClick={() => setFormat('csv')}
-                  className={`px-3 py-1 rounded-md text-xs font-semibold transition-colors ${
+                  className={`rounded-md px-3 py-1 text-xs font-semibold transition-colors ${
                     format === 'csv'
                       ? 'bg-primary text-on-primary shadow-xs'
                       : 'text-on-surface-variant hover:text-on-surface'
@@ -200,10 +200,10 @@ export const MockDataGeneratorTool: React.FC = () => {
             <button
               type="button"
               onClick={handleRegenerate}
-              className="w-full flex items-center justify-center gap-1.5 py-2 rounded-lg bg-surface-container hover:bg-surface-container-high text-xs font-semibold text-on-surface transition-colors border border-outline-variant/60 active:scale-[0.99]"
+              className="flex w-full items-center justify-center gap-1.5 rounded-lg border border-outline-variant/60 bg-surface-container py-2 text-xs font-semibold text-on-surface transition-colors hover:bg-surface-container-high active:scale-[0.99]"
             >
               <RefreshCw
-                className={`w-3.5 h-3.5 transition-transform duration-300 ${
+                className={`h-3.5 w-3.5 transition-transform duration-300 ${
                   isRegenerating ? 'rotate-180 text-primary' : ''
                 }`}
               />
@@ -213,11 +213,11 @@ export const MockDataGeneratorTool: React.FC = () => {
         </div>
 
         {/* Live Output Column (7 cols) */}
-        <div className="lg:col-span-7 space-y-2">
+        <div className="space-y-2 lg:col-span-7">
           <div className="flex items-center justify-between px-1">
             <div className="flex items-center gap-2">
-              <FileCode className="w-4 h-4 text-primary" />
-              <span className="text-xs font-semibold text-outline uppercase tracking-wider">
+              <FileCode className="h-4 w-4 text-primary" />
+              <span className="text-xs font-semibold tracking-wider text-outline uppercase">
                 Generated {format.toUpperCase()} ({count} records)
               </span>
             </div>
@@ -227,12 +227,12 @@ export const MockDataGeneratorTool: React.FC = () => {
                 type="button"
                 onClick={handleCopy}
                 disabled={!output}
-                className="flex items-center gap-1 px-2.5 py-1 rounded-lg bg-surface-container hover:bg-surface-container-high text-xs font-medium text-on-surface transition-colors disabled:opacity-40"
+                className="flex items-center gap-1 rounded-lg bg-surface-container px-2.5 py-1 text-xs font-medium text-on-surface transition-colors hover:bg-surface-container-high disabled:opacity-40"
               >
                 {copied ? (
-                  <Check className="w-3.5 h-3.5 text-emerald-500" />
+                  <Check className="h-3.5 w-3.5 text-emerald-500" />
                 ) : (
-                  <Copy className="w-3.5 h-3.5" />
+                  <Copy className="h-3.5 w-3.5" />
                 )}
                 <span>{copied ? 'Copied' : 'Copy'}</span>
               </button>
@@ -240,15 +240,15 @@ export const MockDataGeneratorTool: React.FC = () => {
                 type="button"
                 onClick={handleDownload}
                 disabled={!output}
-                className="flex items-center gap-1 px-2.5 py-1 rounded-lg bg-surface-container hover:bg-surface-container-high text-xs font-medium text-on-surface transition-colors disabled:opacity-40"
+                className="flex items-center gap-1 rounded-lg bg-surface-container px-2.5 py-1 text-xs font-medium text-on-surface transition-colors hover:bg-surface-container-high disabled:opacity-40"
               >
-                <Download className="w-3.5 h-3.5" />
+                <Download className="h-3.5 w-3.5" />
                 <span>Download</span>
               </button>
             </div>
           </div>
 
-          <pre className="w-full h-[520px] p-4 rounded-xl bg-surface-container-lowest border border-outline-variant font-mono text-xs text-on-surface overflow-auto">
+          <pre className="h-[520px] w-full overflow-auto rounded-xl border border-outline-variant bg-surface-container-lowest p-4 font-mono text-xs text-on-surface">
             {output}
           </pre>
         </div>

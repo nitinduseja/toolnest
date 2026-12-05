@@ -19,14 +19,14 @@ export const CsvImportModal: React.FC<CsvImportModalProps> = ({ isOpen, onClose,
   };
 
   return (
-    <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-xs flex items-center justify-center p-4">
-      <div className="w-full max-w-lg bg-surface-container-low border border-outline-variant rounded-2xl p-5 space-y-4 shadow-2xl">
-        <div className="flex items-center justify-between pb-2 border-b border-outline-variant">
-          <span className="font-bold text-sm text-on-surface">Import CSV / Delimited Data</span>
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4 backdrop-blur-xs">
+      <div className="w-full max-w-lg space-y-4 rounded-2xl border border-outline-variant bg-surface-container-low p-5 shadow-2xl">
+        <div className="flex items-center justify-between border-b border-outline-variant pb-2">
+          <span className="text-sm font-bold text-on-surface">Import CSV / Delimited Data</span>
           <button
             type="button"
             onClick={onClose}
-            className="text-outline hover:text-on-surface text-xs"
+            className="text-xs text-outline hover:text-on-surface"
           >
             Cancel
           </button>
@@ -35,20 +35,20 @@ export const CsvImportModal: React.FC<CsvImportModalProps> = ({ isOpen, onClose,
           value={csvText}
           onChange={(e) => setCsvText(e.target.value)}
           placeholder="Paste comma or tab delimited rows here..."
-          className="w-full h-40 p-3 rounded-xl bg-surface-container-lowest border border-outline-variant font-mono text-xs text-on-surface placeholder:text-outline focus:outline-none"
+          className="h-40 w-full rounded-xl border border-outline-variant bg-surface-container-lowest p-3 font-mono text-xs text-on-surface placeholder:text-outline focus:outline-none"
         />
         <div className="flex justify-end gap-2">
           <button
             type="button"
             onClick={onClose}
-            className="px-3 py-1.5 rounded-lg text-xs font-medium text-on-surface hover:bg-surface-container transition-colors"
+            className="rounded-lg px-3 py-1.5 text-xs font-medium text-on-surface transition-colors hover:bg-surface-container"
           >
             Cancel
           </button>
           <button
             type="button"
             onClick={handleImport}
-            className="px-3.5 py-1.5 rounded-lg bg-primary-container text-on-primary-container text-xs font-semibold hover:opacity-95 transition-opacity"
+            className="rounded-lg bg-primary-container px-3.5 py-1.5 text-xs font-semibold text-on-primary-container transition-opacity hover:opacity-95"
           >
             Import to Grid
           </button>

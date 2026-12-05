@@ -27,16 +27,16 @@ export const ChmodPresets: React.FC<ChmodPresetsProps> = ({ state, onSelectPrese
   };
 
   return (
-    <div className="bg-surface-container-low border border-outline-variant/60 rounded-2xl p-4 sm:p-5 shadow-xs space-y-3">
+    <div className="space-y-3 rounded-2xl border border-outline-variant/60 bg-surface-container-low p-4 shadow-xs sm:p-5">
       <div className="flex items-center justify-between">
-        <h3 className="text-sm font-bold text-on-surface flex items-center gap-2">
-          <Bookmark className="w-4 h-4 text-primary" />
+        <h3 className="flex items-center gap-2 text-sm font-bold text-on-surface">
+          <Bookmark className="h-4 w-4 text-primary" />
           Common Linux Presets
         </h3>
-        <span className="text-[11px] text-outline font-medium">Click to apply profile</span>
+        <span className="text-[11px] font-medium text-outline">Click to apply profile</span>
       </div>
 
-      <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-2">
+      <div className="grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-5">
         {COMMON_CHMOD_PRESETS.map((preset) => {
           const isActive = currentOctal === preset.octal;
           return (
@@ -45,22 +45,22 @@ export const ChmodPresets: React.FC<ChmodPresetsProps> = ({ state, onSelectPrese
               type="button"
               onClick={() => handlePresetClick(preset)}
               title={preset.description}
-              className={`p-2.5 rounded-xl border text-left transition-all relative flex flex-col justify-between group ${
+              className={`group relative flex flex-col justify-between rounded-xl border p-2.5 text-left transition-all ${
                 isActive
-                  ? 'bg-primary/10 border-primary shadow-xs ring-1 ring-primary/30'
-                  : 'bg-surface border-outline-variant/50 hover:border-outline hover:bg-surface-container-high'
+                  ? 'border-primary bg-primary/10 shadow-xs ring-1 ring-primary/30'
+                  : 'border-outline-variant/50 bg-surface hover:border-outline hover:bg-surface-container-high'
               }`}
             >
               <div className="flex items-center justify-between">
-                <span className="font-mono font-bold text-xs text-on-surface flex items-center gap-1">
+                <span className="flex items-center gap-1 font-mono text-xs font-bold text-on-surface">
                   {preset.octal}
                   {preset.isWarning && (
-                    <AlertTriangle className="w-3 h-3 text-amber-500 shrink-0" />
+                    <AlertTriangle className="h-3 w-3 shrink-0 text-amber-500" />
                   )}
                 </span>
                 <span className="font-mono text-[9px] text-outline">{preset.symbolic}</span>
               </div>
-              <p className="text-[10px] text-on-surface-variant font-medium mt-1 truncate group-hover:text-on-surface">
+              <p className="mt-1 truncate text-[10px] font-medium text-on-surface-variant group-hover:text-on-surface">
                 {preset.name.split(' (')[0]}
               </p>
             </button>

@@ -8,7 +8,7 @@ interface SqlPresetsBarProps {
 export const SqlPresetsBar: React.FC<SqlPresetsBarProps> = ({ onSelect }) => {
   return (
     <div className="flex flex-wrap items-center gap-2 rounded-xl border border-outline-variant/40 bg-surface/60 p-3">
-      <span className="text-xs font-semibold uppercase tracking-wider text-outline">
+      <span className="text-xs font-semibold tracking-wider text-outline uppercase">
         Example Schemas:
       </span>
       {SQL_PRESETS.map((preset) => (

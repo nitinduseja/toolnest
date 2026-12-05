@@ -76,9 +76,9 @@ export const SqlFormatterTool: React.FC = () => {
   return (
     <div className="space-y-4">
       {/* Notice Ribbon */}
-      <div className="p-3.5 rounded-xl bg-surface-container-low border border-outline-variant flex items-center justify-between flex-wrap gap-2 text-xs text-on-surface-variant">
+      <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-outline-variant bg-surface-container-low p-3.5 text-xs text-on-surface-variant">
         <div className="flex items-center gap-2">
-          <Database className="w-4 h-4 text-primary shrink-0" />
+          <Database className="h-4 w-4 shrink-0 text-primary" />
           <span>
             <strong>Client-Side SQL Engine:</strong> Formats, indents, and beautifies SQL queries
             in-browser with zero network transmission.
@@ -88,36 +88,36 @@ export const SqlFormatterTool: React.FC = () => {
           <button
             type="button"
             onClick={() => setInput(getSampleSql())}
-            className="flex items-center gap-1 px-2.5 py-1 rounded-lg bg-surface-container hover:bg-surface-container-high text-on-surface text-xs font-medium transition-colors"
+            className="flex items-center gap-1 rounded-lg bg-surface-container px-2.5 py-1 text-xs font-medium text-on-surface transition-colors hover:bg-surface-container-high"
           >
-            <Sparkles className="w-3.5 h-3.5 text-primary" />
+            <Sparkles className="h-3.5 w-3.5 text-primary" />
             <span>Sample</span>
           </button>
           <button
             type="button"
             onClick={() => setInput('')}
             disabled={!input}
-            className="p-1 rounded text-outline hover:text-red-400 hover:bg-surface-container transition-colors disabled:opacity-40"
+            className="rounded p-1 text-outline transition-colors hover:bg-surface-container hover:text-red-400 disabled:opacity-40"
             title="Clear SQL"
           >
-            <Trash2 className="w-4 h-4" />
+            <Trash2 className="h-4 w-4" />
           </button>
         </div>
       </div>
 
       {/* Formatting Options Toolbar */}
-      <div className="flex flex-wrap items-center justify-between gap-3 p-3 rounded-xl bg-surface-container-low border border-outline-variant text-xs">
+      <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-outline-variant bg-surface-container-low p-3 text-xs">
         <div className="flex flex-wrap items-center gap-4">
           {/* Keyword Casing Selector */}
           <div className="flex items-center gap-2">
-            <span className="font-semibold text-outline uppercase tracking-wider text-[11px]">
+            <span className="text-[11px] font-semibold tracking-wider text-outline uppercase">
               Keyword Case
             </span>
-            <div className="flex bg-surface-container rounded-lg p-0.5 border border-outline-variant/40">
+            <div className="flex rounded-lg border border-outline-variant/40 bg-surface-container p-0.5">
               <button
                 type="button"
                 onClick={() => setKeywordCase('upper')}
-                className={`px-2.5 py-1 rounded-md font-semibold transition-colors ${
+                className={`rounded-md px-2.5 py-1 font-semibold transition-colors ${
                   keywordCase === 'upper'
                     ? 'bg-primary text-on-primary shadow-xs'
                     : 'text-on-surface-variant hover:text-on-surface'
@@ -128,7 +128,7 @@ export const SqlFormatterTool: React.FC = () => {
               <button
                 type="button"
                 onClick={() => setKeywordCase('lower')}
-                className={`px-2.5 py-1 rounded-md font-semibold transition-colors ${
+                className={`rounded-md px-2.5 py-1 font-semibold transition-colors ${
                   keywordCase === 'lower'
                     ? 'bg-primary text-on-primary shadow-xs'
                     : 'text-on-surface-variant hover:text-on-surface'
@@ -139,7 +139,7 @@ export const SqlFormatterTool: React.FC = () => {
               <button
                 type="button"
                 onClick={() => setKeywordCase('preserve')}
-                className={`px-2.5 py-1 rounded-md font-semibold transition-colors ${
+                className={`rounded-md px-2.5 py-1 font-semibold transition-colors ${
                   keywordCase === 'preserve'
                     ? 'bg-primary text-on-primary shadow-xs'
                     : 'text-on-surface-variant hover:text-on-surface'
@@ -152,16 +152,16 @@ export const SqlFormatterTool: React.FC = () => {
 
           {/* Indent Selector */}
           <div className="flex items-center gap-2">
-            <span className="font-semibold text-outline uppercase tracking-wider text-[11px]">
+            <span className="text-[11px] font-semibold tracking-wider text-outline uppercase">
               Indent
             </span>
-            <div className="flex bg-surface-container rounded-lg p-0.5 border border-outline-variant/40">
+            <div className="flex rounded-lg border border-outline-variant/40 bg-surface-container p-0.5">
               {(['2', '4', 'tab'] as IndentSize[]).map((size) => (
                 <button
                   key={size}
                   type="button"
                   onClick={() => setIndent(size)}
-                  className={`px-2.5 py-1 rounded-md font-semibold transition-colors ${
+                  className={`rounded-md px-2.5 py-1 font-semibold transition-colors ${
                     indent === size
                       ? 'bg-primary text-on-primary shadow-xs'
                       : 'text-on-surface-variant hover:text-on-surface'
@@ -185,22 +185,22 @@ export const SqlFormatterTool: React.FC = () => {
             type="button"
             onClick={handleMinify}
             disabled={!input}
-            className="flex items-center gap-1 px-3 py-1.5 rounded-lg bg-surface-container hover:bg-surface-container-high text-on-surface font-medium transition-colors disabled:opacity-40"
+            className="flex items-center gap-1 rounded-lg bg-surface-container px-3 py-1.5 font-medium text-on-surface transition-colors hover:bg-surface-container-high disabled:opacity-40"
             title="Collapse into a single line"
           >
-            <Minimize2 className="w-3.5 h-3.5" />
+            <Minimize2 className="h-3.5 w-3.5" />
             <span>Minify</span>
           </button>
           <button
             type="button"
             onClick={handleCopy}
             disabled={!output}
-            className="flex items-center gap-1 px-3 py-1.5 rounded-lg bg-surface-container hover:bg-surface-container-high text-on-surface font-medium transition-colors disabled:opacity-40"
+            className="flex items-center gap-1 rounded-lg bg-surface-container px-3 py-1.5 font-medium text-on-surface transition-colors hover:bg-surface-container-high disabled:opacity-40"
           >
             {copied ? (
-              <Check className="w-3.5 h-3.5 text-emerald-500" />
+              <Check className="h-3.5 w-3.5 text-emerald-500" />
             ) : (
-              <Copy className="w-3.5 h-3.5" />
+              <Copy className="h-3.5 w-3.5" />
             )}
             <span>{copied ? 'Copied' : 'Copy'}</span>
           </button>
@@ -208,24 +208,24 @@ export const SqlFormatterTool: React.FC = () => {
             type="button"
             onClick={handleDownload}
             disabled={!output}
-            className="flex items-center gap-1 px-3 py-1.5 rounded-lg bg-surface-container hover:bg-surface-container-high text-on-surface font-medium transition-colors disabled:opacity-40"
+            className="flex items-center gap-1 rounded-lg bg-surface-container px-3 py-1.5 font-medium text-on-surface transition-colors hover:bg-surface-container-high disabled:opacity-40"
             title="Download .sql file"
           >
-            <Download className="w-3.5 h-3.5" />
+            <Download className="h-3.5 w-3.5" />
             <span>Export</span>
           </button>
         </div>
       </div>
 
       {/* Editor & Preview Panes */}
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
+      <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
         {/* Input Editor */}
         <div className="space-y-2">
           <div className="flex items-center justify-between px-1">
-            <label className="text-xs font-semibold text-outline uppercase tracking-wider">
+            <label className="text-xs font-semibold tracking-wider text-outline uppercase">
               Input SQL Query
             </label>
-            <span className="text-[11px] font-mono text-outline">
+            <span className="font-mono text-[11px] text-outline">
               {input.length} chars • {input ? input.split('\n').length : 0} lines
             </span>
           </div>
@@ -233,17 +233,17 @@ export const SqlFormatterTool: React.FC = () => {
             value={input}
             onChange={(e) => setInput(e.target.value)}
             placeholder="Paste raw SQL query here..."
-            className="w-full h-80 sm:h-[460px] p-4 rounded-xl bg-surface-container-low border border-outline-variant font-mono text-xs text-on-surface placeholder:text-outline focus:outline-none focus:ring-2 focus:ring-primary-container resize-y"
+            className="h-80 w-full resize-y rounded-xl border border-outline-variant bg-surface-container-low p-4 font-mono text-xs text-on-surface placeholder:text-outline focus:ring-2 focus:ring-primary-container focus:outline-none sm:h-[460px]"
           />
         </div>
 
         {/* Formatted Output */}
         <div className="space-y-2">
           <div className="flex items-center justify-between px-1">
-            <label className="text-xs font-semibold text-outline uppercase tracking-wider">
+            <label className="text-xs font-semibold tracking-wider text-outline uppercase">
               Formatted SQL
             </label>
-            <span className="text-[11px] font-mono text-outline">
+            <span className="font-mono text-[11px] text-outline">
               {output.length} chars • {output ? output.split('\n').length : 0} lines
             </span>
           </div>
@@ -251,7 +251,7 @@ export const SqlFormatterTool: React.FC = () => {
             readOnly
             value={output}
             placeholder="Formatted query will appear here..."
-            className="w-full h-80 sm:h-[460px] p-4 rounded-xl bg-surface-container-lowest border border-outline-variant font-mono text-xs text-on-surface placeholder:text-outline focus:outline-none resize-y"
+            className="h-80 w-full resize-y rounded-xl border border-outline-variant bg-surface-container-lowest p-4 font-mono text-xs text-on-surface placeholder:text-outline focus:outline-none sm:h-[460px]"
           />
         </div>
       </div>

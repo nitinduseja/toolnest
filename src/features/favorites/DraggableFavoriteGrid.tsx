@@ -57,16 +57,16 @@ export const DraggableFavoriteGrid: React.FC<DraggableFavoriteGridProps> = ({
               setDragOverId(null);
             }}
             className={`relative rounded-2xl transition-all ${
-              isDragged ? 'opacity-50 scale-[0.98]' : ''
+              isDragged ? 'scale-[0.98] opacity-50' : ''
             } ${isOver ? 'ring-2 ring-primary ring-offset-2 ring-offset-surface' : ''}`}
           >
             {/* Subtle Reorder Handle Bar */}
-            <div className="flex items-center justify-between px-3 py-1 mb-1 rounded-xl bg-surface-container/70 border border-outline-variant/60 text-[11px] text-outline">
+            <div className="mb-1 flex items-center justify-between rounded-xl border border-outline-variant/60 bg-surface-container/70 px-3 py-1 text-[11px] text-outline">
               <div
-                className="flex items-center gap-1.5 cursor-grab active:cursor-grabbing select-none"
+                className="flex cursor-grab items-center gap-1.5 select-none active:cursor-grabbing"
                 title="Drag card to reorder"
               >
-                <GripHorizontal className="w-3.5 h-3.5 text-primary" />
+                <GripHorizontal className="h-3.5 w-3.5 text-primary" />
                 <span className="font-mono">#{index + 1}</span>
               </div>
 
@@ -76,18 +76,18 @@ export const DraggableFavoriteGrid: React.FC<DraggableFavoriteGridProps> = ({
                   disabled={index === 0}
                   onClick={() => onMoveStep(tool.id, 'up')}
                   aria-label={`Move ${tool.name} earlier`}
-                  className="p-0.5 rounded hover:bg-surface-container-high hover:text-on-surface disabled:opacity-30 cursor-pointer disabled:cursor-not-allowed"
+                  className="cursor-pointer rounded p-0.5 hover:bg-surface-container-high hover:text-on-surface disabled:cursor-not-allowed disabled:opacity-30"
                 >
-                  <ChevronLeft className="w-3.5 h-3.5" />
+                  <ChevronLeft className="h-3.5 w-3.5" />
                 </button>
                 <button
                   type="button"
                   disabled={index === tools.length - 1}
                   onClick={() => onMoveStep(tool.id, 'down')}
                   aria-label={`Move ${tool.name} later`}
-                  className="p-0.5 rounded hover:bg-surface-container-high hover:text-on-surface disabled:opacity-30 cursor-pointer disabled:cursor-not-allowed"
+                  className="cursor-pointer rounded p-0.5 hover:bg-surface-container-high hover:text-on-surface disabled:cursor-not-allowed disabled:opacity-30"
                 >
-                  <ChevronRight className="w-3.5 h-3.5" />
+                  <ChevronRight className="h-3.5 w-3.5" />
                 </button>
               </div>
             </div>

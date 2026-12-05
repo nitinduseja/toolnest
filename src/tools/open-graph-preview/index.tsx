@@ -42,18 +42,18 @@ export const OpenGraphPreviewTool: React.FC = () => {
   };
 
   return (
-    <div className="space-y-6 max-w-6xl mx-auto pb-12">
+    <div className="mx-auto max-w-6xl space-y-6 pb-12">
       {/* Banner */}
-      <div className="p-4 sm:p-5 rounded-2xl bg-surface-container-low border border-outline-variant/60 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <div className="flex flex-col justify-between gap-4 rounded-2xl border border-outline-variant/60 bg-surface-container-low p-4 sm:flex-row sm:items-center sm:p-5">
         <div className="flex items-center gap-3">
-          <div className="p-2.5 rounded-xl bg-primary/10 text-primary">
-            <Share2 className="w-5 h-5" />
+          <div className="rounded-xl bg-primary/10 p-2.5 text-primary">
+            <Share2 className="h-5 w-5" />
           </div>
           <div>
             <h2 className="text-base font-bold text-on-surface">
               Meta Tags & Open Graph (OG) Previewer
             </h2>
-            <p className="text-xs text-outline mt-0.5">
+            <p className="mt-0.5 text-xs text-outline">
               Live preview and generate meta tags for Google, Twitter/X, Facebook, LinkedIn,
               Discord, and Slack.
             </p>
@@ -64,26 +64,26 @@ export const OpenGraphPreviewTool: React.FC = () => {
           <button
             type="button"
             onClick={() => handleSelectPreset(OG_PRESETS[0])}
-            className="flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold rounded-xl border border-outline-variant hover:bg-surface-container text-outline hover:text-on-surface transition-all"
+            className="flex items-center gap-1.5 rounded-xl border border-outline-variant px-3 py-1.5 text-xs font-semibold text-outline transition-all hover:bg-surface-container hover:text-on-surface"
             title="Reset to default preset"
           >
-            <RotateCcw className="w-3.5 h-3.5" />
+            <RotateCcw className="h-3.5 w-3.5" />
             <span>Reset</span>
           </button>
           <button
             type="button"
             onClick={handleDownload}
-            className="flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold rounded-xl border border-outline-variant hover:bg-surface-container text-on-surface transition-all"
+            className="flex items-center gap-1.5 rounded-xl border border-outline-variant px-3 py-1.5 text-xs font-semibold text-on-surface transition-all hover:bg-surface-container"
           >
-            <Download className="w-3.5 h-3.5" />
+            <Download className="h-3.5 w-3.5" />
             <span>Download</span>
           </button>
           <button
             type="button"
             onClick={handleCopy}
-            className="flex items-center gap-1.5 px-3.5 py-1.5 text-xs font-bold rounded-xl bg-primary text-white shadow-xs hover:bg-primary/90 transition-all"
+            className="flex items-center gap-1.5 rounded-xl bg-primary px-3.5 py-1.5 text-xs font-bold text-white shadow-xs transition-all hover:bg-primary/90"
           >
-            {copied ? <Check className="w-3.5 h-3.5" /> : <Copy className="w-3.5 h-3.5" />}
+            {copied ? <Check className="h-3.5 w-3.5" /> : <Copy className="h-3.5 w-3.5" />}
             <span>{copied ? 'Copied HTML!' : 'Copy Tags'}</span>
           </button>
         </div>
@@ -93,7 +93,7 @@ export const OpenGraphPreviewTool: React.FC = () => {
       <OgPresetsBar onSelectPreset={handleSelectPreset} activeId={activePresetId} />
 
       {/* Main Workspace: 2-Column Grid */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+      <div className="grid grid-cols-1 items-start gap-6 lg:grid-cols-12">
         {/* Left Form: 5 cols on lg */}
         <div className="lg:col-span-5">
           <OgConfigForm config={config} onChange={handleFormChange} />
@@ -106,14 +106,14 @@ export const OpenGraphPreviewTool: React.FC = () => {
       </div>
 
       {/* Generated Meta Tags Drawer */}
-      <div className="p-4 sm:p-5 rounded-2xl bg-surface-container-low border border-outline-variant/60 space-y-3">
+      <div className="space-y-3 rounded-2xl border border-outline-variant/60 bg-surface-container-low p-4 sm:p-5">
         <div className="flex items-center justify-between">
-          <div className="flex items-center gap-2 text-xs font-bold text-on-surface uppercase tracking-wider">
-            <Code className="w-3.5 h-3.5 text-primary" />
+          <div className="flex items-center gap-2 text-xs font-bold tracking-wider text-on-surface uppercase">
+            <Code className="h-3.5 w-3.5 text-primary" />
             <span>Generated HTML &lt;head&gt; Meta Tags</span>
           </div>
 
-          <label className="flex items-center gap-2 text-xs text-outline cursor-pointer select-none">
+          <label className="flex cursor-pointer items-center gap-2 text-xs text-outline select-none">
             <input
               type="checkbox"
               checked={includeJsonLd}
@@ -124,7 +124,7 @@ export const OpenGraphPreviewTool: React.FC = () => {
           </label>
         </div>
 
-        <pre className="p-4 rounded-xl bg-surface-container-highest/60 border border-outline-variant/50 font-mono text-xs text-on-surface overflow-x-auto leading-relaxed">
+        <pre className="overflow-x-auto rounded-xl border border-outline-variant/50 bg-surface-container-highest/60 p-4 font-mono text-xs leading-relaxed text-on-surface">
           {generatedHtml}
         </pre>
       </div>

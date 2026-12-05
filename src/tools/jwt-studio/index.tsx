@@ -130,7 +130,7 @@ export const JwtStudio: React.FC = () => {
             <div className="flex items-center justify-between">
               <label
                 htmlFor="jwt-header-editor"
-                className="text-xs font-semibold uppercase tracking-wider text-red-500"
+                className="text-xs font-semibold tracking-wider text-red-500 uppercase"
               >
                 HEADER: Algorithm & Type
               </label>
@@ -140,7 +140,7 @@ export const JwtStudio: React.FC = () => {
                     key={alg}
                     type="button"
                     onClick={() => handleSetAlgorithm(alg)}
-                    className="rounded border border-outline-variant/60 bg-surface-container-low px-2 py-0.5 text-[11px] font-mono text-on-surface-variant hover:border-primary/50"
+                    className="rounded border border-outline-variant/60 bg-surface-container-low px-2 py-0.5 font-mono text-[11px] text-on-surface-variant hover:border-primary/50"
                   >
                     {alg}
                   </button>
@@ -160,7 +160,7 @@ export const JwtStudio: React.FC = () => {
           <div className="flex flex-col gap-2 rounded-xl border border-outline-variant/50 bg-surface/70 p-4">
             <label
               htmlFor="jwt-secret-input"
-              className="text-xs font-semibold uppercase tracking-wider text-cyan-500"
+              className="text-xs font-semibold tracking-wider text-cyan-500 uppercase"
             >
               SIGNATURE SECRET KEY (HMAC)
             </label>
@@ -180,7 +180,7 @@ export const JwtStudio: React.FC = () => {
           <div className="flex items-center justify-between">
             <label
               htmlFor="jwt-payload-editor"
-              className="text-xs font-semibold uppercase tracking-wider text-purple-500"
+              className="text-xs font-semibold tracking-wider text-purple-500 uppercase"
             >
               PAYLOAD: Data Claims
             </label>

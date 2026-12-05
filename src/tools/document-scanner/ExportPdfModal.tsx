@@ -39,48 +39,48 @@ export const ExportPdfModal: React.FC<ExportPdfModalProps> = ({
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/75 backdrop-blur-xs">
-      <div className="relative w-full max-w-md rounded-2xl bg-surface-container-low border border-outline-variant overflow-hidden shadow-2xl flex flex-col">
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 p-4 backdrop-blur-xs">
+      <div className="relative flex w-full max-w-md flex-col overflow-hidden rounded-2xl border border-outline-variant bg-surface-container-low shadow-2xl">
         {/* Header */}
-        <div className="p-4 border-b border-outline-variant flex items-center justify-between">
+        <div className="flex items-center justify-between border-b border-outline-variant p-4">
           <div className="flex items-center gap-2">
-            <Download className="w-5 h-5 text-primary" />
+            <Download className="h-5 w-5 text-primary" />
             <span className="text-sm font-semibold text-on-surface">Export Document to PDF</span>
           </div>
           <button
             type="button"
             onClick={onClose}
-            className="p-1.5 rounded-lg hover:bg-surface-container text-on-surface-variant hover:text-on-surface"
+            className="rounded-lg p-1.5 text-on-surface-variant hover:bg-surface-container hover:text-on-surface"
           >
-            <X className="w-4 h-4" />
+            <X className="h-4 w-4" />
           </button>
         </div>
 
         {/* Content */}
-        <div className="p-5 space-y-4 text-xs">
+        <div className="space-y-4 p-5 text-xs">
           <div>
-            <label className="block text-outline font-medium mb-1">Document File Name</label>
-            <div className="flex items-center gap-2 p-2 rounded-lg bg-surface-container border border-outline-variant">
-              <FileText className="w-4 h-4 text-primary shrink-0" />
+            <label className="mb-1 block font-medium text-outline">Document File Name</label>
+            <div className="flex items-center gap-2 rounded-lg border border-outline-variant bg-surface-container p-2">
+              <FileText className="h-4 w-4 shrink-0 text-primary" />
               <input
                 type="text"
                 value={title}
                 onChange={(e) => setTitle(e.target.value)}
-                className="bg-transparent text-on-surface w-full focus:outline-hidden"
+                className="w-full bg-transparent text-on-surface focus:outline-hidden"
               />
             </div>
           </div>
 
           <div>
-            <label className="block text-outline font-medium mb-1">Page Format</label>
+            <label className="mb-1 block font-medium text-outline">Page Format</label>
             <div className="grid grid-cols-2 gap-2">
               <button
                 type="button"
                 onClick={() => setPageSize('a4')}
-                className={`py-2 px-3 rounded-lg border font-medium transition-colors ${
+                className={`rounded-lg border px-3 py-2 font-medium transition-colors ${
                   pageSize === 'a4'
-                    ? 'bg-primary text-on-primary border-primary'
-                    : 'bg-surface-container text-on-surface border-outline-variant'
+                    ? 'border-primary bg-primary text-on-primary'
+                    : 'border-outline-variant bg-surface-container text-on-surface'
                 }`}
               >
                 Standard A4 Page
@@ -88,10 +88,10 @@ export const ExportPdfModal: React.FC<ExportPdfModalProps> = ({
               <button
                 type="button"
                 onClick={() => setPageSize('fit')}
-                className={`py-2 px-3 rounded-lg border font-medium transition-colors ${
+                className={`rounded-lg border px-3 py-2 font-medium transition-colors ${
                   pageSize === 'fit'
-                    ? 'bg-primary text-on-primary border-primary'
-                    : 'bg-surface-container text-on-surface border-outline-variant'
+                    ? 'border-primary bg-primary text-on-primary'
+                    : 'border-outline-variant bg-surface-container text-on-surface'
                 }`}
               >
                 Fit Scan Aspect
@@ -100,22 +100,22 @@ export const ExportPdfModal: React.FC<ExportPdfModalProps> = ({
           </div>
 
           <div>
-            <label className="block text-outline font-medium mb-1">
+            <label className="mb-1 block font-medium text-outline">
               Document Watermark (Optional)
             </label>
-            <div className="flex items-center gap-2 p-2 rounded-lg bg-surface-container border border-outline-variant">
-              <Stamp className="w-4 h-4 text-outline shrink-0" />
+            <div className="flex items-center gap-2 rounded-lg border border-outline-variant bg-surface-container p-2">
+              <Stamp className="h-4 w-4 shrink-0 text-outline" />
               <input
                 type="text"
                 value={watermark}
                 onChange={(e) => setWatermark(e.target.value)}
                 placeholder="e.g. CONFIDENTIAL, DRAFT, COPY"
-                className="bg-transparent text-on-surface w-full focus:outline-hidden uppercase"
+                className="w-full bg-transparent text-on-surface uppercase focus:outline-hidden"
               />
             </div>
           </div>
 
-          <div className="p-3 rounded-xl bg-surface-container-lowest border border-outline-variant/60 space-y-1 text-on-surface-variant text-[11px]">
+          <div className="space-y-1 rounded-xl border border-outline-variant/60 bg-surface-container-lowest p-3 text-[11px] text-on-surface-variant">
             <p>✓ {pages.length} scanned pages included</p>
             <p>✓ Invisible searchable OCR text layer embedded</p>
             <p>✓ Digital signatures & stamps applied</p>
@@ -123,11 +123,11 @@ export const ExportPdfModal: React.FC<ExportPdfModalProps> = ({
         </div>
 
         {/* Footer */}
-        <div className="p-3 bg-surface-container-lowest border-t border-outline-variant flex items-center justify-end gap-2">
+        <div className="flex items-center justify-end gap-2 border-t border-outline-variant bg-surface-container-lowest p-3">
           <button
             type="button"
             onClick={onClose}
-            className="px-3 py-1.5 rounded-lg text-xs font-semibold text-on-surface hover:bg-surface-container"
+            className="rounded-lg px-3 py-1.5 text-xs font-semibold text-on-surface hover:bg-surface-container"
           >
             Cancel
           </button>
@@ -135,12 +135,12 @@ export const ExportPdfModal: React.FC<ExportPdfModalProps> = ({
             type="button"
             onClick={handleDownload}
             disabled={isExporting}
-            className="flex items-center gap-1.5 px-4 py-2 rounded-lg bg-primary text-on-primary hover:bg-primary/90 text-xs font-semibold shadow-xs disabled:opacity-40"
+            className="flex items-center gap-1.5 rounded-lg bg-primary px-4 py-2 text-xs font-semibold text-on-primary shadow-xs hover:bg-primary/90 disabled:opacity-40"
           >
             {isExporting ? (
-              <Loader2 className="w-3.5 h-3.5 animate-spin" />
+              <Loader2 className="h-3.5 w-3.5 animate-spin" />
             ) : (
-              <Download className="w-3.5 h-3.5" />
+              <Download className="h-3.5 w-3.5" />
             )}
             <span>{isExporting ? 'Generating PDF...' : 'Download PDF'}</span>
           </button>

@@ -32,21 +32,21 @@ export const OpenApiEndpointDrawer: React.FC<OpenApiEndpointDrawerProps> = ({ en
   };
 
   return (
-    <div className="p-5 rounded-2xl bg-surface-container-low border border-outline-variant/60 space-y-5">
+    <div className="space-y-5 rounded-2xl border border-outline-variant/60 bg-surface-container-low p-5">
       {/* Header Info */}
-      <div className="space-y-1.5 pb-3 border-b border-outline-variant/40">
+      <div className="space-y-1.5 border-b border-outline-variant/40 pb-3">
         <div className="flex items-center gap-2">
-          <span className="px-2.5 py-1 text-xs font-mono font-bold rounded-lg bg-primary/10 text-primary border border-primary/20">
+          <span className="rounded-lg border border-primary/20 bg-primary/10 px-2.5 py-1 font-mono text-xs font-bold text-primary">
             {endpoint.method}
           </span>
-          <h3 className="font-mono text-sm font-bold text-on-surface break-all">{endpoint.path}</h3>
+          <h3 className="font-mono text-sm font-bold break-all text-on-surface">{endpoint.path}</h3>
         </div>
         <p className="text-xs text-outline">{endpoint.summary}</p>
-        <div className="flex flex-wrap gap-1 mt-1">
+        <div className="mt-1 flex flex-wrap gap-1">
           {endpoint.tags.map((t) => (
             <span
               key={t}
-              className="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-surface-container border border-outline-variant/40 text-outline"
+              className="rounded-full border border-outline-variant/40 bg-surface-container px-2 py-0.5 text-[10px] font-semibold text-outline"
             >
               {t}
             </span>
@@ -57,13 +57,13 @@ export const OpenApiEndpointDrawer: React.FC<OpenApiEndpointDrawerProps> = ({ en
       {/* Parameters Table */}
       {endpoint.parameters.length > 0 && (
         <div className="space-y-2">
-          <span className="text-xs font-bold text-on-surface uppercase tracking-wider">
+          <span className="text-xs font-bold tracking-wider text-on-surface uppercase">
             Parameters ({endpoint.parameters.length})
           </span>
           <div className="overflow-x-auto rounded-xl border border-outline-variant/60 bg-surface-container">
-            <table className="w-full text-left border-collapse text-xs">
+            <table className="w-full border-collapse text-left text-xs">
               <thead>
-                <tr className="border-b border-outline-variant/40 text-[10px] uppercase font-semibold text-outline">
+                <tr className="border-b border-outline-variant/40 text-[10px] font-semibold text-outline uppercase">
                   <th className="p-2.5">Name</th>
                   <th className="p-2.5">In</th>
                   <th className="p-2.5">Type</th>
@@ -78,9 +78,9 @@ export const OpenApiEndpointDrawer: React.FC<OpenApiEndpointDrawerProps> = ({ en
                     <td className="p-2.5 text-primary">{p.type}</td>
                     <td className="p-2.5">
                       {p.required ? (
-                        <span className="text-error font-bold text-[10px]">YES</span>
+                        <span className="text-[10px] font-bold text-error">YES</span>
                       ) : (
-                        <span className="text-outline text-[10px]">optional</span>
+                        <span className="text-[10px] text-outline">optional</span>
                       )}
                     </td>
                   </tr>
@@ -94,24 +94,24 @@ export const OpenApiEndpointDrawer: React.FC<OpenApiEndpointDrawerProps> = ({ en
       {/* Generated Mock Response */}
       <div className="space-y-2">
         <div className="flex items-center justify-between">
-          <div className="flex items-center gap-1.5 text-xs font-bold text-on-surface uppercase tracking-wider">
-            <FileCode className="w-3.5 h-3.5 text-primary" />
+          <div className="flex items-center gap-1.5 text-xs font-bold tracking-wider text-on-surface uppercase">
+            <FileCode className="h-3.5 w-3.5 text-primary" />
             <span>Mock Response JSON ({endpoint.responseStatus})</span>
           </div>
           <button
             type="button"
             onClick={handleCopyMock}
-            className="flex items-center gap-1 px-2.5 py-1 text-xs font-semibold rounded-lg bg-surface-container hover:bg-surface-container-high border border-outline-variant/60 text-on-surface transition-all"
+            className="flex items-center gap-1 rounded-lg border border-outline-variant/60 bg-surface-container px-2.5 py-1 text-xs font-semibold text-on-surface transition-all hover:bg-surface-container-high"
           >
             {copiedMock ? (
-              <Check className="w-3 h-3 text-emerald-500" />
+              <Check className="h-3 w-3 text-emerald-500" />
             ) : (
-              <Copy className="w-3 h-3" />
+              <Copy className="h-3 w-3" />
             )}
             <span>{copiedMock ? 'Copied' : 'Copy Mock'}</span>
           </button>
         </div>
-        <pre className="p-3.5 rounded-xl bg-surface-container border border-outline-variant/60 font-mono text-xs text-on-surface overflow-x-auto max-h-48 leading-relaxed">
+        <pre className="max-h-48 overflow-x-auto rounded-xl border border-outline-variant/60 bg-surface-container p-3.5 font-mono text-xs leading-relaxed text-on-surface">
           {JSON.stringify(mockData, null, 2)}
         </pre>
       </div>
@@ -119,24 +119,24 @@ export const OpenApiEndpointDrawer: React.FC<OpenApiEndpointDrawerProps> = ({ en
       {/* Generated cURL command */}
       <div className="space-y-2">
         <div className="flex items-center justify-between">
-          <div className="flex items-center gap-1.5 text-xs font-bold text-on-surface uppercase tracking-wider">
-            <Terminal className="w-3.5 h-3.5 text-primary" />
+          <div className="flex items-center gap-1.5 text-xs font-bold tracking-wider text-on-surface uppercase">
+            <Terminal className="h-3.5 w-3.5 text-primary" />
             <span>Ready-to-use cURL</span>
           </div>
           <button
             type="button"
             onClick={handleCopyCurl}
-            className="flex items-center gap-1 px-2.5 py-1 text-xs font-semibold rounded-lg bg-surface-container hover:bg-surface-container-high border border-outline-variant/60 text-on-surface transition-all"
+            className="flex items-center gap-1 rounded-lg border border-outline-variant/60 bg-surface-container px-2.5 py-1 text-xs font-semibold text-on-surface transition-all hover:bg-surface-container-high"
           >
             {copiedCurl ? (
-              <Check className="w-3 h-3 text-emerald-500" />
+              <Check className="h-3 w-3 text-emerald-500" />
             ) : (
-              <Copy className="w-3 h-3" />
+              <Copy className="h-3 w-3" />
             )}
             <span>{copiedCurl ? 'Copied' : 'Copy cURL'}</span>
           </button>
         </div>
-        <pre className="p-3.5 rounded-xl bg-surface-container border border-outline-variant/60 font-mono text-xs text-on-surface overflow-x-auto leading-relaxed">
+        <pre className="overflow-x-auto rounded-xl border border-outline-variant/60 bg-surface-container p-3.5 font-mono text-xs leading-relaxed text-on-surface">
           {curlCmd}
         </pre>
       </div>

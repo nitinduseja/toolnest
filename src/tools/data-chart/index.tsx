@@ -73,17 +73,17 @@ export default function DataChartTool() {
   }, [data, columns]);
 
   return (
-    <div className="max-w-7xl mx-auto space-y-6">
+    <div className="mx-auto max-w-7xl space-y-6">
       {/* Top Header bar */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-4 bg-surface-container-low border border-outline-variant/60 rounded-xl">
+      <div className="flex flex-col justify-between gap-3 rounded-xl border border-outline-variant/60 bg-surface-container-low p-4 sm:flex-row sm:items-center">
         <div className="flex items-center gap-3">
-          <div className="p-2 bg-primary/10 border border-primary/20 rounded-lg text-primary">
-            <BarChart2 className="w-5 h-5" />
+          <div className="rounded-lg border border-primary/20 bg-primary/10 p-2 text-primary">
+            <BarChart2 className="h-5 w-5" />
           </div>
           <div>
-            <h2 className="text-base font-bold text-on-surface flex items-center gap-2">
+            <h2 className="flex items-center gap-2 text-base font-bold text-on-surface">
               Data Pivot & Chart Visualizer
-              <span className="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20">
+              <span className="rounded-full border border-emerald-500/20 bg-emerald-500/10 px-2 py-0.5 text-[10px] font-semibold text-emerald-600 dark:text-emerald-400">
                 {data.length} records
               </span>
             </h2>
@@ -96,29 +96,29 @@ export default function DataChartTool() {
 
         <div className="flex items-center gap-2">
           {/* View Toggles */}
-          <div className="flex items-center bg-surface-container border border-outline-variant rounded-lg p-0.5 text-xs">
+          <div className="flex items-center rounded-lg border border-outline-variant bg-surface-container p-0.5 text-xs">
             <button
               type="button"
               onClick={() => setActiveView('chart')}
-              className={`flex items-center gap-1.5 px-3 py-1.5 rounded-md transition-colors ${
+              className={`flex items-center gap-1.5 rounded-md px-3 py-1.5 transition-colors ${
                 activeView === 'chart'
-                  ? 'bg-primary text-on-primary font-medium shadow-sm'
+                  ? 'bg-primary font-medium text-on-primary shadow-sm'
                   : 'text-on-surface-variant hover:text-on-surface'
               }`}
             >
-              <BarChart2 className="w-3.5 h-3.5" />
+              <BarChart2 className="h-3.5 w-3.5" />
               Chart View
             </button>
             <button
               type="button"
               onClick={() => setActiveView('table')}
-              className={`flex items-center gap-1.5 px-3 py-1.5 rounded-md transition-colors ${
+              className={`flex items-center gap-1.5 rounded-md px-3 py-1.5 transition-colors ${
                 activeView === 'table'
-                  ? 'bg-primary text-on-primary font-medium shadow-sm'
+                  ? 'bg-primary font-medium text-on-primary shadow-sm'
                   : 'text-on-surface-variant hover:text-on-surface'
               }`}
             >
-              <Table className="w-3.5 h-3.5" />
+              <Table className="h-3.5 w-3.5" />
               Data Table
             </button>
           </div>
@@ -126,9 +126,9 @@ export default function DataChartTool() {
           <button
             type="button"
             onClick={() => setIsImportOpen(true)}
-            className="flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-on-surface bg-surface hover:bg-surface-container-high border border-outline-variant rounded-lg transition-colors"
+            className="flex items-center gap-1.5 rounded-lg border border-outline-variant bg-surface px-3 py-1.5 text-xs font-medium text-on-surface transition-colors hover:bg-surface-container-high"
           >
-            <Upload className="w-3.5 h-3.5 text-sky-500" />
+            <Upload className="h-3.5 w-3.5 text-sky-500" />
             Import Data
           </button>
 

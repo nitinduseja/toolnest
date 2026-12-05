@@ -48,12 +48,12 @@ export const ImportModal: React.FC<ImportModalProps> = ({
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-xs">
-      <div className="w-full max-w-lg rounded-2xl bg-surface-container-low border border-outline-variant overflow-hidden shadow-2xl flex flex-col">
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4 backdrop-blur-xs">
+      <div className="flex w-full max-w-lg flex-col overflow-hidden rounded-2xl border border-outline-variant bg-surface-container-low shadow-2xl">
         {/* Header */}
-        <div className="p-4 border-b border-outline-variant flex items-center justify-between">
+        <div className="flex items-center justify-between border-b border-outline-variant p-4">
           <div className="flex items-center gap-2">
-            <Upload className="w-5 h-5 text-primary" />
+            <Upload className="h-5 w-5 text-primary" />
             <span className="text-sm font-semibold text-on-surface">
               Import cURL, Postman, or OpenAPI
             </span>
@@ -61,25 +61,25 @@ export const ImportModal: React.FC<ImportModalProps> = ({
           <button
             type="button"
             onClick={onClose}
-            className="p-1.5 rounded-lg hover:bg-surface-container text-on-surface-variant hover:text-on-surface"
+            className="rounded-lg p-1.5 text-on-surface-variant hover:bg-surface-container hover:text-on-surface"
           >
-            <X className="w-4 h-4" />
+            <X className="h-4 w-4" />
           </button>
         </div>
 
         {/* Content */}
-        <div className="p-4 space-y-3">
-          <div className="flex items-center gap-3 text-[11px] text-outline flex-wrap">
+        <div className="space-y-3 p-4">
+          <div className="flex flex-wrap items-center gap-3 text-[11px] text-outline">
             <span className="flex items-center gap-1">
-              <Terminal className="w-3.5 h-3.5 text-primary" />
+              <Terminal className="h-3.5 w-3.5 text-primary" />
               <span>cURL Command</span>
             </span>
             <span className="flex items-center gap-1">
-              <FileCode className="w-3.5 h-3.5 text-blue-500" />
+              <FileCode className="h-3.5 w-3.5 text-blue-500" />
               <span>Postman Collection v2</span>
             </span>
             <span className="flex items-center gap-1">
-              <FileCode className="w-3.5 h-3.5 text-emerald-500" />
+              <FileCode className="h-3.5 w-3.5 text-emerald-500" />
               <span>OpenAPI / Swagger JSON</span>
             </span>
           </div>
@@ -89,17 +89,17 @@ export const ImportModal: React.FC<ImportModalProps> = ({
             onChange={(e) => setRawText(e.target.value)}
             rows={8}
             placeholder={`Paste cURL command or Postman/OpenAPI JSON:\n\ncurl -X POST "https://api.example.com/v1/users" \\\n  -H "Content-Type: application/json" \\\n  -d '{"name": "Alice"}'`}
-            className="w-full p-3 rounded-xl bg-surface-container-lowest border border-outline-variant font-mono text-xs text-on-surface focus:outline-hidden"
+            className="w-full rounded-xl border border-outline-variant bg-surface-container-lowest p-3 font-mono text-xs text-on-surface focus:outline-hidden"
           />
-          {errorMsg && <p className="text-xs text-red-500 font-semibold">{errorMsg}</p>}
+          {errorMsg && <p className="text-xs font-semibold text-red-500">{errorMsg}</p>}
         </div>
 
         {/* Footer */}
-        <div className="p-3 bg-surface-container-lowest border-t border-outline-variant flex items-center justify-end gap-2">
+        <div className="flex items-center justify-end gap-2 border-t border-outline-variant bg-surface-container-lowest p-3">
           <button
             type="button"
             onClick={onClose}
-            className="px-3 py-1.5 rounded-lg text-xs font-semibold text-on-surface hover:bg-surface-container"
+            className="rounded-lg px-3 py-1.5 text-xs font-semibold text-on-surface hover:bg-surface-container"
           >
             Cancel
           </button>
@@ -107,9 +107,9 @@ export const ImportModal: React.FC<ImportModalProps> = ({
             type="button"
             onClick={handleImport}
             disabled={!rawText.trim()}
-            className="flex items-center gap-1.5 px-4 py-2 rounded-lg bg-primary text-on-primary hover:bg-primary/90 text-xs font-semibold shadow-xs disabled:opacity-40"
+            className="flex items-center gap-1.5 rounded-lg bg-primary px-4 py-2 text-xs font-semibold text-on-primary shadow-xs hover:bg-primary/90 disabled:opacity-40"
           >
-            <Upload className="w-3.5 h-3.5" />
+            <Upload className="h-3.5 w-3.5" />
             <span>Parse & Import</span>
           </button>
         </div>

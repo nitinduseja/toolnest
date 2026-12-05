@@ -75,7 +75,7 @@ export const SqlToSchema: React.FC = () => {
           <div className="flex items-center justify-between">
             <label
               htmlFor="sql-ddl-input"
-              className="text-xs font-semibold uppercase tracking-wider text-outline"
+              className="text-xs font-semibold tracking-wider text-outline uppercase"
             >
               SQL CREATE TABLE DDL
             </label>

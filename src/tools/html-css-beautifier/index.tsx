@@ -88,14 +88,14 @@ export const HtmlCssBeautifierTool: React.FC = () => {
   return (
     <div className="space-y-4">
       {/* Configuration Toolbar */}
-      <div className="flex flex-wrap items-center justify-between gap-3 p-3 rounded-xl bg-surface-container-low border border-outline-variant">
+      <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-outline-variant bg-surface-container-low p-3">
         <div className="flex flex-wrap items-center gap-3">
           {/* Language selector */}
-          <div className="flex items-center gap-1 p-1 rounded-xl bg-surface-container-high border border-outline-variant/60">
+          <div className="flex items-center gap-1 rounded-xl border border-outline-variant/60 bg-surface-container-high p-1">
             <button
               type="button"
               onClick={() => handleLanguageChange('html')}
-              className={`px-3 py-1 rounded-lg text-xs font-semibold transition-colors ${
+              className={`rounded-lg px-3 py-1 text-xs font-semibold transition-colors ${
                 lang === 'html'
                   ? 'bg-primary-container text-on-primary-container shadow-xs'
                   : 'text-on-surface-variant hover:text-on-surface'
@@ -106,7 +106,7 @@ export const HtmlCssBeautifierTool: React.FC = () => {
             <button
               type="button"
               onClick={() => handleLanguageChange('css')}
-              className={`px-3 py-1 rounded-lg text-xs font-semibold transition-colors ${
+              className={`rounded-lg px-3 py-1 text-xs font-semibold transition-colors ${
                 lang === 'css'
                   ? 'bg-primary-container text-on-primary-container shadow-xs'
                   : 'text-on-surface-variant hover:text-on-surface'
@@ -117,11 +117,11 @@ export const HtmlCssBeautifierTool: React.FC = () => {
           </div>
 
           {/* Action selector */}
-          <div className="flex items-center gap-1 p-1 rounded-xl bg-surface-container-high border border-outline-variant/60">
+          <div className="flex items-center gap-1 rounded-xl border border-outline-variant/60 bg-surface-container-high p-1">
             <button
               type="button"
               onClick={() => setAction('beautify')}
-              className={`px-3 py-1 rounded-lg text-xs font-semibold transition-colors ${
+              className={`rounded-lg px-3 py-1 text-xs font-semibold transition-colors ${
                 action === 'beautify'
                   ? 'bg-primary-container text-on-primary-container shadow-xs'
                   : 'text-on-surface-variant hover:text-on-surface'
@@ -132,7 +132,7 @@ export const HtmlCssBeautifierTool: React.FC = () => {
             <button
               type="button"
               onClick={() => setAction('minify')}
-              className={`px-3 py-1 rounded-lg text-xs font-semibold transition-colors ${
+              className={`rounded-lg px-3 py-1 text-xs font-semibold transition-colors ${
                 action === 'minify'
                   ? 'bg-primary-container text-on-primary-container shadow-xs'
                   : 'text-on-surface-variant hover:text-on-surface'
@@ -148,7 +148,7 @@ export const HtmlCssBeautifierTool: React.FC = () => {
               <select
                 value={indent}
                 onChange={(e) => setIndent(Number(e.target.value))}
-                className="h-8 px-2 rounded-lg bg-surface border border-outline-variant text-xs text-on-surface focus:outline-none"
+                className="h-8 rounded-lg border border-outline-variant bg-surface px-2 text-xs text-on-surface focus:outline-none"
               >
                 <option value={2}>2 Spaces</option>
                 <option value={4}>4 Spaces</option>
@@ -161,29 +161,29 @@ export const HtmlCssBeautifierTool: React.FC = () => {
           <button
             type="button"
             onClick={() => setInput(lang === 'html' ? SAMPLES.html : SAMPLES.css)}
-            className="px-2.5 py-1.5 rounded-lg text-xs text-on-surface-variant hover:bg-surface-container transition-colors"
+            className="rounded-lg px-2.5 py-1.5 text-xs text-on-surface-variant transition-colors hover:bg-surface-container"
           >
             Sample
           </button>
           <button
             type="button"
             onClick={() => setInput('')}
-            className="p-1.5 rounded-lg text-outline hover:text-red-500 hover:bg-surface-container transition-colors"
+            className="rounded-lg p-1.5 text-outline transition-colors hover:bg-surface-container hover:text-red-500"
             title="Clear Input"
           >
-            <Trash2 className="w-4 h-4" />
+            <Trash2 className="h-4 w-4" />
           </button>
           <div className="h-4 w-px bg-outline-variant" />
           <button
             type="button"
             onClick={handleCopy}
             disabled={!output}
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-surface hover:bg-surface-container text-xs font-medium text-on-surface border border-outline-variant transition-colors disabled:opacity-40"
+            className="inline-flex items-center gap-1.5 rounded-lg border border-outline-variant bg-surface px-3 py-1.5 text-xs font-medium text-on-surface transition-colors hover:bg-surface-container disabled:opacity-40"
           >
             {copied ? (
-              <Check className="w-3.5 h-3.5 text-emerald-500" />
+              <Check className="h-3.5 w-3.5 text-emerald-500" />
             ) : (
-              <Copy className="w-3.5 h-3.5" />
+              <Copy className="h-3.5 w-3.5" />
             )}
             <span>{copied ? 'Copied' : 'Copy'}</span>
           </button>
@@ -191,18 +191,18 @@ export const HtmlCssBeautifierTool: React.FC = () => {
             type="button"
             onClick={handleDownload}
             disabled={!output}
-            className="p-1.5 rounded-lg text-outline hover:text-on-surface hover:bg-surface-container transition-colors disabled:opacity-40"
+            className="rounded-lg p-1.5 text-outline transition-colors hover:bg-surface-container hover:text-on-surface disabled:opacity-40"
             title="Download file"
           >
-            <Download className="w-4 h-4" />
+            <Download className="h-4 w-4" />
           </button>
         </div>
       </div>
 
       {/* Split Editors */}
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
+      <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
         <div className="space-y-2">
-          <div className="flex items-center justify-between text-xs text-outline px-1">
+          <div className="flex items-center justify-between px-1 text-xs text-outline">
             <span className="font-medium text-on-surface">{lang.toUpperCase()} Source Input</span>
             <span className="font-mono text-[11px]">{input.length} chars</span>
           </div>
@@ -210,17 +210,17 @@ export const HtmlCssBeautifierTool: React.FC = () => {
             value={input}
             onChange={(e) => setInput(e.target.value)}
             placeholder={`Paste raw ${lang.toUpperCase()} markup here...`}
-            className="w-full h-80 sm:h-96 p-4 rounded-xl bg-surface-container-low border border-outline-variant font-mono text-xs text-on-surface placeholder:text-outline focus:outline-none focus:ring-2 focus:ring-primary-container resize-y"
+            className="h-80 w-full resize-y rounded-xl border border-outline-variant bg-surface-container-low p-4 font-mono text-xs text-on-surface placeholder:text-outline focus:ring-2 focus:ring-primary-container focus:outline-none sm:h-96"
           />
         </div>
 
         <div className="space-y-2">
-          <div className="flex items-center justify-between text-xs text-outline px-1">
+          <div className="flex items-center justify-between px-1 text-xs text-outline">
             <span className="font-medium text-on-surface">
               {action === 'beautify' ? 'Beautified Output' : 'Minified Output'}
             </span>
-            <div className="flex items-center gap-1.5 text-[11px] font-mono text-outline">
-              <Code className="w-3.5 h-3.5 text-primary" />
+            <div className="flex items-center gap-1.5 font-mono text-[11px] text-outline">
+              <Code className="h-3.5 w-3.5 text-primary" />
               <span>{output.length} chars</span>
             </div>
           </div>
@@ -228,14 +228,14 @@ export const HtmlCssBeautifierTool: React.FC = () => {
             readOnly
             value={output}
             placeholder="Formatted output will appear here..."
-            className="w-full h-80 sm:h-96 p-4 rounded-xl bg-surface-container-lowest border border-outline-variant font-mono text-xs text-on-surface placeholder:text-outline focus:outline-none resize-y"
+            className="h-80 w-full resize-y rounded-xl border border-outline-variant bg-surface-container-lowest p-4 font-mono text-xs text-on-surface placeholder:text-outline focus:outline-none sm:h-96"
           />
         </div>
       </div>
 
       {/* Tip footer */}
-      <div className="flex items-center gap-2 text-[11px] text-outline px-1">
-        <Sparkles className="w-3.5 h-3.5 text-primary shrink-0" />
+      <div className="flex items-center gap-2 px-1 text-[11px] text-outline">
+        <Sparkles className="h-3.5 w-3.5 shrink-0 text-primary" />
         <span>
           Processed 100% locally in browser memory. HTML comments, indentation levels, and CSS
           declarations are cleanly structured without external libraries.

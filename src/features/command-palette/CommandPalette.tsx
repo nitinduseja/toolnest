@@ -89,10 +89,10 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
       onOpenChange={onOpenChange}
       label="Command Palette"
       loop={true}
-      className="fixed inset-0 z-50 flex items-start justify-center pt-8 sm:pt-16 p-3 sm:p-4 bg-black/35 dark:bg-black/75 backdrop-blur-xs dark:backdrop-blur-md animate-in fade-in duration-150"
+      className="animate-in fade-in fixed inset-0 z-50 flex items-start justify-center bg-black/35 p-3 pt-8 backdrop-blur-xs duration-150 sm:p-4 sm:pt-16 dark:bg-black/75 dark:backdrop-blur-md"
     >
       <div
-        className="w-full max-w-2xl bg-surface dark:bg-surface-container-lowest backdrop-blur-2xl border border-outline-variant/80 rounded-3xl shadow-2xl overflow-hidden flex flex-col max-h-[85vh] ring-1 ring-black/5 dark:ring-white/10 animate-in zoom-in-95 duration-150"
+        className="animate-in zoom-in-95 flex max-h-[85vh] w-full max-w-2xl flex-col overflow-hidden rounded-3xl border border-outline-variant/80 bg-surface shadow-2xl ring-1 ring-black/5 backdrop-blur-2xl duration-150 dark:bg-surface-container-lowest dark:ring-white/10"
         onKeyDown={(e) => {
           if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
             if (document.activeElement !== inputRef.current) {
@@ -124,7 +124,7 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
         />
 
         {/* Command Results List */}
-        <Command.List className="overflow-y-auto p-2 space-y-2 text-sm max-h-80 sm:max-h-96">
+        <Command.List className="max-h-80 space-y-2 overflow-y-auto p-2 text-sm sm:max-h-96">
           <CommandPaletteEmpty
             search={search}
             onClearSearch={() => {
@@ -139,7 +139,7 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
               (!search && (activeTab === 'all' || activeTab === 'tools'))) && (
               <Command.Group
                 heading="Recent Tools"
-                className="text-[11px] font-semibold uppercase text-outline px-2 py-1"
+                className="px-2 py-1 text-[11px] font-semibold text-outline uppercase"
               >
                 {recentTools.map((tool) => (
                   <PaletteToolItem
@@ -156,7 +156,7 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
           {(activeTab === 'all' || activeTab === 'tools') && (
             <Command.Group
               heading="Tools"
-              className="text-[11px] font-semibold uppercase text-outline px-2 py-1"
+              className="px-2 py-1 text-[11px] font-semibold text-outline uppercase"
             >
               {ALL_TOOLS.map((tool) => (
                 <PaletteToolItem
@@ -173,7 +173,7 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
           {(activeTab === 'all' || activeTab === 'categories') && (
             <Command.Group
               heading="Categories"
-              className="text-[11px] font-semibold uppercase text-outline px-2 py-1"
+              className="px-2 py-1 text-[11px] font-semibold text-outline uppercase"
             >
               {CATEGORIES.map((cat) => (
                 <PaletteCategoryItem
@@ -189,7 +189,7 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
           {(activeTab === 'all' || activeTab === 'actions') && (
             <Command.Group
               heading="Actions"
-              className="text-[11px] font-semibold uppercase text-outline px-2 py-1"
+              className="px-2 py-1 text-[11px] font-semibold text-outline uppercase"
             >
               {quickActions.map((act) => (
                 <PaletteActionItem

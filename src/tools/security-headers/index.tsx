@@ -50,7 +50,7 @@ export const SecurityHeaders: React.FC = () => {
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
         {/* Controls Column */}
         <div className="flex flex-col gap-4 rounded-xl border border-outline-variant/50 bg-surface/70 p-4">
-          <span className="text-xs font-semibold uppercase tracking-wider text-outline">
+          <span className="text-xs font-semibold tracking-wider text-outline uppercase">
             Header Configuration
           </span>
 

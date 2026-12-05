@@ -81,16 +81,16 @@ export const CssLayoutBuilderTool: React.FC = () => {
   };
 
   return (
-    <div className="space-y-6 max-w-6xl mx-auto pb-12">
+    <div className="mx-auto max-w-6xl space-y-6 pb-12">
       {/* Banner */}
-      <div className="p-4 sm:p-5 rounded-2xl bg-surface-container-low border border-outline-variant/60 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <div className="flex flex-col justify-between gap-4 rounded-2xl border border-outline-variant/60 bg-surface-container-low p-4 sm:flex-row sm:items-center sm:p-5">
         <div className="flex items-center gap-3">
-          <div className="p-2.5 rounded-xl bg-primary/10 text-primary">
-            <Layout className="w-5 h-5" />
+          <div className="rounded-xl bg-primary/10 p-2.5 text-primary">
+            <Layout className="h-5 w-5" />
           </div>
           <div>
             <h2 className="text-base font-bold text-on-surface">CSS Flexbox & Grid Playground</h2>
-            <p className="text-xs text-outline mt-0.5">
+            <p className="mt-0.5 text-xs text-outline">
               Interactive visual canvas to design and experiment with Flexbox and Grid layouts.
             </p>
           </div>
@@ -98,14 +98,14 @@ export const CssLayoutBuilderTool: React.FC = () => {
 
         <div className="flex items-center gap-2">
           {/* Mode Switcher */}
-          <div className="p-1 rounded-xl bg-surface-container border border-outline-variant/60 flex gap-1">
+          <div className="flex gap-1 rounded-xl border border-outline-variant/60 bg-surface-container p-1">
             <button
               type="button"
               onClick={() => {
                 setActivePresetId(undefined);
                 setMode('flex');
               }}
-              className={`px-3 py-1 text-xs font-semibold rounded-lg transition-all ${
+              className={`rounded-lg px-3 py-1 text-xs font-semibold transition-all ${
                 mode === 'flex'
                   ? 'bg-primary text-white shadow-xs'
                   : 'text-outline hover:text-on-surface'
@@ -119,7 +119,7 @@ export const CssLayoutBuilderTool: React.FC = () => {
                 setActivePresetId(undefined);
                 setMode('grid');
               }}
-              className={`px-3 py-1 text-xs font-semibold rounded-lg transition-all ${
+              className={`rounded-lg px-3 py-1 text-xs font-semibold transition-all ${
                 mode === 'grid'
                   ? 'bg-primary text-white shadow-xs'
                   : 'text-outline hover:text-on-surface'
@@ -137,10 +137,10 @@ export const CssLayoutBuilderTool: React.FC = () => {
               setItems(createItems(4));
               setActivePresetId(undefined);
             }}
-            className="p-1.5 text-xs text-outline hover:text-on-surface rounded-xl border border-outline-variant hover:bg-surface-container transition-colors"
+            className="rounded-xl border border-outline-variant p-1.5 text-xs text-outline transition-colors hover:bg-surface-container hover:text-on-surface"
             title="Reset"
           >
-            <RotateCcw className="w-4 h-4" />
+            <RotateCcw className="h-4 w-4" />
           </button>
         </div>
       </div>
@@ -149,7 +149,7 @@ export const CssLayoutBuilderTool: React.FC = () => {
       <LayoutPresetsBar onSelectPreset={handleSelectPreset} activeId={activePresetId} />
 
       {/* Main Studio 2-Column Grid */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+      <div className="grid grid-cols-1 items-start gap-6 lg:grid-cols-12">
         {/* Controls Column */}
         <div className="lg:col-span-5">
           {mode === 'flex' ? (
@@ -185,10 +185,10 @@ export const CssLayoutBuilderTool: React.FC = () => {
       </div>
 
       {/* Code Output Card */}
-      <div className="p-4 sm:p-5 rounded-2xl bg-surface-container-low border border-outline-variant/60 space-y-3">
+      <div className="space-y-3 rounded-2xl border border-outline-variant/60 bg-surface-container-low p-4 sm:p-5">
         <div className="flex items-center justify-between">
-          <div className="flex items-center gap-2 text-xs font-bold text-on-surface uppercase tracking-wider">
-            <Code className="w-3.5 h-3.5 text-primary" />
+          <div className="flex items-center gap-2 text-xs font-bold tracking-wider text-on-surface uppercase">
+            <Code className="h-3.5 w-3.5 text-primary" />
             <span>Generated {mode === 'flex' ? 'Flexbox' : 'Grid'} Code</span>
           </div>
 
@@ -197,10 +197,10 @@ export const CssLayoutBuilderTool: React.FC = () => {
               <button
                 type="button"
                 onClick={() => setCodeTab('css')}
-                className={`px-2.5 py-1 text-xs font-semibold rounded-lg border transition-all ${
+                className={`rounded-lg border px-2.5 py-1 text-xs font-semibold transition-all ${
                   codeTab === 'css'
-                    ? 'bg-primary text-white border-primary shadow-xs'
-                    : 'bg-surface-container border-outline-variant/60 text-outline hover:text-on-surface'
+                    ? 'border-primary bg-primary text-white shadow-xs'
+                    : 'border-outline-variant/60 bg-surface-container text-outline hover:text-on-surface'
                 }`}
               >
                 CSS
@@ -208,10 +208,10 @@ export const CssLayoutBuilderTool: React.FC = () => {
               <button
                 type="button"
                 onClick={() => setCodeTab('tailwind')}
-                className={`px-2.5 py-1 text-xs font-semibold rounded-lg border transition-all ${
+                className={`rounded-lg border px-2.5 py-1 text-xs font-semibold transition-all ${
                   codeTab === 'tailwind'
-                    ? 'bg-primary text-white border-primary shadow-xs'
-                    : 'bg-surface-container border-outline-variant/60 text-outline hover:text-on-surface'
+                    ? 'border-primary bg-primary text-white shadow-xs'
+                    : 'border-outline-variant/60 bg-surface-container text-outline hover:text-on-surface'
                 }`}
               >
                 Tailwind
@@ -221,15 +221,15 @@ export const CssLayoutBuilderTool: React.FC = () => {
             <button
               type="button"
               onClick={handleCopy}
-              className="flex items-center gap-1.5 px-3 py-1 text-xs font-bold rounded-lg bg-primary text-white shadow-xs hover:bg-primary/90 transition-all"
+              className="flex items-center gap-1.5 rounded-lg bg-primary px-3 py-1 text-xs font-bold text-white shadow-xs transition-all hover:bg-primary/90"
             >
-              {copied ? <Check className="w-3.5 h-3.5" /> : <Copy className="w-3.5 h-3.5" />}
+              {copied ? <Check className="h-3.5 w-3.5" /> : <Copy className="h-3.5 w-3.5" />}
               <span>{copied ? 'Copied!' : 'Copy'}</span>
             </button>
           </div>
         </div>
 
-        <pre className="p-4 rounded-xl bg-surface-container-highest/60 border border-outline-variant/50 font-mono text-xs text-on-surface overflow-x-auto leading-relaxed">
+        <pre className="overflow-x-auto rounded-xl border border-outline-variant/50 bg-surface-container-highest/60 p-4 font-mono text-xs leading-relaxed text-on-surface">
           {generatedCode}
         </pre>
       </div>

@@ -82,9 +82,9 @@ export const PasswordGeneratorTool: React.FC = () => {
   return (
     <div className="space-y-6">
       {/* Notice Ribbon */}
-      <div className="p-3.5 rounded-xl bg-surface-container-low border border-outline-variant flex items-center justify-between flex-wrap gap-2 text-xs text-on-surface-variant">
+      <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-outline-variant bg-surface-container-low p-3.5 text-xs text-on-surface-variant">
         <div className="flex items-center gap-2">
-          <ShieldCheck className="w-4 h-4 text-emerald-500 shrink-0" />
+          <ShieldCheck className="h-4 w-4 shrink-0 text-emerald-500" />
           <span>
             <strong>Cryptographically Secure:</strong> Uses native{' '}
             <code>crypto.getRandomValues</code> for true uniform entropy. Passwords never touch a
@@ -94,8 +94,8 @@ export const PasswordGeneratorTool: React.FC = () => {
       </div>
 
       {/* Main Grid: Controls (5 cols) & Display (7 cols) */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
-        <div className="lg:col-span-5 space-y-4">
+      <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
+        <div className="space-y-4 lg:col-span-5">
           <PasswordControls
             mode={mode}
             onModeChange={setMode}
@@ -108,30 +108,30 @@ export const PasswordGeneratorTool: React.FC = () => {
           />
         </div>
 
-        <div className="lg:col-span-7 space-y-4">
+        <div className="space-y-4 lg:col-span-7">
           {/* Primary Password Card */}
-          <div className="p-5 rounded-2xl bg-surface-container-low border border-outline-variant space-y-4 shadow-xs">
+          <div className="space-y-4 rounded-2xl border border-outline-variant bg-surface-container-low p-5 shadow-xs">
             <div className="flex items-center justify-between text-xs text-outline">
-              <span className="flex items-center gap-1.5 font-semibold uppercase tracking-wider">
-                <KeyRound className="w-4 h-4 text-primary" />
+              <span className="flex items-center gap-1.5 font-semibold tracking-wider uppercase">
+                <KeyRound className="h-4 w-4 text-primary" />
                 Primary Generated {mode === 'password' ? 'Password' : 'Passphrase'}
               </span>
               <span className="font-mono text-xs">{items[0]?.length || 0} characters</span>
             </div>
 
-            <div className="p-4 rounded-xl bg-surface-container-lowest border border-outline-variant flex items-center justify-between gap-3">
-              <span className="font-mono text-base md:text-lg text-on-surface break-all select-all font-semibold">
+            <div className="flex items-center justify-between gap-3 rounded-xl border border-outline-variant bg-surface-container-lowest p-4">
+              <span className="font-mono text-base font-semibold break-all text-on-surface select-all md:text-lg">
                 {items[0] || ''}
               </span>
-              <div className="flex items-center gap-1 shrink-0">
+              <div className="flex shrink-0 items-center gap-1">
                 <button
                   type="button"
                   onClick={handleRegenerate}
                   title="Generate new"
-                  className="p-2 rounded-lg bg-surface-container hover:bg-surface-container-high text-on-surface transition-colors"
+                  className="rounded-lg bg-surface-container p-2 text-on-surface transition-colors hover:bg-surface-container-high"
                 >
                   <RefreshCw
-                    className={`w-4 h-4 transition-transform duration-300 ${
+                    className={`h-4 w-4 transition-transform duration-300 ${
                       isSpinning ? 'rotate-180 text-primary' : ''
                     }`}
                   />
@@ -140,18 +140,18 @@ export const PasswordGeneratorTool: React.FC = () => {
                   type="button"
                   onClick={() => handleCopy(items[0], 0)}
                   title="Copy password"
-                  className="p-2 rounded-lg bg-primary text-on-primary hover:bg-primary/90 transition-colors shadow-xs"
+                  className="rounded-lg bg-primary p-2 text-on-primary shadow-xs transition-colors hover:bg-primary/90"
                 >
-                  {copiedIdx === 0 ? <Check className="w-4 h-4" /> : <Copy className="w-4 h-4" />}
+                  {copiedIdx === 0 ? <Check className="h-4 w-4" /> : <Copy className="h-4 w-4" />}
                 </button>
               </div>
             </div>
 
             {/* Strength Meter Bar & Estimates */}
-            <div className="space-y-2 pt-2 border-t border-outline-variant/40">
+            <div className="space-y-2 border-t border-outline-variant/40 pt-2">
               <div className="flex items-center justify-between text-xs">
-                <span className="font-semibold text-on-surface flex items-center gap-1.5">
-                  <Lock className="w-3.5 h-3.5" />
+                <span className="flex items-center gap-1.5 font-semibold text-on-surface">
+                  <Lock className="h-3.5 w-3.5" />
                   Strength: <span className={`font-bold ${strength.color}`}>{strength.label}</span>
                 </span>
                 <span className="text-outline">
@@ -160,7 +160,7 @@ export const PasswordGeneratorTool: React.FC = () => {
               </div>
 
               {/* 5-Segment Bar */}
-              <div className="grid grid-cols-5 gap-1.5 h-1.5">
+              <div className="grid h-1.5 grid-cols-5 gap-1.5">
                 {[1, 2, 3, 4, 5].map((seg) => (
                   <div
                     key={seg}
@@ -175,43 +175,43 @@ export const PasswordGeneratorTool: React.FC = () => {
 
           {/* Batch List (if quantity > 1) */}
           {items.length > 1 && (
-            <div className="p-4 rounded-xl bg-surface-container-low border border-outline-variant space-y-3">
+            <div className="space-y-3 rounded-xl border border-outline-variant bg-surface-container-low p-4">
               <div className="flex items-center justify-between text-xs">
-                <span className="font-semibold text-outline uppercase tracking-wider">
+                <span className="font-semibold tracking-wider text-outline uppercase">
                   Batch Results ({items.length})
                 </span>
                 <button
                   type="button"
                   onClick={handleCopyAll}
-                  className="flex items-center gap-1 px-2.5 py-1 rounded-lg bg-surface-container hover:bg-surface-container-high text-xs font-medium text-on-surface transition-colors"
+                  className="flex items-center gap-1 rounded-lg bg-surface-container px-2.5 py-1 text-xs font-medium text-on-surface transition-colors hover:bg-surface-container-high"
                 >
                   {copiedIdx === -1 ? (
-                    <Check className="w-3.5 h-3.5 text-emerald-500" />
+                    <Check className="h-3.5 w-3.5 text-emerald-500" />
                   ) : (
-                    <Copy className="w-3.5 h-3.5" />
+                    <Copy className="h-3.5 w-3.5" />
                   )}
                   <span>{copiedIdx === -1 ? 'All Copied' : 'Copy All'}</span>
                 </button>
               </div>
 
-              <div className="space-y-2 max-h-64 overflow-y-auto pr-1">
+              <div className="max-h-64 space-y-2 overflow-y-auto pr-1">
                 {items.map((item, idx) => (
                   <div
                     key={idx}
-                    className="p-2.5 rounded-lg bg-surface-container-lowest border border-outline-variant/60 flex items-center justify-between gap-2"
+                    className="flex items-center justify-between gap-2 rounded-lg border border-outline-variant/60 bg-surface-container-lowest p-2.5"
                   >
-                    <span className="font-mono text-xs text-on-surface truncate select-all">
+                    <span className="truncate font-mono text-xs text-on-surface select-all">
                       {item}
                     </span>
                     <button
                       type="button"
                       onClick={() => handleCopy(item, idx)}
-                      className="p-1.5 rounded-md hover:bg-surface-container text-on-surface-variant hover:text-on-surface transition-colors shrink-0"
+                      className="shrink-0 rounded-md p-1.5 text-on-surface-variant transition-colors hover:bg-surface-container hover:text-on-surface"
                     >
                       {copiedIdx === idx ? (
-                        <Check className="w-3.5 h-3.5 text-emerald-500" />
+                        <Check className="h-3.5 w-3.5 text-emerald-500" />
                       ) : (
-                        <Copy className="w-3.5 h-3.5" />
+                        <Copy className="h-3.5 w-3.5" />
                       )}
                     </button>
                   </div>

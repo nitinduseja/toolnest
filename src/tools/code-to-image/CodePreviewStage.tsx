@@ -121,7 +121,7 @@ export const CodePreviewStage: React.FC<CodePreviewStageProps> = ({ config }) =>
   return (
     <div className="flex flex-col gap-4">
       {/* Live Preview */}
-      <div className="relative flex flex-col items-center justify-center p-6 rounded-2xl border border-outline-variant bg-surface-container-low min-h-[380px] overflow-auto shadow-inner">
+      <div className="relative flex min-h-[380px] flex-col items-center justify-center overflow-auto rounded-2xl border border-outline-variant bg-surface-container-low p-6 shadow-inner">
         <div
           data-testid="code-card-canvas"
           className="max-w-full overflow-auto rounded-xl transition-all duration-200"
@@ -132,23 +132,23 @@ export const CodePreviewStage: React.FC<CodePreviewStageProps> = ({ config }) =>
       </div>
 
       {/* Action Toolbar */}
-      <div className="flex flex-wrap items-center justify-between gap-2 p-3 rounded-xl bg-surface-container-low border border-outline-variant">
+      <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-outline-variant bg-surface-container-low p-3">
         <div className="flex flex-wrap items-center gap-2">
           <button
             type="button"
             onClick={handleDownloadPng}
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-primary text-on-primary text-xs font-semibold hover:opacity-90 shadow-2xs transition-opacity cursor-pointer"
+            className="inline-flex cursor-pointer items-center gap-1.5 rounded-lg bg-primary px-3 py-1.5 text-xs font-semibold text-on-primary shadow-2xs transition-opacity hover:opacity-90"
           >
-            <ImageIcon className="w-3.5 h-3.5" />
+            <ImageIcon className="h-3.5 w-3.5" />
             <span>Download PNG</span>
           </button>
 
           <button
             type="button"
             onClick={handleDownloadSvg}
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-surface border border-outline-variant hover:bg-surface-container text-xs font-medium text-on-surface transition-colors cursor-pointer"
+            className="inline-flex cursor-pointer items-center gap-1.5 rounded-lg border border-outline-variant bg-surface px-3 py-1.5 text-xs font-medium text-on-surface transition-colors hover:bg-surface-container"
           >
-            <FileCode className="w-3.5 h-3.5" />
+            <FileCode className="h-3.5 w-3.5" />
             <span>Download SVG</span>
           </button>
         </div>
@@ -157,12 +157,12 @@ export const CodePreviewStage: React.FC<CodePreviewStageProps> = ({ config }) =>
           <button
             type="button"
             onClick={handleCopyPng}
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-surface border border-outline-variant hover:bg-surface-container text-xs font-medium text-on-surface transition-colors cursor-pointer"
+            className="inline-flex cursor-pointer items-center gap-1.5 rounded-lg border border-outline-variant bg-surface px-3 py-1.5 text-xs font-medium text-on-surface transition-colors hover:bg-surface-container"
           >
             {feedback === 'png' ? (
-              <Check className="w-3.5 h-3.5 text-emerald-500" />
+              <Check className="h-3.5 w-3.5 text-emerald-500" />
             ) : (
-              <Copy className="w-3.5 h-3.5" />
+              <Copy className="h-3.5 w-3.5" />
             )}
 
             <span>{feedback === 'png' ? 'Copied PNG!' : 'Copy PNG'}</span>
@@ -171,12 +171,12 @@ export const CodePreviewStage: React.FC<CodePreviewStageProps> = ({ config }) =>
           <button
             type="button"
             onClick={handleCopySvg}
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-surface border border-outline-variant hover:bg-surface-container text-xs font-medium text-on-surface transition-colors cursor-pointer"
+            className="inline-flex cursor-pointer items-center gap-1.5 rounded-lg border border-outline-variant bg-surface px-3 py-1.5 text-xs font-medium text-on-surface transition-colors hover:bg-surface-container"
           >
             {feedback === 'svg' ? (
-              <Check className="w-3.5 h-3.5 text-emerald-500" />
+              <Check className="h-3.5 w-3.5 text-emerald-500" />
             ) : (
-              <Copy className="w-3.5 h-3.5" />
+              <Copy className="h-3.5 w-3.5" />
             )}
 
             <span>{feedback === 'svg' ? 'Copied SVG!' : 'Copy SVG'}</span>
@@ -187,7 +187,7 @@ export const CodePreviewStage: React.FC<CodePreviewStageProps> = ({ config }) =>
       {/* Feedback */}
       {error && (
         <div role="alert" className="flex items-center gap-2 text-xs text-red-500">
-          <AlertCircle className="w-4 h-4 shrink-0" />
+          <AlertCircle className="h-4 w-4 shrink-0" />
           {error}
         </div>
       )}

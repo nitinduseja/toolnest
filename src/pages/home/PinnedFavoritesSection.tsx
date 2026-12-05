@@ -20,27 +20,27 @@ export const PinnedFavoritesSection: React.FC = () => {
   if (pinnedTools.length === 0) return null;
 
   return (
-    <section className="space-y-5 relative z-10" aria-label="Pinned Favorites">
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+    <section className="relative z-10 space-y-5" aria-label="Pinned Favorites">
+      <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-center">
         <div>
-          <div className="flex items-center gap-2 text-amber-500 text-xs font-semibold uppercase tracking-wider mb-1">
-            <Star className="w-3.5 h-3.5 fill-amber-400" />
+          <div className="mb-1 flex items-center gap-2 text-xs font-semibold tracking-wider text-amber-500 uppercase">
+            <Star className="h-3.5 w-3.5 fill-amber-400" />
             <span>Pinned Quick Access</span>
           </div>
-          <h2 className="text-xl sm:text-2xl font-black text-on-surface tracking-tight">
+          <h2 className="text-xl font-black tracking-tight text-on-surface sm:text-2xl">
             Your Favorite Utilities
           </h2>
-          <p className="text-xs text-on-surface-variant mt-0.5">
+          <p className="mt-0.5 text-xs text-on-surface-variant">
             Drag and drop cards or click arrows to customize your dashboard order.
           </p>
         </div>
 
         <Link
           to="/favorites"
-          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-surface-container border border-outline-variant text-xs font-semibold text-on-surface hover:border-primary/50 transition-colors self-start sm:self-auto"
+          className="inline-flex items-center gap-1.5 self-start rounded-xl border border-outline-variant bg-surface-container px-3 py-1.5 text-xs font-semibold text-on-surface transition-colors hover:border-primary/50 sm:self-auto"
         >
           <span>Manage Favorites ({pinnedTools.length})</span>
-          <ArrowRight className="w-3.5 h-3.5 text-primary" />
+          <ArrowRight className="h-3.5 w-3.5 text-primary" />
         </Link>
       </div>
 

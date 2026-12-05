@@ -37,19 +37,19 @@ export const DataImportModal: React.FC<DataImportModalProps> = ({ isOpen, onClos
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm">
-      <div className="w-full max-w-lg bg-surface border border-outline-variant rounded-2xl shadow-2xl p-5 space-y-4">
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4 backdrop-blur-sm">
+      <div className="w-full max-w-lg space-y-4 rounded-2xl border border-outline-variant bg-surface p-5 shadow-2xl">
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-2">
-            <Upload className="w-4 h-4 text-sky-500" />
+            <Upload className="h-4 w-4 text-sky-500" />
             <h3 className="text-sm font-semibold text-on-surface">Import Custom Dataset</h3>
           </div>
           <button
             type="button"
             onClick={onClose}
-            className="text-on-surface-variant hover:text-on-surface p-1"
+            className="p-1 text-on-surface-variant hover:text-on-surface"
           >
-            <X className="w-4 h-4" />
+            <X className="h-4 w-4" />
           </button>
         </div>
 
@@ -64,7 +64,7 @@ export const DataImportModal: React.FC<DataImportModalProps> = ({ isOpen, onClos
             value={text}
             onChange={(e) => setText(e.target.value)}
             placeholder={`Month,Revenue,Cost\nJan,10000,4500\nFeb,15000,5200`}
-            className="w-full p-3 text-xs font-mono bg-surface-container-lowest border border-outline-variant rounded-xl text-on-surface focus:outline-none focus:ring-1 focus:ring-primary"
+            className="w-full rounded-xl border border-outline-variant bg-surface-container-lowest p-3 font-mono text-xs text-on-surface focus:ring-1 focus:ring-primary focus:outline-none"
           />
 
           <div className="flex items-center justify-between">
@@ -89,7 +89,7 @@ export const DataImportModal: React.FC<DataImportModalProps> = ({ isOpen, onClos
               <button
                 type="submit"
                 disabled={!text.trim()}
-                className="px-4 py-1.5 text-xs font-medium text-on-primary bg-primary hover:bg-primary/90 disabled:opacity-50 rounded-lg transition-colors"
+                className="rounded-lg bg-primary px-4 py-1.5 text-xs font-medium text-on-primary transition-colors hover:bg-primary/90 disabled:opacity-50"
               >
                 Parse Data
               </button>

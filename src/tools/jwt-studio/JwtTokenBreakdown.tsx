@@ -28,7 +28,7 @@ export const JwtTokenBreakdown: React.FC<JwtTokenBreakdownProps> = ({ token, ver
     <div className="flex flex-col gap-4 rounded-xl border border-outline-variant/50 bg-surface/70 p-4">
       {/* Verification Status Badge */}
       <div className="flex items-center justify-between">
-        <span className="text-xs font-semibold uppercase tracking-wider text-outline">
+        <span className="text-xs font-semibold tracking-wider text-outline uppercase">
           Encoded JWT & Signature
         </span>
         <div

@@ -72,10 +72,10 @@ export const DataTableView: React.FC<DataTableViewProps> = ({ data, columns }) =
   };
 
   return (
-    <div className="bg-surface-container-low border border-outline-variant/60 rounded-xl p-4 space-y-3">
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-        <div className="relative flex-1 max-w-xs">
-          <Search className="w-3.5 h-3.5 absolute left-3 top-1/2 -translate-y-1/2 text-outline" />
+    <div className="space-y-3 rounded-xl border border-outline-variant/60 bg-surface-container-low p-4">
+      <div className="flex flex-col justify-between gap-2 sm:flex-row sm:items-center">
+        <div className="relative max-w-xs flex-1">
+          <Search className="absolute top-1/2 left-3 h-3.5 w-3.5 -translate-y-1/2 text-outline" />
           <input
             type="text"
             value={searchTerm}
@@ -84,7 +84,7 @@ export const DataTableView: React.FC<DataTableViewProps> = ({ data, columns }) =
               setPage(0);
             }}
             placeholder="Search records..."
-            className="w-full pl-9 pr-3 py-1.5 bg-surface border border-outline-variant rounded-lg text-xs text-on-surface focus:outline-none focus:ring-1 focus:ring-primary"
+            className="w-full rounded-lg border border-outline-variant bg-surface py-1.5 pr-3 pl-9 text-xs text-on-surface focus:ring-1 focus:ring-primary focus:outline-none"
           />
         </div>
 
@@ -92,38 +92,38 @@ export const DataTableView: React.FC<DataTableViewProps> = ({ data, columns }) =
           <button
             type="button"
             onClick={handleCopyJson}
-            className="flex items-center gap-1 px-2.5 py-1.5 text-xs text-on-surface bg-surface hover:bg-surface-container-high border border-outline-variant rounded-lg transition-colors"
+            className="flex items-center gap-1 rounded-lg border border-outline-variant bg-surface px-2.5 py-1.5 text-xs text-on-surface transition-colors hover:bg-surface-container-high"
           >
             {copied ? (
-              <Check className="w-3.5 h-3.5 text-emerald-500" />
+              <Check className="h-3.5 w-3.5 text-emerald-500" />
             ) : (
-              <Copy className="w-3.5 h-3.5" />
+              <Copy className="h-3.5 w-3.5" />
             )}
             Copy JSON
           </button>
           <button
             type="button"
             onClick={handleExportCsv}
-            className="flex items-center gap-1 px-2.5 py-1.5 text-xs text-on-surface bg-surface hover:bg-surface-container-high border border-outline-variant rounded-lg transition-colors"
+            className="flex items-center gap-1 rounded-lg border border-outline-variant bg-surface px-2.5 py-1.5 text-xs text-on-surface transition-colors hover:bg-surface-container-high"
           >
-            <Download className="w-3.5 h-3.5" /> Export CSV
+            <Download className="h-3.5 w-3.5" /> Export CSV
           </button>
         </div>
       </div>
 
-      <div className="border border-outline-variant rounded-lg overflow-x-auto">
+      <div className="overflow-x-auto rounded-lg border border-outline-variant">
         <table className="w-full text-left text-xs text-on-surface">
-          <thead className="bg-surface-container text-on-surface-variant uppercase text-[10px] tracking-wider border-b border-outline-variant">
+          <thead className="border-b border-outline-variant bg-surface-container text-[10px] tracking-wider text-on-surface-variant uppercase">
             <tr>
               {columns.map((c) => (
                 <th
                   key={c.name}
                   onClick={() => handleSort(c.name)}
-                  className="p-2.5 cursor-pointer hover:text-on-surface transition-colors select-none"
+                  className="cursor-pointer p-2.5 transition-colors select-none hover:text-on-surface"
                 >
                   <div className="flex items-center gap-1">
                     <span>{c.name}</span>
-                    <ArrowUpDown className="w-3 h-3 text-outline" />
+                    <ArrowUpDown className="h-3 w-3 text-outline" />
                   </div>
                 </th>
               ))}
@@ -131,11 +131,11 @@ export const DataTableView: React.FC<DataTableViewProps> = ({ data, columns }) =
           </thead>
           <tbody className="divide-y divide-outline-variant/40 font-mono">
             {pageRows.map((row, rIdx) => (
-              <tr key={rIdx} className="hover:bg-surface-container-low/60 transition-colors">
+              <tr key={rIdx} className="transition-colors hover:bg-surface-container-low/60">
                 {columns.map((c) => (
-                  <td key={c.name} className="p-2.5 truncate max-w-[180px]">
+                  <td key={c.name} className="max-w-[180px] truncate p-2.5">
                     {row[c.name] === null || row[c.name] === undefined ? (
-                      <span className="text-outline font-sans italic">null</span>
+                      <span className="font-sans text-outline italic">null</span>
                     ) : (
                       String(row[c.name])
                     )}
@@ -145,7 +145,7 @@ export const DataTableView: React.FC<DataTableViewProps> = ({ data, columns }) =
             ))}
             {pageRows.length === 0 && (
               <tr>
-                <td colSpan={columns.length} className="text-center py-6 text-outline">
+                <td colSpan={columns.length} className="py-6 text-center text-outline">
                   No matching records found.
                 </td>
               </tr>
@@ -155,7 +155,7 @@ export const DataTableView: React.FC<DataTableViewProps> = ({ data, columns }) =
       </div>
 
       {/* Pagination Footer */}
-      <div className="flex items-center justify-between text-xs text-on-surface-variant pt-1">
+      <div className="flex items-center justify-between pt-1 text-xs text-on-surface-variant">
         <span>
           Showing {page * pageSize + 1}–{Math.min(filteredData.length, (page + 1) * pageSize)} of{' '}
           {filteredData.length} records
@@ -168,7 +168,7 @@ export const DataTableView: React.FC<DataTableViewProps> = ({ data, columns }) =
               setPageSize(Number(e.target.value));
               setPage(0);
             }}
-            className="px-2 py-1 bg-surface border border-outline-variant rounded-md text-xs text-on-surface"
+            className="rounded-md border border-outline-variant bg-surface px-2 py-1 text-xs text-on-surface"
           >
             <option value={10}>10 / page</option>
             <option value={25}>25 / page</option>
@@ -179,7 +179,7 @@ export const DataTableView: React.FC<DataTableViewProps> = ({ data, columns }) =
             type="button"
             disabled={page === 0}
             onClick={() => setPage(page - 1)}
-            className="px-2.5 py-1 bg-surface border border-outline-variant rounded-md disabled:opacity-40"
+            className="rounded-md border border-outline-variant bg-surface px-2.5 py-1 disabled:opacity-40"
           >
             Prev
           </button>
@@ -190,7 +190,7 @@ export const DataTableView: React.FC<DataTableViewProps> = ({ data, columns }) =
             type="button"
             disabled={page >= totalPages - 1}
             onClick={() => setPage(page + 1)}
-            className="px-2.5 py-1 bg-surface border border-outline-variant rounded-md disabled:opacity-40"
+            className="rounded-md border border-outline-variant bg-surface px-2.5 py-1 disabled:opacity-40"
           >
             Next
           </button>

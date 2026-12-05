@@ -24,46 +24,46 @@ export const MarkdownTableGrid: React.FC<MarkdownTableGridProps> = ({
   onRemoveRow,
 }) => {
   return (
-    <div className="rounded-xl border border-outline-variant bg-surface-container-low overflow-x-auto p-4 space-y-3">
-      <div className="text-xs font-semibold uppercase tracking-wider text-outline px-1">
+    <div className="space-y-3 overflow-x-auto rounded-xl border border-outline-variant bg-surface-container-low p-4">
+      <div className="px-1 text-xs font-semibold tracking-wider text-outline uppercase">
         Visual Table Grid ({rows.length} rows × {headers.length} cols)
       </div>
 
-      <table className="w-full text-xs border-collapse">
+      <table className="w-full border-collapse text-xs">
         <thead>
           <tr>
-            <th className="w-8 text-center text-outline font-mono">#</th>
+            <th className="w-8 text-center font-mono text-outline">#</th>
             {headers.map((h, colIdx) => (
-              <th key={colIdx} className="p-1.5 min-w-[140px]">
+              <th key={colIdx} className="min-w-[140px] p-1.5">
                 <div className="flex items-center gap-1">
                   <input
                     type="text"
                     value={h}
                     onChange={(e) => onHeaderChange(colIdx, e.target.value)}
-                    className="w-full px-2 py-1.5 rounded-lg bg-surface border border-outline-variant font-semibold text-on-surface focus:outline-none focus:ring-1 focus:ring-primary"
+                    className="w-full rounded-lg border border-outline-variant bg-surface px-2 py-1.5 font-semibold text-on-surface focus:ring-1 focus:ring-primary focus:outline-none"
                   />
                   <button
                     type="button"
                     onClick={() => onToggleAlignment(colIdx)}
-                    className="p-1.5 rounded-md hover:bg-surface-container text-outline hover:text-primary transition-colors shrink-0"
+                    className="shrink-0 rounded-md p-1.5 text-outline transition-colors hover:bg-surface-container hover:text-primary"
                     title={`Alignment: ${alignments[colIdx] || 'left'} (click to cycle)`}
                   >
                     {alignments[colIdx] === 'center' ? (
-                      <AlignCenter className="w-3.5 h-3.5" />
+                      <AlignCenter className="h-3.5 w-3.5" />
                     ) : alignments[colIdx] === 'right' ? (
-                      <AlignRight className="w-3.5 h-3.5" />
+                      <AlignRight className="h-3.5 w-3.5" />
                     ) : (
-                      <AlignLeft className="w-3.5 h-3.5" />
+                      <AlignLeft className="h-3.5 w-3.5" />
                     )}
                   </button>
                   {headers.length > 1 && (
                     <button
                       type="button"
                       onClick={() => onRemoveColumn(colIdx)}
-                      className="p-1 rounded-md text-outline hover:text-red-400 hover:bg-surface-container shrink-0"
+                      className="shrink-0 rounded-md p-1 text-outline hover:bg-surface-container hover:text-red-400"
                       title="Delete column"
                     >
-                      <Trash2 className="w-3 h-3" />
+                      <Trash2 className="h-3 w-3" />
                     </button>
                   )}
                 </div>
@@ -74,7 +74,7 @@ export const MarkdownTableGrid: React.FC<MarkdownTableGridProps> = ({
         </thead>
         <tbody>
           {rows.map((row, rowIdx) => (
-            <tr key={rowIdx} className="hover:bg-surface-container/40 transition-colors">
+            <tr key={rowIdx} className="transition-colors hover:bg-surface-container/40">
               <td className="text-center font-mono text-[11px] text-outline select-none">
                 {rowIdx + 1}
               </td>
@@ -84,7 +84,7 @@ export const MarkdownTableGrid: React.FC<MarkdownTableGridProps> = ({
                     type="text"
                     value={row[colIdx] || ''}
                     onChange={(e) => onCellChange(rowIdx, colIdx, e.target.value)}
-                    className="w-full px-2 py-1.5 rounded-lg bg-surface-container-lowest border border-outline-variant/60 text-on-surface focus:outline-none focus:ring-1 focus:ring-primary"
+                    className="w-full rounded-lg border border-outline-variant/60 bg-surface-container-lowest px-2 py-1.5 text-on-surface focus:ring-1 focus:ring-primary focus:outline-none"
                   />
                 </td>
               ))}
@@ -93,10 +93,10 @@ export const MarkdownTableGrid: React.FC<MarkdownTableGridProps> = ({
                   <button
                     type="button"
                     onClick={() => onRemoveRow(rowIdx)}
-                    className="p-1 rounded text-outline hover:text-red-400 hover:bg-surface-container"
+                    className="rounded p-1 text-outline hover:bg-surface-container hover:text-red-400"
                     title="Delete row"
                   >
-                    <Trash2 className="w-3 h-3" />
+                    <Trash2 className="h-3 w-3" />
                   </button>
                 )}
               </td>

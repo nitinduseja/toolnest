@@ -30,13 +30,13 @@ export const KeySnippetModal: React.FC<KeySnippetModalProps> = ({ event, onClose
   ];
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-xs animate-in fade-in duration-150">
-      <div className="bg-surface-container-low border border-outline-variant rounded-2xl w-full max-w-xl shadow-2xl overflow-hidden flex flex-col">
+    <div className="animate-in fade-in fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4 backdrop-blur-xs duration-150">
+      <div className="flex w-full max-w-xl flex-col overflow-hidden rounded-2xl border border-outline-variant bg-surface-container-low shadow-2xl">
         {/* Header */}
-        <div className="flex items-center justify-between px-5 py-4 border-b border-outline-variant/60">
+        <div className="flex items-center justify-between border-b border-outline-variant/60 px-5 py-4">
           <div className="flex items-center gap-2">
-            <div className="p-2 rounded-lg bg-primary/10 text-primary">
-              <Code className="w-4 h-4" />
+            <div className="rounded-lg bg-primary/10 p-2 text-primary">
+              <Code className="h-4 w-4" />
             </div>
             <div>
               <h3 className="text-sm font-bold text-on-surface">Event Listener Snippet</h3>
@@ -48,23 +48,23 @@ export const KeySnippetModal: React.FC<KeySnippetModalProps> = ({ event, onClose
           <button
             type="button"
             onClick={onClose}
-            className="p-1.5 rounded-lg text-outline hover:text-on-surface hover:bg-surface-container transition-colors"
+            className="rounded-lg p-1.5 text-outline transition-colors hover:bg-surface-container hover:text-on-surface"
           >
-            <X className="w-4 h-4" />
+            <X className="h-4 w-4" />
           </button>
         </div>
 
         {/* Format Selector */}
-        <div className="px-5 pt-4 flex gap-2">
+        <div className="flex gap-2 px-5 pt-4">
           {formats.map((f) => (
             <button
               key={f.id}
               type="button"
               onClick={() => setFormat(f.id)}
-              className={`px-3 py-1.5 text-xs font-semibold rounded-xl border transition-all ${
+              className={`rounded-xl border px-3 py-1.5 text-xs font-semibold transition-all ${
                 format === f.id
-                  ? 'bg-primary text-white border-primary shadow-xs'
-                  : 'bg-surface-container border-outline-variant/60 text-outline hover:text-on-surface'
+                  ? 'border-primary bg-primary text-white shadow-xs'
+                  : 'border-outline-variant/60 bg-surface-container text-outline hover:text-on-surface'
               }`}
             >
               {f.label}
@@ -73,8 +73,8 @@ export const KeySnippetModal: React.FC<KeySnippetModalProps> = ({ event, onClose
         </div>
 
         {/* Code Content */}
-        <div className="p-5 space-y-4">
-          <pre className="p-4 rounded-xl bg-surface-container-highest/60 border border-outline-variant/50 font-mono text-xs text-on-surface overflow-x-auto leading-relaxed">
+        <div className="space-y-4 p-5">
+          <pre className="overflow-x-auto rounded-xl border border-outline-variant/50 bg-surface-container-highest/60 p-4 font-mono text-xs leading-relaxed text-on-surface">
             {snippet}
           </pre>
 
@@ -82,16 +82,16 @@ export const KeySnippetModal: React.FC<KeySnippetModalProps> = ({ event, onClose
             <button
               type="button"
               onClick={onClose}
-              className="px-4 py-2 text-xs font-semibold rounded-xl border border-outline-variant hover:bg-surface-container text-on-surface transition-all"
+              className="rounded-xl border border-outline-variant px-4 py-2 text-xs font-semibold text-on-surface transition-all hover:bg-surface-container"
             >
               Close
             </button>
             <button
               type="button"
               onClick={handleCopy}
-              className="flex items-center gap-1.5 px-4 py-2 text-xs font-bold rounded-xl bg-primary text-white shadow-xs hover:bg-primary/90 transition-all"
+              className="flex items-center gap-1.5 rounded-xl bg-primary px-4 py-2 text-xs font-bold text-white shadow-xs transition-all hover:bg-primary/90"
             >
-              {copied ? <Check className="w-3.5 h-3.5" /> : <Copy className="w-3.5 h-3.5" />}
+              {copied ? <Check className="h-3.5 w-3.5" /> : <Copy className="h-3.5 w-3.5" />}
               <span>{copied ? 'Copied Snippet!' : 'Copy Code'}</span>
             </button>
           </div>

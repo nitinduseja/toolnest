@@ -8,15 +8,15 @@ interface GlassControlsProps {
 
 export const GlassControls: React.FC<GlassControlsProps> = ({ config, onUpdate }) => {
   return (
-    <div className="space-y-4 p-5 rounded-2xl bg-surface-container-low border border-outline-variant">
-      <h2 className="text-xs font-semibold text-outline uppercase tracking-wider">
+    <div className="space-y-4 rounded-2xl border border-outline-variant bg-surface-container-low p-5">
+      <h2 className="text-xs font-semibold tracking-wider text-outline uppercase">
         Glass & Shadow Properties
       </h2>
 
       {/* Blur Slider */}
       <div className="space-y-1">
         <div className="flex justify-between text-xs">
-          <span className="text-on-surface font-medium">Backdrop Blur</span>
+          <span className="font-medium text-on-surface">Backdrop Blur</span>
           <span className="font-mono text-outline">{config.blur}px</span>
         </div>
         <input
@@ -32,7 +32,7 @@ export const GlassControls: React.FC<GlassControlsProps> = ({ config, onUpdate }
       {/* Background Opacity & Color */}
       <div className="space-y-1">
         <div className="flex justify-between text-xs">
-          <span className="text-on-surface font-medium">Background Opacity</span>
+          <span className="font-medium text-on-surface">Background Opacity</span>
           <span className="font-mono text-outline">{Math.round(config.bgOpacity * 100)}%</span>
         </div>
         <div className="flex items-center gap-3">
@@ -49,7 +49,7 @@ export const GlassControls: React.FC<GlassControlsProps> = ({ config, onUpdate }
             type="color"
             value={config.bgColor}
             onChange={(e) => onUpdate('bgColor', e.target.value)}
-            className="w-8 h-8 rounded border border-outline-variant cursor-pointer p-0.5 bg-transparent"
+            className="h-8 w-8 cursor-pointer rounded border border-outline-variant bg-transparent p-0.5"
             title="Glass Tint Color"
           />
         </div>
@@ -58,7 +58,7 @@ export const GlassControls: React.FC<GlassControlsProps> = ({ config, onUpdate }
       {/* Border Width & Opacity */}
       <div className="space-y-1">
         <div className="flex justify-between text-xs">
-          <span className="text-on-surface font-medium">Border Width & Opacity</span>
+          <span className="font-medium text-on-surface">Border Width & Opacity</span>
           <span className="font-mono text-outline">
             {config.borderWidth}px • {Math.round(config.borderOpacity * 100)}%
           </span>
@@ -88,7 +88,7 @@ export const GlassControls: React.FC<GlassControlsProps> = ({ config, onUpdate }
             type="color"
             value={config.borderColor}
             onChange={(e) => onUpdate('borderColor', e.target.value)}
-            className="w-8 h-8 rounded border border-outline-variant cursor-pointer p-0.5 bg-transparent"
+            className="h-8 w-8 cursor-pointer rounded border border-outline-variant bg-transparent p-0.5"
             title="Border Color"
           />
         </div>
@@ -97,7 +97,7 @@ export const GlassControls: React.FC<GlassControlsProps> = ({ config, onUpdate }
       {/* Border Radius Slider */}
       <div className="space-y-1">
         <div className="flex justify-between text-xs">
-          <span className="text-on-surface font-medium">Border Radius</span>
+          <span className="font-medium text-on-surface">Border Radius</span>
           <span className="font-mono text-outline">{config.borderRadius}px</span>
         </div>
         <input
@@ -113,7 +113,7 @@ export const GlassControls: React.FC<GlassControlsProps> = ({ config, onUpdate }
       {/* Elevation Shadow Blur & Opacity */}
       <div className="space-y-1">
         <div className="flex justify-between text-xs">
-          <span className="text-on-surface font-medium">Elevation Shadow</span>
+          <span className="font-medium text-on-surface">Elevation Shadow</span>
           <span className="font-mono text-outline">
             {config.shadowBlur}px blur • {Math.round(config.shadowOpacity * 100)}%
           </span>
@@ -142,7 +142,7 @@ export const GlassControls: React.FC<GlassControlsProps> = ({ config, onUpdate }
             type="color"
             value={config.shadowColor}
             onChange={(e) => onUpdate('shadowColor', e.target.value)}
-            className="w-8 h-8 rounded border border-outline-variant cursor-pointer p-0.5 bg-transparent"
+            className="h-8 w-8 cursor-pointer rounded border border-outline-variant bg-transparent p-0.5"
             title="Shadow Color"
           />
         </div>

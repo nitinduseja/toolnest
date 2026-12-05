@@ -47,9 +47,9 @@ export const HttpStatusLookupTool: React.FC = () => {
   return (
     <div className="space-y-6">
       {/* Notice Ribbon */}
-      <div className="p-3.5 rounded-xl bg-surface-container-low border border-outline-variant flex items-center justify-between flex-wrap gap-2 text-xs text-on-surface-variant">
+      <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-outline-variant bg-surface-container-low p-3.5 text-xs text-on-surface-variant">
         <div className="flex items-center gap-2">
-          <Globe className="w-4 h-4 text-primary shrink-0" />
+          <Globe className="h-4 w-4 shrink-0 text-primary" />
           <span>
             <strong>HTTP Protocol Reference:</strong> Offline RFC-compliant dictionary of HTTP
             status codes and modern security/CORS/caching headers.
@@ -58,20 +58,20 @@ export const HttpStatusLookupTool: React.FC = () => {
       </div>
 
       {/* Main Tab Controls: Status Codes vs Headers */}
-      <div className="flex bg-surface-container-low rounded-xl p-1 border border-outline-variant max-w-md">
+      <div className="flex max-w-md rounded-xl border border-outline-variant bg-surface-container-low p-1">
         <button
           type="button"
           onClick={() => {
             setTab('status-codes');
             setSearchQuery('');
           }}
-          className={`flex-1 flex items-center justify-center gap-1.5 py-2 rounded-lg text-xs font-semibold transition-colors ${
+          className={`flex flex-1 items-center justify-center gap-1.5 rounded-lg py-2 text-xs font-semibold transition-colors ${
             tab === 'status-codes'
               ? 'bg-primary text-on-primary shadow-xs'
               : 'text-on-surface-variant hover:text-on-surface'
           }`}
         >
-          <Radio className="w-3.5 h-3.5" />
+          <Radio className="h-3.5 w-3.5" />
           <span>Status Codes ({filteredStatusCodes.length})</span>
         </button>
         <button
@@ -80,20 +80,20 @@ export const HttpStatusLookupTool: React.FC = () => {
             setTab('headers');
             setSearchQuery('');
           }}
-          className={`flex-1 flex items-center justify-center gap-1.5 py-2 rounded-lg text-xs font-semibold transition-colors ${
+          className={`flex flex-1 items-center justify-center gap-1.5 rounded-lg py-2 text-xs font-semibold transition-colors ${
             tab === 'headers'
               ? 'bg-primary text-on-primary shadow-xs'
               : 'text-on-surface-variant hover:text-on-surface'
           }`}
         >
-          <Shield className="w-3.5 h-3.5" />
+          <Shield className="h-3.5 w-3.5" />
           <span>HTTP Headers ({filteredHeaders.length})</span>
         </button>
       </div>
 
       {/* Search Input Bar */}
       <div className="relative">
-        <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-outline" />
+        <Search className="absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-outline" />
         <input
           type="text"
           value={searchQuery}
@@ -103,22 +103,22 @@ export const HttpStatusLookupTool: React.FC = () => {
               ? 'Search status code (e.g., 404, teapot, unauthorized, gateway)...'
               : 'Search HTTP header (e.g., csp, origin, authorization, etag)...'
           }
-          className="w-full py-2.5 pl-10 pr-10 rounded-xl bg-surface-container-low border border-outline-variant text-xs text-on-surface placeholder:text-outline focus:outline-hidden focus:border-primary transition-colors"
+          className="w-full rounded-xl border border-outline-variant bg-surface-container-low py-2.5 pr-10 pl-10 text-xs text-on-surface transition-colors placeholder:text-outline focus:border-primary focus:outline-hidden"
         />
         {searchQuery && (
           <button
             type="button"
             onClick={handleClearSearch}
-            className="absolute right-3 top-1/2 -translate-y-1/2 p-1 rounded-md text-outline hover:text-on-surface transition-colors"
+            className="absolute top-1/2 right-3 -translate-y-1/2 rounded-md p-1 text-outline transition-colors hover:text-on-surface"
           >
-            <X className="w-3.5 h-3.5" />
+            <X className="h-3.5 w-3.5" />
           </button>
         )}
       </div>
 
       {/* Category Filter Pills */}
       <div className="flex flex-wrap items-center gap-2">
-        <span className="text-xs font-semibold text-outline uppercase tracking-wider">
+        <span className="text-xs font-semibold tracking-wider text-outline uppercase">
           Category:
         </span>
         {tab === 'status-codes'
@@ -129,10 +129,10 @@ export const HttpStatusLookupTool: React.FC = () => {
                   key={cat.id}
                   type="button"
                   onClick={() => setStatusCategory(cat.id)}
-                  className={`px-3 py-1 rounded-lg text-xs font-medium transition-all ${
+                  className={`rounded-lg px-3 py-1 text-xs font-medium transition-all ${
                     isActive
-                      ? 'bg-primary text-on-primary border border-primary shadow-xs font-semibold'
-                      : 'bg-surface-container-low hover:bg-surface-container border border-outline-variant text-on-surface'
+                      ? 'border border-primary bg-primary font-semibold text-on-primary shadow-xs'
+                      : 'border border-outline-variant bg-surface-container-low text-on-surface hover:bg-surface-container'
                   }`}
                 >
                   {cat.label}
@@ -146,10 +146,10 @@ export const HttpStatusLookupTool: React.FC = () => {
                   key={cat.id}
                   type="button"
                   onClick={() => setHeaderCategory(cat.id)}
-                  className={`px-3 py-1 rounded-lg text-xs font-medium transition-all ${
+                  className={`rounded-lg px-3 py-1 text-xs font-medium transition-all ${
                     isActive
-                      ? 'bg-primary text-on-primary border border-primary shadow-xs font-semibold'
-                      : 'bg-surface-container-low hover:bg-surface-container border border-outline-variant text-on-surface'
+                      ? 'border border-primary bg-primary font-semibold text-on-primary shadow-xs'
+                      : 'border border-outline-variant bg-surface-container-low text-on-surface hover:bg-surface-container'
                   }`}
                 >
                   {cat.label}
@@ -161,28 +161,28 @@ export const HttpStatusLookupTool: React.FC = () => {
       {/* Results Grid */}
       {tab === 'status-codes' ? (
         filteredStatusCodes.length === 0 ? (
-          <div className="p-12 text-center rounded-2xl bg-surface-container-low border border-outline-variant space-y-2">
+          <div className="space-y-2 rounded-2xl border border-outline-variant bg-surface-container-low p-12 text-center">
             <p className="text-xs font-semibold text-on-surface">No status codes found</p>
             <p className="text-xs text-outline">
               No matching status code found for &quot;{searchQuery}&quot;. Try clearing filters.
             </p>
           </div>
         ) : (
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
             {filteredStatusCodes.map((status) => (
               <StatusCodeCard key={status.code} status={status} />
             ))}
           </div>
         )
       ) : filteredHeaders.length === 0 ? (
-        <div className="p-12 text-center rounded-2xl bg-surface-container-low border border-outline-variant space-y-2">
+        <div className="space-y-2 rounded-2xl border border-outline-variant bg-surface-container-low p-12 text-center">
           <p className="text-xs font-semibold text-on-surface">No headers found</p>
           <p className="text-xs text-outline">
             No matching HTTP header found for &quot;{searchQuery}&quot;. Try clearing filters.
           </p>
         </div>
       ) : (
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
           {filteredHeaders.map((header) => (
             <HeaderCard key={header.name} header={header} />
           ))}

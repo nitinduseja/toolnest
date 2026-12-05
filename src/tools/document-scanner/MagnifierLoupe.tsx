@@ -71,9 +71,9 @@ export const MagnifierLoupe: React.FC<MagnifierLoupeProps> = ({
         height: `${size}px`,
         pointerEvents: 'none',
       }}
-      className="rounded-full shadow-2xl border-2 border-white ring-2 ring-primary/80 overflow-hidden z-50 bg-black/80"
+      className="z-50 overflow-hidden rounded-full border-2 border-white bg-black/80 shadow-2xl ring-2 ring-primary/80"
     >
-      <canvas ref={loupeRef} width={size} height={size} className="w-full h-full block" />
+      <canvas ref={loupeRef} width={size} height={size} className="block h-full w-full" />
     </div>
   );
 };

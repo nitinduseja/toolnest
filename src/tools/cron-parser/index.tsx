@@ -56,21 +56,21 @@ export const CronParserTool: React.FC = () => {
   return (
     <div className="space-y-6">
       {/* Notice Ribbon & Macro Bar */}
-      <div className="p-3.5 rounded-xl bg-surface-container-low border border-outline-variant flex items-center justify-between flex-wrap gap-2 text-xs text-on-surface-variant">
+      <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-outline-variant bg-surface-container-low p-3.5 text-xs text-on-surface-variant">
         <div className="flex items-center gap-2">
-          <CalendarClock className="w-4 h-4 text-primary shrink-0" />
+          <CalendarClock className="h-4 w-4 shrink-0 text-primary" />
           <span>
             <strong>Standard POSIX Crontab:</strong> 5-field syntax with instant humanized
             interpretation.
           </span>
         </div>
-        <div className="flex items-center gap-1.5 flex-wrap">
+        <div className="flex flex-wrap items-center gap-1.5">
           {MACROS.map((m) => (
             <button
               key={m.label}
               type="button"
               onClick={() => setExpression(m.expr)}
-              className="px-2 py-0.5 rounded text-[11px] font-mono bg-surface-container hover:bg-surface-container-high text-on-surface transition-colors"
+              className="rounded bg-surface-container px-2 py-0.5 font-mono text-[11px] text-on-surface transition-colors hover:bg-surface-container-high"
             >
               {m.label}
             </button>
@@ -78,30 +78,30 @@ export const CronParserTool: React.FC = () => {
           <button
             type="button"
             onClick={() => setExpression('* * * * *')}
-            className="p-1 rounded text-outline hover:text-on-surface transition-colors"
+            className="rounded p-1 text-outline transition-colors hover:text-on-surface"
             title="Reset expression"
           >
-            <RotateCcw className="w-3.5 h-3.5" />
+            <RotateCcw className="h-3.5 w-3.5" />
           </button>
         </div>
       </div>
 
       {/* Main Cron Input Section */}
-      <div className="p-4 sm:p-5 rounded-xl bg-surface-container-low border border-outline-variant space-y-3">
+      <div className="space-y-3 rounded-xl border border-outline-variant bg-surface-container-low p-4 sm:p-5">
         <div className="flex items-center justify-between">
-          <label className="text-xs font-semibold text-outline uppercase tracking-wider">
+          <label className="text-xs font-semibold tracking-wider text-outline uppercase">
             Cron Expression
           </label>
           <button
             type="button"
             onClick={() => handleCopy(expression, 'expr')}
             disabled={!expression}
-            className="flex items-center gap-1 text-xs text-outline hover:text-on-surface transition-colors disabled:opacity-40"
+            className="flex items-center gap-1 text-xs text-outline transition-colors hover:text-on-surface disabled:opacity-40"
           >
             {copiedKey === 'expr' ? (
-              <Check className="w-3.5 h-3.5 text-emerald-500" />
+              <Check className="h-3.5 w-3.5 text-emerald-500" />
             ) : (
-              <Copy className="w-3.5 h-3.5" />
+              <Copy className="h-3.5 w-3.5" />
             )}
             <span>{copiedKey === 'expr' ? 'Copied' : 'Copy'}</span>
           </button>
@@ -112,30 +112,30 @@ export const CronParserTool: React.FC = () => {
           value={expression}
           onChange={(e) => setExpression(e.target.value)}
           placeholder="* * * * *"
-          className="w-full h-12 px-4 rounded-xl bg-surface-container-lowest border border-outline-variant font-mono text-base text-on-surface focus:outline-none focus:ring-2 focus:ring-primary-container"
+          className="h-12 w-full rounded-xl border border-outline-variant bg-surface-container-lowest px-4 font-mono text-base text-on-surface focus:ring-2 focus:ring-primary-container focus:outline-none"
         />
 
         {/* 5 Interactive Field Cards */}
-        <div className="grid grid-cols-2 sm:grid-cols-5 gap-2 pt-1">
+        <div className="grid grid-cols-2 gap-2 pt-1 sm:grid-cols-5">
           {FIELD_LABELS.map((field, idx) => (
             <button
               key={field.name}
               type="button"
               aria-label={`${field.name} ${parsed.rawParts[idx] || '—'} ${field.range}`}
               onClick={() => setSelectedField(selectedField === idx ? null : idx)}
-              className={`p-2.5 rounded-lg border text-center transition-all ${
+              className={`rounded-lg border p-2.5 text-center transition-all ${
                 selectedField === idx
-                  ? 'bg-primary-container/20 border-primary ring-1 ring-primary'
-                  : 'bg-surface-container-lowest/80 border-outline-variant/60 hover:bg-surface-container'
+                  ? 'border-primary bg-primary-container/20 ring-1 ring-primary'
+                  : 'border-outline-variant/60 bg-surface-container-lowest/80 hover:bg-surface-container'
               }`}
             >
-              <span className="text-[10px] font-medium text-outline uppercase tracking-wide block truncate">
+              <span className="block truncate text-[10px] font-medium tracking-wide text-outline uppercase">
                 {field.name}
               </span>
-              <span className="text-sm font-mono font-bold text-primary my-0.5 block truncate">
+              <span className="my-0.5 block truncate font-mono text-sm font-bold text-primary">
                 {parsed.rawParts[idx] || '—'}
               </span>
-              <span className="text-[10px] text-outline font-mono block truncate">
+              <span className="block truncate font-mono text-[10px] text-outline">
                 {field.range}
               </span>
             </button>
@@ -144,8 +144,8 @@ export const CronParserTool: React.FC = () => {
 
         {/* Selected Field Help Ribbon */}
         {selectedField !== null && (
-          <div className="p-2.5 rounded-lg bg-surface-container border border-outline-variant/70 text-xs text-on-surface-variant flex items-center gap-2">
-            <Sparkles className="w-3.5 h-3.5 text-primary shrink-0" />
+          <div className="flex items-center gap-2 rounded-lg border border-outline-variant/70 bg-surface-container p-2.5 text-xs text-on-surface-variant">
+            <Sparkles className="h-3.5 w-3.5 shrink-0 text-primary" />
             <span>
               <strong>{FIELD_LABELS[selectedField].name}:</strong> {FIELD_LABELS[selectedField].tip}
             </span>
@@ -155,31 +155,31 @@ export const CronParserTool: React.FC = () => {
 
       {/* Humanized Schedule Banner */}
       {parsed.error ? (
-        <div className="p-4 rounded-xl bg-red-500/10 border border-red-500/30 flex items-center gap-2.5 text-xs text-red-400">
-          <AlertTriangle className="w-4 h-4 shrink-0" />
+        <div className="flex items-center gap-2.5 rounded-xl border border-red-500/30 bg-red-500/10 p-4 text-xs text-red-400">
+          <AlertTriangle className="h-4 w-4 shrink-0" />
           <span>{parsed.error}</span>
         </div>
       ) : (
-        <div className="p-5 rounded-xl bg-primary-container/15 border border-primary-container/30 flex flex-wrap items-center justify-between gap-3">
+        <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-primary-container/30 bg-primary-container/15 p-5">
           <div className="space-y-1">
-            <p className="text-base sm:text-xl font-bold text-on-surface tracking-tight">
+            <p className="text-base font-bold tracking-tight text-on-surface sm:text-xl">
               “{parsed.humanDescription}”
             </p>
             {nextFormatted && (
-              <p className="text-xs font-mono text-outline">
-                next at <span className="text-on-surface font-semibold">{nextFormatted}</span>
+              <p className="font-mono text-xs text-outline">
+                next at <span className="font-semibold text-on-surface">{nextFormatted}</span>
               </p>
             )}
           </div>
           <button
             type="button"
             onClick={() => handleCopy(parsed.humanDescription, 'desc')}
-            className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-surface-container hover:bg-surface-container-high text-xs font-medium text-on-surface transition-colors"
+            className="flex items-center gap-1.5 rounded-lg bg-surface-container px-3 py-1.5 text-xs font-medium text-on-surface transition-colors hover:bg-surface-container-high"
           >
             {copiedKey === 'desc' ? (
-              <Check className="w-3.5 h-3.5 text-emerald-500" />
+              <Check className="h-3.5 w-3.5 text-emerald-500" />
             ) : (
-              <Copy className="w-3.5 h-3.5" />
+              <Copy className="h-3.5 w-3.5" />
             )}
             <span>{copiedKey === 'desc' ? 'Copied' : 'Copy'}</span>
           </button>
@@ -188,22 +188,22 @@ export const CronParserTool: React.FC = () => {
 
       {/* Upcoming Scheduled Runs */}
       {parsed.valid && nextRuns.length > 0 && (
-        <div className="p-4 sm:p-5 rounded-xl bg-surface-container-low border border-outline-variant space-y-3">
+        <div className="space-y-3 rounded-xl border border-outline-variant bg-surface-container-low p-4 sm:p-5">
           <div className="flex items-center gap-2">
-            <Clock className="w-4 h-4 text-primary shrink-0" />
-            <h2 className="text-xs font-semibold text-outline uppercase tracking-wider">
+            <Clock className="h-4 w-4 shrink-0 text-primary" />
+            <h2 className="text-xs font-semibold tracking-wider text-outline uppercase">
               Upcoming Scheduled Runs (Next 5)
             </h2>
           </div>
 
-          <div className="divide-y divide-outline-variant/60 rounded-xl bg-surface-container-lowest border border-outline-variant overflow-hidden">
+          <div className="divide-y divide-outline-variant/60 overflow-hidden rounded-xl border border-outline-variant bg-surface-container-lowest">
             {nextRuns.map((run, idx) => (
               <div
                 key={run.toISOString()}
-                className="px-4 py-2.5 flex flex-wrap items-center justify-between gap-2 text-xs"
+                className="flex flex-wrap items-center justify-between gap-2 px-4 py-2.5 text-xs"
               >
                 <div className="flex items-center gap-3">
-                  <span className="w-5 h-5 rounded-full bg-surface-container-high font-mono text-[10px] text-outline flex items-center justify-center font-bold">
+                  <span className="flex h-5 w-5 items-center justify-center rounded-full bg-surface-container-high font-mono text-[10px] font-bold text-outline">
                     {idx + 1}
                   </span>
                   <span className="font-medium text-on-surface">
@@ -215,7 +215,7 @@ export const CronParserTool: React.FC = () => {
                     })}
                   </span>
                 </div>
-                <span className="font-mono text-primary font-semibold">
+                <span className="font-mono font-semibold text-primary">
                   {run.toLocaleTimeString(undefined, {
                     hour: '2-digit',
                     minute: '2-digit',
@@ -230,25 +230,25 @@ export const CronParserTool: React.FC = () => {
 
       {/* Preset Expressions */}
       <div className="space-y-2.5">
-        <label className="text-xs font-semibold text-outline uppercase tracking-wider px-1 block">
+        <label className="block px-1 text-xs font-semibold tracking-wider text-outline uppercase">
           Common Cron Presets
         </label>
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5">
+        <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2 lg:grid-cols-4">
           {presets.map((preset) => (
             <button
               key={preset.expression}
               type="button"
               onClick={() => setExpression(preset.expression)}
-              className={`p-3 rounded-xl border text-left transition-all ${
+              className={`rounded-xl border p-3 text-left transition-all ${
                 expression === preset.expression
-                  ? 'bg-primary-container/20 border-primary text-on-surface shadow-xs'
-                  : 'bg-surface-container-low border-outline-variant hover:bg-surface-container text-on-surface-variant hover:text-on-surface'
+                  ? 'border-primary bg-primary-container/20 text-on-surface shadow-xs'
+                  : 'border-outline-variant bg-surface-container-low text-on-surface-variant hover:bg-surface-container hover:text-on-surface'
               }`}
             >
-              <div className="flex items-center justify-between gap-1 mb-1">
+              <div className="mb-1 flex items-center justify-between gap-1">
                 <span className="text-xs font-semibold text-on-surface">{preset.label}</span>
               </div>
-              <code className="text-[11px] font-mono text-primary block truncate">
+              <code className="block truncate font-mono text-[11px] text-primary">
                 {preset.expression}
               </code>
             </button>

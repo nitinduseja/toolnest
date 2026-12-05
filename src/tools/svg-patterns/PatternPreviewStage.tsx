@@ -65,8 +65,8 @@ export const PatternPreviewStage: React.FC<PatternPreviewStageProps> = ({ config
 
         {/* Optional UI Mockup Overlay Card */}
         {showOverlay && (
-          <div className="relative z-10 mx-4 max-w-sm rounded-xl border border-white/20 bg-black/50 p-5 text-white backdrop-blur-md shadow-2xl">
-            <span className="text-[10px] font-bold uppercase tracking-widest text-primary">
+          <div className="relative z-10 mx-4 max-w-sm rounded-xl border border-white/20 bg-black/50 p-5 text-white shadow-2xl backdrop-blur-md">
+            <span className="text-[10px] font-bold tracking-widest text-primary uppercase">
               Live Preview Overlay
             </span>
             <h4 className="mt-1 text-base font-bold">Hero Banner Card</h4>
@@ -77,7 +77,7 @@ export const PatternPreviewStage: React.FC<PatternPreviewStageProps> = ({ config
         )}
 
         {/* Overlay toggle */}
-        <div className="absolute bottom-3 right-3 z-20 flex items-center gap-2 rounded-lg bg-black/60 p-1.5 backdrop-blur-md">
+        <div className="absolute right-3 bottom-3 z-20 flex items-center gap-2 rounded-lg bg-black/60 p-1.5 backdrop-blur-md">
           <button
             type="button"
             onClick={() => setShowOverlay(!showOverlay)}

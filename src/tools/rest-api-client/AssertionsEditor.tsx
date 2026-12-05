@@ -42,24 +42,24 @@ export const AssertionsEditor: React.FC<AssertionsEditorProps> = ({ assertions, 
       </div>
 
       {/* Quick Add Presets */}
-      <div className="flex items-center gap-1.5 flex-wrap">
+      <div className="flex flex-wrap items-center gap-1.5">
         <span className="text-[11px] text-outline">Add test:</span>
         {PRESETS.map((p) => (
           <button
             key={p.label}
             type="button"
             onClick={() => handleAddPreset(p.type, p.defaultVal)}
-            className="flex items-center gap-1 px-2 py-0.5 rounded text-[11px] bg-surface-container hover:bg-surface-container-high border border-outline-variant text-on-surface transition-colors"
+            className="flex items-center gap-1 rounded border border-outline-variant bg-surface-container px-2 py-0.5 text-[11px] text-on-surface transition-colors hover:bg-surface-container-high"
           >
-            <Plus className="w-3 h-3 text-primary" />
+            <Plus className="h-3 w-3 text-primary" />
             <span>{p.label}</span>
           </button>
         ))}
       </div>
 
       {assertions.length === 0 ? (
-        <div className="p-4 rounded-xl bg-surface-container-lowest border border-outline-variant/60 flex items-center gap-2 text-xs text-outline">
-          <CheckCircle2 className="w-4 h-4 text-emerald-500 shrink-0" />
+        <div className="flex items-center gap-2 rounded-xl border border-outline-variant/60 bg-surface-container-lowest p-4 text-xs text-outline">
+          <CheckCircle2 className="h-4 w-4 shrink-0 text-emerald-500" />
           <span>
             Add tests above to automatically assert status codes, response time, and payload values.
           </span>
@@ -72,9 +72,9 @@ export const AssertionsEditor: React.FC<AssertionsEditorProps> = ({ assertions, 
                 type="checkbox"
                 checked={rule.enabled}
                 onChange={(e) => handleUpdate(rule.id, { enabled: e.target.checked })}
-                className="w-4 h-4 rounded border-outline-variant text-primary"
+                className="h-4 w-4 rounded border-outline-variant text-primary"
               />
-              <span className="text-xs font-semibold text-on-surface px-2 py-1 rounded bg-surface-container w-44 shrink-0 truncate">
+              <span className="w-44 shrink-0 truncate rounded bg-surface-container px-2 py-1 text-xs font-semibold text-on-surface">
                 {PRESETS.find((p) => p.type === rule.type)?.label || rule.type}
               </span>
               {(rule.type === 'time-under' || rule.type === 'body-contains') && (
@@ -85,15 +85,15 @@ export const AssertionsEditor: React.FC<AssertionsEditorProps> = ({ assertions, 
                   placeholder={
                     rule.type === 'time-under' ? 'Max milliseconds' : 'Substring to match'
                   }
-                  className="flex-1 px-2.5 py-1 rounded-lg bg-surface-container border border-outline-variant text-xs font-mono text-on-surface focus:outline-hidden"
+                  className="flex-1 rounded-lg border border-outline-variant bg-surface-container px-2.5 py-1 font-mono text-xs text-on-surface focus:outline-hidden"
                 />
               )}
               <button
                 type="button"
                 onClick={() => handleDelete(rule.id)}
-                className="p-1.5 rounded-lg text-outline hover:text-red-500"
+                className="rounded-lg p-1.5 text-outline hover:text-red-500"
               >
-                <Trash2 className="w-3.5 h-3.5" />
+                <Trash2 className="h-3.5 w-3.5" />
               </button>
             </div>
           ))}

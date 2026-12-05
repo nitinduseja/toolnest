@@ -119,7 +119,7 @@ export const ImagePaletteExtractor: React.FC<ImagePaletteExtractorProps> = ({
   return (
     <div className="space-y-5">
       {/* Upload Zone & Sample Strips */}
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+      <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
         <div className="md:col-span-2">
           <input
             type="file"
@@ -135,29 +135,29 @@ export const ImagePaletteExtractor: React.FC<ImagePaletteExtractorProps> = ({
               e.preventDefault();
               if (e.dataTransfer.files?.[0]) processImageFile(e.dataTransfer.files[0]);
             }}
-            className="border-2 border-dashed border-outline-variant/80 hover:border-primary/60 rounded-2xl p-6 text-center cursor-pointer bg-surface-container-low hover:bg-surface-container transition-all flex flex-col items-center justify-center min-h-[170px]"
+            className="flex min-h-[170px] cursor-pointer flex-col items-center justify-center rounded-2xl border-2 border-dashed border-outline-variant/80 bg-surface-container-low p-6 text-center transition-all hover:border-primary/60 hover:bg-surface-container"
           >
             {previewUrl ? (
               <div className="flex items-center gap-4">
                 <img
                   src={previewUrl}
                   alt="Extracted source"
-                  className="w-20 h-20 object-cover rounded-xl border border-outline-variant shadow-xs"
+                  className="h-20 w-20 rounded-xl border border-outline-variant object-cover shadow-xs"
                 />
                 <div className="text-left">
                   <p className="text-xs font-bold text-on-surface">Image loaded successfully</p>
-                  <p className="text-[11px] text-outline mt-0.5">
+                  <p className="mt-0.5 text-[11px] text-outline">
                     Click or drag another image to replace
                   </p>
                 </div>
               </div>
             ) : (
               <>
-                <div className="p-3 rounded-full bg-primary/10 text-primary mb-2">
-                  <Upload className="w-5 h-5" />
+                <div className="mb-2 rounded-full bg-primary/10 p-3 text-primary">
+                  <Upload className="h-5 w-5" />
                 </div>
                 <p className="text-xs font-bold text-on-surface">Upload or drag an image here</p>
-                <p className="text-[11px] text-outline mt-1">
+                <p className="mt-1 text-[11px] text-outline">
                   PNG, JPG, WebP, or SVG (100% processed locally in browser)
                 </p>
               </>
@@ -166,10 +166,10 @@ export const ImagePaletteExtractor: React.FC<ImagePaletteExtractorProps> = ({
         </div>
 
         {/* Sample Palette Cards */}
-        <div className="bg-surface-container-low border border-outline-variant/60 rounded-2xl p-4 flex flex-col justify-between">
+        <div className="flex flex-col justify-between rounded-2xl border border-outline-variant/60 bg-surface-container-low p-4">
           <div>
-            <span className="text-xs font-bold text-on-surface flex items-center gap-1.5 mb-2">
-              <ImageIcon className="w-3.5 h-3.5 text-primary" /> Or Try a Sample Palette
+            <span className="mb-2 flex items-center gap-1.5 text-xs font-bold text-on-surface">
+              <ImageIcon className="h-3.5 w-3.5 text-primary" /> Or Try a Sample Palette
             </span>
             <div className="space-y-2">
               {SAMPLE_PRESETS.map((sample) => (
@@ -177,20 +177,20 @@ export const ImagePaletteExtractor: React.FC<ImagePaletteExtractorProps> = ({
                   key={sample.name}
                   type="button"
                   onClick={() => handleApplySample(sample)}
-                  className="w-full flex items-center justify-between p-2 rounded-xl bg-surface border border-outline-variant/40 hover:border-primary/40 text-left transition-all"
+                  className="flex w-full items-center justify-between rounded-xl border border-outline-variant/40 bg-surface p-2 text-left transition-all hover:border-primary/40"
                 >
                   <span className="text-xs font-semibold text-on-surface">{sample.name}</span>
                   <div
-                    className={`w-14 h-4 rounded-full bg-gradient-to-r ${sample.gradient} shadow-2xs`}
+                    className={`h-4 w-14 rounded-full bg-gradient-to-r ${sample.gradient} shadow-2xs`}
                   />
                 </button>
               ))}
             </div>
           </div>
 
-          <div className="pt-3 border-t border-outline-variant/40 mt-2 flex items-center justify-between text-xs">
-            <span className="text-[11px] text-outline flex items-center gap-1">
-              <Sliders className="w-3 h-3" /> Palette Size:
+          <div className="mt-2 flex items-center justify-between border-t border-outline-variant/40 pt-3 text-xs">
+            <span className="flex items-center gap-1 text-[11px] text-outline">
+              <Sliders className="h-3 w-3" /> Palette Size:
             </span>
             <div className="flex gap-1">
               {[4, 6, 8].map((size) => (
@@ -201,10 +201,10 @@ export const ImagePaletteExtractor: React.FC<ImagePaletteExtractorProps> = ({
                     setPaletteSize(size);
                     if (previewUrl) extractColorsFromDataUrl(previewUrl, size);
                   }}
-                  className={`px-2 py-0.5 rounded text-[11px] font-mono font-bold transition-all ${
+                  className={`rounded px-2 py-0.5 font-mono text-[11px] font-bold transition-all ${
                     paletteSize === size
                       ? 'bg-primary text-white shadow-2xs'
-                      : 'bg-surface border border-outline-variant/50 text-on-surface-variant'
+                      : 'border border-outline-variant/50 bg-surface text-on-surface-variant'
                   }`}
                 >
                   {size}
@@ -217,40 +217,40 @@ export const ImagePaletteExtractor: React.FC<ImagePaletteExtractorProps> = ({
 
       {/* Extracted Swatches Grid */}
       {colors.length > 0 && (
-        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
+        <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
           {colors.map((c) => (
             <div
               key={c.hex}
               onClick={() => handleCopy(c.hex)}
-              className="group bg-surface border border-outline-variant/60 rounded-2xl overflow-hidden shadow-xs hover:shadow-md transition-all cursor-pointer"
+              className="group cursor-pointer overflow-hidden rounded-2xl border border-outline-variant/60 bg-surface shadow-xs transition-all hover:shadow-md"
             >
               <div
-                className="h-24 sm:h-28 relative flex items-end p-2 transition-transform group-hover:scale-[1.02]"
+                className="relative flex h-24 items-end p-2 transition-transform group-hover:scale-[1.02] sm:h-28"
                 style={{ backgroundColor: c.hex }}
               >
-                <span className="text-[10px] font-mono px-1.5 py-0.5 rounded-md bg-black/40 text-white backdrop-blur-xs font-bold">
+                <span className="rounded-md bg-black/40 px-1.5 py-0.5 font-mono text-[10px] font-bold text-white backdrop-blur-xs">
                   {c.percentage}%
                 </span>
                 <button
                   type="button"
-                  className="absolute top-2 right-2 p-1 rounded-md bg-black/40 text-white backdrop-blur-xs opacity-0 group-hover:opacity-100 transition-opacity"
+                  className="absolute top-2 right-2 rounded-md bg-black/40 p-1 text-white opacity-0 backdrop-blur-xs transition-opacity group-hover:opacity-100"
                   title="Copy Hex"
                 >
                   {copiedHex === c.hex ? (
-                    <Check className="w-3 h-3 text-emerald-400" />
+                    <Check className="h-3 w-3 text-emerald-400" />
                   ) : (
-                    <Copy className="w-3 h-3" />
+                    <Copy className="h-3 w-3" />
                   )}
                 </button>
               </div>
 
-              <div className="p-3 space-y-1.5">
+              <div className="space-y-1.5 p-3">
                 <div className="flex items-center justify-between">
-                  <span className="font-mono font-bold text-xs text-on-surface uppercase">
+                  <span className="font-mono text-xs font-bold text-on-surface uppercase">
                     {c.hex}
                   </span>
                   <span
-                    className={`text-[9px] font-bold px-1.5 py-0.2 rounded ${
+                    className={`py-0.2 rounded px-1.5 text-[9px] font-bold ${
                       c.passAAA
                         ? 'bg-emerald-500/10 text-emerald-600 dark:text-emerald-400'
                         : c.passAA
@@ -261,7 +261,7 @@ export const ImagePaletteExtractor: React.FC<ImagePaletteExtractorProps> = ({
                     {c.passAAA ? 'AAA' : c.passAA ? 'AA' : 'Low'}
                   </span>
                 </div>
-                <div className="text-[10px] font-mono text-outline flex justify-between">
+                <div className="flex justify-between font-mono text-[10px] text-outline">
                   <span>
                     RGB({c.rgb.r}, {c.rgb.g}, {c.rgb.b})
                   </span>

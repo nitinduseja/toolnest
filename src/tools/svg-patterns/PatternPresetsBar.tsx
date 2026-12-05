@@ -10,7 +10,7 @@ export const PatternPresetsBar: React.FC<PatternPresetsBarProps> = ({ onSelect }
   return (
     <div className="flex flex-col gap-2 rounded-xl border border-outline-variant/40 bg-surface/60 p-3">
       <div className="flex items-center justify-between">
-        <span className="text-xs font-semibold uppercase tracking-wider text-outline">
+        <span className="text-xs font-semibold tracking-wider text-outline uppercase">
           Curated Background Patterns
         </span>
         <span className="text-xs text-outline">{PATTERN_PRESETS.length} presets</span>

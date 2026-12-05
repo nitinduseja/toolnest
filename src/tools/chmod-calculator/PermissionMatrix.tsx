@@ -56,19 +56,19 @@ export const PermissionMatrix: React.FC<PermissionMatrixProps> = ({ state, onCha
     {
       key: 'owner',
       label: 'Owner (User)',
-      icon: <User className="w-4 h-4 text-primary" />,
+      icon: <User className="h-4 w-4 text-primary" />,
       symbol: 'u',
     },
     {
       key: 'group',
       label: 'Group',
-      icon: <Users className="w-4 h-4 text-indigo-500" />,
+      icon: <Users className="h-4 w-4 text-indigo-500" />,
       symbol: 'g',
     },
     {
       key: 'others',
       label: 'Others (Public)',
-      icon: <Globe className="w-4 h-4 text-amber-500" />,
+      icon: <Globe className="h-4 w-4 text-amber-500" />,
       symbol: 'o',
     },
   ];
@@ -80,42 +80,42 @@ export const PermissionMatrix: React.FC<PermissionMatrixProps> = ({ state, onCha
   ];
 
   return (
-    <div className="bg-surface-container-low border border-outline-variant/60 rounded-2xl p-4 sm:p-5 shadow-xs space-y-4">
+    <div className="space-y-4 rounded-2xl border border-outline-variant/60 bg-surface-container-low p-4 shadow-xs sm:p-5">
       <div className="flex items-center justify-between">
-        <h3 className="text-sm font-bold text-on-surface flex items-center gap-2">
-          <Shield className="w-4 h-4 text-primary" />
+        <h3 className="flex items-center gap-2 text-sm font-bold text-on-surface">
+          <Shield className="h-4 w-4 text-primary" />
           Permission Matrix
         </h3>
         <button
           type="button"
           onClick={() => onChange({ ...state, isDirectory: !state.isDirectory })}
-          className={`px-3 py-1 text-xs font-semibold rounded-lg border transition-all ${
+          className={`rounded-lg border px-3 py-1 text-xs font-semibold transition-all ${
             state.isDirectory
-              ? 'bg-primary/10 border-primary/30 text-primary'
-              : 'bg-surface-container border-outline-variant text-on-surface-variant hover:text-on-surface'
+              ? 'border-primary/30 bg-primary/10 text-primary'
+              : 'border-outline-variant bg-surface-container text-on-surface-variant hover:text-on-surface'
           }`}
         >
           {state.isDirectory ? '📁 Directory (d)' : '📄 File (-)'}
         </button>
       </div>
 
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
+      <div className="grid grid-cols-1 gap-3 md:grid-cols-3">
         {roles.map(({ key, label, icon, symbol }) => {
           const roleOctal = calculateRoleOctal(state[key]);
           return (
             <div
               key={key}
-              className="bg-surface border border-outline-variant/50 rounded-xl p-3.5 space-y-3 transition-colors hover:border-outline-variant"
+              className="space-y-3 rounded-xl border border-outline-variant/50 bg-surface p-3.5 transition-colors hover:border-outline-variant"
             >
-              <div className="flex items-center justify-between pb-2 border-b border-outline-variant/30">
+              <div className="flex items-center justify-between border-b border-outline-variant/30 pb-2">
                 <div className="flex items-center gap-2">
                   {icon}
                   <div>
                     <span className="text-xs font-bold text-on-surface">{label}</span>
-                    <span className="ml-1 text-[10px] font-mono text-outline">({symbol})</span>
+                    <span className="ml-1 font-mono text-[10px] text-outline">({symbol})</span>
                   </div>
                 </div>
-                <div className="w-7 h-7 rounded-lg bg-surface-container-high flex items-center justify-center font-mono font-bold text-sm text-primary">
+                <div className="flex h-7 w-7 items-center justify-center rounded-lg bg-surface-container-high font-mono text-sm font-bold text-primary">
                   {roleOctal}
                 </div>
               </div>
@@ -126,19 +126,19 @@ export const PermissionMatrix: React.FC<PermissionMatrixProps> = ({ state, onCha
                   return (
                     <label
                       key={actionKey}
-                      className={`flex items-center justify-between p-2 rounded-lg cursor-pointer text-xs font-medium transition-all ${
+                      className={`flex cursor-pointer items-center justify-between rounded-lg p-2 text-xs font-medium transition-all ${
                         checked
-                          ? 'bg-primary/10 text-on-surface border border-primary/20'
-                          : 'bg-surface-container-low text-on-surface-variant hover:bg-surface-container border border-transparent'
+                          ? 'border border-primary/20 bg-primary/10 text-on-surface'
+                          : 'border border-transparent bg-surface-container-low text-on-surface-variant hover:bg-surface-container'
                       }`}
                     >
                       <span className="flex items-center gap-2">
                         <span
-                          className={`w-4 h-4 rounded flex items-center justify-center text-[10px] transition-colors ${
+                          className={`flex h-4 w-4 items-center justify-center rounded text-[10px] transition-colors ${
                             checked ? 'bg-primary text-white' : 'border border-outline-variant'
                           }`}
                         >
-                          {checked && <Check className="w-3 h-3 stroke-[3]" />}
+                          {checked && <Check className="h-3 w-3 stroke-[3]" />}
                         </span>
                         <span>{actionLabel}</span>
                       </span>
@@ -158,7 +158,7 @@ export const PermissionMatrix: React.FC<PermissionMatrixProps> = ({ state, onCha
                 <button
                   type="button"
                   onClick={() => setRoleAll(key, true)}
-                  className="text-primary hover:underline font-medium"
+                  className="font-medium text-primary hover:underline"
                 >
                   All
                 </button>
@@ -166,7 +166,7 @@ export const PermissionMatrix: React.FC<PermissionMatrixProps> = ({ state, onCha
                 <button
                   type="button"
                   onClick={() => setRoleAll(key, false)}
-                  className="text-on-surface-variant hover:underline font-medium"
+                  className="font-medium text-on-surface-variant hover:underline"
                 >
                   None
                 </button>
@@ -177,22 +177,22 @@ export const PermissionMatrix: React.FC<PermissionMatrixProps> = ({ state, onCha
       </div>
 
       {/* Special Permissions Toggle */}
-      <div className="pt-2 border-t border-outline-variant/40">
+      <div className="border-t border-outline-variant/40 pt-2">
         <button
           type="button"
           onClick={() => setShowSpecial(!showSpecial)}
-          className="text-xs font-medium text-on-surface-variant hover:text-on-surface flex items-center gap-1.5 transition-colors"
+          className="flex items-center gap-1.5 text-xs font-medium text-on-surface-variant transition-colors hover:text-on-surface"
         >
           {showSpecial ? (
-            <ChevronUp className="w-3.5 h-3.5" />
+            <ChevronUp className="h-3.5 w-3.5" />
           ) : (
-            <ChevronDown className="w-3.5 h-3.5" />
+            <ChevronDown className="h-3.5 w-3.5" />
           )}
           Special Linux Permissions (Setuid, Setgid, Sticky Bit)
         </button>
 
         {showSpecial && (
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5 mt-3 pt-1">
+          <div className="mt-3 grid grid-cols-1 gap-2.5 pt-1 sm:grid-cols-3">
             {[
               {
                 key: 'setuid' as const,
@@ -215,16 +215,16 @@ export const PermissionMatrix: React.FC<PermissionMatrixProps> = ({ state, onCha
             ].map(({ key, title, desc, checked }) => (
               <label
                 key={key}
-                className={`p-2.5 rounded-xl border cursor-pointer transition-all ${
+                className={`cursor-pointer rounded-xl border p-2.5 transition-all ${
                   checked
-                    ? 'bg-primary/10 border-primary/30 text-on-surface'
-                    : 'bg-surface border-outline-variant/40 text-on-surface-variant hover:bg-surface-container'
+                    ? 'border-primary/30 bg-primary/10 text-on-surface'
+                    : 'border-outline-variant/40 bg-surface text-on-surface-variant hover:bg-surface-container'
                 }`}
               >
                 <div className="flex items-center justify-between">
-                  <span className="text-xs font-bold text-on-surface flex items-center gap-1.5">
+                  <span className="flex items-center gap-1.5 text-xs font-bold text-on-surface">
                     {key === 'setuid' && checked && (
-                      <ShieldAlert className="w-3 h-3 text-red-500" />
+                      <ShieldAlert className="h-3 w-3 text-red-500" />
                     )}
                     {title}
                   </span>
@@ -232,10 +232,10 @@ export const PermissionMatrix: React.FC<PermissionMatrixProps> = ({ state, onCha
                     type="checkbox"
                     checked={checked}
                     onChange={() => toggleSpecial(key)}
-                    className="rounded text-primary focus:ring-primary h-3.5 w-3.5"
+                    className="h-3.5 w-3.5 rounded text-primary focus:ring-primary"
                   />
                 </div>
-                <p className="text-[11px] text-outline mt-1 leading-snug">{desc}</p>
+                <p className="mt-1 text-[11px] leading-snug text-outline">{desc}</p>
               </label>
             ))}
           </div>

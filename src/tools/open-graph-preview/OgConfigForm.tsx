@@ -41,11 +41,11 @@ export const OgConfigForm: React.FC<OgConfigFormProps> = ({ config, onChange }) 
   };
 
   return (
-    <div className="p-5 rounded-2xl bg-surface-container-low border border-outline-variant/60 space-y-4">
+    <div className="space-y-4 rounded-2xl border border-outline-variant/60 bg-surface-container-low p-5">
       {/* Title */}
       <div className="space-y-1.5">
-        <div className="flex justify-between items-center text-xs">
-          <label htmlFor="og-title" className="font-bold text-on-surface uppercase tracking-wider">
+        <div className="flex items-center justify-between text-xs">
+          <label htmlFor="og-title" className="font-bold tracking-wider text-on-surface uppercase">
             Page Title
           </label>
           <span className="font-mono text-[11px] text-outline">
@@ -58,9 +58,9 @@ export const OgConfigForm: React.FC<OgConfigFormProps> = ({ config, onChange }) 
           value={config.title}
           onChange={(e) => handleChange('title', e.target.value)}
           placeholder="e.g. Toolnest — Useful tools in one workspace"
-          className="w-full px-3.5 py-2 text-xs rounded-xl bg-surface-container border border-outline-variant/60 text-on-surface focus:outline-hidden focus:ring-2 focus:ring-primary/40"
+          className="w-full rounded-xl border border-outline-variant/60 bg-surface-container px-3.5 py-2 text-xs text-on-surface focus:ring-2 focus:ring-primary/40 focus:outline-hidden"
         />
-        <div className="w-full h-1 bg-surface-container-highest rounded-full overflow-hidden">
+        <div className="h-1 w-full overflow-hidden rounded-full bg-surface-container-highest">
           <div
             className={`h-full transition-all duration-300 ${getMeterColor(titleScore.status)}`}
             style={{ width: `${Math.min(100, (titleScore.length / 60) * 100)}%` }}
@@ -70,8 +70,8 @@ export const OgConfigForm: React.FC<OgConfigFormProps> = ({ config, onChange }) 
 
       {/* Description */}
       <div className="space-y-1.5">
-        <div className="flex justify-between items-center text-xs">
-          <label htmlFor="og-desc" className="font-bold text-on-surface uppercase tracking-wider">
+        <div className="flex items-center justify-between text-xs">
+          <label htmlFor="og-desc" className="font-bold tracking-wider text-on-surface uppercase">
             Description
           </label>
           <span className="font-mono text-[11px] text-outline">
@@ -84,9 +84,9 @@ export const OgConfigForm: React.FC<OgConfigFormProps> = ({ config, onChange }) 
           value={config.description}
           onChange={(e) => handleChange('description', e.target.value)}
           placeholder="e.g. Privacy-first, local-only developer tools and generators..."
-          className="w-full px-3.5 py-2 text-xs rounded-xl bg-surface-container border border-outline-variant/60 text-on-surface focus:outline-hidden focus:ring-2 focus:ring-primary/40 resize-y"
+          className="w-full resize-y rounded-xl border border-outline-variant/60 bg-surface-container px-3.5 py-2 text-xs text-on-surface focus:ring-2 focus:ring-primary/40 focus:outline-hidden"
         />
-        <div className="w-full h-1 bg-surface-container-highest rounded-full overflow-hidden">
+        <div className="h-1 w-full overflow-hidden rounded-full bg-surface-container-highest">
           <div
             className={`h-full transition-all duration-300 ${getMeterColor(descScore.status)}`}
             style={{ width: `${Math.min(100, (descScore.length / 160) * 100)}%` }}
@@ -95,7 +95,7 @@ export const OgConfigForm: React.FC<OgConfigFormProps> = ({ config, onChange }) 
       </div>
 
       {/* URL & Site Name */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+      <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
         <div className="space-y-1">
           <label htmlFor="og-url" className="text-xs font-semibold text-outline">
             Canonical URL
@@ -106,7 +106,7 @@ export const OgConfigForm: React.FC<OgConfigFormProps> = ({ config, onChange }) 
             value={config.url}
             onChange={(e) => handleChange('url', e.target.value)}
             placeholder="https://example.com"
-            className="w-full px-3 py-1.5 text-xs rounded-xl bg-surface-container border border-outline-variant/60 text-on-surface"
+            className="w-full rounded-xl border border-outline-variant/60 bg-surface-container px-3 py-1.5 text-xs text-on-surface"
           />
         </div>
 
@@ -120,26 +120,26 @@ export const OgConfigForm: React.FC<OgConfigFormProps> = ({ config, onChange }) 
             value={config.siteName}
             onChange={(e) => handleChange('siteName', e.target.value)}
             placeholder="e.g. Toolnest"
-            className="w-full px-3 py-1.5 text-xs rounded-xl bg-surface-container border border-outline-variant/60 text-on-surface"
+            className="w-full rounded-xl border border-outline-variant/60 bg-surface-container px-3 py-1.5 text-xs text-on-surface"
           />
         </div>
       </div>
 
       {/* Image URL & File Upload */}
       <div className="space-y-1">
-        <div className="flex justify-between items-center text-xs">
+        <div className="flex items-center justify-between text-xs">
           <label htmlFor="og-image" className="font-semibold text-outline">
             Image URL or Local Upload
           </label>
-          <label className="flex items-center gap-1 text-[11px] text-primary hover:underline cursor-pointer">
-            <Upload className="w-3 h-3" />
+          <label className="flex cursor-pointer items-center gap-1 text-[11px] text-primary hover:underline">
+            <Upload className="h-3 w-3" />
             <span>Upload Image</span>
             <input type="file" accept="image/*" onChange={handleFileUpload} className="hidden" />
           </label>
         </div>
         <div className="flex items-center gap-2">
-          <div className="p-2 rounded-xl bg-surface-container border border-outline-variant/60 text-outline">
-            <ImageIcon className="w-4 h-4" />
+          <div className="rounded-xl border border-outline-variant/60 bg-surface-container p-2 text-outline">
+            <ImageIcon className="h-4 w-4" />
           </div>
           <input
             id="og-image"
@@ -147,13 +147,13 @@ export const OgConfigForm: React.FC<OgConfigFormProps> = ({ config, onChange }) 
             value={config.image}
             onChange={(e) => handleChange('image', e.target.value)}
             placeholder="https://example.com/og-image.png"
-            className="w-full px-3 py-1.5 text-xs font-mono rounded-xl bg-surface-container border border-outline-variant/60 text-on-surface truncate"
+            className="w-full truncate rounded-xl border border-outline-variant/60 bg-surface-container px-3 py-1.5 font-mono text-xs text-on-surface"
           />
         </div>
       </div>
 
       {/* Content Type & Twitter Card */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+      <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
         <div className="space-y-1">
           <label htmlFor="og-type" className="text-xs font-semibold text-outline">
             Content Type (og:type)
@@ -162,7 +162,7 @@ export const OgConfigForm: React.FC<OgConfigFormProps> = ({ config, onChange }) 
             id="og-type"
             value={config.contentType}
             onChange={(e) => handleChange('contentType', e.target.value as OpenGraphType)}
-            className="w-full px-3 py-1.5 text-xs rounded-xl bg-surface-container border border-outline-variant/60 text-on-surface"
+            className="w-full rounded-xl border border-outline-variant/60 bg-surface-container px-3 py-1.5 text-xs text-on-surface"
           >
             <option value="website">website</option>
             <option value="article">article</option>
@@ -179,7 +179,7 @@ export const OgConfigForm: React.FC<OgConfigFormProps> = ({ config, onChange }) 
             id="twitter-card"
             value={config.twitterCard}
             onChange={(e) => handleChange('twitterCard', e.target.value as TwitterCardType)}
-            className="w-full px-3 py-1.5 text-xs rounded-xl bg-surface-container border border-outline-variant/60 text-on-surface"
+            className="w-full rounded-xl border border-outline-variant/60 bg-surface-container px-3 py-1.5 text-xs text-on-surface"
           >
             <option value="summary_large_image">summary_large_image (Large Banner)</option>
             <option value="summary">summary (Small Thumbnail)</option>
@@ -188,7 +188,7 @@ export const OgConfigForm: React.FC<OgConfigFormProps> = ({ config, onChange }) 
       </div>
 
       {/* Author & Twitter Handle */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+      <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
         <div className="space-y-1">
           <label htmlFor="og-author" className="text-xs font-semibold text-outline">
             Author / Creator
@@ -199,7 +199,7 @@ export const OgConfigForm: React.FC<OgConfigFormProps> = ({ config, onChange }) 
             value={config.author}
             onChange={(e) => handleChange('author', e.target.value)}
             placeholder="Author Name"
-            className="w-full px-3 py-1.5 text-xs rounded-xl bg-surface-container border border-outline-variant/60 text-on-surface"
+            className="w-full rounded-xl border border-outline-variant/60 bg-surface-container px-3 py-1.5 text-xs text-on-surface"
           />
         </div>
 
@@ -213,7 +213,7 @@ export const OgConfigForm: React.FC<OgConfigFormProps> = ({ config, onChange }) 
             value={config.twitterHandle}
             onChange={(e) => handleChange('twitterHandle', e.target.value)}
             placeholder="@username"
-            className="w-full px-3 py-1.5 text-xs rounded-xl bg-surface-container border border-outline-variant/60 text-on-surface"
+            className="w-full rounded-xl border border-outline-variant/60 bg-surface-container px-3 py-1.5 text-xs text-on-surface"
           />
         </div>
       </div>

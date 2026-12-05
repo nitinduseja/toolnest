@@ -45,28 +45,28 @@ export const TimelineJobsManager: React.FC<TimelineJobsManagerProps> = ({
   };
 
   return (
-    <div className="bg-surface-container-low border border-outline-variant/60 rounded-xl p-4">
-      <div className="flex items-center justify-between mb-3">
+    <div className="rounded-xl border border-outline-variant/60 bg-surface-container-low p-4">
+      <div className="mb-3 flex items-center justify-between">
         <h3 className="text-sm font-semibold text-on-surface">Scheduled Jobs ({jobs.length})</h3>
         <button
           type="button"
           onClick={() => setIsAdding(!isAdding)}
-          className="flex items-center gap-1 px-2.5 py-1 text-xs font-medium text-on-primary bg-primary hover:bg-primary/90 rounded-lg transition-colors"
+          className="flex items-center gap-1 rounded-lg bg-primary px-2.5 py-1 text-xs font-medium text-on-primary transition-colors hover:bg-primary/90"
         >
-          <Plus className="w-3.5 h-3.5" /> Add Job
+          <Plus className="h-3.5 w-3.5" /> Add Job
         </button>
       </div>
 
       {isAdding && (
         <form
           onSubmit={handleCreate}
-          className="mb-4 p-3 bg-surface border border-primary/30 rounded-xl space-y-3"
+          className="mb-4 space-y-3 rounded-xl border border-primary/30 bg-surface p-3"
         >
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-2">
+          <div className="grid grid-cols-1 gap-2 md:grid-cols-3">
             <div>
               <label
                 htmlFor="new-job-name"
-                className="block text-[11px] font-medium text-on-surface-variant mb-1"
+                className="mb-1 block text-[11px] font-medium text-on-surface-variant"
               >
                 Job Name
               </label>
@@ -77,13 +77,13 @@ export const TimelineJobsManager: React.FC<TimelineJobsManagerProps> = ({
                 value={newName}
                 onChange={(e) => setNewName(e.target.value)}
                 placeholder="e.g. Daily Data Sync"
-                className="w-full px-2.5 py-1.5 text-xs bg-surface-container border border-outline-variant rounded-lg text-on-surface focus:outline-none focus:ring-1 focus:ring-primary"
+                className="w-full rounded-lg border border-outline-variant bg-surface-container px-2.5 py-1.5 text-xs text-on-surface focus:ring-1 focus:ring-primary focus:outline-none"
               />
             </div>
             <div>
               <label
                 htmlFor="new-job-cron"
-                className="block text-[11px] font-medium text-on-surface-variant mb-1"
+                className="mb-1 block text-[11px] font-medium text-on-surface-variant"
               >
                 Cron Expression (5-part)
               </label>
@@ -94,13 +94,13 @@ export const TimelineJobsManager: React.FC<TimelineJobsManagerProps> = ({
                 value={newExpr}
                 onChange={(e) => setNewExpr(e.target.value)}
                 placeholder="0 0 * * *"
-                className="w-full px-2.5 py-1.5 text-xs font-mono bg-surface-container border border-outline-variant rounded-lg text-primary focus:outline-none focus:ring-1 focus:ring-primary"
+                className="w-full rounded-lg border border-outline-variant bg-surface-container px-2.5 py-1.5 font-mono text-xs text-primary focus:ring-1 focus:ring-primary focus:outline-none"
               />
             </div>
             <div>
               <label
                 htmlFor="new-job-cmd"
-                className="block text-[11px] font-medium text-on-surface-variant mb-1"
+                className="mb-1 block text-[11px] font-medium text-on-surface-variant"
               >
                 Command / Script (Optional)
               </label>
@@ -110,7 +110,7 @@ export const TimelineJobsManager: React.FC<TimelineJobsManagerProps> = ({
                 value={newCmd}
                 onChange={(e) => setNewCmd(e.target.value)}
                 placeholder="/usr/bin/python task.py"
-                className="w-full px-2.5 py-1.5 text-xs font-mono bg-surface-container border border-outline-variant rounded-lg text-on-surface focus:outline-none focus:ring-1 focus:ring-primary"
+                className="w-full rounded-lg border border-outline-variant bg-surface-container px-2.5 py-1.5 font-mono text-xs text-on-surface focus:ring-1 focus:ring-primary focus:outline-none"
               />
             </div>
           </div>
@@ -124,7 +124,7 @@ export const TimelineJobsManager: React.FC<TimelineJobsManagerProps> = ({
             </button>
             <button
               type="submit"
-              className="px-3 py-1 text-xs font-medium text-on-primary bg-primary hover:bg-primary/90 rounded-lg"
+              className="rounded-lg bg-primary px-3 py-1 text-xs font-medium text-on-primary hover:bg-primary/90"
             >
               Save Job
             </button>
@@ -132,16 +132,16 @@ export const TimelineJobsManager: React.FC<TimelineJobsManagerProps> = ({
         </form>
       )}
 
-      <div className="space-y-2 max-h-[360px] overflow-y-auto pr-1">
+      <div className="max-h-[360px] space-y-2 overflow-y-auto pr-1">
         {jobs.map((job) => {
           const parsed = parseCron(job.expression);
           return (
             <div
               key={job.id}
-              className={`flex flex-col sm:flex-row sm:items-center justify-between gap-2 p-2.5 rounded-lg border transition-all ${
+              className={`flex flex-col justify-between gap-2 rounded-lg border p-2.5 transition-all sm:flex-row sm:items-center ${
                 job.enabled
-                  ? 'bg-surface border-outline-variant/60'
-                  : 'bg-surface-container-low/50 border-outline-variant/40 opacity-60'
+                  ? 'border-outline-variant/60 bg-surface'
+                  : 'border-outline-variant/40 bg-surface-container-low/50 opacity-60'
               }`}
             >
               <div className="flex items-center gap-3">
@@ -149,31 +149,31 @@ export const TimelineJobsManager: React.FC<TimelineJobsManagerProps> = ({
                   type="button"
                   onClick={() => onToggleJob(job.id)}
                   title={job.enabled ? 'Disable Job' : 'Enable Job'}
-                  className="text-on-surface-variant hover:text-on-surface transition-colors"
+                  className="text-on-surface-variant transition-colors hover:text-on-surface"
                 >
                   {job.enabled ? (
-                    <CheckCircle2 className="w-4 h-4 text-emerald-500" />
+                    <CheckCircle2 className="h-4 w-4 text-emerald-500" />
                   ) : (
-                    <CircleOff className="w-4 h-4 text-outline" />
+                    <CircleOff className="h-4 w-4 text-outline" />
                   )}
                 </button>
                 <div
-                  className="w-3 h-3 rounded-full flex-shrink-0"
+                  className="h-3 w-3 flex-shrink-0 rounded-full"
                   style={{ backgroundColor: job.color }}
                 />
                 <div>
                   <div className="flex items-center gap-2">
                     <span className="text-xs font-semibold text-on-surface">{job.name}</span>
-                    <span className="px-1.5 py-0.5 rounded text-[10px] font-mono bg-surface-container text-primary border border-outline-variant">
+                    <span className="rounded border border-outline-variant bg-surface-container px-1.5 py-0.5 font-mono text-[10px] text-primary">
                       {job.expression}
                     </span>
                   </div>
-                  <div className="text-[11px] text-on-surface-variant flex items-center gap-1 mt-0.5">
+                  <div className="mt-0.5 flex items-center gap-1 text-[11px] text-on-surface-variant">
                     {parsed.valid ? (
                       parsed.humanDescription
                     ) : (
-                      <span className="text-rose-500 flex items-center gap-0.5">
-                        <AlertCircle className="w-3 h-3" /> Invalid cron expression
+                      <span className="flex items-center gap-0.5 text-rose-500">
+                        <AlertCircle className="h-3 w-3" /> Invalid cron expression
                       </span>
                     )}
                   </div>
@@ -186,15 +186,15 @@ export const TimelineJobsManager: React.FC<TimelineJobsManagerProps> = ({
                   value={job.color}
                   onChange={(e) => onUpdateJob(job.id, { color: e.target.value })}
                   title="Change Job Color"
-                  className="w-5 h-5 rounded cursor-pointer bg-transparent border-0 p-0"
+                  className="h-5 w-5 cursor-pointer rounded border-0 bg-transparent p-0"
                 />
                 <button
                   type="button"
                   onClick={() => onDeleteJob(job.id)}
                   title="Remove Job"
-                  className="p-1 text-on-surface-variant hover:text-rose-500 transition-colors"
+                  className="p-1 text-on-surface-variant transition-colors hover:text-rose-500"
                 >
-                  <Trash2 className="w-3.5 h-3.5" />
+                  <Trash2 className="h-3.5 w-3.5" />
                 </button>
               </div>
             </div>

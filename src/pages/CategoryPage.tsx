@@ -30,16 +30,16 @@ export const CategoryPage: React.FC = () => {
 
   if (!category) {
     return (
-      <div className="w-full max-w-4xl mx-auto px-4 py-16 text-center space-y-4">
+      <div className="mx-auto w-full max-w-4xl space-y-4 px-4 py-16 text-center">
         <h1 className="text-xl font-bold text-on-surface">Category Not Found</h1>
         <p className="text-xs text-on-surface-variant">
           The category you are looking for does not exist in the registry.
         </p>
         <Link
           to="/tools"
-          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-primary-container text-on-primary-container text-xs font-semibold"
+          className="inline-flex items-center gap-1.5 rounded-lg bg-primary-container px-3 py-1.5 text-xs font-semibold text-on-primary-container"
         >
-          <ChevronLeft className="w-4 h-4" />
+          <ChevronLeft className="h-4 w-4" />
           <span>Back to All Tools</span>
         </Link>
       </div>
@@ -49,19 +49,19 @@ export const CategoryPage: React.FC = () => {
   return (
     <div className="space-y-6">
       {/* Category Header */}
-      <div className="p-6 rounded-2xl bg-surface-container-low border border-outline-variant space-y-4 shadow-sm">
+      <div className="space-y-4 rounded-2xl border border-outline-variant bg-surface-container-low p-6 shadow-sm">
         <div className="flex items-center gap-3">
-          <div className="w-12 h-12 rounded-xl bg-surface-container-high border border-outline-variant flex items-center justify-center text-primary">
-            <Icon name={category.iconName} className="w-6 h-6" />
+          <div className="flex h-12 w-12 items-center justify-center rounded-xl border border-outline-variant bg-surface-container-high text-primary">
+            <Icon name={category.iconName} className="h-6 w-6" />
           </div>
           <div>
             <div className="flex items-center gap-2">
-              <h1 className="text-xl sm:text-2xl font-bold text-on-surface">{category.name}</h1>
-              <span className="px-2 py-0.5 rounded text-[11px] font-mono bg-surface-container text-on-surface-variant">
+              <h1 className="text-xl font-bold text-on-surface sm:text-2xl">{category.name}</h1>
+              <span className="rounded bg-surface-container px-2 py-0.5 font-mono text-[11px] text-on-surface-variant">
                 {categoryTools.length} {categoryTools.length === 1 ? 'tool' : 'tools'}
               </span>
             </div>
-            <p className="text-xs sm:text-sm text-on-surface-variant mt-0.5">
+            <p className="mt-0.5 text-xs text-on-surface-variant sm:text-sm">
               {category.description}
             </p>
           </div>
@@ -69,7 +69,7 @@ export const CategoryPage: React.FC = () => {
 
         {/* Category-specific Search */}
         <div className="relative max-w-md">
-          <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-outline pointer-events-none" />
+          <Search className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-outline" />
           <input
             type="search"
             value={query}
@@ -77,16 +77,16 @@ export const CategoryPage: React.FC = () => {
             placeholder={`Search ${category.name}...`}
             autoComplete="off"
             enterKeyHint="search"
-            className="w-full h-10 pl-10 pr-9 rounded-xl bg-surface border border-outline-variant text-xs sm:text-sm text-on-surface placeholder:text-outline focus:outline-none focus:ring-2 focus:ring-primary-container transition-all"
+            className="h-10 w-full rounded-xl border border-outline-variant bg-surface pr-9 pl-10 text-xs text-on-surface transition-all placeholder:text-outline focus:ring-2 focus:ring-primary-container focus:outline-none sm:text-sm"
           />
           {query && (
             <button
               type="button"
               onClick={() => setQuery('')}
               aria-label="Clear search input"
-              className="absolute right-2 top-1/2 -translate-y-1/2 p-1 rounded-md text-outline hover:text-on-surface hover:bg-surface-container transition-colors"
+              className="absolute top-1/2 right-2 -translate-y-1/2 rounded-md p-1 text-outline transition-colors hover:bg-surface-container hover:text-on-surface"
             >
-              <X className="w-3.5 h-3.5" />
+              <X className="h-3.5 w-3.5" />
             </button>
           )}
         </div>
@@ -94,13 +94,13 @@ export const CategoryPage: React.FC = () => {
 
       {/* Filtered Tools Grid */}
       {filteredTools.length > 0 ? (
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
           {filteredTools.map((tool) => (
             <ToolCard key={tool.id} tool={tool} />
           ))}
         </div>
       ) : (
-        <div className="py-12 text-center rounded-xl border border-dashed border-outline-variant text-outline text-xs">
+        <div className="rounded-xl border border-dashed border-outline-variant py-12 text-center text-xs text-outline">
           No tools in &ldquo;{category.name}&rdquo; matched &ldquo;{query}&rdquo;.
         </div>
       )}

@@ -4,9 +4,9 @@ import { useTheme } from './useTheme';
 import { ThemePreference } from './themeContext';
 
 const THEME_OPTIONS: { id: ThemePreference; label: string; icon: React.ReactNode }[] = [
-  { id: 'light', label: 'Light', icon: <Sun className="w-3.5 h-3.5" /> },
-  { id: 'dark', label: 'Dark', icon: <Moon className="w-3.5 h-3.5" /> },
-  { id: 'system', label: 'System', icon: <Monitor className="w-3.5 h-3.5" /> },
+  { id: 'light', label: 'Light', icon: <Sun className="h-3.5 w-3.5" /> },
+  { id: 'dark', label: 'Dark', icon: <Moon className="h-3.5 w-3.5" /> },
+  { id: 'system', label: 'System', icon: <Monitor className="h-3.5 w-3.5" /> },
 ];
 
 export const ThemeToggle: React.FC = () => {
@@ -87,9 +87,9 @@ export const ThemeToggle: React.FC = () => {
   };
 
   const getButtonIcon = () => {
-    if (preference === 'system') return <Monitor className="w-4 h-4 text-on-surface-variant" />;
-    if (preference === 'dark') return <Moon className="w-4 h-4 text-on-surface-variant" />;
-    return <Sun className="w-4 h-4 text-on-surface-variant" />;
+    if (preference === 'system') return <Monitor className="h-4 w-4 text-on-surface-variant" />;
+    if (preference === 'dark') return <Moon className="h-4 w-4 text-on-surface-variant" />;
+    return <Sun className="h-4 w-4 text-on-surface-variant" />;
   };
 
   return (
@@ -108,7 +108,7 @@ export const ThemeToggle: React.FC = () => {
         aria-haspopup="menu"
         aria-expanded={isOpen}
         title={`Theme: ${preference}`}
-        className="w-8 h-8 rounded-lg flex items-center justify-center text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-container"
+        className="flex h-8 w-8 items-center justify-center rounded-lg text-on-surface-variant transition-colors hover:bg-surface-container-high hover:text-on-surface focus-visible:ring-2 focus-visible:ring-primary-container focus-visible:outline-none"
       >
         {getButtonIcon()}
       </button>
@@ -119,7 +119,7 @@ export const ThemeToggle: React.FC = () => {
           aria-label="Theme options"
           aria-orientation="vertical"
           onKeyDown={handleMenuKeyDown}
-          className="absolute right-0 mt-2 w-36 rounded-lg bg-surface-container-low border border-outline-variant shadow-lg py-1 z-50 animate-in fade-in zoom-in-95 duration-100"
+          className="animate-in fade-in zoom-in-95 absolute right-0 z-50 mt-2 w-36 rounded-lg border border-outline-variant bg-surface-container-low py-1 shadow-lg duration-100"
         >
           {THEME_OPTIONS.map((opt, index) => (
             <button
@@ -131,8 +131,8 @@ export const ThemeToggle: React.FC = () => {
               role="menuitem"
               tabIndex={activeIndex === index ? 0 : -1}
               onClick={() => handleSelect(opt.id)}
-              className={`w-full px-3 py-1.5 text-xs flex items-center gap-2 hover:bg-surface-container-high focus:bg-surface-container-high focus:outline-none transition-colors ${
-                preference === opt.id ? 'text-primary font-semibold' : 'text-on-surface'
+              className={`flex w-full items-center gap-2 px-3 py-1.5 text-xs transition-colors hover:bg-surface-container-high focus:bg-surface-container-high focus:outline-none ${
+                preference === opt.id ? 'font-semibold text-primary' : 'text-on-surface'
               }`}
             >
               {opt.icon}

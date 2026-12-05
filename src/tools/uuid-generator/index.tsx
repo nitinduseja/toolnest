@@ -79,7 +79,7 @@ export const UuidGeneratorTool: React.FC = () => {
   return (
     <div className="space-y-4">
       {/* Type Selector Tabs */}
-      <div className="flex flex-wrap items-center gap-1.5 p-1 rounded-xl bg-surface-container-low border border-outline-variant">
+      <div className="flex flex-wrap items-center gap-1.5 rounded-xl border border-outline-variant bg-surface-container-low p-1">
         {[
           { id: 'uuid-v4', label: 'UUID v4', desc: 'Random RFC 4122' },
           { id: 'uuid-v7', label: 'UUID v7', desc: 'Time-Ordered RFC 9562' },
@@ -94,23 +94,23 @@ export const UuidGeneratorTool: React.FC = () => {
               setIdType(nextType);
               regenerate({ type: nextType });
             }}
-            className={`flex flex-col text-left px-3.5 py-1.5 rounded-lg text-xs transition-all ${
+            className={`flex flex-col rounded-lg px-3.5 py-1.5 text-left text-xs transition-all ${
               idType === item.id
-                ? 'bg-primary-container text-on-primary-container font-semibold shadow-xs'
-                : 'text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high font-medium'
+                ? 'bg-primary-container font-semibold text-on-primary-container shadow-xs'
+                : 'font-medium text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface'
             }`}
           >
             <span>{item.label}</span>
-            <span className="text-[10px] opacity-75 font-normal">{item.desc}</span>
+            <span className="text-[10px] font-normal opacity-75">{item.desc}</span>
           </button>
         ))}
       </div>
 
       {/* Configuration Toolbar */}
-      <div className="flex flex-wrap items-center justify-between gap-3 p-3.5 rounded-xl bg-surface-container-low border border-outline-variant">
+      <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-outline-variant bg-surface-container-low p-3.5">
         <div className="flex flex-wrap items-center gap-3">
           <div className="flex items-center gap-2">
-            <span className="text-xs text-outline font-medium">Count:</span>
+            <span className="text-xs font-medium text-outline">Count:</span>
             <select
               value={quantity}
               onChange={(e) => {
@@ -118,7 +118,7 @@ export const UuidGeneratorTool: React.FC = () => {
                 setQuantity(nextCount);
                 regenerate({ count: nextCount });
               }}
-              className="h-8 px-2.5 rounded-lg bg-surface border border-outline-variant text-xs text-on-surface focus:outline-none"
+              className="h-8 rounded-lg border border-outline-variant bg-surface px-2.5 text-xs text-on-surface focus:outline-none"
             >
               {[1, 5, 10, 20, 50, 100].map((num) => (
                 <option key={num} value={num}>
@@ -130,7 +130,7 @@ export const UuidGeneratorTool: React.FC = () => {
 
           {idType === 'nanoid' && (
             <div className="flex items-center gap-2">
-              <span className="text-xs text-outline font-medium">Length:</span>
+              <span className="text-xs font-medium text-outline">Length:</span>
               <input
                 type="number"
                 min={4}
@@ -141,17 +141,17 @@ export const UuidGeneratorTool: React.FC = () => {
                   setNanoLength(nextLen);
                   regenerate({ nanoLength: nextLen });
                 }}
-                className="w-16 h-8 px-2 rounded-lg bg-surface border border-outline-variant text-xs font-mono text-on-surface text-center focus:outline-none"
+                className="h-8 w-16 rounded-lg border border-outline-variant bg-surface px-2 text-center font-mono text-xs text-on-surface focus:outline-none"
               />
             </div>
           )}
 
           <div className="flex items-center gap-2">
-            <span className="text-xs text-outline font-medium">Format:</span>
+            <span className="text-xs font-medium text-outline">Format:</span>
             <select
               value={outputFormat}
               onChange={(e) => setOutputFormat(e.target.value as 'plain' | 'json' | 'comma')}
-              className="h-8 px-2.5 rounded-lg bg-surface border border-outline-variant text-xs text-on-surface focus:outline-none"
+              className="h-8 rounded-lg border border-outline-variant bg-surface px-2.5 text-xs text-on-surface focus:outline-none"
             >
               <option value="plain">Lines (Plain Text)</option>
               <option value="json">JSON Array</option>
@@ -159,7 +159,7 @@ export const UuidGeneratorTool: React.FC = () => {
             </select>
           </div>
 
-          <label className="flex items-center gap-1.5 text-xs text-on-surface cursor-pointer select-none">
+          <label className="flex cursor-pointer items-center gap-1.5 text-xs text-on-surface select-none">
             <input
               type="checkbox"
               checked={uppercase}
@@ -174,7 +174,7 @@ export const UuidGeneratorTool: React.FC = () => {
           </label>
 
           {(idType === 'uuid-v4' || idType === 'uuid-v7') && (
-            <label className="flex items-center gap-1.5 text-xs text-on-surface cursor-pointer select-none">
+            <label className="flex cursor-pointer items-center gap-1.5 text-xs text-on-surface select-none">
               <input
                 type="checkbox"
                 checked={noHyphens}
@@ -194,21 +194,21 @@ export const UuidGeneratorTool: React.FC = () => {
           <button
             type="button"
             onClick={() => regenerate()}
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-primary-container text-on-primary-container text-xs font-semibold hover:opacity-95 shadow-sm transition-opacity"
+            className="inline-flex items-center gap-1.5 rounded-lg bg-primary-container px-3 py-1.5 text-xs font-semibold text-on-primary-container shadow-sm transition-opacity hover:opacity-95"
           >
-            <RefreshCw className="w-3.5 h-3.5" />
+            <RefreshCw className="h-3.5 w-3.5" />
             <span>Regenerate</span>
           </button>
 
           <button
             type="button"
             onClick={handleCopyAll}
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-surface hover:bg-surface-container text-xs font-medium text-on-surface border border-outline-variant transition-colors"
+            className="inline-flex items-center gap-1.5 rounded-lg border border-outline-variant bg-surface px-3 py-1.5 text-xs font-medium text-on-surface transition-colors hover:bg-surface-container"
           >
             {copiedAll ? (
-              <Check className="w-3.5 h-3.5 text-emerald-500" />
+              <Check className="h-3.5 w-3.5 text-emerald-500" />
             ) : (
-              <Copy className="w-3.5 h-3.5" />
+              <Copy className="h-3.5 w-3.5" />
             )}
             <span>{copiedAll ? 'Copied All' : 'Copy All'}</span>
           </button>
@@ -216,26 +216,26 @@ export const UuidGeneratorTool: React.FC = () => {
           <button
             type="button"
             onClick={handleDownload}
-            className="p-1.5 rounded-lg text-outline hover:text-on-surface hover:bg-surface-container transition-colors"
+            className="rounded-lg p-1.5 text-outline transition-colors hover:bg-surface-container hover:text-on-surface"
             title="Download list"
           >
-            <Download className="w-4 h-4" />
+            <Download className="h-4 w-4" />
           </button>
         </div>
       </div>
 
       {/* UUIDs Display List */}
-      <div className="rounded-xl border border-outline-variant bg-surface-container-low divide-y divide-outline-variant/60 overflow-hidden">
+      <div className="divide-y divide-outline-variant/60 overflow-hidden rounded-xl border border-outline-variant bg-surface-container-low">
         {ids.map((id, idx) => (
           <div
             key={`${id}-${idx}`}
-            className="flex items-center justify-between px-4 py-2.5 hover:bg-surface-container/60 transition-colors"
+            className="flex items-center justify-between px-4 py-2.5 transition-colors hover:bg-surface-container/60"
           >
             <div className="flex items-center gap-3">
-              <span className="font-mono text-xs text-outline w-6 text-right select-none">
+              <span className="w-6 text-right font-mono text-xs text-outline select-none">
                 {idx + 1}.
               </span>
-              <span className="font-mono text-xs text-on-surface tracking-wider selection:bg-primary-container/20">
+              <span className="font-mono text-xs tracking-wider text-on-surface selection:bg-primary-container/20">
                 {id}
               </span>
             </div>
@@ -243,13 +243,13 @@ export const UuidGeneratorTool: React.FC = () => {
             <button
               type="button"
               onClick={() => handleCopySingle(id, idx)}
-              className="p-1.5 rounded-md text-outline hover:text-primary hover:bg-surface-container-high transition-colors"
+              className="rounded-md p-1.5 text-outline transition-colors hover:bg-surface-container-high hover:text-primary"
               title="Copy ID"
             >
               {copiedIndex === idx ? (
-                <Check className="w-3.5 h-3.5 text-emerald-500" />
+                <Check className="h-3.5 w-3.5 text-emerald-500" />
               ) : (
-                <Copy className="w-3.5 h-3.5" />
+                <Copy className="h-3.5 w-3.5" />
               )}
             </button>
           </div>
@@ -257,8 +257,8 @@ export const UuidGeneratorTool: React.FC = () => {
       </div>
 
       {/* Helpful Spec Notice */}
-      <div className="flex items-center gap-2 text-[11px] text-outline px-1">
-        <Sparkles className="w-3.5 h-3.5 text-primary shrink-0" />
+      <div className="flex items-center gap-2 px-1 text-[11px] text-outline">
+        <Sparkles className="h-3.5 w-3.5 shrink-0 text-primary" />
         <span>
           {idType === 'uuid-v7' &&
             'UUID v7 encodes a 48-bit timestamp at the beginning, making it ideal for primary keys in B-Tree indexed databases.'}

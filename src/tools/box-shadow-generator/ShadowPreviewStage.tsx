@@ -43,32 +43,32 @@ export const ShadowPreviewStage: React.FC<ShadowPreviewStageProps> = ({ boxShado
       {/* Stage Toolbar */}
       <div className="flex flex-wrap items-center justify-between gap-3 text-xs">
         <div className="flex items-center gap-2">
-          <Palette className="w-3.5 h-3.5 text-primary" />
+          <Palette className="h-3.5 w-3.5 text-primary" />
           <span className="font-semibold text-outline">Stage:</span>
           {(['light', 'slate', 'dark', 'gradient'] as const).map((m) => (
             <button
               key={m}
               type="button"
               onClick={() => setBgMode(m)}
-              className={`px-2 py-0.5 rounded-lg border capitalize text-[11px] font-medium transition-all ${
+              className={`rounded-lg border px-2 py-0.5 text-[11px] font-medium capitalize transition-all ${
                 bgMode === m
-                  ? 'bg-primary text-white border-primary'
-                  : 'bg-surface-container border-outline-variant/60 text-outline hover:text-on-surface'
+                  ? 'border-primary bg-primary text-white'
+                  : 'border-outline-variant/60 bg-surface-container text-outline hover:text-on-surface'
               }`}
             >
               {m}
             </button>
           ))}
-          <span className="font-semibold text-outline ml-2">Box:</span>
+          <span className="ml-2 font-semibold text-outline">Box:</span>
           {(['white', 'slate', 'dark', 'primary'] as const).map((c) => (
             <button
               key={c}
               type="button"
               onClick={() => setBoxColor(c)}
-              className={`px-2 py-0.5 rounded-lg border capitalize text-[11px] font-medium transition-all ${
+              className={`rounded-lg border px-2 py-0.5 text-[11px] font-medium capitalize transition-all ${
                 boxColor === c
-                  ? 'bg-primary text-white border-primary'
-                  : 'bg-surface-container border-outline-variant/60 text-outline hover:text-on-surface'
+                  ? 'border-primary bg-primary text-white'
+                  : 'border-outline-variant/60 bg-surface-container text-outline hover:text-on-surface'
               }`}
             >
               {c}
@@ -84,7 +84,7 @@ export const ShadowPreviewStage: React.FC<ShadowPreviewStageProps> = ({ boxShado
             max={48}
             value={borderRadius}
             onChange={(e) => setBorderRadius(Number(e.target.value))}
-            className="w-20 accent-primary h-1.5 bg-surface-container-highest rounded-lg cursor-pointer"
+            className="h-1.5 w-20 cursor-pointer rounded-lg bg-surface-container-highest accent-primary"
           />
           <span className="font-mono text-outline">{borderRadius}px</span>
         </div>
@@ -92,7 +92,7 @@ export const ShadowPreviewStage: React.FC<ShadowPreviewStageProps> = ({ boxShado
 
       {/* Main Canvas Viewport */}
       <div
-        className={`w-full min-h-[260px] sm:min-h-[320px] rounded-3xl border border-outline-variant/60 p-8 flex items-center justify-center transition-colors overflow-hidden ${getStageBg()}`}
+        className={`flex min-h-[260px] w-full items-center justify-center overflow-hidden rounded-3xl border border-outline-variant/60 p-8 transition-colors sm:min-h-[320px] ${getStageBg()}`}
       >
         <div
           data-testid="shadow-preview-box"
@@ -100,10 +100,10 @@ export const ShadowPreviewStage: React.FC<ShadowPreviewStageProps> = ({ boxShado
             boxShadow,
             borderRadius: `${borderRadius}px`,
           }}
-          className={`w-44 h-44 sm:w-56 sm:h-56 flex flex-col items-center justify-center p-4 transition-all duration-150 select-none ${getBoxBg()}`}
+          className={`flex h-44 w-44 flex-col items-center justify-center p-4 transition-all duration-150 select-none sm:h-56 sm:w-56 ${getBoxBg()}`}
         >
-          <span className="font-bold text-sm tracking-wide">Interactive Preview</span>
-          <span className="text-[11px] opacity-70 mt-1">Multi-layer Shadow</span>
+          <span className="text-sm font-bold tracking-wide">Interactive Preview</span>
+          <span className="mt-1 text-[11px] opacity-70">Multi-layer Shadow</span>
         </div>
       </div>
     </div>

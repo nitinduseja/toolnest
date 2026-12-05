@@ -68,19 +68,19 @@ export const WebhookTesterTool: React.FC = () => {
   };
 
   return (
-    <div className="space-y-6 max-w-5xl mx-auto">
+    <div className="mx-auto max-w-5xl space-y-6">
       {/* Top Banner */}
-      <div className="p-4 rounded-2xl bg-surface-container-low border border-outline-variant flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+      <div className="flex flex-col justify-between gap-3 rounded-2xl border border-outline-variant bg-surface-container-low p-4 sm:flex-row sm:items-center">
         <div>
           <div className="flex items-center gap-2">
             <h2 className="text-base font-bold text-on-surface">
               Webhook Payload Generator &amp; Signer
             </h2>
-            <span className="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-primary/10 text-primary border border-primary/20">
+            <span className="rounded-full border border-primary/20 bg-primary/10 px-2 py-0.5 text-[10px] font-semibold text-primary">
               Studio Tool
             </span>
           </div>
-          <p className="text-xs text-outline mt-0.5">
+          <p className="mt-0.5 text-xs text-outline">
             Craft simulated webhooks, compute provider HMAC-SHA256 signatures, and inspect
             verification headers.
           </p>
@@ -88,8 +88,8 @@ export const WebhookTesterTool: React.FC = () => {
 
         {/* Template Buttons */}
         <div className="flex flex-wrap items-center gap-1.5">
-          <span className="text-xs text-outline font-medium mr-1 flex items-center gap-1">
-            <Sparkles className="w-3.5 h-3.5 text-primary" />
+          <span className="mr-1 flex items-center gap-1 text-xs font-medium text-outline">
+            <Sparkles className="h-3.5 w-3.5 text-primary" />
             Events:
           </span>
           {WEBHOOK_TEMPLATES.map((tmpl) => (
@@ -97,7 +97,7 @@ export const WebhookTesterTool: React.FC = () => {
               key={tmpl.id}
               type="button"
               onClick={() => handleApplyTemplate(tmpl.id)}
-              className="px-2.5 py-1 rounded-lg text-xs font-medium bg-surface hover:bg-surface-container border border-outline-variant text-on-surface transition-colors cursor-pointer"
+              className="cursor-pointer rounded-lg border border-outline-variant bg-surface px-2.5 py-1 text-xs font-medium text-on-surface transition-colors hover:bg-surface-container"
             >
               {tmpl.name}
             </button>
@@ -106,19 +106,19 @@ export const WebhookTesterTool: React.FC = () => {
       </div>
 
       {/* Configuration Inputs */}
-      <div className="p-4 rounded-2xl bg-surface-container-low border border-outline-variant space-y-4">
-        <h3 className="text-xs font-bold uppercase tracking-wider text-outline">
+      <div className="space-y-4 rounded-2xl border border-outline-variant bg-surface-container-low p-4">
+        <h3 className="text-xs font-bold tracking-wider text-outline uppercase">
           Signing Parameters
         </h3>
 
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
+        <div className="grid grid-cols-1 gap-3 text-xs sm:grid-cols-3">
           {/* Provider */}
           <div>
-            <label className="text-outline text-[11px] font-medium">Provider Format</label>
+            <label className="text-[11px] font-medium text-outline">Provider Format</label>
             <select
               value={provider}
               onChange={(e) => setProvider(e.target.value as WebhookProvider)}
-              className="w-full mt-1 px-3 py-2 rounded-xl bg-surface border border-outline-variant text-on-surface"
+              className="mt-1 w-full rounded-xl border border-outline-variant bg-surface px-3 py-2 text-on-surface"
             >
               <option value="github">GitHub (sha256=hex)</option>
               <option value="stripe">Stripe (t=ts,v1=hex)</option>
@@ -130,12 +130,12 @@ export const WebhookTesterTool: React.FC = () => {
 
           {/* Secret Key */}
           <div>
-            <label className="text-outline text-[11px] font-medium flex items-center justify-between">
+            <label className="flex items-center justify-between text-[11px] font-medium text-outline">
               <span>Webhook Secret</span>
               <button
                 type="button"
                 onClick={() => setShowSecret(!showSecret)}
-                className="text-primary hover:underline text-[10px] cursor-pointer"
+                className="cursor-pointer text-[10px] text-primary hover:underline"
               >
                 {showSecret ? 'Hide' : 'Show'}
               </button>
@@ -145,19 +145,19 @@ export const WebhookTesterTool: React.FC = () => {
                 type={showSecret ? 'text' : 'password'}
                 value={secret}
                 onChange={(e) => setSecret(e.target.value)}
-                className="w-full px-3 py-2 rounded-xl bg-surface border border-outline-variant text-on-surface font-mono"
+                className="w-full rounded-xl border border-outline-variant bg-surface px-3 py-2 font-mono text-on-surface"
               />
             </div>
           </div>
 
           {/* Target URL */}
           <div>
-            <label className="text-outline text-[11px] font-medium">Target URL Endpoint</label>
+            <label className="text-[11px] font-medium text-outline">Target URL Endpoint</label>
             <input
               type="url"
               value={targetUrl}
               onChange={(e) => setTargetUrl(e.target.value)}
-              className="w-full mt-1 px-3 py-2 rounded-xl bg-surface border border-outline-variant text-on-surface font-mono"
+              className="mt-1 w-full rounded-xl border border-outline-variant bg-surface px-3 py-2 font-mono text-on-surface"
             />
           </div>
         </div>
@@ -165,7 +165,7 @@ export const WebhookTesterTool: React.FC = () => {
 
       {/* Payload Editor */}
       <div className="space-y-1.5">
-        <label className="text-xs font-semibold text-outline px-1">
+        <label className="px-1 text-xs font-semibold text-outline">
           JSON WEBHOOK PAYLOAD (BODY)
         </label>
         <textarea
@@ -173,7 +173,7 @@ export const WebhookTesterTool: React.FC = () => {
           value={payload}
           onChange={(e) => setPayload(e.target.value)}
           placeholder="Paste JSON webhook payload..."
-          className="w-full p-3.5 rounded-xl bg-surface-container-low border border-outline-variant text-xs font-mono text-on-surface focus:outline-hidden focus:border-primary"
+          className="w-full rounded-xl border border-outline-variant bg-surface-container-low p-3.5 font-mono text-xs text-on-surface focus:border-primary focus:outline-hidden"
         />
       </div>
 
@@ -185,28 +185,28 @@ export const WebhookTesterTool: React.FC = () => {
       />
 
       {/* Direct Test Dispatcher */}
-      <div className="p-4 rounded-2xl bg-surface-container-low border border-outline-variant space-y-3">
+      <div className="space-y-3 rounded-2xl border border-outline-variant bg-surface-container-low p-4">
         <div className="flex items-center justify-between">
-          <div className="text-xs font-bold uppercase tracking-wider text-outline">
+          <div className="text-xs font-bold tracking-wider text-outline uppercase">
             Test Dispatch
           </div>
           <button
             type="button"
             onClick={handleSendTest}
             disabled={isSending}
-            className="flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-semibold bg-primary text-on-primary hover:opacity-90 transition-opacity cursor-pointer shadow-xs disabled:opacity-50"
+            className="flex cursor-pointer items-center gap-1.5 rounded-xl bg-primary px-4 py-2 text-xs font-semibold text-on-primary shadow-xs transition-opacity hover:opacity-90 disabled:opacity-50"
           >
             {isSending ? (
-              <RefreshCw className="w-3.5 h-3.5 animate-spin" />
+              <RefreshCw className="h-3.5 w-3.5 animate-spin" />
             ) : (
-              <Send className="w-3.5 h-3.5" />
+              <Send className="h-3.5 w-3.5" />
             )}
             <span>{isSending ? 'Sending Webhook...' : 'Send Test Webhook'}</span>
           </button>
         </div>
 
         {sendResult && (
-          <div className="p-3 rounded-xl bg-surface border border-outline-variant space-y-1 text-xs">
+          <div className="space-y-1 rounded-xl border border-outline-variant bg-surface p-3 text-xs">
             <div className="flex items-center gap-2">
               <span className="font-semibold text-on-surface">Response:</span>
               <span
@@ -219,7 +219,7 @@ export const WebhookTesterTool: React.FC = () => {
                 Status {sendResult.status || 'Client Error'}
               </span>
             </div>
-            <pre className="p-2.5 rounded-lg bg-surface-container-lowest text-[11px] font-mono text-on-surface overflow-x-auto max-h-40">
+            <pre className="max-h-40 overflow-x-auto rounded-lg bg-surface-container-lowest p-2.5 font-mono text-[11px] text-on-surface">
               <code>{sendResult.text}</code>
             </pre>
           </div>

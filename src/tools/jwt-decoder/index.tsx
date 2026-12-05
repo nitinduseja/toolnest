@@ -68,9 +68,9 @@ export const JwtDecoderTool: React.FC = () => {
   return (
     <div className="space-y-6">
       {/* Notice Banner */}
-      <div className="p-3.5 rounded-xl bg-surface-container-low border border-outline-variant flex items-center justify-between flex-wrap gap-2 text-xs text-on-surface-variant">
+      <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-outline-variant bg-surface-container-low p-3.5 text-xs text-on-surface-variant">
         <div className="flex items-center gap-2">
-          <KeyRound className="w-4 h-4 text-primary shrink-0" />
+          <KeyRound className="h-4 w-4 shrink-0 text-primary" />
           <span>
             <strong>Zero Network Transmission:</strong> JWTs are decoded and verified completely in
             your browser memory via native Web Crypto. Secrets are never transmitted.
@@ -89,7 +89,7 @@ export const JwtDecoderTool: React.FC = () => {
               setTokenInput(getSampleJwt());
               setSecretKey('');
             }}
-            className="px-2.5 py-1 rounded-lg bg-surface-container hover:bg-surface-container-high text-on-surface font-medium transition-colors"
+            className="rounded-lg bg-surface-container px-2.5 py-1 font-medium text-on-surface transition-colors hover:bg-surface-container-high"
           >
             Load Sample
           </button>
@@ -100,10 +100,10 @@ export const JwtDecoderTool: React.FC = () => {
               setSecretKey('');
             }}
             disabled={!tokenInput}
-            className="p-1.5 rounded-lg text-outline hover:text-red-400 hover:bg-surface-container transition-colors disabled:opacity-40"
+            className="rounded-lg p-1.5 text-outline transition-colors hover:bg-surface-container hover:text-red-400 disabled:opacity-40"
             title="Clear Token"
           >
-            <Trash2 className="w-4 h-4" />
+            <Trash2 className="h-4 w-4" />
           </button>
         </div>
       </div>
@@ -111,10 +111,10 @@ export const JwtDecoderTool: React.FC = () => {
       {/* Token Input Area */}
       <div className="space-y-2">
         <div className="flex items-center justify-between px-1">
-          <label className="text-xs font-semibold text-outline uppercase tracking-wider">
+          <label className="text-xs font-semibold tracking-wider text-outline uppercase">
             Encoded JWT Token
           </label>
-          <span className="text-[11px] font-mono text-outline">
+          <span className="font-mono text-[11px] text-outline">
             {tokenInput.length} chars • {tokenInput ? tokenInput.split('.').length : 0}/3 parts
           </span>
         </div>
@@ -122,28 +122,28 @@ export const JwtDecoderTool: React.FC = () => {
           value={tokenInput}
           onChange={(e) => setTokenInput(e.target.value)}
           placeholder="Paste JWT string (header.payload.signature) here..."
-          className="w-full h-32 sm:h-28 p-3 rounded-xl bg-surface-container-low border border-outline-variant font-mono text-xs text-on-surface placeholder:text-outline focus:outline-none focus:ring-2 focus:ring-primary-container resize-y"
+          className="h-32 w-full resize-y rounded-xl border border-outline-variant bg-surface-container-low p-3 font-mono text-xs text-on-surface placeholder:text-outline focus:ring-2 focus:ring-primary-container focus:outline-none sm:h-28"
         />
       </div>
 
       {/* Validation / Status Indicator */}
       {parsed.error && (
-        <div className="p-3 rounded-xl bg-red-500/10 border border-red-500/30 flex items-center gap-2.5 text-xs text-red-400">
-          <AlertTriangle className="w-4 h-4 shrink-0" />
+        <div className="flex items-center gap-2.5 rounded-xl border border-red-500/30 bg-red-500/10 p-3 text-xs text-red-400">
+          <AlertTriangle className="h-4 w-4 shrink-0" />
           <span>{parsed.error}</span>
         </div>
       )}
 
       {parsed.valid && parsed.claimsSummary && (
         <div
-          className={`p-3 rounded-xl border flex flex-wrap items-center justify-between gap-3 text-xs ${
+          className={`flex flex-wrap items-center justify-between gap-3 rounded-xl border p-3 text-xs ${
             parsed.claimsSummary.isExpired
-              ? 'bg-amber-500/10 border-amber-500/30 text-amber-400'
-              : 'bg-emerald-500/10 border-emerald-500/30 text-emerald-400'
+              ? 'border-amber-500/30 bg-amber-500/10 text-amber-400'
+              : 'border-emerald-500/30 bg-emerald-500/10 text-emerald-400'
           }`}
         >
           <div className="flex items-center gap-2">
-            <Clock className="w-4 h-4 shrink-0" />
+            <Clock className="h-4 w-4 shrink-0" />
             <span className="font-semibold">
               {parsed.claimsSummary.isExpired ? 'Token Expired' : 'Active Token'}
             </span>
@@ -159,16 +159,16 @@ export const JwtDecoderTool: React.FC = () => {
       )}
 
       {/* Decoded Output Panels (Header & Payload) */}
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
+      <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
         {/* Header Panel */}
         <div className="space-y-2">
           <div className="flex items-center justify-between px-1">
             <div className="flex items-center gap-2">
-              <span className="text-xs font-semibold text-outline uppercase tracking-wider">
+              <span className="text-xs font-semibold tracking-wider text-outline uppercase">
                 Header
               </span>
               {Boolean(parsed.header?.alg) && (
-                <span className="px-2 py-0.5 rounded text-[10px] font-mono font-semibold bg-primary-container/20 text-primary">
+                <span className="rounded bg-primary-container/20 px-2 py-0.5 font-mono text-[10px] font-semibold text-primary">
                   {String(parsed.header?.alg)}
                 </span>
               )}
@@ -180,14 +180,14 @@ export const JwtDecoderTool: React.FC = () => {
               className="flex items-center gap-1 text-[11px] text-outline hover:text-on-surface disabled:opacity-40"
             >
               {copiedKey === 'header' ? (
-                <Check className="w-3.5 h-3.5 text-emerald-500" />
+                <Check className="h-3.5 w-3.5 text-emerald-500" />
               ) : (
-                <Copy className="w-3.5 h-3.5" />
+                <Copy className="h-3.5 w-3.5" />
               )}
               <span>{copiedKey === 'header' ? 'Copied' : 'Copy'}</span>
             </button>
           </div>
-          <pre className="w-full h-64 p-4 rounded-xl bg-surface-container-lowest border border-outline-variant font-mono text-xs text-on-surface overflow-auto">
+          <pre className="h-64 w-full overflow-auto rounded-xl border border-outline-variant bg-surface-container-lowest p-4 font-mono text-xs text-on-surface">
             {formattedHeader || '// Decoded header JSON will appear here'}
           </pre>
         </div>
@@ -196,11 +196,11 @@ export const JwtDecoderTool: React.FC = () => {
         <div className="space-y-2">
           <div className="flex items-center justify-between px-1">
             <div className="flex items-center gap-2">
-              <span className="text-xs font-semibold text-outline uppercase tracking-wider">
+              <span className="text-xs font-semibold tracking-wider text-outline uppercase">
                 Payload (Claims)
               </span>
               {parsed.claimsSummary?.subject && (
-                <span className="px-2 py-0.5 rounded text-[10px] font-mono bg-surface-container text-on-surface-variant truncate max-w-[150px]">
+                <span className="max-w-[150px] truncate rounded bg-surface-container px-2 py-0.5 font-mono text-[10px] text-on-surface-variant">
                   sub: {parsed.claimsSummary.subject}
                 </span>
               )}
@@ -212,14 +212,14 @@ export const JwtDecoderTool: React.FC = () => {
               className="flex items-center gap-1 text-[11px] text-outline hover:text-on-surface disabled:opacity-40"
             >
               {copiedKey === 'payload' ? (
-                <Check className="w-3.5 h-3.5 text-emerald-500" />
+                <Check className="h-3.5 w-3.5 text-emerald-500" />
               ) : (
-                <Copy className="w-3.5 h-3.5" />
+                <Copy className="h-3.5 w-3.5" />
               )}
               <span>{copiedKey === 'payload' ? 'Copied' : 'Copy'}</span>
             </button>
           </div>
-          <pre className="w-full h-64 p-4 rounded-xl bg-surface-container-lowest border border-outline-variant font-mono text-xs text-on-surface overflow-auto">
+          <pre className="h-64 w-full overflow-auto rounded-xl border border-outline-variant bg-surface-container-lowest p-4 font-mono text-xs text-on-surface">
             {formattedPayload || '// Decoded payload JSON will appear here'}
           </pre>
         </div>

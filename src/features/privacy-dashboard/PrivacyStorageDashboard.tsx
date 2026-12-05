@@ -84,18 +84,18 @@ export const PrivacyStorageDashboard: React.FC<PrivacyStorageDashboardProps> = (
 
   return (
     <section
-      className="p-6 rounded-xl bg-surface-container-low border border-outline-variant space-y-5"
+      className="space-y-5 rounded-xl border border-outline-variant bg-surface-container-low p-6"
       aria-label="Local Privacy & Storage Dashboard"
     >
       {/* Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+      <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-center">
         <div className="flex items-center gap-2.5">
-          <HardDrive className="w-5 h-5 text-primary" />
+          <HardDrive className="h-5 w-5 text-primary" />
           <div>
-            <h2 className="text-sm font-semibold uppercase tracking-wider text-on-surface">
+            <h2 className="text-sm font-semibold tracking-wider text-on-surface uppercase">
               Local Privacy &amp; Storage Inspector
             </h2>
-            <p className="text-xs text-on-surface-variant mt-0.5">
+            <p className="mt-0.5 text-xs text-on-surface-variant">
               Live audit of browser storage keys, IndexedDB stores, and offline caches.
             </p>
           </div>
@@ -106,19 +106,19 @@ export const PrivacyStorageDashboard: React.FC<PrivacyStorageDashboardProps> = (
             type="button"
             onClick={loadAudit}
             disabled={isRefreshing}
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-surface border border-outline-variant hover:bg-surface-container text-xs font-medium text-on-surface cursor-pointer"
+            className="inline-flex cursor-pointer items-center gap-1.5 rounded-lg border border-outline-variant bg-surface px-3 py-1.5 text-xs font-medium text-on-surface hover:bg-surface-container"
           >
             <RefreshCw
-              className={`w-3.5 h-3.5 text-primary ${isRefreshing ? 'animate-spin' : ''}`}
+              className={`h-3.5 w-3.5 text-primary ${isRefreshing ? 'animate-spin' : ''}`}
             />
             <span>Refresh Audit</span>
           </button>
           <button
             type="button"
             onClick={handlePurgeAll}
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-red-500/30 hover:bg-red-500/10 text-xs font-medium text-red-500 cursor-pointer transition-colors"
+            className="inline-flex cursor-pointer items-center gap-1.5 rounded-lg border border-red-500/30 px-3 py-1.5 text-xs font-medium text-red-500 transition-colors hover:bg-red-500/10"
           >
-            <Trash2 className="w-3.5 h-3.5" />
+            <Trash2 className="h-3.5 w-3.5" />
             <span>Purge All</span>
           </button>
         </div>
@@ -127,10 +127,10 @@ export const PrivacyStorageDashboard: React.FC<PrivacyStorageDashboardProps> = (
       {/* Summary KPI Cards */}
       {report && (
         <>
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
-            <div className="p-3 rounded-xl bg-surface border border-outline-variant/80">
-              <div className="text-[11px] text-outline uppercase font-semibold">LocalStorage</div>
-              <div className="text-base font-bold font-mono text-on-surface mt-0.5">
+          <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
+            <div className="rounded-xl border border-outline-variant/80 bg-surface p-3">
+              <div className="text-[11px] font-semibold text-outline uppercase">LocalStorage</div>
+              <div className="mt-0.5 font-mono text-base font-bold text-on-surface">
                 {formatBytes(report.totalLocalBytes)}
               </div>
               <div className="text-[10px] text-on-surface-variant">
@@ -138,9 +138,9 @@ export const PrivacyStorageDashboard: React.FC<PrivacyStorageDashboardProps> = (
               </div>
             </div>
 
-            <div className="p-3 rounded-xl bg-surface border border-outline-variant/80">
-              <div className="text-[11px] text-outline uppercase font-semibold">IndexedDB</div>
-              <div className="text-base font-bold font-mono text-on-surface mt-0.5">
+            <div className="rounded-xl border border-outline-variant/80 bg-surface p-3">
+              <div className="text-[11px] font-semibold text-outline uppercase">IndexedDB</div>
+              <div className="mt-0.5 font-mono text-base font-bold text-on-surface">
                 {totalIdbRecords} records
               </div>
               <div className="text-[10px] text-on-surface-variant">
@@ -148,9 +148,9 @@ export const PrivacyStorageDashboard: React.FC<PrivacyStorageDashboardProps> = (
               </div>
             </div>
 
-            <div className="p-3 rounded-xl bg-surface border border-outline-variant/80">
-              <div className="text-[11px] text-outline uppercase font-semibold">Offline Cache</div>
-              <div className="text-base font-bold font-mono text-on-surface mt-0.5">
+            <div className="rounded-xl border border-outline-variant/80 bg-surface p-3">
+              <div className="text-[11px] font-semibold text-outline uppercase">Offline Cache</div>
+              <div className="mt-0.5 font-mono text-base font-bold text-on-surface">
                 {report.cacheNames.length} {report.cacheNames.length === 1 ? 'bucket' : 'buckets'}
               </div>
               <div className="text-[10px] text-on-surface-variant">
@@ -158,12 +158,12 @@ export const PrivacyStorageDashboard: React.FC<PrivacyStorageDashboardProps> = (
               </div>
             </div>
 
-            <div className="p-3 rounded-xl bg-emerald-500/5 border border-emerald-500/20">
-              <div className="text-[11px] text-emerald-600 dark:text-emerald-400 uppercase font-semibold flex items-center gap-1">
-                <ShieldCheck className="w-3.5 h-3.5" />
+            <div className="rounded-xl border border-emerald-500/20 bg-emerald-500/5 p-3">
+              <div className="flex items-center gap-1 text-[11px] font-semibold text-emerald-600 uppercase dark:text-emerald-400">
+                <ShieldCheck className="h-3.5 w-3.5" />
                 <span>Telemetry</span>
               </div>
-              <div className="text-base font-bold font-mono text-emerald-600 dark:text-emerald-400 mt-0.5">
+              <div className="mt-0.5 font-mono text-base font-bold text-emerald-600 dark:text-emerald-400">
                 0 bytes sent
               </div>
               <div className="text-[10px] text-on-surface-variant">100% browser resident</div>
@@ -173,15 +173,15 @@ export const PrivacyStorageDashboard: React.FC<PrivacyStorageDashboardProps> = (
           {/* Keys Breakdown Table */}
           <div className="space-y-2">
             <div className="flex items-center justify-between">
-              <span className="text-xs font-semibold text-on-surface flex items-center gap-1.5">
-                <Database className="w-3.5 h-3.5 text-primary" />
+              <span className="flex items-center gap-1.5 text-xs font-semibold text-on-surface">
+                <Database className="h-3.5 w-3.5 text-primary" />
                 <span>Stored Local Keys</span>
               </span>
               {report.cacheNames.length > 0 && (
                 <button
                   type="button"
                   onClick={handlePurgeCaches}
-                  className="text-[11px] text-outline hover:text-red-500 underline cursor-pointer"
+                  className="cursor-pointer text-[11px] text-outline underline hover:text-red-500"
                 >
                   Clear Offline Caches ({report.cacheNames.length})
                 </button>
@@ -191,40 +191,40 @@ export const PrivacyStorageDashboard: React.FC<PrivacyStorageDashboardProps> = (
             {report.localKeys.length > 0 ? (
               <div className="overflow-x-auto rounded-xl border border-outline-variant bg-surface">
                 <table className="w-full text-left text-xs">
-                  <thead className="bg-surface-container-high/60 text-outline border-b border-outline-variant font-medium">
+                  <thead className="border-b border-outline-variant bg-surface-container-high/60 font-medium text-outline">
                     <tr>
-                      <th className="py-2 px-3">Feature / Label</th>
-                      <th className="py-2 px-3">Storage Key</th>
-                      <th className="py-2 px-3 text-right">Size</th>
-                      <th className="py-2 px-3 text-right">Action</th>
+                      <th className="px-3 py-2">Feature / Label</th>
+                      <th className="px-3 py-2">Storage Key</th>
+                      <th className="px-3 py-2 text-right">Size</th>
+                      <th className="px-3 py-2 text-right">Action</th>
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-outline-variant/40">
                     {report.localKeys.map((entry) => (
                       <tr key={entry.key} className="hover:bg-surface-container/30">
-                        <td className="py-2 px-3 font-medium text-on-surface">
+                        <td className="px-3 py-2 font-medium text-on-surface">
                           <span>{entry.label}</span>
                           {entry.itemCount !== null && (
-                            <span className="ml-2 px-1.5 py-0.5 rounded bg-primary/10 text-primary font-mono text-[10px]">
+                            <span className="ml-2 rounded bg-primary/10 px-1.5 py-0.5 font-mono text-[10px] text-primary">
                               {entry.itemCount} items
                             </span>
                           )}
                         </td>
-                        <td className="py-2 px-3 font-mono text-[11px] text-outline">
+                        <td className="px-3 py-2 font-mono text-[11px] text-outline">
                           {entry.key}
                         </td>
-                        <td className="py-2 px-3 text-right font-mono text-on-surface">
+                        <td className="px-3 py-2 text-right font-mono text-on-surface">
                           {formatBytes(entry.bytes)}
                         </td>
-                        <td className="py-2 px-3 text-right">
+                        <td className="px-3 py-2 text-right">
                           <button
                             type="button"
                             onClick={() => handlePurgeKey(entry.key, entry.label)}
                             aria-label={`Purge ${entry.label}`}
-                            className="p-1 rounded-md text-outline hover:text-red-500 hover:bg-surface-container transition-colors cursor-pointer"
+                            className="cursor-pointer rounded-md p-1 text-outline transition-colors hover:bg-surface-container hover:text-red-500"
                             title="Delete this local storage key"
                           >
-                            <Trash2 className="w-3.5 h-3.5" />
+                            <Trash2 className="h-3.5 w-3.5" />
                           </button>
                         </td>
                       </tr>
@@ -233,7 +233,7 @@ export const PrivacyStorageDashboard: React.FC<PrivacyStorageDashboardProps> = (
                 </table>
               </div>
             ) : (
-              <div className="p-4 text-center text-xs text-outline rounded-xl border border-dashed border-outline-variant bg-surface">
+              <div className="rounded-xl border border-dashed border-outline-variant bg-surface p-4 text-center text-xs text-outline">
                 No localStorage keys are currently stored.
               </div>
             )}

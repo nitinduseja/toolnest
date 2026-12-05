@@ -82,7 +82,7 @@ export const StandaloneToolLayout: React.FC<StandaloneToolLayoutProps> = ({ tool
   }, [splitParam, validSplitParam]);
 
   return (
-    <div className="h-screen w-screen flex flex-col overflow-hidden bg-surface text-on-surface antialiased">
+    <div className="flex h-screen w-screen flex-col overflow-hidden bg-surface text-on-surface antialiased">
       <StandaloneToolHeader
         tool={tool}
         isSplit={isSplit}
@@ -92,7 +92,7 @@ export const StandaloneToolLayout: React.FC<StandaloneToolLayoutProps> = ({ tool
         onOpenWorkspaces={() => setWorkspaceModalOpen(true)}
       />
 
-      <main className="flex-1 overflow-y-auto w-full p-4 sm:p-6 lg:p-8">
+      <main className="w-full flex-1 overflow-y-auto p-4 sm:p-6 lg:p-8">
         {isSplit ? (
           <SplitPaneContainer
             currentToolId={tool.id}
@@ -106,7 +106,7 @@ export const StandaloneToolLayout: React.FC<StandaloneToolLayoutProps> = ({ tool
             {children}
           </SplitPaneContainer>
         ) : (
-          <div className="w-full max-w-6xl mx-auto">{children}</div>
+          <div className="mx-auto w-full max-w-6xl">{children}</div>
         )}
       </main>
 

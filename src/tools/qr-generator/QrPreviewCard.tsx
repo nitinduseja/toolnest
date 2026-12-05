@@ -21,19 +21,19 @@ export const QrPreviewCard: React.FC<QrPreviewCardProps> = ({
   handleCopySvg,
 }) => {
   return (
-    <div className="p-6 rounded-2xl bg-surface-container-low border border-outline-variant flex flex-col items-center justify-between text-center space-y-4">
-      <div className="w-full flex items-center justify-between text-xs text-outline">
+    <div className="flex flex-col items-center justify-between space-y-4 rounded-2xl border border-outline-variant bg-surface-container-low p-6 text-center">
+      <div className="flex w-full items-center justify-between text-xs text-outline">
         <span className="font-semibold uppercase">QR Code Preview</span>
         <span className="font-mono text-[11px]">
           {size}x{size}
         </span>
       </div>
 
-      <div className="p-3 bg-white rounded-xl shadow-md border border-outline-variant/60">
+      <div className="rounded-xl border border-outline-variant/60 bg-white p-3 shadow-md">
         {dataUrl ? (
-          <img src={dataUrl} alt="Generated QR Code" className="w-48 h-48 object-contain rounded" />
+          <img src={dataUrl} alt="Generated QR Code" className="h-48 w-48 rounded object-contain" />
         ) : (
-          <div className="w-48 h-48 flex items-center justify-center text-zinc-400 text-xs italic">
+          <div className="flex h-48 w-48 items-center justify-center text-xs text-zinc-400 italic">
             Enter payload to render
           </div>
         )}
@@ -44,9 +44,9 @@ export const QrPreviewCard: React.FC<QrPreviewCardProps> = ({
           type="button"
           onClick={handleDownloadPng}
           disabled={!dataUrl}
-          className="w-full h-10 inline-flex items-center justify-center gap-2 rounded-xl bg-primary-container text-on-primary-container text-xs font-semibold hover:opacity-95 shadow-sm transition-opacity disabled:opacity-40"
+          className="inline-flex h-10 w-full items-center justify-center gap-2 rounded-xl bg-primary-container text-xs font-semibold text-on-primary-container shadow-sm transition-opacity hover:opacity-95 disabled:opacity-40"
         >
-          <Download className="w-4 h-4" />
+          <Download className="h-4 w-4" />
           <span>Download PNG Image</span>
         </button>
 
@@ -55,9 +55,9 @@ export const QrPreviewCard: React.FC<QrPreviewCardProps> = ({
             type="button"
             onClick={handleDownloadSvg}
             disabled={!svgString}
-            className="h-9 inline-flex items-center justify-center gap-1.5 rounded-lg bg-surface hover:bg-surface-container text-xs font-medium text-on-surface border border-outline-variant transition-colors disabled:opacity-40"
+            className="inline-flex h-9 items-center justify-center gap-1.5 rounded-lg border border-outline-variant bg-surface text-xs font-medium text-on-surface transition-colors hover:bg-surface-container disabled:opacity-40"
           >
-            <Download className="w-3.5 h-3.5" />
+            <Download className="h-3.5 w-3.5" />
             <span>Vector SVG</span>
           </button>
 
@@ -65,18 +65,18 @@ export const QrPreviewCard: React.FC<QrPreviewCardProps> = ({
             type="button"
             onClick={handleCopySvg}
             disabled={!svgString}
-            className="h-9 inline-flex items-center justify-center gap-1.5 rounded-lg bg-surface hover:bg-surface-container text-xs font-medium text-on-surface border border-outline-variant transition-colors disabled:opacity-40"
+            className="inline-flex h-9 items-center justify-center gap-1.5 rounded-lg border border-outline-variant bg-surface text-xs font-medium text-on-surface transition-colors hover:bg-surface-container disabled:opacity-40"
           >
             {copiedSvg ? (
-              <Check className="w-3.5 h-3.5 text-emerald-500" />
+              <Check className="h-3.5 w-3.5 text-emerald-500" />
             ) : (
-              <Copy className="w-3.5 h-3.5" />
+              <Copy className="h-3.5 w-3.5" />
             )}
             <span>{copiedSvg ? 'Copied' : 'Copy SVG'}</span>
           </button>
         </div>
 
-        <p className="text-[11px] text-outline pt-1">
+        <p className="pt-1 text-[11px] text-outline">
           Generated locally via Canvas &amp; SVG vector rendering. Zero external servers.
         </p>
       </div>

@@ -103,7 +103,7 @@ export const HeroSearchBar: React.FC<HeroSearchBarProps> = ({ onOpenCommandPalet
   return (
     <div
       ref={containerRef}
-      className={`relative max-w-2xl mx-auto w-full space-y-3 transition-all ${
+      className={`relative mx-auto w-full max-w-2xl space-y-3 transition-all ${
         isDropdownOpen ? 'z-50' : 'z-20'
       }`}
     >
@@ -111,9 +111,9 @@ export const HeroSearchBar: React.FC<HeroSearchBarProps> = ({ onOpenCommandPalet
         {/* Search Input Bar */}
         <form
           onSubmit={handleSearchSubmit}
-          className="relative flex items-center rounded-2xl glass-card bg-surface dark:bg-surface-container-lowest backdrop-blur-xl border border-outline-variant/80 hover:border-primary/50 focus-within:border-primary focus-within:ring-4 focus-within:ring-primary/10 shadow-xl shadow-black/5 dark:shadow-black/40 transition-all duration-200"
+          className="glass-card relative flex items-center rounded-2xl border border-outline-variant/80 bg-surface shadow-xl shadow-black/5 backdrop-blur-xl transition-all duration-200 focus-within:border-primary focus-within:ring-4 focus-within:ring-primary/10 hover:border-primary/50 dark:bg-surface-container-lowest dark:shadow-black/40"
         >
-          <Search className="w-5 h-5 text-outline group-focus-within:text-primary transition-colors shrink-0 ml-4 pointer-events-none" />
+          <Search className="pointer-events-none ml-4 h-5 w-5 shrink-0 text-outline transition-colors group-focus-within:text-primary" />
 
           {/* Text Input - explicitly type="text" to prevent browser rendering its own native cancel X */}
           <input
@@ -129,7 +129,7 @@ export const HeroSearchBar: React.FC<HeroSearchBarProps> = ({ onOpenCommandPalet
             aria-label="Search developer tools"
             autoComplete="off"
             enterKeyHint="search"
-            className="w-full h-14 pl-3 pr-3 bg-transparent text-sm sm:text-base text-on-surface placeholder:text-outline/70 focus:outline-none [&::-webkit-search-cancel-button]:hidden [&::-webkit-search-decoration]:hidden"
+            className="h-14 w-full bg-transparent pr-3 pl-3 text-sm text-on-surface placeholder:text-outline/70 focus:outline-none sm:text-base [&::-webkit-search-cancel-button]:hidden [&::-webkit-search-decoration]:hidden"
           />
 
           {/* Single Dedicated Clear Button */}
@@ -140,11 +140,11 @@ export const HeroSearchBar: React.FC<HeroSearchBarProps> = ({ onOpenCommandPalet
                 setQuery('');
                 inputRef.current?.focus();
               }}
-              className="p-1.5 rounded-lg text-outline hover:text-on-surface hover:bg-surface-container transition-colors mr-1"
+              className="mr-1 rounded-lg p-1.5 text-outline transition-colors hover:bg-surface-container hover:text-on-surface"
               aria-label="Clear search input"
               title="Clear query"
             >
-              <X className="w-4 h-4" />
+              <X className="h-4 w-4" />
             </button>
           )}
 
@@ -152,7 +152,7 @@ export const HeroSearchBar: React.FC<HeroSearchBarProps> = ({ onOpenCommandPalet
           <button
             type="button"
             onClick={() => onOpenCommandPalette(query)}
-            className="hidden sm:inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-[11px] font-mono font-medium bg-surface-container border border-outline-variant text-outline hover:text-on-surface hover:border-primary/40 transition-all mr-2"
+            className="mr-2 hidden items-center gap-1 rounded-lg border border-outline-variant bg-surface-container px-2.5 py-1 font-mono text-[11px] font-medium text-outline transition-all hover:border-primary/40 hover:text-on-surface sm:inline-flex"
             title="Open Command Palette (⌘K)"
           >
             <span>⌘K</span>
@@ -161,7 +161,7 @@ export const HeroSearchBar: React.FC<HeroSearchBarProps> = ({ onOpenCommandPalet
           {/* Primary Search Submit Button */}
           <button
             type="submit"
-            className="mr-2 px-4 py-2.5 rounded-xl bg-gradient-to-r from-primary to-indigo-600 hover:from-primary/95 hover:to-indigo-500 text-white text-xs font-semibold shadow-md shadow-primary/25 hover:shadow-lg transition-all active:scale-95 cursor-pointer shrink-0"
+            className="mr-2 shrink-0 cursor-pointer rounded-xl bg-gradient-to-r from-primary to-indigo-600 px-4 py-2.5 text-xs font-semibold text-white shadow-md shadow-primary/25 transition-all hover:from-primary/95 hover:to-indigo-500 hover:shadow-lg active:scale-95"
           >
             Search
           </button>
@@ -169,10 +169,10 @@ export const HeroSearchBar: React.FC<HeroSearchBarProps> = ({ onOpenCommandPalet
 
         {/* Live Dropdown Search Results - Positioned directly below form with elevated z-index & solid background */}
         {isDropdownOpen && (
-          <div className="absolute top-full left-0 right-0 mt-2 z-50 rounded-2xl bg-surface dark:bg-surface-container-lowest border border-outline-variant/80 shadow-[0_25px_60px_rgba(0,0,0,0.35)] dark:shadow-[0_25px_70px_rgba(0,0,0,0.65)] p-2 space-y-1 max-h-[360px] sm:max-h-[420px] overflow-y-auto overscroll-contain animate-in fade-in slide-in-from-top-2 duration-150 text-left">
+          <div className="animate-in fade-in slide-in-from-top-2 absolute top-full right-0 left-0 z-50 mt-2 max-h-[360px] space-y-1 overflow-y-auto overscroll-contain rounded-2xl border border-outline-variant/80 bg-surface p-2 text-left shadow-[0_25px_60px_rgba(0,0,0,0.35)] duration-150 sm:max-h-[420px] dark:bg-surface-container-lowest dark:shadow-[0_25px_70px_rgba(0,0,0,0.65)]">
             {matchingTools.length > 0 ? (
               <>
-                <div className="px-3 py-1.5 text-[10px] font-mono uppercase tracking-wider text-outline flex items-center justify-between border-b border-outline-variant/40 pb-1.5">
+                <div className="flex items-center justify-between border-b border-outline-variant/40 px-3 py-1.5 pb-1.5 font-mono text-[10px] tracking-wider text-outline uppercase">
                   <span>Matching Tools</span>
                   <span>{matchingTools.length} found</span>
                 </div>
@@ -187,65 +187,65 @@ export const HeroSearchBar: React.FC<HeroSearchBarProps> = ({ onOpenCommandPalet
                         key={tool.id}
                         to={`/tools/${tool.slug}`}
                         onClick={() => setIsFocused(false)}
-                        className={`group flex items-start sm:items-center justify-between p-3 rounded-xl transition-all ${
+                        className={`group flex items-start justify-between rounded-xl p-3 transition-all sm:items-center ${
                           isSelected
-                            ? 'bg-primary-container text-on-primary-container font-semibold shadow-xs'
+                            ? 'bg-primary-container font-semibold text-on-primary-container shadow-xs'
                             : 'text-on-surface hover:bg-surface-container'
                         }`}
                       >
-                        <div className="flex items-start sm:items-center gap-3 min-w-0 flex-1">
+                        <div className="flex min-w-0 flex-1 items-start gap-3 sm:items-center">
                           <div
-                            className={`w-9 h-9 rounded-xl flex items-center justify-center shrink-0 mt-0.5 sm:mt-0 transition-colors ${
+                            className={`mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-xl transition-colors sm:mt-0 ${
                               isSelected
                                 ? 'bg-primary text-white shadow-xs'
                                 : 'bg-surface-container-high text-primary'
                             }`}
                           >
-                            <Icon name={tool.iconName} className="w-4 h-4" />
+                            <Icon name={tool.iconName} className="h-4 w-4" />
                           </div>
                           <div className="min-w-0 flex-1 space-y-0.5">
-                            <div className="flex items-center gap-2 flex-wrap">
-                              <span className="text-xs sm:text-sm font-semibold text-on-surface leading-snug">
+                            <div className="flex flex-wrap items-center gap-2">
+                              <span className="text-xs leading-snug font-semibold text-on-surface sm:text-sm">
                                 {tool.name}
                               </span>
-                              <span className="text-[10px] font-mono px-2 py-0.5 rounded-md bg-surface-container border border-outline-variant/40 text-on-surface-variant uppercase tracking-wider font-medium">
+                              <span className="rounded-md border border-outline-variant/40 bg-surface-container px-2 py-0.5 font-mono text-[10px] font-medium tracking-wider text-on-surface-variant uppercase">
                                 {categoryTitle}
                               </span>
                             </div>
-                            <p className="text-[11px] sm:text-xs text-on-surface-variant opacity-85 leading-relaxed line-clamp-2">
+                            <p className="line-clamp-2 text-[11px] leading-relaxed text-on-surface-variant opacity-85 sm:text-xs">
                               {tool.description}
                             </p>
                           </div>
                         </div>
 
-                        <div className="hidden sm:flex items-center gap-1.5 shrink-0 ml-4 self-center text-outline group-hover:text-primary transition-colors">
-                          <span className="text-[10px] font-medium opacity-0 group-hover:opacity-100 transition-opacity">
+                        <div className="ml-4 hidden shrink-0 items-center gap-1.5 self-center text-outline transition-colors group-hover:text-primary sm:flex">
+                          <span className="text-[10px] font-medium opacity-0 transition-opacity group-hover:opacity-100">
                             Launch
                           </span>
-                          <CornerDownLeft className="w-3.5 h-3.5 opacity-70" />
+                          <CornerDownLeft className="h-3.5 w-3.5 opacity-70" />
                         </div>
                       </Link>
                     );
                   })}
                 </div>
-                <div className="pt-2.5 px-3 pb-1 border-t border-outline-variant/40 flex flex-col sm:flex-row sm:items-center justify-between gap-1 text-[11px] text-outline">
+                <div className="flex flex-col justify-between gap-1 border-t border-outline-variant/40 px-3 pt-2.5 pb-1 text-[11px] text-outline sm:flex-row sm:items-center">
                   <span>↵ Open selected • ↑↓ Navigate • Esc to close</span>
                   <button
                     type="button"
                     onClick={() => onOpenCommandPalette(query)}
-                    className="text-primary hover:underline font-medium text-left sm:text-right"
+                    className="text-left font-medium text-primary hover:underline sm:text-right"
                   >
                     Open in Command Palette →
                   </button>
                 </div>
               </>
             ) : (
-              <div className="py-6 px-4 text-center space-y-2">
-                <p className="text-xs text-on-surface font-medium">
+              <div className="space-y-2 px-4 py-6 text-center">
+                <p className="text-xs font-medium text-on-surface">
                   No direct tools match &ldquo;{query}&rdquo;
                 </p>
                 <p className="text-[11px] text-on-surface-variant">
-                  Press <kbd className="font-mono bg-surface-container px-1 rounded">Enter</kbd> to
+                  Press <kbd className="rounded bg-surface-container px-1 font-mono">Enter</kbd> to
                   search across tags and descriptions in the catalog.
                 </p>
               </div>
@@ -255,13 +255,13 @@ export const HeroSearchBar: React.FC<HeroSearchBarProps> = ({ onOpenCommandPalet
       </div>
 
       {/* Quick Launch Chips */}
-      <div className="flex flex-wrap items-center justify-center gap-2 pt-1 text-xs relative z-10">
-        <span className="text-[11px] font-mono text-outline uppercase tracking-wider">Quick:</span>
+      <div className="relative z-10 flex flex-wrap items-center justify-center gap-2 pt-1 text-xs">
+        <span className="font-mono text-[11px] tracking-wider text-outline uppercase">Quick:</span>
         {QUICK_PICKS.map((pick) => (
           <Link
             key={pick.slug}
             to={`/tools/${pick.slug}`}
-            className="px-2.5 py-1 rounded-lg glass-card hover:border-primary/50 text-[11px] font-medium text-on-surface-variant hover:text-on-surface hover:-translate-y-0.5 transition-all shadow-2xs"
+            className="glass-card rounded-lg px-2.5 py-1 text-[11px] font-medium text-on-surface-variant shadow-2xs transition-all hover:-translate-y-0.5 hover:border-primary/50 hover:text-on-surface"
           >
             {pick.name}
           </Link>

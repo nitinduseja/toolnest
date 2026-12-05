@@ -32,18 +32,18 @@ export const OpenApiInspectorTool: React.FC = () => {
   };
 
   return (
-    <div className="space-y-6 max-w-6xl mx-auto pb-12">
+    <div className="mx-auto max-w-6xl space-y-6 pb-12">
       {/* Banner */}
-      <div className="p-4 sm:p-5 rounded-2xl bg-surface-container-low border border-outline-variant/60 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <div className="flex flex-col justify-between gap-4 rounded-2xl border border-outline-variant/60 bg-surface-container-low p-4 sm:flex-row sm:items-center sm:p-5">
         <div className="flex items-center gap-3">
-          <div className="p-2.5 rounded-xl bg-primary/10 text-primary">
-            <Layers className="w-5 h-5" />
+          <div className="rounded-xl bg-primary/10 p-2.5 text-primary">
+            <Layers className="h-5 w-5" />
           </div>
           <div>
             <h2 className="text-base font-bold text-on-surface">
               OpenAPI / Swagger Spec Inspector
             </h2>
-            <p className="text-xs text-outline mt-0.5">
+            <p className="mt-0.5 text-xs text-outline">
               Inspect OpenAPI 3.0 & Swagger endpoints, browse parameters, and generate mock
               payloads.
             </p>
@@ -52,11 +52,11 @@ export const OpenApiInspectorTool: React.FC = () => {
 
         <div className="flex items-center gap-2">
           {/* Tab View Toggle */}
-          <div className="p-1 rounded-xl bg-surface-container border border-outline-variant/60 flex gap-1">
+          <div className="flex gap-1 rounded-xl border border-outline-variant/60 bg-surface-container p-1">
             <button
               type="button"
               onClick={() => setViewTab('inspector')}
-              className={`px-3 py-1.5 text-xs font-semibold rounded-lg transition-all ${
+              className={`rounded-lg px-3 py-1.5 text-xs font-semibold transition-all ${
                 viewTab === 'inspector'
                   ? 'bg-primary text-white shadow-xs'
                   : 'text-outline hover:text-on-surface'
@@ -67,13 +67,13 @@ export const OpenApiInspectorTool: React.FC = () => {
             <button
               type="button"
               onClick={() => setViewTab('raw')}
-              className={`flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold rounded-lg transition-all ${
+              className={`flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold transition-all ${
                 viewTab === 'raw'
                   ? 'bg-primary text-white shadow-xs'
                   : 'text-outline hover:text-on-surface'
               }`}
             >
-              <FileCode className="w-3.5 h-3.5" />
+              <FileCode className="h-3.5 w-3.5" />
               <span>Spec YAML</span>
             </button>
           </div>
@@ -81,10 +81,10 @@ export const OpenApiInspectorTool: React.FC = () => {
           <button
             type="button"
             onClick={() => handleSelectPreset(OPENAPI_PRESETS[0])}
-            className="p-2 text-xs text-outline hover:text-on-surface rounded-xl border border-outline-variant hover:bg-surface-container transition-colors"
+            className="rounded-xl border border-outline-variant p-2 text-xs text-outline transition-colors hover:bg-surface-container hover:text-on-surface"
             title="Reset to default preset"
           >
-            <RotateCcw className="w-4 h-4" />
+            <RotateCcw className="h-4 w-4" />
           </button>
         </div>
       </div>
@@ -94,8 +94,8 @@ export const OpenApiInspectorTool: React.FC = () => {
 
       {/* Syntax Error Warning Banner */}
       {parsedDoc.error && (
-        <div className="p-4 rounded-2xl bg-red-500/10 border border-red-500/30 flex items-center gap-3 text-red-500 text-xs">
-          <AlertTriangle className="w-5 h-5 shrink-0" />
+        <div className="flex items-center gap-3 rounded-2xl border border-red-500/30 bg-red-500/10 p-4 text-xs text-red-500">
+          <AlertTriangle className="h-5 w-5 shrink-0" />
           <div>
             <strong className="font-bold">Invalid Spec Syntax: </strong>
             <span>{parsedDoc.error}</span>
@@ -105,10 +105,10 @@ export const OpenApiInspectorTool: React.FC = () => {
 
       {/* View: Raw Spec Textarea */}
       {viewTab === 'raw' && (
-        <div className="p-4 sm:p-5 rounded-2xl bg-surface-container-low border border-outline-variant/60 space-y-3">
+        <div className="space-y-3 rounded-2xl border border-outline-variant/60 bg-surface-container-low p-4 sm:p-5">
           <label
             htmlFor="raw-openapi-spec"
-            className="text-xs font-bold text-on-surface uppercase tracking-wider"
+            className="text-xs font-bold tracking-wider text-on-surface uppercase"
           >
             Raw OpenAPI 3.0 Spec (YAML or JSON)
           </label>
@@ -121,14 +121,14 @@ export const OpenApiInspectorTool: React.FC = () => {
               setSpecText(e.target.value);
             }}
             placeholder="Paste your OpenAPI YAML or JSON specification here..."
-            className="w-full p-4 text-xs font-mono rounded-xl bg-surface-container border border-outline-variant/60 text-on-surface focus:outline-hidden focus:ring-2 focus:ring-primary/40 leading-relaxed resize-y"
+            className="w-full resize-y rounded-xl border border-outline-variant/60 bg-surface-container p-4 font-mono text-xs leading-relaxed text-on-surface focus:ring-2 focus:ring-primary/40 focus:outline-hidden"
           />
         </div>
       )}
 
       {/* View: Endpoints Inspector Split Grid */}
       {viewTab === 'inspector' && (
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <div className="grid grid-cols-1 items-start gap-6 lg:grid-cols-12">
           {/* Endpoints List: 5 cols */}
           <div className="lg:col-span-5">
             <OpenApiEndpointsList
@@ -143,7 +143,7 @@ export const OpenApiInspectorTool: React.FC = () => {
             {selectedEndpoint ? (
               <OpenApiEndpointDrawer endpoint={selectedEndpoint} />
             ) : (
-              <div className="p-12 text-center text-xs text-outline bg-surface-container-low border border-outline-variant/60 rounded-2xl">
+              <div className="rounded-2xl border border-outline-variant/60 bg-surface-container-low p-12 text-center text-xs text-outline">
                 No endpoint selected.
               </div>
             )}

@@ -31,20 +31,20 @@ export const TimelineHeader: React.FC<TimelineHeaderProps> = ({
   };
 
   return (
-    <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 p-4 bg-surface-container-low border border-outline-variant/60 rounded-xl">
+    <div className="flex flex-col justify-between gap-4 rounded-xl border border-outline-variant/60 bg-surface-container-low p-4 md:flex-row md:items-center">
       <div className="flex flex-wrap items-center gap-2">
         <label
           htmlFor="cron-tz-select"
           className="flex items-center gap-1.5 text-xs font-medium text-on-surface-variant"
         >
-          <Clock className="w-3.5 h-3.5 text-primary" />
+          <Clock className="h-3.5 w-3.5 text-primary" />
           Timezone:
         </label>
         <select
           id="cron-tz-select"
           value={timezone}
           onChange={(e) => onTimezoneChange(e.target.value)}
-          className="px-2.5 py-1.5 text-xs bg-surface border border-outline-variant rounded-lg text-on-surface focus:outline-none focus:ring-1 focus:ring-primary"
+          className="rounded-lg border border-outline-variant bg-surface px-2.5 py-1.5 text-xs text-on-surface focus:ring-1 focus:ring-primary focus:outline-none"
         >
           {TIMEZONE_OPTIONS.map((opt) => (
             <option key={opt.value} value={opt.value}>
@@ -53,51 +53,51 @@ export const TimelineHeader: React.FC<TimelineHeaderProps> = ({
           ))}
         </select>
 
-        <div className="flex items-center bg-surface-container border border-outline-variant rounded-lg p-0.5 text-xs ml-2">
+        <div className="ml-2 flex items-center rounded-lg border border-outline-variant bg-surface-container p-0.5 text-xs">
           <button
             type="button"
             onClick={() => onHorizonChange('24h')}
-            className={`flex items-center gap-1 px-2.5 py-1 rounded-md transition-colors ${
+            className={`flex items-center gap-1 rounded-md px-2.5 py-1 transition-colors ${
               horizon === '24h'
-                ? 'bg-primary text-on-primary font-medium shadow-sm'
+                ? 'bg-primary font-medium text-on-primary shadow-sm'
                 : 'text-on-surface-variant hover:text-on-surface'
             }`}
           >
-            <Clock className="w-3 h-3" /> 24 Hours
+            <Clock className="h-3 w-3" /> 24 Hours
           </button>
           <button
             type="button"
             onClick={() => onHorizonChange('7d')}
-            className={`flex items-center gap-1 px-2.5 py-1 rounded-md transition-colors ${
+            className={`flex items-center gap-1 rounded-md px-2.5 py-1 transition-colors ${
               horizon === '7d'
-                ? 'bg-primary text-on-primary font-medium shadow-sm'
+                ? 'bg-primary font-medium text-on-primary shadow-sm'
                 : 'text-on-surface-variant hover:text-on-surface'
             }`}
           >
-            <Calendar className="w-3 h-3" /> 7 Days
+            <Calendar className="h-3 w-3" /> 7 Days
           </button>
         </div>
       </div>
 
       <div className="flex flex-wrap items-center gap-2">
-        <div className="relative group">
+        <div className="group relative">
           <button
             type="button"
-            className="flex items-center gap-1 px-2.5 py-1.5 text-xs font-medium text-on-surface bg-surface hover:bg-surface-container-high border border-outline-variant rounded-lg transition-colors"
+            className="flex items-center gap-1 rounded-lg border border-outline-variant bg-surface px-2.5 py-1.5 text-xs font-medium text-on-surface transition-colors hover:bg-surface-container-high"
           >
-            <Sparkles className="w-3.5 h-3.5 text-amber-500" />
+            <Sparkles className="h-3.5 w-3.5 text-amber-500" />
             Preset Suites
           </button>
-          <div className="absolute right-0 top-full mt-1 w-64 p-1.5 bg-surface border border-outline-variant rounded-xl shadow-xl backdrop-blur-md hidden group-hover:block z-30">
+          <div className="absolute top-full right-0 z-30 mt-1 hidden w-64 rounded-xl border border-outline-variant bg-surface p-1.5 shadow-xl backdrop-blur-md group-hover:block">
             {PRESET_SUITES.map((preset) => (
               <button
                 key={preset.id}
                 type="button"
                 onClick={() => onLoadPreset(preset.id)}
-                className="w-full text-left p-2 rounded-lg hover:bg-surface-container-high text-xs text-on-surface transition-colors"
+                className="w-full rounded-lg p-2 text-left text-xs text-on-surface transition-colors hover:bg-surface-container-high"
               >
                 <div className="font-semibold text-on-surface">{preset.name}</div>
-                <div className="text-[11px] text-on-surface-variant truncate">
+                <div className="truncate text-[11px] text-on-surface-variant">
                   {preset.description}
                 </div>
               </button>
@@ -108,24 +108,24 @@ export const TimelineHeader: React.FC<TimelineHeaderProps> = ({
         <button
           type="button"
           onClick={onOpenImportModal}
-          className="flex items-center gap-1 px-2.5 py-1.5 text-xs font-medium text-on-surface bg-surface hover:bg-surface-container-high border border-outline-variant rounded-lg transition-colors"
+          className="flex items-center gap-1 rounded-lg border border-outline-variant bg-surface px-2.5 py-1.5 text-xs font-medium text-on-surface transition-colors hover:bg-surface-container-high"
         >
-          <Upload className="w-3.5 h-3.5 text-sky-500" />
+          <Upload className="h-3.5 w-3.5 text-sky-500" />
           Import Crontab
         </button>
 
         <button
           type="button"
           onClick={handleCopy}
-          className="flex items-center gap-1 px-2.5 py-1.5 text-xs font-medium text-on-primary bg-primary hover:bg-primary/90 border border-transparent rounded-lg transition-colors"
+          className="flex items-center gap-1 rounded-lg border border-transparent bg-primary px-2.5 py-1.5 text-xs font-medium text-on-primary transition-colors hover:bg-primary/90"
         >
           {copied ? (
             <>
-              <Check className="w-3.5 h-3.5 text-emerald-300" /> Copied!
+              <Check className="h-3.5 w-3.5 text-emerald-300" /> Copied!
             </>
           ) : (
             <>
-              <Copy className="w-3.5 h-3.5" /> Export Crontab
+              <Copy className="h-3.5 w-3.5" /> Export Crontab
             </>
           )}
         </button>

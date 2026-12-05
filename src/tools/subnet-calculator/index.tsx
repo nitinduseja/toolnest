@@ -46,30 +46,30 @@ export const SubnetCalculatorTool: React.FC = () => {
   }, [parsed]);
 
   return (
-    <div className="space-y-6 max-w-5xl mx-auto">
+    <div className="mx-auto max-w-5xl space-y-6">
       {/* Top Banner */}
-      <div className="p-4 rounded-2xl bg-surface-container-low border border-outline-variant flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+      <div className="flex flex-col justify-between gap-3 rounded-2xl border border-outline-variant bg-surface-container-low p-4 sm:flex-row sm:items-center">
         <div>
           <div className="flex items-center gap-2">
             <h2 className="text-base font-bold text-on-surface">Subnet & CIDR IP Calculator</h2>
-            <span className="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-primary/10 text-primary border border-primary/20">
+            <span className="rounded-full border border-primary/20 bg-primary/10 px-2 py-0.5 text-[10px] font-semibold text-primary">
               IPv4 & VLSM
             </span>
           </div>
-          <p className="text-xs text-outline mt-0.5">
+          <p className="mt-0.5 text-xs text-outline">
             Calculate network bounds, wildcard masks, usable host ranges, and variable-length
             subnets.
           </p>
         </div>
 
         {/* Presets */}
-        <div className="flex items-center gap-1.5 flex-wrap">
+        <div className="flex flex-wrap items-center gap-1.5">
           {COMMON_PRESETS.map((p) => (
             <button
               key={p.val}
               type="button"
               onClick={() => handleApplyPreset(p.val)}
-              className="px-2.5 py-1 rounded-lg text-[11px] font-medium bg-surface-container hover:bg-surface-container-high border border-outline-variant text-on-surface cursor-pointer"
+              className="cursor-pointer rounded-lg border border-outline-variant bg-surface-container px-2.5 py-1 text-[11px] font-medium text-on-surface hover:bg-surface-container-high"
             >
               {p.label}
             </button>
@@ -78,9 +78,9 @@ export const SubnetCalculatorTool: React.FC = () => {
       </div>
 
       {/* Input Controls */}
-      <div className="p-4 sm:p-5 rounded-2xl bg-surface-container-low border border-outline-variant space-y-4">
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 items-end">
-          <div className="sm:col-span-2 space-y-1.5">
+      <div className="space-y-4 rounded-2xl border border-outline-variant bg-surface-container-low p-4 sm:p-5">
+        <div className="grid grid-cols-1 items-end gap-4 sm:grid-cols-3">
+          <div className="space-y-1.5 sm:col-span-2">
             <label className="block text-xs font-semibold text-on-surface">
               IP Address / CIDR Notation
             </label>
@@ -89,19 +89,19 @@ export const SubnetCalculatorTool: React.FC = () => {
               placeholder="e.g. 192.168.1.1 or 10.0.0.0/24"
               value={ipInput}
               onChange={(e) => handleCidrInputChange(e.target.value)}
-              className="w-full px-3.5 py-2 rounded-xl bg-surface-container-lowest border border-outline-variant text-sm font-mono text-on-surface"
+              className="w-full rounded-xl border border-outline-variant bg-surface-container-lowest px-3.5 py-2 font-mono text-sm text-on-surface"
             />
           </div>
 
           <div className="space-y-1.5">
             <div className="flex justify-between text-xs font-semibold">
               <span className="text-on-surface">Subnet Prefix:</span>
-              <span className="text-primary font-bold font-mono">/{cidr}</span>
+              <span className="font-mono font-bold text-primary">/{cidr}</span>
             </div>
             <select
               value={cidr}
               onChange={(e) => setCidr(Number(e.target.value))}
-              className="w-full px-3 py-2 rounded-xl bg-surface-container-lowest border border-outline-variant text-xs font-mono text-on-surface cursor-pointer"
+              className="w-full cursor-pointer rounded-xl border border-outline-variant bg-surface-container-lowest px-3 py-2 font-mono text-xs text-on-surface"
             >
               {Array.from({ length: 33 }, (_, i) => 32 - i).map((c) => (
                 <option key={c} value={c}>
@@ -120,9 +120,9 @@ export const SubnetCalculatorTool: React.FC = () => {
             max="32"
             value={cidr}
             onChange={(e) => setCidr(Number(e.target.value))}
-            className="w-full accent-primary cursor-pointer"
+            className="w-full cursor-pointer accent-primary"
           />
-          <div className="flex justify-between text-[10px] text-outline font-mono mt-1">
+          <div className="mt-1 flex justify-between font-mono text-[10px] text-outline">
             <span>/1 (Global WAN)</span>
             <span>/16 (Class B)</span>
             <span>/24 (Class C)</span>
@@ -136,26 +136,26 @@ export const SubnetCalculatorTool: React.FC = () => {
         <button
           type="button"
           onClick={() => setActiveTab('details')}
-          className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors cursor-pointer ${
+          className={`flex cursor-pointer items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold transition-colors ${
             activeTab === 'details'
               ? 'bg-primary text-on-primary'
               : 'bg-surface-container text-on-surface hover:bg-surface-container-high'
           }`}
         >
-          <Network className="w-3.5 h-3.5" />
+          <Network className="h-3.5 w-3.5" />
           <span>Subnet Bounds & Binary</span>
         </button>
 
         <button
           type="button"
           onClick={() => setActiveTab('vlsm')}
-          className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors cursor-pointer ${
+          className={`flex cursor-pointer items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold transition-colors ${
             activeTab === 'vlsm'
               ? 'bg-primary text-on-primary'
               : 'bg-surface-container text-on-surface hover:bg-surface-container-high'
           }`}
         >
-          <ListTree className="w-3.5 h-3.5" />
+          <ListTree className="h-3.5 w-3.5" />
           <span>VLSM Subnet Planner</span>
         </button>
       </div>
@@ -168,7 +168,7 @@ export const SubnetCalculatorTool: React.FC = () => {
           <VlsmPlanner baseIp={details.networkAddress} baseCidr={details.cidr} />
         )
       ) : (
-        <div className="p-8 text-center text-xs text-outline rounded-xl bg-surface-container-low border border-outline-variant">
+        <div className="rounded-xl border border-outline-variant bg-surface-container-low p-8 text-center text-xs text-outline">
           Please enter a valid IPv4 address (e.g. 192.168.1.1).
         </div>
       )}

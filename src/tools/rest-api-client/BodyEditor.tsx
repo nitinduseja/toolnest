@@ -55,17 +55,17 @@ export const BodyEditor: React.FC<BodyEditorProps> = ({
   return (
     <div className="space-y-3">
       {/* Type Switcher */}
-      <div className="flex items-center justify-between flex-wrap gap-2">
-        <div className="flex items-center gap-1.5 flex-wrap">
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <div className="flex flex-wrap items-center gap-1.5">
           {BODY_TYPES.map((t) => (
             <button
               key={t.id}
               type="button"
               onClick={() => onBodyTypeChange(t.id)}
-              className={`px-3 py-1.5 rounded-lg text-xs font-semibold border transition-all ${
+              className={`rounded-lg border px-3 py-1.5 text-xs font-semibold transition-all ${
                 bodyType === t.id
-                  ? 'bg-primary text-on-primary border-primary shadow-xs'
-                  : 'bg-surface-container hover:bg-surface-container-high border-outline-variant text-on-surface'
+                  ? 'border-primary bg-primary text-on-primary shadow-xs'
+                  : 'border-outline-variant bg-surface-container text-on-surface hover:bg-surface-container-high'
               }`}
             >
               {t.label}
@@ -77,16 +77,16 @@ export const BodyEditor: React.FC<BodyEditorProps> = ({
           <button
             type="button"
             onClick={formatJson}
-            className="flex items-center gap-1 text-primary hover:underline text-xs font-medium"
+            className="flex items-center gap-1 text-xs font-medium text-primary hover:underline"
           >
-            <Sparkles className="w-3.5 h-3.5" />
+            <Sparkles className="h-3.5 w-3.5" />
             <span>Prettify JSON</span>
           </button>
         )}
       </div>
 
       {bodyType === 'none' && (
-        <p className="text-xs text-outline italic py-2">
+        <p className="py-2 text-xs text-outline italic">
           No request body will be sent with this request.
         </p>
       )}
@@ -102,9 +102,9 @@ export const BodyEditor: React.FC<BodyEditorProps> = ({
                 ? '{\n  "key": "value"\n}'
                 : 'Raw request body (text, XML, GraphQL, etc.)'
             }
-            className="w-full p-3 rounded-xl bg-surface-container-lowest border border-outline-variant font-mono text-xs text-on-surface focus:border-primary focus:outline-hidden resize-y"
+            className="w-full resize-y rounded-xl border border-outline-variant bg-surface-container-lowest p-3 font-mono text-xs text-on-surface focus:border-primary focus:outline-hidden"
           />
-          {jsonError && <p className="text-xs text-red-500 font-semibold">{jsonError}</p>}
+          {jsonError && <p className="text-xs font-semibold text-red-500">{jsonError}</p>}
         </div>
       )}
 
@@ -117,7 +117,7 @@ export const BodyEditor: React.FC<BodyEditorProps> = ({
               onClick={handleAddForm}
               className="flex items-center gap-1 text-primary hover:underline"
             >
-              <Plus className="w-3.5 h-3.5" />
+              <Plus className="h-3.5 w-3.5" />
               <span>Add Field</span>
             </button>
           </div>
@@ -127,28 +127,28 @@ export const BodyEditor: React.FC<BodyEditorProps> = ({
                 type="checkbox"
                 checked={item.enabled}
                 onChange={(e) => handleUpdateForm(item.id, { enabled: e.target.checked })}
-                className="w-4 h-4 rounded border-outline-variant text-primary"
+                className="h-4 w-4 rounded border-outline-variant text-primary"
               />
               <input
                 type="text"
                 value={item.key}
                 onChange={(e) => handleUpdateForm(item.id, { key: e.target.value })}
                 placeholder="Field Name"
-                className="flex-1 min-w-0 px-2.5 py-1.5 rounded-lg bg-surface-container border border-outline-variant text-xs font-mono text-on-surface focus:outline-hidden"
+                className="min-w-0 flex-1 rounded-lg border border-outline-variant bg-surface-container px-2.5 py-1.5 font-mono text-xs text-on-surface focus:outline-hidden"
               />
               <input
                 type="text"
                 value={item.value}
                 onChange={(e) => handleUpdateForm(item.id, { value: e.target.value })}
                 placeholder="Field Value"
-                className="flex-1 min-w-0 px-2.5 py-1.5 rounded-lg bg-surface-container border border-outline-variant text-xs font-mono text-on-surface focus:outline-hidden"
+                className="min-w-0 flex-1 rounded-lg border border-outline-variant bg-surface-container px-2.5 py-1.5 font-mono text-xs text-on-surface focus:outline-hidden"
               />
               <button
                 type="button"
                 onClick={() => onFormParamsChange(formParams.filter((f) => f.id !== item.id))}
-                className="p-1.5 rounded-lg text-outline hover:text-red-500"
+                className="rounded-lg p-1.5 text-outline hover:text-red-500"
               >
-                <Trash2 className="w-3.5 h-3.5" />
+                <Trash2 className="h-3.5 w-3.5" />
               </button>
             </div>
           ))}

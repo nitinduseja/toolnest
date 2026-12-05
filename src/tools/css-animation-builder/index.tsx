@@ -58,19 +58,19 @@ export const CssAnimationBuilderTool: React.FC = () => {
   };
 
   return (
-    <div className="space-y-6 max-w-5xl mx-auto">
+    <div className="mx-auto max-w-5xl space-y-6">
       {/* Top Banner & Preset Selector */}
-      <div className="p-4 rounded-2xl bg-surface-container-low border border-outline-variant flex flex-col md:flex-row md:items-center justify-between gap-3">
+      <div className="flex flex-col justify-between gap-3 rounded-2xl border border-outline-variant bg-surface-container-low p-4 md:flex-row md:items-center">
         <div>
           <div className="flex items-center gap-2">
             <h2 className="text-base font-bold text-on-surface">
               CSS Keyframes &amp; Animation Builder
             </h2>
-            <span className="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-primary/10 text-primary border border-primary/20">
+            <span className="rounded-full border border-primary/20 bg-primary/10 px-2 py-0.5 text-[10px] font-semibold text-primary">
               Studio Tool
             </span>
           </div>
-          <p className="text-xs text-outline mt-0.5">
+          <p className="mt-0.5 text-xs text-outline">
             Design smooth CSS3 and Tailwind CSS keyframe animations with visual curve &amp; property
             timelines.
           </p>
@@ -78,8 +78,8 @@ export const CssAnimationBuilderTool: React.FC = () => {
 
         {/* Presets */}
         <div className="flex flex-wrap items-center gap-1.5">
-          <span className="text-xs text-outline font-medium mr-1 flex items-center gap-1">
-            <Sparkles className="w-3.5 h-3.5 text-primary" />
+          <span className="mr-1 flex items-center gap-1 text-xs font-medium text-outline">
+            <Sparkles className="h-3.5 w-3.5 text-primary" />
             Presets:
           </span>
           {ANIMATION_PRESETS.map((preset) => (
@@ -87,7 +87,7 @@ export const CssAnimationBuilderTool: React.FC = () => {
               key={preset.id}
               type="button"
               onClick={() => handleApplyPreset(preset.id)}
-              className="px-2.5 py-1 rounded-lg text-xs font-medium bg-surface hover:bg-surface-container border border-outline-variant text-on-surface transition-colors cursor-pointer"
+              className="cursor-pointer rounded-lg border border-outline-variant bg-surface px-2.5 py-1 text-xs font-medium text-on-surface transition-colors hover:bg-surface-container"
             >
               {preset.name}
             </button>
@@ -96,28 +96,28 @@ export const CssAnimationBuilderTool: React.FC = () => {
       </div>
 
       {/* Main Grid: Preview & Timeline */}
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+      <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
         <AnimationPreview config={config} keyframes={keyframes} />
 
         {/* Global Config Controls */}
-        <div className="p-4 rounded-2xl bg-surface-container-low border border-outline-variant space-y-4">
+        <div className="space-y-4 rounded-2xl border border-outline-variant bg-surface-container-low p-4">
           <div className="flex items-center gap-2">
-            <Sliders className="w-4 h-4 text-primary" />
+            <Sliders className="h-4 w-4 text-primary" />
             <h3 className="text-sm font-bold text-on-surface">Animation Configuration</h3>
           </div>
 
           <div className="grid grid-cols-2 gap-3 text-xs">
             <div>
-              <label className="text-outline text-[11px] font-medium">Name</label>
+              <label className="text-[11px] font-medium text-outline">Name</label>
               <input
                 type="text"
                 value={config.name}
                 onChange={(e) => setConfig({ ...config, name: e.target.value })}
-                className="w-full mt-1 px-3 py-1.5 rounded-lg bg-surface border border-outline-variant text-on-surface font-mono"
+                className="mt-1 w-full rounded-lg border border-outline-variant bg-surface px-3 py-1.5 font-mono text-on-surface"
               />
             </div>
             <div>
-              <label className="text-outline text-[11px] font-medium">Duration (s)</label>
+              <label className="text-[11px] font-medium text-outline">Duration (s)</label>
               <input
                 type="number"
                 min={0.1}
@@ -125,11 +125,11 @@ export const CssAnimationBuilderTool: React.FC = () => {
                 step={0.1}
                 value={config.duration}
                 onChange={(e) => setConfig({ ...config, duration: Number(e.target.value) })}
-                className="w-full mt-1 px-3 py-1.5 rounded-lg bg-surface border border-outline-variant text-on-surface"
+                className="mt-1 w-full rounded-lg border border-outline-variant bg-surface px-3 py-1.5 text-on-surface"
               />
             </div>
             <div>
-              <label className="text-outline text-[11px] font-medium">Timing Function</label>
+              <label className="text-[11px] font-medium text-outline">Timing Function</label>
               <select
                 value={config.timingFunction}
                 onChange={(e) =>
@@ -138,7 +138,7 @@ export const CssAnimationBuilderTool: React.FC = () => {
                     timingFunction: e.target.value as AnimationConfig['timingFunction'],
                   })
                 }
-                className="w-full mt-1 px-3 py-1.5 rounded-lg bg-surface border border-outline-variant text-on-surface"
+                className="mt-1 w-full rounded-lg border border-outline-variant bg-surface px-3 py-1.5 text-on-surface"
               >
                 <option value="ease">ease</option>
                 <option value="ease-in">ease-in</option>
@@ -148,7 +148,7 @@ export const CssAnimationBuilderTool: React.FC = () => {
               </select>
             </div>
             <div>
-              <label className="text-outline text-[11px] font-medium">Iteration</label>
+              <label className="text-[11px] font-medium text-outline">Iteration</label>
               <select
                 value={config.iterationCount}
                 onChange={(e) =>
@@ -157,7 +157,7 @@ export const CssAnimationBuilderTool: React.FC = () => {
                     iterationCount: e.target.value as AnimationConfig['iterationCount'],
                   })
                 }
-                className="w-full mt-1 px-3 py-1.5 rounded-lg bg-surface border border-outline-variant text-on-surface"
+                className="mt-1 w-full rounded-lg border border-outline-variant bg-surface px-3 py-1.5 text-on-surface"
               >
                 <option value="infinite">infinite</option>
                 <option value="1">1</option>
@@ -187,20 +187,20 @@ export const CssAnimationBuilderTool: React.FC = () => {
       />
 
       {/* Code Export Section */}
-      <div className="p-4 rounded-2xl bg-surface-container-low border border-outline-variant space-y-3">
+      <div className="space-y-3 rounded-2xl border border-outline-variant bg-surface-container-low p-4">
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-2">
-            <Code2 className="w-4 h-4 text-primary" />
-            <span className="text-xs font-bold uppercase tracking-wider text-outline">
+            <Code2 className="h-4 w-4 text-primary" />
+            <span className="text-xs font-bold tracking-wider text-outline uppercase">
               Generated Code
             </span>
-            <div className="flex items-center gap-1 ml-2">
+            <div className="ml-2 flex items-center gap-1">
               <button
                 type="button"
                 onClick={() => setExportMode('css')}
-                className={`px-2.5 py-1 rounded-lg text-xs font-medium cursor-pointer ${
+                className={`cursor-pointer rounded-lg px-2.5 py-1 text-xs font-medium ${
                   exportMode === 'css'
-                    ? 'bg-primary-container text-on-primary-container font-semibold'
+                    ? 'bg-primary-container font-semibold text-on-primary-container'
                     : 'text-outline hover:text-on-surface'
                 }`}
               >
@@ -209,9 +209,9 @@ export const CssAnimationBuilderTool: React.FC = () => {
               <button
                 type="button"
                 onClick={() => setExportMode('tailwind')}
-                className={`px-2.5 py-1 rounded-lg text-xs font-medium cursor-pointer ${
+                className={`cursor-pointer rounded-lg px-2.5 py-1 text-xs font-medium ${
                   exportMode === 'tailwind'
-                    ? 'bg-primary-container text-on-primary-container font-semibold'
+                    ? 'bg-primary-container font-semibold text-on-primary-container'
                     : 'text-outline hover:text-on-surface'
                 }`}
               >
@@ -223,18 +223,18 @@ export const CssAnimationBuilderTool: React.FC = () => {
           <button
             type="button"
             onClick={handleCopy}
-            className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-surface hover:bg-surface-container border border-outline-variant text-on-surface cursor-pointer"
+            className="flex cursor-pointer items-center gap-1.5 rounded-lg border border-outline-variant bg-surface px-3 py-1.5 text-xs font-semibold text-on-surface hover:bg-surface-container"
           >
             {copied ? (
-              <Check className="w-3.5 h-3.5 text-emerald-500" />
+              <Check className="h-3.5 w-3.5 text-emerald-500" />
             ) : (
-              <Copy className="w-3.5 h-3.5" />
+              <Copy className="h-3.5 w-3.5" />
             )}
             <span>{copied ? 'Copied' : 'Copy Code'}</span>
           </button>
         </div>
 
-        <pre className="p-4 rounded-xl bg-surface-container-lowest border border-outline-variant/60 font-mono text-xs text-on-surface overflow-x-auto max-h-60">
+        <pre className="max-h-60 overflow-x-auto rounded-xl border border-outline-variant/60 bg-surface-container-lowest p-4 font-mono text-xs text-on-surface">
           <code>{currentOutput}</code>
         </pre>
       </div>

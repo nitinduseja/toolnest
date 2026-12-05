@@ -51,7 +51,7 @@ export const GradientPreviewStage: React.FC<GradientPreviewStageProps> = ({
           className={`transition-all duration-300 ${aspectClass}`}
           style={{ background: gradientCss }}
         />
-        <div className="absolute bottom-3 right-3 flex items-center gap-2 rounded-lg bg-black/40 p-1.5 backdrop-blur-md">
+        <div className="absolute right-3 bottom-3 flex items-center gap-2 rounded-lg bg-black/40 p-1.5 backdrop-blur-md">
           <button
             type="button"
             onClick={() => setAspect('card')}

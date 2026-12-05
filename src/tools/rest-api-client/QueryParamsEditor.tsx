@@ -33,15 +33,15 @@ export const QueryParamsEditor: React.FC<QueryParamsEditorProps> = ({ params, on
         <button
           type="button"
           onClick={handleAdd}
-          className="flex items-center gap-1 text-primary hover:underline text-xs font-medium"
+          className="flex items-center gap-1 text-xs font-medium text-primary hover:underline"
         >
-          <Plus className="w-3.5 h-3.5" />
+          <Plus className="h-3.5 w-3.5" />
           <span>Add Parameter</span>
         </button>
       </div>
 
       {params.length === 0 ? (
-        <p className="text-xs text-outline italic py-2">
+        <p className="py-2 text-xs text-outline italic">
           No query parameters added. Click &quot;Add Parameter&quot; to append URL query keys.
         </p>
       ) : (
@@ -52,29 +52,29 @@ export const QueryParamsEditor: React.FC<QueryParamsEditorProps> = ({ params, on
                 type="checkbox"
                 checked={item.enabled}
                 onChange={(e) => handleUpdate(item.id, { enabled: e.target.checked })}
-                className="w-4 h-4 rounded border-outline-variant text-primary focus:ring-primary cursor-pointer"
+                className="h-4 w-4 cursor-pointer rounded border-outline-variant text-primary focus:ring-primary"
               />
               <input
                 type="text"
                 value={item.key}
                 onChange={(e) => handleUpdate(item.id, { key: e.target.value })}
                 placeholder="Key"
-                className="flex-1 min-w-0 px-2.5 py-1.5 rounded-lg bg-surface-container border border-outline-variant text-xs font-mono text-on-surface focus:outline-hidden"
+                className="min-w-0 flex-1 rounded-lg border border-outline-variant bg-surface-container px-2.5 py-1.5 font-mono text-xs text-on-surface focus:outline-hidden"
               />
               <input
                 type="text"
                 value={item.value}
                 onChange={(e) => handleUpdate(item.id, { value: e.target.value })}
                 placeholder="Value"
-                className="flex-1 min-w-0 px-2.5 py-1.5 rounded-lg bg-surface-container border border-outline-variant text-xs font-mono text-on-surface focus:outline-hidden"
+                className="min-w-0 flex-1 rounded-lg border border-outline-variant bg-surface-container px-2.5 py-1.5 font-mono text-xs text-on-surface focus:outline-hidden"
               />
               <button
                 type="button"
                 onClick={() => handleDelete(item.id)}
-                className="p-1.5 rounded-lg text-outline hover:text-red-500 hover:bg-surface-container transition-colors"
+                className="rounded-lg p-1.5 text-outline transition-colors hover:bg-surface-container hover:text-red-500"
                 title="Delete parameter"
               >
-                <Trash2 className="w-3.5 h-3.5" />
+                <Trash2 className="h-3.5 w-3.5" />
               </button>
             </div>
           ))}

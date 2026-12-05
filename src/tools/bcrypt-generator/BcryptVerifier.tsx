@@ -24,12 +24,12 @@ export const BcryptVerifier: React.FC = () => {
   };
 
   return (
-    <div className="p-5 rounded-2xl bg-surface-container-low border border-outline-variant/60 space-y-4">
+    <div className="space-y-4 rounded-2xl border border-outline-variant/60 bg-surface-container-low p-5">
       {/* Password Input */}
       <div className="space-y-1.5">
         <label
           htmlFor="verify-password"
-          className="text-xs font-bold text-on-surface uppercase tracking-wider"
+          className="text-xs font-bold tracking-wider text-on-surface uppercase"
         >
           Candidate Plain Text Password
         </label>
@@ -40,14 +40,14 @@ export const BcryptVerifier: React.FC = () => {
             value={password}
             onChange={(e) => setPassword(e.target.value)}
             placeholder="Type candidate password..."
-            className="w-full pl-3.5 pr-10 py-2.5 text-xs font-mono rounded-xl bg-surface-container border border-outline-variant/60 text-on-surface focus:outline-hidden focus:ring-2 focus:ring-primary/40"
+            className="w-full rounded-xl border border-outline-variant/60 bg-surface-container py-2.5 pr-10 pl-3.5 font-mono text-xs text-on-surface focus:ring-2 focus:ring-primary/40 focus:outline-hidden"
           />
           <button
             type="button"
             onClick={() => setShowPassword(!showPassword)}
-            className="absolute right-3 top-1/2 -translate-y-1/2 text-outline hover:text-on-surface transition-colors"
+            className="absolute top-1/2 right-3 -translate-y-1/2 text-outline transition-colors hover:text-on-surface"
           >
-            {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
+            {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
           </button>
         </div>
       </div>
@@ -56,7 +56,7 @@ export const BcryptVerifier: React.FC = () => {
       <div className="space-y-1.5">
         <label
           htmlFor="verify-hash"
-          className="text-xs font-bold text-on-surface uppercase tracking-wider"
+          className="text-xs font-bold tracking-wider text-on-surface uppercase"
         >
           Target Bcrypt Hash ($2a$ or $2b$)
         </label>
@@ -66,7 +66,7 @@ export const BcryptVerifier: React.FC = () => {
           value={hash}
           onChange={(e) => setHash(e.target.value)}
           placeholder="Paste $2a$ or $2b$ hash here..."
-          className="w-full px-3.5 py-2.5 text-xs font-mono rounded-xl bg-surface-container border border-outline-variant/60 text-on-surface focus:outline-hidden focus:ring-2 focus:ring-primary/40 resize-y"
+          className="w-full resize-y rounded-xl border border-outline-variant/60 bg-surface-container px-3.5 py-2.5 font-mono text-xs text-on-surface focus:ring-2 focus:ring-primary/40 focus:outline-hidden"
         />
       </div>
 
@@ -75,9 +75,9 @@ export const BcryptVerifier: React.FC = () => {
         type="button"
         disabled={loading || !password || !hash}
         onClick={handleVerify}
-        className="w-full flex items-center justify-center gap-2 py-2.5 text-xs font-bold rounded-xl bg-primary text-white shadow-xs hover:bg-primary/90 disabled:opacity-50 transition-all cursor-pointer"
+        className="flex w-full cursor-pointer items-center justify-center gap-2 rounded-xl bg-primary py-2.5 text-xs font-bold text-white shadow-xs transition-all hover:bg-primary/90 disabled:opacity-50"
       >
-        <Check className="w-4 h-4" />
+        <Check className="h-4 w-4" />
         <span>{loading ? 'Verifying Hash...' : 'Verify Password Against Hash'}</span>
       </button>
 
@@ -85,21 +85,21 @@ export const BcryptVerifier: React.FC = () => {
       {result && (
         <div
           data-testid="verify-result-banner"
-          className={`p-4 rounded-xl border flex flex-col gap-2 animate-in fade-in duration-150 ${
+          className={`animate-in fade-in flex flex-col gap-2 rounded-xl border p-4 duration-150 ${
             result.valid
-              ? 'bg-emerald-500/10 border-emerald-500/30 text-emerald-600 dark:text-emerald-400'
-              : 'bg-red-500/10 border-red-500/30 text-red-600 dark:text-red-400'
+              ? 'border-emerald-500/30 bg-emerald-500/10 text-emerald-600 dark:text-emerald-400'
+              : 'border-red-500/30 bg-red-500/10 text-red-600 dark:text-red-400'
           }`}
         >
           <div className="flex items-center gap-2 text-sm font-bold">
             {result.valid ? (
               <>
-                <CheckCircle2 className="w-5 h-5 shrink-0" />
+                <CheckCircle2 className="h-5 w-5 shrink-0" />
                 <span>Password Matches! (Verification SUCCESS)</span>
               </>
             ) : (
               <>
-                <XCircle className="w-5 h-5 shrink-0" />
+                <XCircle className="h-5 w-5 shrink-0" />
                 <span>Password Does Not Match! (Verification FAILED)</span>
               </>
             )}
@@ -107,7 +107,7 @@ export const BcryptVerifier: React.FC = () => {
           <p className="text-xs opacity-90">{result.message}</p>
 
           {result.details.valid && (
-            <div className="flex flex-wrap gap-2 pt-2 border-t border-current/20 text-[11px] font-mono">
+            <div className="flex flex-wrap gap-2 border-t border-current/20 pt-2 font-mono text-[11px]">
               <span className="opacity-80">Algo: {result.details.algorithm}</span>
               <span className="opacity-80">•</span>
               <span className="opacity-80">Cost: {result.details.rounds} rounds</span>

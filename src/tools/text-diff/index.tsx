@@ -107,7 +107,7 @@ export const TextDiffTool: React.FC = () => {
   };
 
   return (
-    <div className="space-y-4 max-w-5xl mx-auto pb-12">
+    <div className="mx-auto max-w-5xl space-y-4 pb-12">
       {/* Hidden File Inputs */}
       <input
         type="file"
@@ -152,56 +152,56 @@ export const TextDiffTool: React.FC = () => {
       />
 
       {/* Input Panes */}
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
+      <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
         <div className="space-y-2">
-          <div className="flex items-center justify-between text-xs px-1 text-on-surface-variant">
+          <div className="flex items-center justify-between px-1 text-xs text-on-surface-variant">
             <span className="font-semibold">Original Version</span>
             <button
               type="button"
               onClick={() => origFileRef.current?.click()}
-              className="text-primary hover:underline flex items-center gap-1 font-medium"
+              className="flex items-center gap-1 font-medium text-primary hover:underline"
             >
-              <Upload className="w-3 h-3" /> Upload File
+              <Upload className="h-3 w-3" /> Upload File
             </button>
           </div>
           <textarea
             value={original}
             onChange={(e) => setOriginal(e.target.value)}
             placeholder="Paste original source text or upload a file..."
-            className="w-full h-44 p-4 rounded-2xl bg-surface-container-low border border-outline-variant font-mono text-xs text-on-surface placeholder:text-outline focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary resize-y"
+            className="h-44 w-full resize-y rounded-2xl border border-outline-variant bg-surface-container-low p-4 font-mono text-xs text-on-surface placeholder:text-outline focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none"
           />
         </div>
 
         <div className="space-y-2">
-          <div className="flex items-center justify-between text-xs px-1 text-on-surface-variant">
+          <div className="flex items-center justify-between px-1 text-xs text-on-surface-variant">
             <span className="font-semibold">Modified Version</span>
             <button
               type="button"
               onClick={() => modFileRef.current?.click()}
-              className="text-primary hover:underline flex items-center gap-1 font-medium"
+              className="flex items-center gap-1 font-medium text-primary hover:underline"
             >
-              <Upload className="w-3 h-3" /> Upload File
+              <Upload className="h-3 w-3" /> Upload File
             </button>
           </div>
           <textarea
             value={modified}
             onChange={(e) => setModified(e.target.value)}
             placeholder="Paste modified source text or upload a file..."
-            className="w-full h-44 p-4 rounded-2xl bg-surface-container-low border border-outline-variant font-mono text-xs text-on-surface placeholder:text-outline focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary resize-y"
+            className="h-44 w-full resize-y rounded-2xl border border-outline-variant bg-surface-container-low p-4 font-mono text-xs text-on-surface placeholder:text-outline focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none"
           />
         </div>
       </div>
 
       {/* Visual Diff Output */}
-      <div className="p-4 sm:p-5 rounded-2xl bg-surface-container-lowest border border-outline-variant/60 space-y-3 shadow-xs">
+      <div className="space-y-3 rounded-2xl border border-outline-variant/60 bg-surface-container-lowest p-4 shadow-xs sm:p-5">
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-2">
-            <GitCompare className="w-4 h-4 text-primary" />
-            <h3 className="text-xs font-bold uppercase tracking-wider text-outline">
+            <GitCompare className="h-4 w-4 text-primary" />
+            <h3 className="text-xs font-bold tracking-wider text-outline uppercase">
               Diff Output ({viewMode === 'split' ? 'Side-by-Side' : 'Unified'})
             </h3>
           </div>
-          <span className="text-[11px] font-mono text-outline">
+          <span className="font-mono text-[11px] text-outline">
             {viewMode === 'split'
               ? `${sideBySideResult.length} lines`
               : `${diffResult.length} blocks`}
@@ -211,7 +211,7 @@ export const TextDiffTool: React.FC = () => {
         {viewMode === 'split' ? (
           <SideBySideDiffTable rows={sideBySideResult} />
         ) : (
-          <div className="font-mono text-xs p-4 rounded-xl bg-surface border border-outline-variant overflow-x-auto whitespace-pre-wrap leading-relaxed">
+          <div className="overflow-x-auto rounded-xl border border-outline-variant bg-surface p-4 font-mono text-xs leading-relaxed whitespace-pre-wrap">
             {diffResult.length > 0 ? (
               diffResult.map((part, index) => {
                 let colorClass = 'text-on-surface';

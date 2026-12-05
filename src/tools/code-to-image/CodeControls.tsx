@@ -74,7 +74,7 @@ export const CodeControls: React.FC<CodeControlsProps> = ({ config, onChange }) 
           </label>
 
           <div className="flex items-center gap-2">
-            <label htmlFor="code-language" className="text-xs text-outline font-medium">
+            <label htmlFor="code-language" className="text-xs font-medium text-outline">
               Language:
             </label>
 
@@ -86,7 +86,7 @@ export const CodeControls: React.FC<CodeControlsProps> = ({ config, onChange }) 
                   language: e.target.value as SupportedLanguage,
                 })
               }
-              className="h-7 px-2 rounded-lg bg-surface border border-outline-variant text-xs text-on-surface focus:outline-none"
+              className="h-7 rounded-lg border border-outline-variant bg-surface px-2 text-xs text-on-surface focus:outline-none"
             >
               {LANGUAGES.map((language) => (
                 <option key={language.id} value={language.id}>
@@ -104,7 +104,7 @@ export const CodeControls: React.FC<CodeControlsProps> = ({ config, onChange }) 
           value={config.title}
           onChange={(e) => update({ title: e.target.value })}
           placeholder="e.g. index.ts, server.py"
-          className="w-full px-3 py-1.5 rounded-lg bg-surface border border-outline-variant text-xs font-mono text-on-surface focus:outline-none"
+          className="w-full rounded-lg border border-outline-variant bg-surface px-3 py-1.5 font-mono text-xs text-on-surface focus:outline-none"
         />
 
         <label htmlFor="code-input" className="sr-only">
@@ -119,11 +119,11 @@ export const CodeControls: React.FC<CodeControlsProps> = ({ config, onChange }) 
           value={config.code}
           onChange={(e) => update({ code: e.target.value })}
           placeholder="Paste or write your code snippet here..."
-          className="w-full p-3 rounded-lg bg-surface border border-outline-variant text-xs font-mono text-on-surface focus:outline-none resize-y"
+          className="w-full resize-y rounded-lg border border-outline-variant bg-surface p-3 font-mono text-xs text-on-surface focus:outline-none"
         />
       </div>
 
-      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 border-t border-outline-variant/60 pt-3">
+      <div className="grid grid-cols-1 gap-4 border-t border-outline-variant/60 pt-3 sm:grid-cols-2">
         <div className="flex flex-col gap-1.5">
           <span className="text-xs font-semibold text-on-surface">Syntax Theme</span>
 
@@ -134,10 +134,10 @@ export const CodeControls: React.FC<CodeControlsProps> = ({ config, onChange }) 
                 type="button"
                 aria-pressed={config.theme === theme.id}
                 onClick={() => update({ theme: theme.id })}
-                className={`px-2.5 py-1.5 rounded-lg text-xs font-medium transition ${
+                className={`rounded-lg px-2.5 py-1.5 text-xs font-medium transition ${
                   config.theme === theme.id
-                    ? 'bg-primary text-on-primary font-semibold shadow-2xs'
-                    : 'bg-surface border border-outline-variant text-on-surface-variant hover:bg-surface-container'
+                    ? 'bg-primary font-semibold text-on-primary shadow-2xs'
+                    : 'border border-outline-variant bg-surface text-on-surface-variant hover:bg-surface-container'
                 }`}
               >
                 {theme.label}
@@ -156,10 +156,10 @@ export const CodeControls: React.FC<CodeControlsProps> = ({ config, onChange }) 
                 type="button"
                 aria-pressed={config.windowStyle === style.id}
                 onClick={() => update({ windowStyle: style.id })}
-                className={`px-2.5 py-1.5 rounded-lg text-xs font-medium transition ${
+                className={`rounded-lg px-2.5 py-1.5 text-xs font-medium transition ${
                   config.windowStyle === style.id
-                    ? 'bg-primary text-on-primary font-semibold shadow-2xs'
-                    : 'bg-surface border border-outline-variant text-on-surface-variant hover:bg-surface-container'
+                    ? 'bg-primary font-semibold text-on-primary shadow-2xs'
+                    : 'border border-outline-variant bg-surface text-on-surface-variant hover:bg-surface-container'
                 }`}
               >
                 {style.label}
@@ -179,10 +179,10 @@ export const CodeControls: React.FC<CodeControlsProps> = ({ config, onChange }) 
               type="button"
               aria-pressed={config.background === background.id}
               onClick={() => update({ background: background.id })}
-              className={`px-2.5 py-1 rounded-lg text-xs font-medium transition ${
+              className={`rounded-lg px-2.5 py-1 text-xs font-medium transition ${
                 config.background === background.id
-                  ? 'bg-primary text-on-primary font-semibold shadow-2xs'
-                  : 'bg-surface border border-outline-variant text-on-surface-variant hover:bg-surface-container'
+                  ? 'bg-primary font-semibold text-on-primary shadow-2xs'
+                  : 'border border-outline-variant bg-surface text-on-surface-variant hover:bg-surface-container'
               }`}
             >
               {background.label}
@@ -191,7 +191,7 @@ export const CodeControls: React.FC<CodeControlsProps> = ({ config, onChange }) 
         </div>
       </div>
 
-      <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 border-t border-outline-variant/60 pt-3 text-xs">
+      <div className="grid grid-cols-1 gap-3 border-t border-outline-variant/60 pt-3 text-xs sm:grid-cols-3">
         <div className="flex flex-col gap-1">
           <div className="flex justify-between text-on-surface-variant">
             <label htmlFor="canvas-padding">Canvas Padding</label>
@@ -244,13 +244,13 @@ export const CodeControls: React.FC<CodeControlsProps> = ({ config, onChange }) 
         </div>
       </div>
 
-      <div className="flex items-center gap-2 pt-1 border-t border-outline-variant/60">
-        <label className="flex items-center gap-2 text-xs font-medium text-on-surface cursor-pointer select-none">
+      <div className="flex items-center gap-2 border-t border-outline-variant/60 pt-1">
+        <label className="flex cursor-pointer items-center gap-2 text-xs font-medium text-on-surface select-none">
           <input
             type="checkbox"
             checked={config.showLineNumbers}
             onChange={(e) => update({ showLineNumbers: e.target.checked })}
-            className="rounded border-outline-variant text-primary focus:ring-primary accent-primary"
+            className="rounded border-outline-variant text-primary accent-primary focus:ring-primary"
           />
           <span>Show Line Numbers</span>
         </label>

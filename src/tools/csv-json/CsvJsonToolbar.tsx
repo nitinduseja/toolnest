@@ -53,13 +53,13 @@ export const CsvJsonToolbar: React.FC<CsvJsonToolbarProps> = ({
   getHandoffData,
 }) => {
   return (
-    <div className="flex flex-wrap items-center justify-between gap-3 p-3 rounded-xl bg-surface-container-low border border-outline-variant">
+    <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-outline-variant bg-surface-container-low p-3">
       <div className="flex flex-wrap items-center gap-3">
-        <div className="flex items-center gap-1 p-1 rounded-xl bg-surface-container-high border border-outline-variant/60">
+        <div className="flex items-center gap-1 rounded-xl border border-outline-variant/60 bg-surface-container-high p-1">
           <button
             type="button"
             onClick={() => setDirection('csv-to-json')}
-            className={`px-3 py-1 rounded-lg text-xs font-semibold transition-colors ${
+            className={`rounded-lg px-3 py-1 text-xs font-semibold transition-colors ${
               direction === 'csv-to-json'
                 ? 'bg-primary-container text-on-primary-container shadow-xs'
                 : 'text-on-surface-variant hover:text-on-surface'
@@ -70,7 +70,7 @@ export const CsvJsonToolbar: React.FC<CsvJsonToolbarProps> = ({
           <button
             type="button"
             onClick={() => setDirection('json-to-csv')}
-            className={`px-3 py-1 rounded-lg text-xs font-semibold transition-colors ${
+            className={`rounded-lg px-3 py-1 text-xs font-semibold transition-colors ${
               direction === 'json-to-csv'
                 ? 'bg-primary-container text-on-primary-container shadow-xs'
                 : 'text-on-surface-variant hover:text-on-surface'
@@ -83,10 +83,10 @@ export const CsvJsonToolbar: React.FC<CsvJsonToolbarProps> = ({
         <button
           type="button"
           onClick={handleSwap}
-          className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors"
+          className="inline-flex items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-xs text-on-surface-variant transition-colors hover:bg-surface-container hover:text-on-surface"
           title="Swap input and output"
         >
-          <ArrowLeftRight className="w-3.5 h-3.5" />
+          <ArrowLeftRight className="h-3.5 w-3.5" />
           <span className="hidden sm:inline">Swap</span>
         </button>
 
@@ -98,7 +98,7 @@ export const CsvJsonToolbar: React.FC<CsvJsonToolbarProps> = ({
           <select
             value={delimiter}
             onChange={(e) => setDelimiter(e.target.value)}
-            className="h-8 px-2 rounded-lg bg-surface border border-outline-variant text-xs text-on-surface focus:outline-none"
+            className="h-8 rounded-lg border border-outline-variant bg-surface px-2 text-xs text-on-surface focus:outline-none"
           >
             <option value=",">Comma (,)</option>
             <option value=";">Semicolon (;)</option>
@@ -107,7 +107,7 @@ export const CsvJsonToolbar: React.FC<CsvJsonToolbarProps> = ({
           </select>
         </div>
 
-        <label className="flex items-center gap-1.5 text-xs text-on-surface cursor-pointer select-none">
+        <label className="flex cursor-pointer items-center gap-1.5 text-xs text-on-surface select-none">
           <input
             type="checkbox"
             checked={hasHeader}
@@ -118,7 +118,7 @@ export const CsvJsonToolbar: React.FC<CsvJsonToolbarProps> = ({
         </label>
 
         {direction === 'csv-to-json' && (
-          <label className="flex items-center gap-1.5 text-xs text-on-surface cursor-pointer select-none">
+          <label className="flex cursor-pointer items-center gap-1.5 text-xs text-on-surface select-none">
             <input
               type="checkbox"
               checked={skipEmptyLines}
@@ -135,7 +135,7 @@ export const CsvJsonToolbar: React.FC<CsvJsonToolbarProps> = ({
             <select
               value={indent}
               onChange={(e) => setIndent(Number(e.target.value))}
-              className="h-8 px-2 rounded-lg bg-surface border border-outline-variant text-xs text-on-surface focus:outline-none"
+              className="h-8 rounded-lg border border-outline-variant bg-surface px-2 text-xs text-on-surface focus:outline-none"
             >
               <option value={2}>2 Spaces</option>
               <option value={4}>4 Spaces</option>
@@ -149,37 +149,37 @@ export const CsvJsonToolbar: React.FC<CsvJsonToolbarProps> = ({
         <button
           type="button"
           onClick={onUploadClick}
-          className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs text-on-surface-variant hover:bg-surface-container transition-colors"
+          className="inline-flex items-center gap-1 rounded-lg px-2.5 py-1.5 text-xs text-on-surface-variant transition-colors hover:bg-surface-container"
           title="Upload File"
         >
-          <Upload className="w-3.5 h-3.5" />
+          <Upload className="h-3.5 w-3.5" />
           <span className="hidden sm:inline">Upload</span>
         </button>
         <button
           type="button"
           onClick={onLoadSample}
-          className="px-2.5 py-1.5 rounded-lg text-xs text-on-surface-variant hover:bg-surface-container transition-colors"
+          className="rounded-lg px-2.5 py-1.5 text-xs text-on-surface-variant transition-colors hover:bg-surface-container"
         >
           Sample
         </button>
         <button
           type="button"
           onClick={onClear}
-          className="p-1.5 rounded-lg text-outline hover:text-red-500 hover:bg-surface-container transition-colors"
+          className="rounded-lg p-1.5 text-outline transition-colors hover:bg-surface-container hover:text-red-500"
           title="Clear Input"
         >
-          <Trash2 className="w-4 h-4" />
+          <Trash2 className="h-4 w-4" />
         </button>
         <div className="h-4 w-px bg-outline-variant" />
         <button
           type="button"
           onClick={handleCopy}
-          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-surface hover:bg-surface-container text-xs font-medium text-on-surface border border-outline-variant transition-colors"
+          className="inline-flex items-center gap-1.5 rounded-lg border border-outline-variant bg-surface px-3 py-1.5 text-xs font-medium text-on-surface transition-colors hover:bg-surface-container"
         >
           {copied ? (
-            <Check className="w-3.5 h-3.5 text-emerald-500" />
+            <Check className="h-3.5 w-3.5 text-emerald-500" />
           ) : (
-            <Copy className="w-3.5 h-3.5" />
+            <Copy className="h-3.5 w-3.5" />
           )}
           <span>{copied ? 'Copied' : 'Copy'}</span>
         </button>
@@ -187,9 +187,9 @@ export const CsvJsonToolbar: React.FC<CsvJsonToolbarProps> = ({
           type="button"
           onClick={handleDownload}
           disabled={!hasOutput}
-          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-primary-container text-on-primary-container text-xs font-semibold hover:opacity-95 shadow-sm transition-opacity disabled:opacity-40"
+          className="inline-flex items-center gap-1.5 rounded-lg bg-primary-container px-3 py-1.5 text-xs font-semibold text-on-primary-container shadow-sm transition-opacity hover:opacity-95 disabled:opacity-40"
         >
-          <Download className="w-3.5 h-3.5" />
+          <Download className="h-3.5 w-3.5" />
           <span>Download</span>
         </button>
         {handoffTargets && getHandoffData && (

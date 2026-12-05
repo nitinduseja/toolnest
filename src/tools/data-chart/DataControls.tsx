@@ -46,46 +46,46 @@ export const DataControls: React.FC<DataControlsProps> = ({
   const numericColumns = columns.filter((c) => c.type === 'number');
 
   return (
-    <div className="bg-surface-container-low border border-outline-variant/60 rounded-xl p-4 space-y-4">
+    <div className="space-y-4 rounded-xl border border-outline-variant/60 bg-surface-container-low p-4">
       <div className="flex flex-wrap items-center justify-between gap-2 border-b border-outline-variant pb-3">
         {/* Chart Type Selector */}
-        <div className="flex items-center gap-1 bg-surface-container p-1 rounded-lg border border-outline-variant">
+        <div className="flex items-center gap-1 rounded-lg border border-outline-variant bg-surface-container p-1">
           {CHART_TYPES.map(({ id, label, icon: Icon }) => (
             <button
               key={id}
               type="button"
               onClick={() => onChangeConfig({ chartType: id })}
-              className={`flex items-center gap-1.5 px-3 py-1.5 rounded-md text-xs font-medium transition-colors ${
+              className={`flex items-center gap-1.5 rounded-md px-3 py-1.5 text-xs font-medium transition-colors ${
                 config.chartType === id
                   ? 'bg-primary text-on-primary shadow-sm'
                   : 'text-on-surface-variant hover:text-on-surface'
               }`}
             >
-              <Icon className="w-3.5 h-3.5" />
+              <Icon className="h-3.5 w-3.5" />
               {label}
             </button>
           ))}
         </div>
 
         {/* Presets Dropdown */}
-        <div className="relative group">
+        <div className="group relative">
           <button
             type="button"
-            className="flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-on-surface bg-surface hover:bg-surface-container-high border border-outline-variant rounded-lg transition-colors"
+            className="flex items-center gap-1.5 rounded-lg border border-outline-variant bg-surface px-3 py-1.5 text-xs font-medium text-on-surface transition-colors hover:bg-surface-container-high"
           >
-            <Sparkles className="w-3.5 h-3.5 text-amber-500" />
+            <Sparkles className="h-3.5 w-3.5 text-amber-500" />
             Sample Data
           </button>
-          <div className="absolute right-0 top-full mt-1 w-60 p-1 bg-surface border border-outline-variant rounded-xl shadow-xl hidden group-hover:block z-30">
+          <div className="absolute top-full right-0 z-30 mt-1 hidden w-60 rounded-xl border border-outline-variant bg-surface p-1 shadow-xl group-hover:block">
             {DATA_PRESETS.map((preset) => (
               <button
                 key={preset.id}
                 type="button"
                 onClick={() => onLoadPreset(preset.id)}
-                className="w-full text-left p-2 rounded-lg hover:bg-surface-container-high text-xs text-on-surface transition-colors"
+                className="w-full rounded-lg p-2 text-left text-xs text-on-surface transition-colors hover:bg-surface-container-high"
               >
                 <div className="font-semibold text-on-surface">{preset.name}</div>
-                <div className="text-[10px] text-on-surface-variant truncate">
+                <div className="truncate text-[10px] text-on-surface-variant">
                   {preset.description}
                 </div>
               </button>
@@ -94,12 +94,12 @@ export const DataControls: React.FC<DataControlsProps> = ({
         </div>
       </div>
 
-      <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-3 text-xs">
+      <div className="grid grid-cols-1 gap-3 text-xs sm:grid-cols-2 md:grid-cols-4">
         {/* Dimension X-Axis */}
         <div>
           <label
             htmlFor="select-dim"
-            className="block text-[11px] font-medium text-on-surface-variant mb-1"
+            className="mb-1 block text-[11px] font-medium text-on-surface-variant"
           >
             Dimension (X-Axis)
           </label>
@@ -107,7 +107,7 @@ export const DataControls: React.FC<DataControlsProps> = ({
             id="select-dim"
             value={config.dimension}
             onChange={(e) => onChangeConfig({ dimension: e.target.value })}
-            className="w-full px-2.5 py-1.5 bg-surface border border-outline-variant rounded-lg text-on-surface focus:outline-none focus:ring-1 focus:ring-primary"
+            className="w-full rounded-lg border border-outline-variant bg-surface px-2.5 py-1.5 text-on-surface focus:ring-1 focus:ring-primary focus:outline-none"
           >
             {columns.map((c) => (
               <option key={c.name} value={c.name}>
@@ -121,7 +121,7 @@ export const DataControls: React.FC<DataControlsProps> = ({
         <div>
           <label
             htmlFor="select-metric"
-            className="block text-[11px] font-medium text-on-surface-variant mb-1"
+            className="mb-1 block text-[11px] font-medium text-on-surface-variant"
           >
             Metric (Y-Axis)
           </label>
@@ -129,7 +129,7 @@ export const DataControls: React.FC<DataControlsProps> = ({
             id="select-metric"
             value={config.metric}
             onChange={(e) => onChangeConfig({ metric: e.target.value })}
-            className="w-full px-2.5 py-1.5 bg-surface border border-outline-variant rounded-lg text-on-surface focus:outline-none focus:ring-1 focus:ring-primary"
+            className="w-full rounded-lg border border-outline-variant bg-surface px-2.5 py-1.5 text-on-surface focus:ring-1 focus:ring-primary focus:outline-none"
           >
             {numericColumns.map((c) => (
               <option key={c.name} value={c.name}>
@@ -144,7 +144,7 @@ export const DataControls: React.FC<DataControlsProps> = ({
         <div>
           <label
             htmlFor="select-agg"
-            className="block text-[11px] font-medium text-on-surface-variant mb-1"
+            className="mb-1 block text-[11px] font-medium text-on-surface-variant"
           >
             Aggregation
           </label>
@@ -152,7 +152,7 @@ export const DataControls: React.FC<DataControlsProps> = ({
             id="select-agg"
             value={config.aggregate}
             onChange={(e) => onChangeConfig({ aggregate: e.target.value as AggregateType })}
-            className="w-full px-2.5 py-1.5 bg-surface border border-outline-variant rounded-lg text-on-surface focus:outline-none focus:ring-1 focus:ring-primary"
+            className="w-full rounded-lg border border-outline-variant bg-surface px-2.5 py-1.5 text-on-surface focus:ring-1 focus:ring-primary focus:outline-none"
           >
             {AGGREGATES.map((a) => (
               <option key={a.id} value={a.id}>
@@ -166,17 +166,17 @@ export const DataControls: React.FC<DataControlsProps> = ({
         <div>
           <label
             htmlFor="select-theme"
-            className="block text-[11px] font-medium text-on-surface-variant mb-1"
+            className="mb-1 block text-[11px] font-medium text-on-surface-variant"
           >
             Palette Theme
           </label>
-          <div className="flex items-center gap-1.5 mt-1">
+          <div className="mt-1 flex items-center gap-1.5">
             {THEMES.map((t) => (
               <button
                 key={t.id}
                 type="button"
                 onClick={() => onChangeConfig({ theme: t.id })}
-                className={`w-6 h-6 rounded-full border-2 transition-transform ${
+                className={`h-6 w-6 rounded-full border-2 transition-transform ${
                   config.theme === t.id
                     ? 'scale-110 border-primary ring-2 ring-primary/30'
                     : 'border-transparent opacity-70'

@@ -161,80 +161,80 @@
       };
     </script>
   </head>
-  <body class="bg-background font-body-md text-body-md text-on-surface antialiased">
+  <body class="font-body-md text-body-md bg-background text-on-surface antialiased">
     <aside
-      class="fixed left-0 top-0 h-full w-16 bg-surface-container-lowest z-50 flex flex-col items-center justify-between py-space-md shadow-[0_1px_8px_rgba(0,0,0,0.04)]"
+      class="fixed top-0 left-0 z-50 flex h-full w-16 flex-col items-center justify-between bg-surface-container-lowest py-space-md shadow-[0_1px_8px_rgba(0,0,0,0.04)]"
     >
-      <div class="flex flex-col items-center w-full gap-space-md">
+      <div class="flex w-full flex-col items-center gap-space-md">
         <div
-          class="w-10 h-10 rounded-lg bg-surface-container flex items-center justify-center p-1.5 cursor-pointer hover:bg-surface-container-high transition-colors"
+          class="flex h-10 w-10 cursor-pointer items-center justify-center rounded-lg bg-surface-container p-1.5 transition-colors hover:bg-surface-container-high"
           title="Toolnest"
         >
-          <div class="grid grid-cols-2 gap-0.5 w-5 h-5">
-            <span class="w-2 h-2 rounded-[2px] bg-primary-container"></span
-            ><span class="w-2 h-2 rounded-[2px] bg-primary-container opacity-80"></span
-            ><span class="w-2 h-2 rounded-[2px] bg-primary-container opacity-60"></span
-            ><span class="w-2 h-2 rounded-[2px] bg-primary-container opacity-90"></span>
+          <div class="grid h-5 w-5 grid-cols-2 gap-0.5">
+            <span class="h-2 w-2 rounded-[2px] bg-primary-container"></span
+            ><span class="h-2 w-2 rounded-[2px] bg-primary-container opacity-80"></span
+            ><span class="h-2 w-2 rounded-[2px] bg-primary-container opacity-60"></span
+            ><span class="h-2 w-2 rounded-[2px] bg-primary-container opacity-90"></span>
           </div>
         </div>
-        <div class="w-8 h-px bg-surface-container-high"></div>
+        <div class="h-px w-8 bg-surface-container-high"></div>
         <nav
-          class="flex flex-col items-center gap-space-xs w-full px-space-xs"
+          class="flex w-full flex-col items-center gap-space-xs px-space-xs"
           data-active-classes="bg-primary-container text-on-primary-container font-label-md text-label-md rounded-lg"
         >
           <a
             aria-current="page"
-            class="group relative w-10 h-10 flex items-center justify-center transition-colors bg-primary-container text-on-primary-container font-label-md text-label-md rounded-lg"
+            class="group font-label-md text-label-md relative flex h-10 w-10 items-center justify-center rounded-lg bg-primary-container text-on-primary-container transition-colors"
             data-path="overview"
             href="#"
             title="Home"
             ><span class="material-symbols-outlined text-[20px]">home</span></a
           ><a
-            class="group relative w-10 h-10 rounded-lg flex items-center justify-center text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors"
+            class="group relative flex h-10 w-10 items-center justify-center rounded-lg text-on-surface-variant transition-colors hover:bg-surface-container-high hover:text-on-surface"
             data-path="all-tools"
             href="#"
             title="All Tools"
             ><span class="material-symbols-outlined text-[20px]">grid_view</span></a
           ><a
-            class="group relative w-10 h-10 rounded-lg flex items-center justify-center text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors"
+            class="group relative flex h-10 w-10 items-center justify-center rounded-lg text-on-surface-variant transition-colors hover:bg-surface-container-high hover:text-on-surface"
             data-path="favorites"
             href="#"
             title="Favorites"
             ><span class="material-symbols-outlined text-[20px]">star</span
-            ><span class="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-tertiary"></span></a
+            ><span class="absolute top-1.5 right-1.5 h-2 w-2 rounded-full bg-tertiary"></span></a
           ><a
-            class="group relative w-10 h-10 rounded-lg flex items-center justify-center text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors"
+            class="group relative flex h-10 w-10 items-center justify-center rounded-lg text-on-surface-variant transition-colors hover:bg-surface-container-high hover:text-on-surface"
             data-path="recent"
             href="#"
             title="Recent"
             ><span class="material-symbols-outlined text-[20px]">schedule</span></a
           >
         </nav>
-        <div class="w-8 h-px bg-surface-container-high"></div>
+        <div class="h-px w-8 bg-surface-container-high"></div>
         <nav
-          class="flex flex-col items-center gap-space-xs w-full px-space-xs"
+          class="flex w-full flex-col items-center gap-space-xs px-space-xs"
           data-active-classes="bg-primary-container text-on-primary-container font-label-md text-label-md rounded-lg"
         >
           <a
-            class="group relative w-10 h-10 rounded-lg flex items-center justify-center text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors"
+            class="group relative flex h-10 w-10 items-center justify-center rounded-lg text-on-surface-variant transition-colors hover:bg-surface-container-high hover:text-on-surface"
             data-path="developer-tools"
             href="#"
             title="Developer"
             ><span class="material-symbols-outlined text-[20px]">code</span></a
           ><a
-            class="group relative w-10 h-10 rounded-lg flex items-center justify-center text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors"
+            class="group relative flex h-10 w-10 items-center justify-center rounded-lg text-on-surface-variant transition-colors hover:bg-surface-container-high hover:text-on-surface"
             data-path="encoders-decoders"
             href="#"
             title="Encoders"
             ><span class="material-symbols-outlined text-[20px]">transform</span></a
           ><a
-            class="group relative w-10 h-10 rounded-lg flex items-center justify-center text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors"
+            class="group relative flex h-10 w-10 items-center justify-center rounded-lg text-on-surface-variant transition-colors hover:bg-surface-container-high hover:text-on-surface"
             data-path="security-tools"
             href="#"
             title="Security"
             ><span class="material-symbols-outlined text-[20px]">lock</span></a
           ><a
-            class="group relative w-10 h-10 rounded-lg flex items-center justify-center text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors"
+            class="group relative flex h-10 w-10 items-center justify-center rounded-lg text-on-surface-variant transition-colors hover:bg-surface-container-high hover:text-on-surface"
             data-path="design-tools"
             href="#"
             title="Design"
@@ -242,21 +242,21 @@
           >
         </nav>
       </div>
-      <div class="flex flex-col items-center w-full gap-space-xs px-space-xs">
+      <div class="flex w-full flex-col items-center gap-space-xs px-space-xs">
         <a
-          class="w-10 h-10 rounded-lg flex items-center justify-center text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors"
+          class="flex h-10 w-10 items-center justify-center rounded-lg text-on-surface-variant transition-colors hover:bg-surface-container-high hover:text-on-surface"
           data-path="keyboard-shortcuts"
           href="#"
           title="Shortcuts"
           ><span class="material-symbols-outlined text-[20px]">keyboard</span></a
         ><button
-          class="w-10 h-10 rounded-lg flex items-center justify-center text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors"
+          class="flex h-10 w-10 items-center justify-center rounded-lg text-on-surface-variant transition-colors hover:bg-surface-container-high hover:text-on-surface"
           title="Toggle Theme"
           type="button"
         >
           <span class="material-symbols-outlined text-[20px]">light_mode</span></button
         ><a
-          class="w-10 h-10 rounded-lg flex items-center justify-center text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors"
+          class="flex h-10 w-10 items-center justify-center rounded-lg text-on-surface-variant transition-colors hover:bg-surface-container-high hover:text-on-surface"
           data-path="settings"
           href="#"
           title="Settings"
@@ -266,88 +266,88 @@
     </aside>
     <div class="pl-16">
       <header
-        class="fixed top-0 left-16 right-0 h-14 bg-surface/80 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)] z-40 flex items-center justify-between px-gutter-desktop"
+        class="fixed top-0 right-0 left-16 z-40 flex h-14 items-center justify-between bg-surface/80 px-gutter-desktop shadow-[0_1px_8px_rgba(0,0,0,0.04)] backdrop-blur-xl"
       >
         <div class="flex items-center gap-space-md">
-          <div class="flex items-center gap-space-xs font-label-md text-label-md">
+          <div class="font-label-md text-label-md flex items-center gap-space-xs">
             <span class="text-on-surface-variant">Toolnest</span
-            ><span class="text-outline-variant font-code-sm text-code-sm">/</span
-            ><span class="text-on-surface font-headline-sm text-headline-sm font-semibold"
+            ><span class="font-code-sm text-code-sm text-outline-variant">/</span
+            ><span class="font-headline-sm text-headline-sm font-semibold text-on-surface"
               >Tablet Workspace</span
             >
           </div>
           <div
-            class="hidden sm:flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-surface-container text-on-surface-variant font-label-sm text-label-sm"
+            class="font-label-sm text-label-sm hidden items-center gap-1.5 rounded-full bg-surface-container px-2 py-0.5 text-on-surface-variant sm:flex"
           >
-            <span class="w-1.5 h-1.5 rounded-full bg-[#10b981]"></span
+            <span class="h-1.5 w-1.5 rounded-full bg-[#10b981]"></span
             ><span>100% Client-side sandbox</span>
           </div>
         </div>
         <div class="flex items-center gap-space-sm">
           <button
-            class="flex items-center gap-space-sm h-8 px-space-md rounded-lg bg-surface-container-low hover:bg-surface-container text-on-surface-variant hover:text-on-surface transition-colors"
+            class="flex h-8 items-center gap-space-sm rounded-lg bg-surface-container-low px-space-md text-on-surface-variant transition-colors hover:bg-surface-container hover:text-on-surface"
             type="button"
           >
             <span class="material-symbols-outlined text-[16px]">search</span
-            ><span class="hidden md:inline font-body-sm text-body-sm">Search tools...</span
+            ><span class="font-body-sm text-body-sm hidden md:inline">Search tools...</span
             ><kbd
-              class="px-1.5 py-0.5 rounded bg-surface-container-highest text-on-surface font-kbd text-kbd"
+              class="font-kbd text-kbd rounded bg-surface-container-highest px-1.5 py-0.5 text-on-surface"
               >⌘K</kbd
             ></button
           ><button
-            class="h-8 w-8 rounded-lg flex items-center justify-center text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors"
+            class="flex h-8 w-8 items-center justify-center rounded-lg text-on-surface-variant transition-colors hover:bg-surface-container hover:text-on-surface"
             title="Star on GitHub"
             type="button"
           >
             <span class="material-symbols-outlined text-[18px]">grade</span>
           </button>
-          <div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center">
-            <span class="material-symbols-outlined text-on-primary text-[18px]">person</span>
+          <div class="flex h-8 w-8 items-center justify-center rounded-full bg-primary">
+            <span class="material-symbols-outlined text-[18px] text-on-primary">person</span>
           </div>
         </div>
       </header>
-      <main class="relative pt-14 w-full px-gutter-desktop py-space-lg bg-background min-h-screen">
-        <div class="flex flex-col w-full gap-space-xl">
+      <main class="relative min-h-screen w-full bg-background px-gutter-desktop py-space-lg pt-14">
+        <div class="flex w-full flex-col gap-space-xl">
           <!-- Top Welcome & Search Hub -->
           <section
             class="relative overflow-hidden rounded-xl bg-surface-container-low p-space-lg shadow-md"
           >
             <div
-              class="absolute -right-16 -top-16 w-64 h-64 rounded-full bg-primary-container/10 blur-3xl pointer-events-none"
+              class="pointer-events-none absolute -top-16 -right-16 h-64 w-64 rounded-full bg-primary-container/10 blur-3xl"
             ></div>
             <div
-              class="absolute right-1/4 -bottom-12 w-48 h-48 rounded-full bg-tertiary/10 blur-2xl pointer-events-none"
+              class="pointer-events-none absolute right-1/4 -bottom-12 h-48 w-48 rounded-full bg-tertiary/10 blur-2xl"
             ></div>
             <div class="relative z-10 flex flex-col gap-space-md">
               <!-- Badges + Headline -->
               <div class="flex flex-wrap items-center justify-between gap-space-sm">
                 <div class="flex items-center gap-space-xs">
                   <span
-                    class="px-2.5 py-1 rounded-full bg-surface-container font-code-sm text-code-sm text-primary flex items-center gap-1.5 shadow-sm"
+                    class="font-code-sm text-code-sm flex items-center gap-1.5 rounded-full bg-surface-container px-2.5 py-1 text-primary shadow-sm"
                   >
                     <span
-                      class="w-1.5 h-1.5 rounded-full bg-primary-container animate-pulse"
+                      class="h-1.5 w-1.5 animate-pulse rounded-full bg-primary-container"
                     ></span>
                     v1.4 • 84 utilities ready
                   </span>
                   <span
-                    class="px-2.5 py-1 rounded-full bg-surface-container font-label-sm text-label-sm text-on-surface-variant flex items-center gap-1.5"
+                    class="font-label-sm text-label-sm flex items-center gap-1.5 rounded-full bg-surface-container px-2.5 py-1 text-on-surface-variant"
                   >
-                    <span class="w-1.5 h-1.5 rounded-full bg-[#10b981]"></span>
+                    <span class="h-1.5 w-1.5 rounded-full bg-[#10b981]"></span>
                     100% offline sandbox
                   </span>
                 </div>
                 <div
-                  class="font-code-sm text-code-sm text-on-surface-variant hidden sm:flex items-center gap-1"
+                  class="font-code-sm text-code-sm hidden items-center gap-1 text-on-surface-variant sm:flex"
                 >
                   <span class="material-symbols-outlined text-[15px] text-outline">dns</span>
                   <span>zero-network active</span>
                 </div>
               </div>
               <!-- Main Welcome Title -->
-              <div class="flex flex-col sm:flex-row sm:items-baseline justify-between gap-space-xs">
+              <div class="flex flex-col justify-between gap-space-xs sm:flex-row sm:items-baseline">
                 <h1
-                  class="font-headline-lg text-headline-lg text-on-surface tracking-tight font-bold"
+                  class="font-headline-lg text-headline-lg font-bold tracking-tight text-on-surface"
                 >
                   Useful tools. One workspace.
                 </h1>
@@ -357,63 +357,63 @@
               </div>
               <!-- Quick Command Launcher Tablet Bar -->
               <div
-                class="flex items-center gap-space-sm bg-surface-container-high/90 rounded-lg p-1.5 shadow-sm"
+                class="flex items-center gap-space-sm rounded-lg bg-surface-container-high/90 p-1.5 shadow-sm"
               >
-                <div class="flex items-center gap-space-xs flex-1 px-space-sm">
-                  <span class="material-symbols-outlined text-outline text-[20px]">search</span>
+                <div class="flex flex-1 items-center gap-space-xs px-space-sm">
+                  <span class="material-symbols-outlined text-[20px] text-outline">search</span>
                   <input
                     aria-label="Search tools"
-                    class="bg-transparent w-full text-on-surface font-body-md text-body-md placeholder:text-outline-variant focus:outline-none"
+                    class="font-body-md text-body-md w-full bg-transparent text-on-surface placeholder:text-outline-variant focus:outline-none"
                     placeholder="Type tool name, format, or hash type..."
                     type="text"
                   />
                 </div>
-                <div class="flex items-center gap-space-xs shrink-0">
+                <div class="flex shrink-0 items-center gap-space-xs">
                   <kbd
-                    class="px-2 py-1 rounded bg-surface-container-highest text-on-surface font-kbd text-kbd shadow-sm"
+                    class="font-kbd text-kbd rounded bg-surface-container-highest px-2 py-1 text-on-surface shadow-sm"
                     >⌘K</kbd
                   >
                   <button
-                    class="bg-primary-container text-on-primary-container px-space-md py-1.5 rounded font-label-md text-label-md font-semibold hover:opacity-90 active:scale-[0.98] transition-all"
+                    class="font-label-md text-label-md rounded bg-primary-container px-space-md py-1.5 font-semibold text-on-primary-container transition-all hover:opacity-90 active:scale-[0.98]"
                   >
                     Launch
                   </button>
                 </div>
               </div>
               <!-- Quick-Filter Pills -->
-              <div class="flex items-center gap-space-xs overflow-x-auto no-scrollbar pt-1">
+              <div class="no-scrollbar flex items-center gap-space-xs overflow-x-auto pt-1">
                 <button
-                  class="px-3 py-1.5 rounded-full bg-primary-container text-on-primary-container font-label-md text-label-md shrink-0 shadow-sm"
+                  class="font-label-md text-label-md shrink-0 rounded-full bg-primary-container px-3 py-1.5 text-on-primary-container shadow-sm"
                 >
                   All
                 </button>
                 <button
-                  class="px-3 py-1.5 rounded-full bg-surface-container hover:bg-surface-container-highest text-on-surface-variant font-label-md text-label-md shrink-0 transition-colors"
+                  class="font-label-md text-label-md shrink-0 rounded-full bg-surface-container px-3 py-1.5 text-on-surface-variant transition-colors hover:bg-surface-container-highest"
                 >
                   Dev Tools
                 </button>
                 <button
-                  class="px-3 py-1.5 rounded-full bg-surface-container hover:bg-surface-container-highest text-on-surface-variant font-label-md text-label-md shrink-0 transition-colors"
+                  class="font-label-md text-label-md shrink-0 rounded-full bg-surface-container px-3 py-1.5 text-on-surface-variant transition-colors hover:bg-surface-container-highest"
                 >
                   Encoders
                 </button>
                 <button
-                  class="px-3 py-1.5 rounded-full bg-surface-container hover:bg-surface-container-highest text-on-surface-variant font-label-md text-label-md shrink-0 transition-colors"
+                  class="font-label-md text-label-md shrink-0 rounded-full bg-surface-container px-3 py-1.5 text-on-surface-variant transition-colors hover:bg-surface-container-highest"
                 >
                   Security
                 </button>
                 <button
-                  class="px-3 py-1.5 rounded-full bg-surface-container hover:bg-surface-container-highest text-on-surface-variant font-label-md text-label-md shrink-0 transition-colors"
+                  class="font-label-md text-label-md shrink-0 rounded-full bg-surface-container px-3 py-1.5 text-on-surface-variant transition-colors hover:bg-surface-container-highest"
                 >
                   JSON
                 </button>
                 <button
-                  class="px-3 py-1.5 rounded-full bg-surface-container hover:bg-surface-container-highest text-on-surface-variant font-label-md text-label-md shrink-0 transition-colors"
+                  class="font-label-md text-label-md shrink-0 rounded-full bg-surface-container px-3 py-1.5 text-on-surface-variant transition-colors hover:bg-surface-container-highest"
                 >
                   Regex
                 </button>
                 <button
-                  class="px-3 py-1.5 rounded-full bg-surface-container hover:bg-surface-container-highest text-on-surface-variant font-label-md text-label-md shrink-0 transition-colors"
+                  class="font-label-md text-label-md shrink-0 rounded-full bg-surface-container px-3 py-1.5 text-on-surface-variant transition-colors hover:bg-surface-container-highest"
                 >
                   Generators
                 </button>
@@ -424,57 +424,57 @@
           <section class="flex flex-col gap-space-sm">
             <div class="flex items-center justify-between">
               <div class="flex items-center gap-space-xs">
-                <span class="material-symbols-outlined text-primary text-[20px]">history</span>
-                <h2 class="font-headline-sm text-headline-sm text-on-surface font-semibold">
+                <span class="material-symbols-outlined text-[20px] text-primary">history</span>
+                <h2 class="font-headline-sm text-headline-sm font-semibold text-on-surface">
                   Recently Used
                 </h2>
                 <span
-                  class="px-2 py-0.5 rounded-full bg-surface-container font-code-sm text-code-sm text-on-surface-variant"
+                  class="font-code-sm text-code-sm rounded-full bg-surface-container px-2 py-0.5 text-on-surface-variant"
                   >4 active states</span
                 >
               </div>
               <button
-                class="text-on-surface-variant hover:text-on-surface font-label-md text-label-md flex items-center gap-1 transition-colors"
+                class="font-label-md text-label-md flex items-center gap-1 text-on-surface-variant transition-colors hover:text-on-surface"
               >
                 <span>Clear history</span>
                 <span class="material-symbols-outlined text-[16px]">close</span>
               </button>
             </div>
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-space-md">
+            <div class="grid grid-cols-1 gap-space-md sm:grid-cols-2">
               <!-- Card 1: JSON Formatter -->
               <div
-                class="flex flex-col justify-between p-space-md rounded-xl bg-surface-container hover:bg-surface-container-high transition-all shadow-sm"
+                class="flex flex-col justify-between rounded-xl bg-surface-container p-space-md shadow-sm transition-all hover:bg-surface-container-high"
               >
                 <div class="flex items-start justify-between gap-space-sm">
-                  <div class="flex items-center gap-space-sm min-w-0">
+                  <div class="flex min-w-0 items-center gap-space-sm">
                     <div
-                      class="w-10 h-10 rounded-lg bg-surface-container-highest flex items-center justify-center shrink-0 text-primary"
+                      class="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-surface-container-highest text-primary"
                     >
                       <span class="material-symbols-outlined text-[20px]">data_object</span>
                     </div>
                     <div class="min-w-0">
-                      <h3 class="font-label-md text-label-md text-on-surface font-bold truncate">
+                      <h3 class="font-label-md text-label-md truncate font-bold text-on-surface">
                         JSON Formatter
                       </h3>
-                      <p class="font-code-sm text-code-sm text-on-surface-variant truncate">
+                      <p class="font-code-sm text-code-sm truncate text-on-surface-variant">
                         Parsed 1,248 nodes • 48KB
                       </p>
                     </div>
                   </div>
                   <span
-                    class="px-2 py-0.5 rounded bg-surface-container-lowest font-code-sm text-code-sm text-[#10b981]"
+                    class="font-code-sm text-code-sm rounded bg-surface-container-lowest px-2 py-0.5 text-[#10b981]"
                     >Valid</span
                   >
                 </div>
-                <div class="flex items-center justify-between mt-space-md pt-space-xs">
+                <div class="mt-space-md flex items-center justify-between pt-space-xs">
                   <div
-                    class="flex items-center gap-1 text-on-surface-variant font-code-sm text-code-sm"
+                    class="font-code-sm text-code-sm flex items-center gap-1 text-on-surface-variant"
                   >
-                    <span class="w-1.5 h-1.5 rounded-full bg-tertiary"></span>
+                    <span class="h-1.5 w-1.5 rounded-full bg-tertiary"></span>
                     <span>Saved 2m ago</span>
                   </div>
                   <button
-                    class="px-space-md py-1.5 rounded bg-primary-container text-on-primary-container font-label-md text-label-md flex items-center gap-1 active:scale-[0.98] transition-transform"
+                    class="font-label-md text-label-md flex items-center gap-1 rounded bg-primary-container px-space-md py-1.5 text-on-primary-container transition-transform active:scale-[0.98]"
                   >
                     <span>Resume</span>
                     <span class="material-symbols-outlined text-[14px]">arrow_forward</span>
@@ -483,38 +483,38 @@
               </div>
               <!-- Card 2: JWT Inspector -->
               <div
-                class="flex flex-col justify-between p-space-md rounded-xl bg-surface-container hover:bg-surface-container-high transition-all shadow-sm"
+                class="flex flex-col justify-between rounded-xl bg-surface-container p-space-md shadow-sm transition-all hover:bg-surface-container-high"
               >
                 <div class="flex items-start justify-between gap-space-sm">
-                  <div class="flex items-center gap-space-sm min-w-0">
+                  <div class="flex min-w-0 items-center gap-space-sm">
                     <div
-                      class="w-10 h-10 rounded-lg bg-surface-container-highest flex items-center justify-center shrink-0 text-tertiary"
+                      class="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-surface-container-highest text-tertiary"
                     >
                       <span class="material-symbols-outlined text-[20px]">token</span>
                     </div>
                     <div class="min-w-0">
-                      <h3 class="font-label-md text-label-md text-on-surface font-bold truncate">
+                      <h3 class="font-label-md text-label-md truncate font-bold text-on-surface">
                         JWT Inspector
                       </h3>
-                      <p class="font-code-sm text-code-sm text-on-surface-variant truncate">
+                      <p class="font-code-sm text-code-sm truncate text-on-surface-variant">
                         HS256 verified • exp in 4h
                       </p>
                     </div>
                   </div>
                   <span
-                    class="px-2 py-0.5 rounded bg-surface-container-lowest font-code-sm text-code-sm text-[#10b981]"
+                    class="font-code-sm text-code-sm rounded bg-surface-container-lowest px-2 py-0.5 text-[#10b981]"
                     >Signature Valid</span
                   >
                 </div>
-                <div class="flex items-center justify-between mt-space-md pt-space-xs">
+                <div class="mt-space-md flex items-center justify-between pt-space-xs">
                   <div
-                    class="flex items-center gap-1 text-on-surface-variant font-code-sm text-code-sm"
+                    class="font-code-sm text-code-sm flex items-center gap-1 text-on-surface-variant"
                   >
                     <span class="material-symbols-outlined text-[14px]">lock</span>
                     <span>Local key loaded</span>
                   </div>
                   <button
-                    class="px-space-md py-1.5 rounded bg-surface-container-highest hover:bg-surface-bright text-on-surface font-label-md text-label-md flex items-center gap-1 transition-colors"
+                    class="font-label-md text-label-md flex items-center gap-1 rounded bg-surface-container-highest px-space-md py-1.5 text-on-surface transition-colors hover:bg-surface-bright"
                   >
                     <span>Inspect</span>
                     <span class="material-symbols-outlined text-[14px]">open_in_new</span>
@@ -523,37 +523,37 @@
               </div>
               <!-- Card 3: UUID Generator -->
               <div
-                class="flex flex-col justify-between p-space-md rounded-xl bg-surface-container hover:bg-surface-container-high transition-all shadow-sm"
+                class="flex flex-col justify-between rounded-xl bg-surface-container p-space-md shadow-sm transition-all hover:bg-surface-container-high"
               >
                 <div class="flex items-start justify-between gap-space-sm">
-                  <div class="flex items-center gap-space-sm min-w-0">
+                  <div class="flex min-w-0 items-center gap-space-sm">
                     <div
-                      class="w-10 h-10 rounded-lg bg-surface-container-highest flex items-center justify-center shrink-0 text-secondary"
+                      class="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-surface-container-highest text-secondary"
                     >
                       <span class="material-symbols-outlined text-[20px]">fingerprint</span>
                     </div>
                     <div class="min-w-0">
-                      <h3 class="font-label-md text-label-md text-on-surface font-bold truncate">
+                      <h3 class="font-label-md text-label-md truncate font-bold text-on-surface">
                         UUID v4 / v7 Generator
                       </h3>
-                      <p class="font-code-sm text-code-sm text-on-surface-variant truncate">
+                      <p class="font-code-sm text-code-sm truncate text-on-surface-variant">
                         50 unique IDs generated
                       </p>
                     </div>
                   </div>
                   <span
-                    class="px-2 py-0.5 rounded bg-surface-container-lowest font-code-sm text-code-sm text-primary"
+                    class="font-code-sm text-code-sm rounded bg-surface-container-lowest px-2 py-0.5 text-primary"
                     >Batch</span
                   >
                 </div>
-                <div class="flex items-center justify-between mt-space-md pt-space-xs">
+                <div class="mt-space-md flex items-center justify-between pt-space-xs">
                   <div
-                    class="flex items-center gap-1 font-code-sm text-code-sm text-on-surface-variant"
+                    class="font-code-sm text-code-sm flex items-center gap-1 text-on-surface-variant"
                   >
                     <span>v7 (Time-ordered)</span>
                   </div>
                   <button
-                    class="px-space-md py-1.5 rounded bg-surface-container-highest hover:bg-surface-bright text-on-surface font-label-md text-label-md flex items-center gap-1 transition-colors"
+                    class="font-label-md text-label-md flex items-center gap-1 rounded bg-surface-container-highest px-space-md py-1.5 text-on-surface transition-colors hover:bg-surface-bright"
                   >
                     <span>Copy Batch</span>
                     <span class="material-symbols-outlined text-[14px]">content_copy</span>
@@ -562,37 +562,37 @@
               </div>
               <!-- Card 4: Base64 Codec -->
               <div
-                class="flex flex-col justify-between p-space-md rounded-xl bg-surface-container hover:bg-surface-container-high transition-all shadow-sm"
+                class="flex flex-col justify-between rounded-xl bg-surface-container p-space-md shadow-sm transition-all hover:bg-surface-container-high"
               >
                 <div class="flex items-start justify-between gap-space-sm">
-                  <div class="flex items-center gap-space-sm min-w-0">
+                  <div class="flex min-w-0 items-center gap-space-sm">
                     <div
-                      class="w-10 h-10 rounded-lg bg-surface-container-highest flex items-center justify-center shrink-0 text-primary-container"
+                      class="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-surface-container-highest text-primary-container"
                     >
                       <span class="material-symbols-outlined text-[20px]">transform</span>
                     </div>
                     <div class="min-w-0">
-                      <h3 class="font-label-md text-label-md text-on-surface font-bold truncate">
+                      <h3 class="font-label-md text-label-md truncate font-bold text-on-surface">
                         Base64 Codec
                       </h3>
-                      <p class="font-code-sm text-code-sm text-on-surface-variant truncate">
+                      <p class="font-code-sm text-code-sm truncate text-on-surface-variant">
                         UTF-8 safe • MIME detected
                       </p>
                     </div>
                   </div>
                   <span
-                    class="px-2 py-0.5 rounded bg-surface-container-lowest font-code-sm text-code-sm text-on-surface-variant"
+                    class="font-code-sm text-code-sm rounded bg-surface-container-lowest px-2 py-0.5 text-on-surface-variant"
                     >Decode</span
                   >
                 </div>
-                <div class="flex items-center justify-between mt-space-md pt-space-xs">
+                <div class="mt-space-md flex items-center justify-between pt-space-xs">
                   <div
-                    class="flex items-center gap-1 font-code-sm text-code-sm text-on-surface-variant"
+                    class="font-code-sm text-code-sm flex items-center gap-1 text-on-surface-variant"
                   >
                     <span>image/svg+xml</span>
                   </div>
                   <button
-                    class="px-space-md py-1.5 rounded bg-surface-container-highest hover:bg-surface-bright text-on-surface font-label-md text-label-md flex items-center gap-1 transition-colors"
+                    class="font-label-md text-label-md flex items-center gap-1 rounded bg-surface-container-highest px-space-md py-1.5 text-on-surface transition-colors hover:bg-surface-bright"
                   >
                     <span>Open Buffer</span>
                     <span class="material-symbols-outlined text-[14px]">visibility</span>
@@ -605,35 +605,35 @@
           <section class="flex flex-col gap-space-sm">
             <div class="flex items-center justify-between">
               <div>
-                <h2 class="font-headline-sm text-headline-sm text-on-surface font-semibold">
+                <h2 class="font-headline-sm text-headline-sm font-semibold text-on-surface">
                   Popular Utilities
                 </h2>
                 <p class="font-body-sm text-body-sm text-on-surface-variant">
                   Core everyday toolset with instant zero-latency processing
                 </p>
               </div>
-              <div class="hidden sm:flex items-center gap-space-xs">
+              <div class="hidden items-center gap-space-xs sm:flex">
                 <span class="font-label-sm text-label-sm text-on-surface-variant">Sort by:</span>
                 <button
-                  class="px-2 py-1 rounded bg-surface-container font-label-sm text-label-sm text-on-surface hover:bg-surface-container-highest transition-colors"
+                  class="font-label-sm text-label-sm rounded bg-surface-container px-2 py-1 text-on-surface transition-colors hover:bg-surface-container-highest"
                 >
                   Frequency
                 </button>
               </div>
             </div>
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-space-md">
+            <div class="grid grid-cols-1 gap-space-md md:grid-cols-2">
               <!-- Tool 1: JSON Formatter & Validator -->
               <div
-                class="group flex flex-col justify-between p-space-md rounded-xl bg-surface-container hover:bg-surface-container-high transition-all shadow-sm"
+                class="group flex flex-col justify-between rounded-xl bg-surface-container p-space-md shadow-sm transition-all hover:bg-surface-container-high"
               >
                 <div class="flex flex-col gap-space-xs">
                   <div class="flex items-center justify-between">
                     <span
-                      class="px-2 py-0.5 rounded-full bg-surface-container-low text-primary font-label-sm text-label-sm font-semibold"
+                      class="font-label-sm text-label-sm rounded-full bg-surface-container-low px-2 py-0.5 font-semibold text-primary"
                       >JSON Ecosystem</span
                     >
                     <button
-                      class="text-outline hover:text-tertiary transition-colors"
+                      class="text-outline transition-colors hover:text-tertiary"
                       title="Favorite"
                     >
                       <span
@@ -643,40 +643,40 @@
                       >
                     </button>
                   </div>
-                  <div class="flex items-center gap-space-sm mt-1">
+                  <div class="mt-1 flex items-center gap-space-sm">
                     <div
-                      class="w-10 h-10 rounded-lg bg-primary/10 text-primary flex items-center justify-center shrink-0"
+                      class="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-primary/10 text-primary"
                     >
                       <span class="material-symbols-outlined text-[22px]">format_align_left</span>
                     </div>
                     <div>
                       <h3
-                        class="font-headline-sm text-headline-sm text-on-surface group-hover:text-primary transition-colors"
+                        class="font-headline-sm text-headline-sm text-on-surface transition-colors group-hover:text-primary"
                       >
                         JSON Formatter &amp; Validator
                       </h3>
-                      <p class="font-body-sm text-body-sm text-on-surface-variant line-clamp-2">
+                      <p class="font-body-sm text-body-sm line-clamp-2 text-on-surface-variant">
                         Format, repair unquoted keys, validate schema, and generate interactive diff
                         trees with real-time error annotations.
                       </p>
                     </div>
                   </div>
                 </div>
-                <div class="flex items-center justify-between mt-space-md pt-space-xs">
+                <div class="mt-space-md flex items-center justify-between pt-space-xs">
                   <div
-                    class="flex items-center gap-space-xs font-code-sm text-code-sm text-outline"
+                    class="font-code-sm text-code-sm flex items-center gap-space-xs text-outline"
                   >
-                    <span class="px-1.5 py-0.5 rounded bg-surface-container-lowest"
+                    <span class="rounded bg-surface-container-lowest px-1.5 py-0.5"
                       >Auto-Repair</span
                     >
-                    <span class="px-1.5 py-0.5 rounded bg-surface-container-lowest">Schema 7</span>
+                    <span class="rounded bg-surface-container-lowest px-1.5 py-0.5">Schema 7</span>
                   </div>
                   <div
-                    class="flex items-center gap-1 text-primary font-label-md text-label-md font-semibold"
+                    class="font-label-md text-label-md flex items-center gap-1 font-semibold text-primary"
                   >
                     <span>Launch</span>
                     <span
-                      class="material-symbols-outlined text-[18px] group-hover:translate-x-1 transition-transform"
+                      class="material-symbols-outlined text-[18px] transition-transform group-hover:translate-x-1"
                       >arrow_forward</span
                     >
                   </div>
@@ -684,53 +684,53 @@
               </div>
               <!-- Tool 2: Base64 Encoder / Decoder -->
               <div
-                class="group flex flex-col justify-between p-space-md rounded-xl bg-surface-container hover:bg-surface-container-high transition-all shadow-sm"
+                class="group flex flex-col justify-between rounded-xl bg-surface-container p-space-md shadow-sm transition-all hover:bg-surface-container-high"
               >
                 <div class="flex flex-col gap-space-xs">
                   <div class="flex items-center justify-between">
                     <span
-                      class="px-2 py-0.5 rounded-full bg-surface-container-low text-secondary font-label-sm text-label-sm font-semibold"
+                      class="font-label-sm text-label-sm rounded-full bg-surface-container-low px-2 py-0.5 font-semibold text-secondary"
                       >Encoders • Decoders</span
                     >
                     <button
-                      class="text-outline hover:text-tertiary transition-colors"
+                      class="text-outline transition-colors hover:text-tertiary"
                       title="Favorite"
                     >
                       <span class="material-symbols-outlined text-[20px]">star</span>
                     </button>
                   </div>
-                  <div class="flex items-center gap-space-sm mt-1">
+                  <div class="mt-1 flex items-center gap-space-sm">
                     <div
-                      class="w-10 h-10 rounded-lg bg-secondary/10 text-secondary flex items-center justify-center shrink-0"
+                      class="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-secondary/10 text-secondary"
                     >
                       <span class="material-symbols-outlined text-[22px]">sync_alt</span>
                     </div>
                     <div>
                       <h3
-                        class="font-headline-sm text-headline-sm text-on-surface group-hover:text-secondary transition-colors"
+                        class="font-headline-sm text-headline-sm text-on-surface transition-colors group-hover:text-secondary"
                       >
                         Base64 Encoder / Decoder
                       </h3>
-                      <p class="font-body-sm text-body-sm text-on-surface-variant line-clamp-2">
+                      <p class="font-body-sm text-body-sm line-clamp-2 text-on-surface-variant">
                         Instant binary and UTF-8 conversion pipeline with MIME auto-detection,
                         URL-safe standard encoding, and image preview canvas.
                       </p>
                     </div>
                   </div>
                 </div>
-                <div class="flex items-center justify-between mt-space-md pt-space-xs">
+                <div class="mt-space-md flex items-center justify-between pt-space-xs">
                   <div
-                    class="flex items-center gap-space-xs font-code-sm text-code-sm text-outline"
+                    class="font-code-sm text-code-sm flex items-center gap-space-xs text-outline"
                   >
-                    <span class="px-1.5 py-0.5 rounded bg-surface-container-lowest">URL-Safe</span>
-                    <span class="px-1.5 py-0.5 rounded bg-surface-container-lowest">File Blob</span>
+                    <span class="rounded bg-surface-container-lowest px-1.5 py-0.5">URL-Safe</span>
+                    <span class="rounded bg-surface-container-lowest px-1.5 py-0.5">File Blob</span>
                   </div>
                   <div
-                    class="flex items-center gap-1 text-secondary font-label-md text-label-md font-semibold"
+                    class="font-label-md text-label-md flex items-center gap-1 font-semibold text-secondary"
                   >
                     <span>Launch</span>
                     <span
-                      class="material-symbols-outlined text-[18px] group-hover:translate-x-1 transition-transform"
+                      class="material-symbols-outlined text-[18px] transition-transform group-hover:translate-x-1"
                       >arrow_forward</span
                     >
                   </div>
@@ -738,55 +738,55 @@
               </div>
               <!-- Tool 3: Regex Tester & Explainer -->
               <div
-                class="group flex flex-col justify-between p-space-md rounded-xl bg-surface-container hover:bg-surface-container-high transition-all shadow-sm"
+                class="group flex flex-col justify-between rounded-xl bg-surface-container p-space-md shadow-sm transition-all hover:bg-surface-container-high"
               >
                 <div class="flex flex-col gap-space-xs">
                   <div class="flex items-center justify-between">
                     <span
-                      class="px-2 py-0.5 rounded-full bg-surface-container-low text-tertiary font-label-sm text-label-sm font-semibold"
+                      class="font-label-sm text-label-sm rounded-full bg-surface-container-low px-2 py-0.5 font-semibold text-tertiary"
                       >Dev Tools</span
                     >
                     <button
-                      class="text-outline hover:text-tertiary transition-colors"
+                      class="text-outline transition-colors hover:text-tertiary"
                       title="Favorite"
                     >
                       <span class="material-symbols-outlined text-[20px]">star</span>
                     </button>
                   </div>
-                  <div class="flex items-center gap-space-sm mt-1">
+                  <div class="mt-1 flex items-center gap-space-sm">
                     <div
-                      class="w-10 h-10 rounded-lg bg-tertiary/10 text-tertiary flex items-center justify-center shrink-0"
+                      class="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-tertiary/10 text-tertiary"
                     >
                       <span class="material-symbols-outlined text-[22px]">regular_expression</span>
                     </div>
                     <div>
                       <h3
-                        class="font-headline-sm text-headline-sm text-on-surface group-hover:text-tertiary transition-colors"
+                        class="font-headline-sm text-headline-sm text-on-surface transition-colors group-hover:text-tertiary"
                       >
                         Regex Tester &amp; Explainer
                       </h3>
-                      <p class="font-body-sm text-body-sm text-on-surface-variant line-clamp-2">
+                      <p class="font-body-sm text-body-sm line-clamp-2 text-on-surface-variant">
                         Real-time matching engine supporting JavaScript, PCRE, and Python flavors
                         with breakdown graph and capture group inspect tables.
                       </p>
                     </div>
                   </div>
                 </div>
-                <div class="flex items-center justify-between mt-space-md pt-space-xs">
+                <div class="mt-space-md flex items-center justify-between pt-space-xs">
                   <div
-                    class="flex items-center gap-space-xs font-code-sm text-code-sm text-outline"
+                    class="font-code-sm text-code-sm flex items-center gap-space-xs text-outline"
                   >
-                    <span class="px-1.5 py-0.5 rounded bg-surface-container-lowest">PCRE / JS</span>
-                    <span class="px-1.5 py-0.5 rounded bg-surface-container-lowest"
+                    <span class="rounded bg-surface-container-lowest px-1.5 py-0.5">PCRE / JS</span>
+                    <span class="rounded bg-surface-container-lowest px-1.5 py-0.5"
                       >Explain Graph</span
                     >
                   </div>
                   <div
-                    class="flex items-center gap-1 text-tertiary font-label-md text-label-md font-semibold"
+                    class="font-label-md text-label-md flex items-center gap-1 font-semibold text-tertiary"
                   >
                     <span>Launch</span>
                     <span
-                      class="material-symbols-outlined text-[18px] group-hover:translate-x-1 transition-transform"
+                      class="material-symbols-outlined text-[18px] transition-transform group-hover:translate-x-1"
                       >arrow_forward</span
                     >
                   </div>
@@ -794,16 +794,16 @@
               </div>
               <!-- Tool 4: UUID / GUID Generator -->
               <div
-                class="group flex flex-col justify-between p-space-md rounded-xl bg-surface-container hover:bg-surface-container-high transition-all shadow-sm"
+                class="group flex flex-col justify-between rounded-xl bg-surface-container p-space-md shadow-sm transition-all hover:bg-surface-container-high"
               >
                 <div class="flex flex-col gap-space-xs">
                   <div class="flex items-center justify-between">
                     <span
-                      class="px-2 py-0.5 rounded-full bg-surface-container-low text-primary-container font-label-sm text-label-sm font-semibold"
+                      class="font-label-sm text-label-sm rounded-full bg-surface-container-low px-2 py-0.5 font-semibold text-primary-container"
                       >Generators</span
                     >
                     <button
-                      class="text-outline hover:text-tertiary transition-colors"
+                      class="text-outline transition-colors hover:text-tertiary"
                       title="Favorite"
                     >
                       <span
@@ -813,40 +813,40 @@
                       >
                     </button>
                   </div>
-                  <div class="flex items-center gap-space-sm mt-1">
+                  <div class="mt-1 flex items-center gap-space-sm">
                     <div
-                      class="w-10 h-10 rounded-lg bg-primary-container/10 text-primary-container flex items-center justify-center shrink-0"
+                      class="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-primary-container/10 text-primary-container"
                     >
                       <span class="material-symbols-outlined text-[22px]">tag</span>
                     </div>
                     <div>
                       <h3
-                        class="font-headline-sm text-headline-sm text-on-surface group-hover:text-primary transition-colors"
+                        class="font-headline-sm text-headline-sm text-on-surface transition-colors group-hover:text-primary"
                       >
                         UUID / GUID Generator
                       </h3>
-                      <p class="font-body-sm text-body-sm text-on-surface-variant line-clamp-2">
+                      <p class="font-body-sm text-body-sm line-clamp-2 text-on-surface-variant">
                         Cryptographically secure v1 (time-based), v4 (CSPRNG pseudo-random), and
                         modern RFC 9562 v7 batches with custom prefix formatting.
                       </p>
                     </div>
                   </div>
                 </div>
-                <div class="flex items-center justify-between mt-space-md pt-space-xs">
+                <div class="mt-space-md flex items-center justify-between pt-space-xs">
                   <div
-                    class="flex items-center gap-space-xs font-code-sm text-code-sm text-outline"
+                    class="font-code-sm text-code-sm flex items-center gap-space-xs text-outline"
                   >
-                    <span class="px-1.5 py-0.5 rounded bg-surface-container-lowest"
+                    <span class="rounded bg-surface-container-lowest px-1.5 py-0.5"
                       >v1 / v4 / v7</span
                     >
-                    <span class="px-1.5 py-0.5 rounded bg-surface-container-lowest">CSPRNG</span>
+                    <span class="rounded bg-surface-container-lowest px-1.5 py-0.5">CSPRNG</span>
                   </div>
                   <div
-                    class="flex items-center gap-1 text-primary-container font-label-md text-label-md font-semibold"
+                    class="font-label-md text-label-md flex items-center gap-1 font-semibold text-primary-container"
                   >
                     <span>Launch</span>
                     <span
-                      class="material-symbols-outlined text-[18px] group-hover:translate-x-1 transition-transform"
+                      class="material-symbols-outlined text-[18px] transition-transform group-hover:translate-x-1"
                       >arrow_forward</span
                     >
                   </div>
@@ -854,57 +854,57 @@
               </div>
               <!-- Tool 5: SHA-256 & Multi-Hasher -->
               <div
-                class="group flex flex-col justify-between p-space-md rounded-xl bg-surface-container hover:bg-surface-container-high transition-all shadow-sm"
+                class="group flex flex-col justify-between rounded-xl bg-surface-container p-space-md shadow-sm transition-all hover:bg-surface-container-high"
               >
                 <div class="flex flex-col gap-space-xs">
                   <div class="flex items-center justify-between">
                     <span
-                      class="px-2 py-0.5 rounded-full bg-surface-container-low text-error font-label-sm text-label-sm font-semibold"
+                      class="font-label-sm text-label-sm rounded-full bg-surface-container-low px-2 py-0.5 font-semibold text-error"
                       >Cryptography • Hashes</span
                     >
                     <button
-                      class="text-outline hover:text-tertiary transition-colors"
+                      class="text-outline transition-colors hover:text-tertiary"
                       title="Favorite"
                     >
                       <span class="material-symbols-outlined text-[20px]">star</span>
                     </button>
                   </div>
-                  <div class="flex items-center gap-space-sm mt-1">
+                  <div class="mt-1 flex items-center gap-space-sm">
                     <div
-                      class="w-10 h-10 rounded-lg bg-error/10 text-error flex items-center justify-center shrink-0"
+                      class="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-error/10 text-error"
                     >
                       <span class="material-symbols-outlined text-[22px]">shield_lock</span>
                     </div>
                     <div>
                       <h3
-                        class="font-headline-sm text-headline-sm text-on-surface group-hover:text-error transition-colors"
+                        class="font-headline-sm text-headline-sm text-on-surface transition-colors group-hover:text-error"
                       >
                         SHA-256 &amp; Multi-Hasher
                       </h3>
-                      <p class="font-body-sm text-body-sm text-on-surface-variant line-clamp-2">
+                      <p class="font-body-sm text-body-sm line-clamp-2 text-on-surface-variant">
                         Browser SubtleCrypto hardware-accelerated digests for SHA-1, SHA-256,
                         SHA-512, MD5, and HMAC signatures in parallel threads.
                       </p>
                     </div>
                   </div>
                 </div>
-                <div class="flex items-center justify-between mt-space-md pt-space-xs">
+                <div class="mt-space-md flex items-center justify-between pt-space-xs">
                   <div
-                    class="flex items-center gap-space-xs font-code-sm text-code-sm text-outline"
+                    class="font-code-sm text-code-sm flex items-center gap-space-xs text-outline"
                   >
-                    <span class="px-1.5 py-0.5 rounded bg-surface-container-lowest"
+                    <span class="rounded bg-surface-container-lowest px-1.5 py-0.5"
                       >WebCrypto API</span
                     >
-                    <span class="px-1.5 py-0.5 rounded bg-surface-container-lowest"
+                    <span class="rounded bg-surface-container-lowest px-1.5 py-0.5"
                       >HMAC Support</span
                     >
                   </div>
                   <div
-                    class="flex items-center gap-1 text-error font-label-md text-label-md font-semibold"
+                    class="font-label-md text-label-md flex items-center gap-1 font-semibold text-error"
                   >
                     <span>Launch</span>
                     <span
-                      class="material-symbols-outlined text-[18px] group-hover:translate-x-1 transition-transform"
+                      class="material-symbols-outlined text-[18px] transition-transform group-hover:translate-x-1"
                       >arrow_forward</span
                     >
                   </div>
@@ -912,55 +912,55 @@
               </div>
               <!-- Tool 6: Unix Epoch Timestamp Converter -->
               <div
-                class="group flex flex-col justify-between p-space-md rounded-xl bg-surface-container hover:bg-surface-container-high transition-all shadow-sm"
+                class="group flex flex-col justify-between rounded-xl bg-surface-container p-space-md shadow-sm transition-all hover:bg-surface-container-high"
               >
                 <div class="flex flex-col gap-space-xs">
                   <div class="flex items-center justify-between">
                     <span
-                      class="px-2 py-0.5 rounded-full bg-surface-container-low text-[#10b981] font-label-sm text-label-sm font-semibold"
+                      class="font-label-sm text-label-sm rounded-full bg-surface-container-low px-2 py-0.5 font-semibold text-[#10b981]"
                       >Date &amp; Time</span
                     >
                     <button
-                      class="text-outline hover:text-tertiary transition-colors"
+                      class="text-outline transition-colors hover:text-tertiary"
                       title="Favorite"
                     >
                       <span class="material-symbols-outlined text-[20px]">star</span>
                     </button>
                   </div>
-                  <div class="flex items-center gap-space-sm mt-1">
+                  <div class="mt-1 flex items-center gap-space-sm">
                     <div
-                      class="w-10 h-10 rounded-lg bg-[#10b981]/10 text-[#10b981] flex items-center justify-center shrink-0"
+                      class="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-[#10b981]/10 text-[#10b981]"
                     >
                       <span class="material-symbols-outlined text-[22px]">schedule</span>
                     </div>
                     <div>
                       <h3
-                        class="font-headline-sm text-headline-sm text-on-surface group-hover:text-[#10b981] transition-colors"
+                        class="font-headline-sm text-headline-sm text-on-surface transition-colors group-hover:text-[#10b981]"
                       >
                         Unix Epoch Converter
                       </h3>
-                      <p class="font-body-sm text-body-sm text-on-surface-variant line-clamp-2">
+                      <p class="font-body-sm text-body-sm line-clamp-2 text-on-surface-variant">
                         Bidirectional milliseconds, seconds, and nanoseconds converter with instant
                         ISO-8601, RFC 2822, and relative timeline offsets.
                       </p>
                     </div>
                   </div>
                 </div>
-                <div class="flex items-center justify-between mt-space-md pt-space-xs">
+                <div class="mt-space-md flex items-center justify-between pt-space-xs">
                   <div
-                    class="flex items-center gap-space-xs font-code-sm text-code-sm text-outline"
+                    class="font-code-sm text-code-sm flex items-center gap-space-xs text-outline"
                   >
-                    <span class="px-1.5 py-0.5 rounded bg-surface-container-lowest"
+                    <span class="rounded bg-surface-container-lowest px-1.5 py-0.5"
                       >Bidirectional</span
                     >
-                    <span class="px-1.5 py-0.5 rounded bg-surface-container-lowest">ISO-8601</span>
+                    <span class="rounded bg-surface-container-lowest px-1.5 py-0.5">ISO-8601</span>
                   </div>
                   <div
-                    class="flex items-center gap-1 text-[#10b981] font-label-md text-label-md font-semibold"
+                    class="font-label-md text-label-md flex items-center gap-1 font-semibold text-[#10b981]"
                   >
                     <span>Launch</span>
                     <span
-                      class="material-symbols-outlined text-[18px] group-hover:translate-x-1 transition-transform"
+                      class="material-symbols-outlined text-[18px] transition-transform group-hover:translate-x-1"
                       >arrow_forward</span
                     >
                   </div>
@@ -971,74 +971,74 @@
           <!-- Section 3: Tool Categories (Compact 4-Column Tablet Grid) -->
           <section class="flex flex-col gap-space-sm">
             <div class="flex items-center justify-between">
-              <h2 class="font-headline-sm text-headline-sm text-on-surface font-semibold">
+              <h2 class="font-headline-sm text-headline-sm font-semibold text-on-surface">
                 Browse by Category
               </h2>
               <a
-                class="font-label-md text-label-md text-primary hover:underline flex items-center gap-1"
+                class="font-label-md text-label-md flex items-center gap-1 text-primary hover:underline"
                 href="#"
               >
                 <span>View full catalog</span>
                 <span class="material-symbols-outlined text-[16px]">chevron_right</span>
               </a>
             </div>
-            <div class="grid grid-cols-2 sm:grid-cols-4 gap-space-sm">
+            <div class="grid grid-cols-2 gap-space-sm sm:grid-cols-4">
               <!-- Category 1 -->
               <a
-                class="flex flex-col items-center text-center p-space-md rounded-xl bg-surface-container hover:bg-surface-container-high transition-all shadow-sm group"
+                class="group flex flex-col items-center rounded-xl bg-surface-container p-space-md text-center shadow-sm transition-all hover:bg-surface-container-high"
                 href="#"
               >
                 <div
-                  class="w-12 h-12 rounded-lg bg-surface-container-highest flex items-center justify-center text-primary group-hover:scale-110 transition-transform mb-space-xs"
+                  class="mb-space-xs flex h-12 w-12 items-center justify-center rounded-lg bg-surface-container-highest text-primary transition-transform group-hover:scale-110"
                 >
                   <span class="material-symbols-outlined text-[26px]">terminal</span>
                 </div>
-                <span class="font-label-md text-label-md text-on-surface font-bold"
+                <span class="font-label-md text-label-md font-bold text-on-surface"
                   >Developer Tools</span
                 >
                 <span class="font-code-sm text-code-sm text-on-surface-variant">24 tools</span>
               </a>
               <!-- Category 2 -->
               <a
-                class="flex flex-col items-center text-center p-space-md rounded-xl bg-surface-container hover:bg-surface-container-high transition-all shadow-sm group"
+                class="group flex flex-col items-center rounded-xl bg-surface-container p-space-md text-center shadow-sm transition-all hover:bg-surface-container-high"
                 href="#"
               >
                 <div
-                  class="w-12 h-12 rounded-lg bg-surface-container-highest flex items-center justify-center text-secondary group-hover:scale-110 transition-transform mb-space-xs"
+                  class="mb-space-xs flex h-12 w-12 items-center justify-center rounded-lg bg-surface-container-highest text-secondary transition-transform group-hover:scale-110"
                 >
                   <span class="material-symbols-outlined text-[26px]">swap_horiz</span>
                 </div>
-                <span class="font-label-md text-label-md text-on-surface font-bold"
+                <span class="font-label-md text-label-md font-bold text-on-surface"
                   >Encoders &amp; Decoders</span
                 >
                 <span class="font-code-sm text-code-sm text-on-surface-variant">18 tools</span>
               </a>
               <!-- Category 3 -->
               <a
-                class="flex flex-col items-center text-center p-space-md rounded-xl bg-surface-container hover:bg-surface-container-high transition-all shadow-sm group"
+                class="group flex flex-col items-center rounded-xl bg-surface-container p-space-md text-center shadow-sm transition-all hover:bg-surface-container-high"
                 href="#"
               >
                 <div
-                  class="w-12 h-12 rounded-lg bg-surface-container-highest flex items-center justify-center text-error group-hover:scale-110 transition-transform mb-space-xs"
+                  class="mb-space-xs flex h-12 w-12 items-center justify-center rounded-lg bg-surface-container-highest text-error transition-transform group-hover:scale-110"
                 >
                   <span class="material-symbols-outlined text-[26px]">vpn_key</span>
                 </div>
-                <span class="font-label-md text-label-md text-on-surface font-bold"
+                <span class="font-label-md text-label-md font-bold text-on-surface"
                   >Security &amp; Hash</span
                 >
                 <span class="font-code-sm text-code-sm text-on-surface-variant">16 tools</span>
               </a>
               <!-- Category 4 -->
               <a
-                class="flex flex-col items-center text-center p-space-md rounded-xl bg-surface-container hover:bg-surface-container-high transition-all shadow-sm group"
+                class="group flex flex-col items-center rounded-xl bg-surface-container p-space-md text-center shadow-sm transition-all hover:bg-surface-container-high"
                 href="#"
               >
                 <div
-                  class="w-12 h-12 rounded-lg bg-surface-container-highest flex items-center justify-center text-tertiary group-hover:scale-110 transition-transform mb-space-xs"
+                  class="mb-space-xs flex h-12 w-12 items-center justify-center rounded-lg bg-surface-container-highest text-tertiary transition-transform group-hover:scale-110"
                 >
                   <span class="material-symbols-outlined text-[26px]">palette</span>
                 </div>
-                <span class="font-label-md text-label-md text-on-surface font-bold"
+                <span class="font-label-md text-label-md font-bold text-on-surface"
                   >Color &amp; Graphic</span
                 >
                 <span class="font-code-sm text-code-sm text-on-surface-variant">12 tools</span>
@@ -1047,21 +1047,21 @@
           </section>
           <!-- Section 4: Privacy & Performance Banner -->
           <section
-            class="rounded-xl bg-surface-container-low p-space-md flex flex-col md:flex-row items-start md:items-center justify-between gap-space-md shadow-sm"
+            class="flex flex-col items-start justify-between gap-space-md rounded-xl bg-surface-container-low p-space-md shadow-sm md:flex-row md:items-center"
           >
             <div class="flex items-center gap-space-md">
               <div
-                class="w-10 h-10 rounded-full bg-[#10b981]/15 text-[#10b981] flex items-center justify-center shrink-0"
+                class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#10b981]/15 text-[#10b981]"
               >
                 <span class="material-symbols-outlined text-[22px]">verified_user</span>
               </div>
               <div>
                 <div class="flex items-center gap-space-xs">
-                  <h4 class="font-label-md text-label-md text-on-surface font-bold">
+                  <h4 class="font-label-md text-label-md font-bold text-on-surface">
                     Zero telemetry. Client-side sandbox.
                   </h4>
                   <span
-                    class="px-1.5 py-0.5 rounded bg-surface-container text-[#10b981] font-code-sm text-code-sm"
+                    class="font-code-sm text-code-sm rounded bg-surface-container px-1.5 py-0.5 text-[#10b981]"
                     >Protected</span
                   >
                 </div>
@@ -1071,15 +1071,15 @@
                 </p>
               </div>
             </div>
-            <div class="flex items-center gap-space-sm shrink-0 w-full md:w-auto justify-end">
+            <div class="flex w-full shrink-0 items-center justify-end gap-space-sm md:w-auto">
               <div
-                class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-surface-container font-code-sm text-code-sm text-on-surface-variant"
+                class="font-code-sm text-code-sm flex items-center gap-1.5 rounded-lg bg-surface-container px-3 py-1.5 text-on-surface-variant"
               >
-                <span class="w-2 h-2 rounded-full bg-[#10b981]"></span>
+                <span class="h-2 w-2 rounded-full bg-[#10b981]"></span>
                 <span>Storage: 1.2 MB / 50 MB</span>
               </div>
               <button
-                class="px-3 py-1.5 rounded-lg bg-surface-container-highest hover:bg-surface-bright text-on-surface font-label-md text-label-md transition-colors"
+                class="font-label-md text-label-md rounded-lg bg-surface-container-highest px-3 py-1.5 text-on-surface transition-colors hover:bg-surface-bright"
               >
                 Export Vault
               </button>

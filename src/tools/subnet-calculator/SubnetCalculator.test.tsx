@@ -19,5 +19,23 @@ describe('SubnetCalculator Component', () => {
     fireEvent.click(screen.getByText('VLSM Subnet Planner'));
     expect(screen.getByText('ADD SUBNET PARTITION (VLSM)')).toBeInTheDocument();
     expect(screen.getByText('Engineering')).toBeInTheDocument();
+
+    const nameInput = screen.getByPlaceholderText('Subnet Name (e.g. Sales)');
+    const hostsInput = screen.getByPlaceholderText('Needed Hosts');
+    fireEvent.change(nameInput, { target: { value: 'Sales' } });
+    fireEvent.change(hostsInput, { target: { value: '14' } });
+    fireEvent.click(screen.getByRole('button', { name: /^Add$/i }));
+
+    expect(screen.getByText('Sales')).toBeInTheDocument();
+    const rows = screen.getAllByRole('row');
+    expect(rows.length).toBeGreaterThan(4);
+
+    // Remove the first allocated subnet row
+    const deleteButtons = rows
+      .slice(1)
+      .map((row) => row.querySelector('button'))
+      .filter((b): b is HTMLButtonElement => Boolean(b));
+    fireEvent.click(deleteButtons[0]);
+    expect(screen.queryByText('Engineering')).not.toBeInTheDocument();
   });
 });

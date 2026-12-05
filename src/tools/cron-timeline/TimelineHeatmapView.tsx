@@ -27,25 +27,25 @@ export const TimelineHeatmapView: React.FC<TimelineHeatmapViewProps> = ({
   return (
     <div className="space-y-4">
       {/* 24-Hour Density Heatmap */}
-      <div className="bg-surface-container-low border border-outline-variant/60 rounded-xl p-4">
-        <div className="flex items-center justify-between mb-3">
-          <h3 className="text-sm font-semibold text-on-surface flex items-center gap-2">
-            <Flame className="w-4 h-4 text-amber-500" />
+      <div className="rounded-xl border border-outline-variant/60 bg-surface-container-low p-4">
+        <div className="mb-3 flex items-center justify-between">
+          <h3 className="flex items-center gap-2 text-sm font-semibold text-on-surface">
+            <Flame className="h-4 w-4 text-amber-500" />
             24-Hour Load Heatmap (Hourly Execution Density)
           </h3>
           <span className="text-[11px] text-on-surface-variant">Peak hour: {maxCount} runs</span>
         </div>
 
-        <div className="grid grid-cols-4 sm:grid-cols-6 md:grid-cols-12 gap-1.5">
+        <div className="grid grid-cols-4 gap-1.5 sm:grid-cols-6 md:grid-cols-12">
           {density.map((slot) => (
             <div
               key={slot.hour}
-              className={`p-2 rounded-lg border text-center transition-all ${getHeatColor(
+              className={`rounded-lg border p-2 text-center transition-all ${getHeatColor(
                 slot.count
               )}`}
               title={`Hour ${String(slot.hour).padStart(2, '0')}:00 - ${slot.count} executions`}
             >
-              <div className="text-[10px] font-mono opacity-70">
+              <div className="font-mono text-[10px] opacity-70">
                 {String(slot.hour).padStart(2, '0')}h
               </div>
               <div className="text-sm font-bold">{slot.count}</div>
@@ -55,13 +55,13 @@ export const TimelineHeatmapView: React.FC<TimelineHeatmapViewProps> = ({
       </div>
 
       {/* Collision & Concurrency Analysis */}
-      <div className="bg-surface-container-low border border-outline-variant/60 rounded-xl p-4">
-        <div className="flex items-center justify-between mb-3">
-          <h3 className="text-sm font-semibold text-on-surface flex items-center gap-2">
+      <div className="rounded-xl border border-outline-variant/60 bg-surface-container-low p-4">
+        <div className="mb-3 flex items-center justify-between">
+          <h3 className="flex items-center gap-2 text-sm font-semibold text-on-surface">
             {collisions.length > 0 ? (
-              <AlertTriangle className="w-4 h-4 text-rose-500" />
+              <AlertTriangle className="h-4 w-4 text-rose-500" />
             ) : (
-              <CheckCircle2 className="w-4 h-4 text-emerald-500" />
+              <CheckCircle2 className="h-4 w-4 text-emerald-500" />
             )}
             Simultaneous Collision Analysis ({collisions.length})
           </h3>
@@ -73,24 +73,24 @@ export const TimelineHeatmapView: React.FC<TimelineHeatmapViewProps> = ({
         </div>
 
         {collisions.length === 0 ? (
-          <div className="p-3 bg-emerald-500/10 border border-emerald-500/30 rounded-lg text-xs text-emerald-700 dark:text-emerald-300 flex items-center gap-2">
-            <CheckCircle2 className="w-4 h-4 flex-shrink-0" />
+          <div className="flex items-center gap-2 rounded-lg border border-emerald-500/30 bg-emerald-500/10 p-3 text-xs text-emerald-700 dark:text-emerald-300">
+            <CheckCircle2 className="h-4 w-4 flex-shrink-0" />
             All active cron jobs fire at distinct minutes. No simultaneous server load spikes
             detected.
           </div>
         ) : (
-          <div className="space-y-2 max-h-[220px] overflow-y-auto pr-1">
+          <div className="max-h-[220px] space-y-2 overflow-y-auto pr-1">
             {collisions.map((col, idx) => (
               <div
                 key={idx}
-                className="p-2.5 bg-rose-500/10 border border-rose-500/30 rounded-lg flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs"
+                className="flex flex-col justify-between gap-2 rounded-lg border border-rose-500/30 bg-rose-500/10 p-2.5 text-xs sm:flex-row sm:items-center"
               >
                 <div className="flex items-center gap-2">
-                  <span className="px-1.5 py-0.5 rounded bg-rose-500/20 text-rose-700 dark:text-rose-200 font-mono font-bold">
+                  <span className="rounded bg-rose-500/20 px-1.5 py-0.5 font-mono font-bold text-rose-700 dark:text-rose-200">
                     {col.timeString}
                   </span>
-                  <span className="text-on-surface-variant font-medium">({col.dateString})</span>
-                  <span className="text-rose-600 dark:text-rose-300 font-semibold">
+                  <span className="font-medium text-on-surface-variant">({col.dateString})</span>
+                  <span className="font-semibold text-rose-600 dark:text-rose-300">
                     {col.jobs.length} simultaneous jobs:
                   </span>
                 </div>
@@ -98,10 +98,10 @@ export const TimelineHeatmapView: React.FC<TimelineHeatmapViewProps> = ({
                   {col.jobs.map((j) => (
                     <span
                       key={j.jobId}
-                      className="px-2 py-0.5 rounded-full text-[10px] font-medium text-white flex items-center gap-1"
+                      className="flex items-center gap-1 rounded-full px-2 py-0.5 text-[10px] font-medium text-white"
                       style={{ backgroundColor: j.color }}
                     >
-                      <Layers className="w-2.5 h-2.5" />
+                      <Layers className="h-2.5 w-2.5" />
                       {j.jobName}
                     </span>
                   ))}

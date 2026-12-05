@@ -182,9 +182,9 @@ export const CsvToJsonTool: React.FC = () => {
       {conversionResult.warnings.map((w, i) => (
         <div
           key={i}
-          className="p-3 rounded-xl bg-amber-500/10 border border-amber-500/30 flex items-center gap-2 text-xs text-amber-500"
+          className="flex items-center gap-2 rounded-xl border border-amber-500/30 bg-amber-500/10 p-3 text-xs text-amber-500"
         >
-          <Info className="w-4 h-4 shrink-0" />
+          <Info className="h-4 w-4 shrink-0" />
           <span>{w}</span>
         </div>
       ))}
@@ -192,15 +192,15 @@ export const CsvToJsonTool: React.FC = () => {
       {conversionResult.errors.map((err, i) => (
         <div
           key={i}
-          className="p-3 rounded-xl bg-red-500/10 border border-red-500/30 flex items-center gap-2 text-xs text-red-400"
+          className="flex items-center gap-2 rounded-xl border border-red-500/30 bg-red-500/10 p-3 text-xs text-red-400"
         >
-          <AlertTriangle className="w-4 h-4 shrink-0" />
+          <AlertTriangle className="h-4 w-4 shrink-0" />
           <span>{err}</span>
         </div>
       ))}
 
       {/* Split Editors */}
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
+      <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
         <div
           className={`space-y-2 rounded-xl transition-all ${
             isDragging ? 'ring-2 ring-primary ring-offset-2' : ''
@@ -212,7 +212,7 @@ export const CsvToJsonTool: React.FC = () => {
           onDragLeave={() => setIsDragging(false)}
           onDrop={handleDrop}
         >
-          <div className="flex items-center justify-between text-xs text-outline px-1">
+          <div className="flex items-center justify-between px-1 text-xs text-outline">
             <span className="font-medium text-on-surface">
               {direction === 'csv-to-json' ? 'CSV Source Input' : 'JSON Source Input'}
               {isDragging && ' — Drop file here'}
@@ -227,12 +227,12 @@ export const CsvToJsonTool: React.FC = () => {
                 ? 'Paste CSV or delimited table rows here...'
                 : 'Paste JSON array of objects here...'
             }
-            className="w-full h-80 sm:h-96 p-4 rounded-xl bg-surface-container-low border border-outline-variant font-mono text-xs text-on-surface placeholder:text-outline focus:outline-none focus:ring-2 focus:ring-primary-container resize-y"
+            className="h-80 w-full resize-y rounded-xl border border-outline-variant bg-surface-container-low p-4 font-mono text-xs text-on-surface placeholder:text-outline focus:ring-2 focus:ring-primary-container focus:outline-none sm:h-96"
           />
         </div>
 
         <div className="space-y-2">
-          <div className="flex items-center justify-between text-xs text-outline px-1">
+          <div className="flex items-center justify-between px-1 text-xs text-outline">
             <span className="font-medium text-on-surface">
               {direction === 'csv-to-json' ? 'JSON Objects Output' : 'CSV Delimited Output'}
             </span>
@@ -242,7 +242,7 @@ export const CsvToJsonTool: React.FC = () => {
             readOnly
             value={conversionResult.output}
             placeholder="Parsed result will appear here..."
-            className="w-full h-80 sm:h-96 p-4 rounded-xl bg-surface-container-lowest border border-outline-variant font-mono text-xs text-on-surface placeholder:text-outline focus:outline-none resize-y"
+            className="h-80 w-full resize-y rounded-xl border border-outline-variant bg-surface-container-lowest p-4 font-mono text-xs text-on-surface placeholder:text-outline focus:outline-none sm:h-96"
           />
         </div>
       </div>

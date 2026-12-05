@@ -46,9 +46,9 @@ export const FileChecksumHasher: React.FC<FileChecksumHasherProps> = ({
           }
         }}
         onClick={() => fileInputRef.current?.click()}
-        className="p-8 border-2 border-dashed border-outline-variant hover:border-primary rounded-2xl bg-surface-container-low text-center cursor-pointer transition-colors space-y-2"
+        className="cursor-pointer space-y-2 rounded-2xl border-2 border-dashed border-outline-variant bg-surface-container-low p-8 text-center transition-colors hover:border-primary"
       >
-        <Upload className="w-8 h-8 text-primary mx-auto" />
+        <Upload className="mx-auto h-8 w-8 text-primary" />
         <div className="text-sm font-semibold text-on-surface">
           {selectedFile ? selectedFile.name : 'Click or drag a file here to calculate checksums'}
         </div>
@@ -60,15 +60,15 @@ export const FileChecksumHasher: React.FC<FileChecksumHasherProps> = ({
       </div>
 
       {fileError && (
-        <div className="p-3 rounded-xl bg-red-500/10 border border-red-500/30 flex items-center gap-2 text-xs text-red-400">
-          <AlertTriangle className="w-4 h-4 shrink-0" />
+        <div className="flex items-center gap-2 rounded-xl border border-red-500/30 bg-red-500/10 p-3 text-xs text-red-400">
+          <AlertTriangle className="h-4 w-4 shrink-0" />
           <span>{fileError}</span>
         </div>
       )}
 
       {selectedFile && (
         <div className="space-y-2.5">
-          <span className="text-xs font-semibold text-on-surface-variant uppercase tracking-wider px-1">
+          <span className="px-1 text-xs font-semibold tracking-wider text-on-surface-variant uppercase">
             File Checksums {fileLoading && '(calculating...)'}
           </span>
 
@@ -79,7 +79,7 @@ export const FileChecksumHasher: React.FC<FileChecksumHasherProps> = ({
             return (
               <div
                 key={algo}
-                className="p-3 rounded-xl bg-surface-container-low border border-outline-variant space-y-1.5"
+                className="space-y-1.5 rounded-xl border border-outline-variant bg-surface-container-low p-3"
               >
                 <div className="flex items-center justify-between gap-2">
                   <span className="text-xs font-bold text-on-surface">{algo} Checksum</span>
@@ -87,18 +87,18 @@ export const FileChecksumHasher: React.FC<FileChecksumHasherProps> = ({
                     type="button"
                     onClick={() => handleCopyHash(`file-${algo}`, val)}
                     disabled={!val}
-                    className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-surface-container-high hover:bg-surface-container-highest text-on-surface text-xs font-medium transition-colors disabled:opacity-40"
+                    className="inline-flex items-center gap-1 rounded-lg bg-surface-container-high px-2.5 py-1 text-xs font-medium text-on-surface transition-colors hover:bg-surface-container-highest disabled:opacity-40"
                   >
                     {isCopied ? (
-                      <Check className="w-3.5 h-3.5 text-green-500" />
+                      <Check className="h-3.5 w-3.5 text-green-500" />
                     ) : (
-                      <Copy className="w-3.5 h-3.5" />
+                      <Copy className="h-3.5 w-3.5" />
                     )}
                     <span>{isCopied ? 'Copied' : 'Copy'}</span>
                   </button>
                 </div>
 
-                <div className="p-2.5 rounded-lg bg-surface-container-lowest font-mono text-xs text-on-surface break-all select-all">
+                <div className="rounded-lg bg-surface-container-lowest p-2.5 font-mono text-xs break-all text-on-surface select-all">
                   {formatted || <span className="text-outline italic">Calculating...</span>}
                 </div>
               </div>

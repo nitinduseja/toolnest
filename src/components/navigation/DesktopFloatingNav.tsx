@@ -28,19 +28,19 @@ export const DesktopFloatingNav: React.FC<DesktopFloatingNavProps> = ({
   const isRecentActive = location.pathname === '/recent';
 
   return (
-    <header className="fixed top-4 left-1/2 -translate-x-1/2 z-40 hidden lg:block">
+    <header className="fixed top-4 left-1/2 z-40 hidden -translate-x-1/2 lg:block">
       <nav
         aria-label="Desktop primary navigation"
-        className="glass-dock rounded-full pl-4 pr-3 py-2 shadow-2xl shadow-black/5 dark:shadow-black/40 flex items-center gap-3 transition-all duration-200 hover:border-outline"
+        className="glass-dock flex items-center gap-3 rounded-full py-2 pr-3 pl-4 shadow-2xl shadow-black/5 transition-all duration-200 hover:border-outline dark:shadow-black/40"
       >
         {/* Brand Logo & Name */}
         <Link
           to="/"
-          className="flex items-center gap-2 group pr-2 focus:outline-none"
+          className="group flex items-center gap-2 pr-2 focus:outline-none"
           title="Toolnest Home"
         >
-          <BrandLogo className="w-7 h-7 rounded-lg shadow-xs group-hover:scale-105 transition-transform shrink-0" />
-          <span className="font-extrabold text-xs tracking-tight text-on-surface bg-gradient-to-r from-on-surface via-on-surface to-primary bg-clip-text">
+          <BrandLogo className="h-7 w-7 shrink-0 rounded-lg shadow-xs transition-transform group-hover:scale-105" />
+          <span className="bg-gradient-to-r from-on-surface via-on-surface to-primary bg-clip-text text-xs font-extrabold tracking-tight text-on-surface">
             TOOLNEST
           </span>
         </Link>
@@ -49,10 +49,10 @@ export const DesktopFloatingNav: React.FC<DesktopFloatingNavProps> = ({
         <div className="flex items-center gap-1 text-xs">
           <Link
             to="/tools"
-            className={`px-3 py-1.5 rounded-full font-medium transition-all ${
+            className={`rounded-full px-3 py-1.5 font-medium transition-all ${
               isToolsActive
-                ? 'bg-primary-container text-on-primary-container font-semibold shadow-xs'
-                : 'text-on-surface-variant hover:text-on-surface hover:bg-surface-container'
+                ? 'bg-primary-container font-semibold text-on-primary-container shadow-xs'
+                : 'text-on-surface-variant hover:bg-surface-container hover:text-on-surface'
             }`}
           >
             Explore
@@ -61,24 +61,24 @@ export const DesktopFloatingNav: React.FC<DesktopFloatingNavProps> = ({
           <button
             type="button"
             onClick={onOpenCategories}
-            className="flex items-center gap-1.5 px-3 py-1.5 rounded-full font-medium text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-all"
+            className="flex items-center gap-1.5 rounded-full px-3 py-1.5 font-medium text-on-surface-variant transition-all hover:bg-surface-container hover:text-on-surface"
           >
-            <Layers className="w-3.5 h-3.5" />
+            <Layers className="h-3.5 w-3.5" />
             <span>Categories</span>
           </button>
 
           <Link
             to="/favorites"
-            className={`flex items-center gap-1.5 px-3 py-1.5 rounded-full font-medium transition-all ${
+            className={`flex items-center gap-1.5 rounded-full px-3 py-1.5 font-medium transition-all ${
               isFavoritesActive
-                ? 'bg-primary-container text-on-primary-container font-semibold shadow-xs'
-                : 'text-on-surface-variant hover:text-on-surface hover:bg-surface-container'
+                ? 'bg-primary-container font-semibold text-on-primary-container shadow-xs'
+                : 'text-on-surface-variant hover:bg-surface-container hover:text-on-surface'
             }`}
           >
-            <Star className="w-3.5 h-3.5" />
+            <Star className="h-3.5 w-3.5" />
             <span>Favorites</span>
             {favoriteCount > 0 && (
-              <span className="w-4 h-4 rounded-full bg-amber-400 text-zinc-950 font-mono text-[10px] font-bold flex items-center justify-center">
+              <span className="flex h-4 w-4 items-center justify-center rounded-full bg-amber-400 font-mono text-[10px] font-bold text-zinc-950">
                 {favoriteCount}
               </span>
             )}
@@ -86,15 +86,15 @@ export const DesktopFloatingNav: React.FC<DesktopFloatingNavProps> = ({
 
           <Link
             to="/recent"
-            className={`flex items-center gap-1.5 px-3 py-1.5 rounded-full font-medium transition-all ${
+            className={`flex items-center gap-1.5 rounded-full px-3 py-1.5 font-medium transition-all ${
               isRecentActive
-                ? 'bg-primary-container text-on-primary-container font-semibold shadow-xs'
-                : 'text-on-surface-variant hover:text-on-surface hover:bg-surface-container'
+                ? 'bg-primary-container font-semibold text-on-primary-container shadow-xs'
+                : 'text-on-surface-variant hover:bg-surface-container hover:text-on-surface'
             }`}
           >
-            <Clock className="w-3.5 h-3.5" />
+            <Clock className="h-3.5 w-3.5" />
             <span>Recent</span>
-            {recentToolIds.length > 0 && <span className="w-1.5 h-1.5 rounded-full bg-primary" />}
+            {recentToolIds.length > 0 && <span className="h-1.5 w-1.5 rounded-full bg-primary" />}
           </Link>
         </div>
 
@@ -107,12 +107,12 @@ export const DesktopFloatingNav: React.FC<DesktopFloatingNavProps> = ({
             <button
               type="button"
               onClick={onOpenCommandPalette}
-              className="flex items-center gap-2 px-3 py-1.5 rounded-full bg-surface-container hover:bg-surface-container-high border border-outline-variant/60 text-xs text-on-surface-variant transition-colors"
+              className="flex items-center gap-2 rounded-full border border-outline-variant/60 bg-surface-container px-3 py-1.5 text-xs text-on-surface-variant transition-colors hover:bg-surface-container-high"
               title="Open Command Palette (Ctrl+K or ⌘K)"
             >
-              <Search className="w-3.5 h-3.5 text-outline" />
+              <Search className="h-3.5 w-3.5 text-outline" />
               <span className="text-[11px] font-medium">Search...</span>
-              <kbd className="px-1.5 py-0.5 rounded text-[10px] font-mono bg-surface border border-outline-variant text-outline">
+              <kbd className="rounded border border-outline-variant bg-surface px-1.5 py-0.5 font-mono text-[10px] text-outline">
                 ⌘K
               </kbd>
             </button>
@@ -127,11 +127,11 @@ export const DesktopFloatingNav: React.FC<DesktopFloatingNavProps> = ({
         <button
           type="button"
           onClick={onOpenShortcuts}
-          className="p-1.5 rounded-full text-outline hover:text-on-surface hover:bg-surface-container transition-colors"
+          className="rounded-full p-1.5 text-outline transition-colors hover:bg-surface-container hover:text-on-surface"
           title="Keyboard Shortcuts (?)"
           aria-label="Open keyboard shortcuts"
         >
-          <HelpCircle className="w-4 h-4" />
+          <HelpCircle className="h-4 w-4" />
         </button>
       </nav>
     </header>

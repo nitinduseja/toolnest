@@ -83,9 +83,9 @@ export const UrlParserTool: React.FC = () => {
   return (
     <div className="space-y-6">
       {/* Notice Ribbon */}
-      <div className="p-3.5 rounded-xl bg-surface-container-low border border-outline-variant flex items-center justify-between flex-wrap gap-2 text-xs text-on-surface-variant">
+      <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-outline-variant bg-surface-container-low p-3.5 text-xs text-on-surface-variant">
         <div className="flex items-center gap-2">
-          <Globe className="w-4 h-4 text-primary shrink-0" />
+          <Globe className="h-4 w-4 shrink-0 text-primary" />
           <span>
             <strong>Client-Side URL Inspector:</strong> Parses, modifies, and validates URLs and
             query arguments in-browser. Zero server tracking.
@@ -94,16 +94,16 @@ export const UrlParserTool: React.FC = () => {
         <button
           type="button"
           onClick={handleReset}
-          className="flex items-center gap-1 px-2.5 py-1 rounded-lg bg-surface-container hover:bg-surface-container-high text-on-surface text-xs font-medium transition-colors"
+          className="flex items-center gap-1 rounded-lg bg-surface-container px-2.5 py-1 text-xs font-medium text-on-surface transition-colors hover:bg-surface-container-high"
         >
-          <RotateCcw className="w-3.5 h-3.5" />
+          <RotateCcw className="h-3.5 w-3.5" />
           <span>Reset</span>
         </button>
       </div>
 
       {/* Preset Samples */}
       <div className="flex flex-wrap items-center gap-2">
-        <span className="text-xs font-semibold text-outline uppercase tracking-wider">
+        <span className="text-xs font-semibold tracking-wider text-outline uppercase">
           Samples:
         </span>
         {SAMPLES.map((sample) => {
@@ -113,10 +113,10 @@ export const UrlParserTool: React.FC = () => {
               key={sample.label}
               type="button"
               onClick={() => handleSelectSample(sample)}
-              className={`px-3 py-1 rounded-lg text-xs font-medium transition-all ${
+              className={`rounded-lg px-3 py-1 text-xs font-medium transition-all ${
                 isActive
-                  ? 'bg-primary text-on-primary border border-primary shadow-xs font-semibold'
-                  : 'bg-surface-container-low hover:bg-surface-container border border-outline-variant text-on-surface'
+                  ? 'border border-primary bg-primary font-semibold text-on-primary shadow-xs'
+                  : 'border border-outline-variant bg-surface-container-low text-on-surface hover:bg-surface-container'
               }`}
             >
               {sample.label}
@@ -126,10 +126,10 @@ export const UrlParserTool: React.FC = () => {
       </div>
 
       {/* URL Input Bar */}
-      <div className="p-4 rounded-xl bg-surface-container-low border border-outline-variant space-y-2">
+      <div className="space-y-2 rounded-xl border border-outline-variant bg-surface-container-low p-4">
         <label
           htmlFor="raw-url-input"
-          className="block text-xs font-semibold text-outline uppercase tracking-wider"
+          className="block text-xs font-semibold tracking-wider text-outline uppercase"
         >
           Raw Target URL
         </label>
@@ -140,31 +140,31 @@ export const UrlParserTool: React.FC = () => {
             value={rawInput}
             onChange={handleRawInputChange}
             placeholder="Paste URL here (e.g., https://example.com/api?search=test)..."
-            className="w-full py-2.5 pl-3 pr-10 rounded-lg bg-surface-container-lowest border border-outline-variant font-mono text-xs text-on-surface placeholder:text-outline focus:outline-hidden focus:border-primary transition-colors"
+            className="w-full rounded-lg border border-outline-variant bg-surface-container-lowest py-2.5 pr-10 pl-3 font-mono text-xs text-on-surface transition-colors placeholder:text-outline focus:border-primary focus:outline-hidden"
           />
         </div>
         {!parsed.isValid && rawInput.trim() && (
           <div className="flex items-center gap-1.5 text-xs text-error">
-            <AlertCircle className="w-3.5 h-3.5 shrink-0" />
+            <AlertCircle className="h-3.5 w-3.5 shrink-0" />
             <span>{parsed.errorMessage || 'Invalid URL format'}</span>
           </div>
         )}
       </div>
 
       {/* Live Reconstructed URL Banner */}
-      <div className="p-4 rounded-2xl bg-surface-container-low border border-outline-variant space-y-3 shadow-xs">
-        <div className="flex items-center justify-between flex-wrap gap-2 text-xs">
-          <div className="flex items-center gap-1.5 font-semibold text-outline uppercase tracking-wider">
-            <LinkIcon className="w-4 h-4 text-primary" />
+      <div className="space-y-3 rounded-2xl border border-outline-variant bg-surface-container-low p-4 shadow-xs">
+        <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
+          <div className="flex items-center gap-1.5 font-semibold tracking-wider text-outline uppercase">
+            <LinkIcon className="h-4 w-4 text-primary" />
             <span>Live Synchronized URL</span>
           </div>
 
           <div className="flex items-center gap-2">
-            <div className="flex bg-surface-container rounded-lg p-0.5 border border-outline-variant/40">
+            <div className="flex rounded-lg border border-outline-variant/40 bg-surface-container p-0.5">
               <button
                 type="button"
                 onClick={() => setIsDecodedView(false)}
-                className={`px-2 py-0.5 rounded text-[11px] font-semibold transition-colors ${
+                className={`rounded px-2 py-0.5 text-[11px] font-semibold transition-colors ${
                   !isDecodedView
                     ? 'bg-primary text-on-primary shadow-xs'
                     : 'text-on-surface-variant hover:text-on-surface'
@@ -175,7 +175,7 @@ export const UrlParserTool: React.FC = () => {
               <button
                 type="button"
                 onClick={() => setIsDecodedView(true)}
-                className={`px-2 py-0.5 rounded text-[11px] font-semibold transition-colors ${
+                className={`rounded px-2 py-0.5 text-[11px] font-semibold transition-colors ${
                   isDecodedView
                     ? 'bg-primary text-on-primary shadow-xs'
                     : 'text-on-surface-variant hover:text-on-surface'
@@ -189,9 +189,9 @@ export const UrlParserTool: React.FC = () => {
               type="button"
               onClick={handleCopyReconstructed}
               disabled={!reconstructedUrl}
-              className="flex items-center gap-1 px-2.5 py-1 rounded-lg bg-primary text-on-primary hover:bg-primary/90 text-xs font-semibold transition-colors shadow-xs disabled:opacity-40"
+              className="flex items-center gap-1 rounded-lg bg-primary px-2.5 py-1 text-xs font-semibold text-on-primary shadow-xs transition-colors hover:bg-primary/90 disabled:opacity-40"
             >
-              {copiedUrl ? <Check className="w-3.5 h-3.5" /> : <Copy className="w-3.5 h-3.5" />}
+              {copiedUrl ? <Check className="h-3.5 w-3.5" /> : <Copy className="h-3.5 w-3.5" />}
               <span>{copiedUrl ? 'Copied' : 'Copy'}</span>
             </button>
 
@@ -201,21 +201,21 @@ export const UrlParserTool: React.FC = () => {
                 target="_blank"
                 rel="noopener noreferrer"
                 title="Open in new tab"
-                className="p-1.5 rounded-lg bg-surface-container hover:bg-surface-container-high text-on-surface transition-colors"
+                className="rounded-lg bg-surface-container p-1.5 text-on-surface transition-colors hover:bg-surface-container-high"
               >
-                <ExternalLink className="w-3.5 h-3.5" />
+                <ExternalLink className="h-3.5 w-3.5" />
               </a>
             )}
           </div>
         </div>
 
-        <div className="p-3.5 rounded-xl bg-surface-container-lowest border border-outline-variant font-mono text-xs text-on-surface break-all select-all">
+        <div className="rounded-xl border border-outline-variant bg-surface-container-lowest p-3.5 font-mono text-xs break-all text-on-surface select-all">
           {displayReconstructed || 'No valid URL constructed.'}
         </div>
       </div>
 
       {/* Grid: Components Card & Query Params Table */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
+      <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
         <div className="lg:col-span-5">
           <UrlComponentsCard parsed={parsed} />
         </div>

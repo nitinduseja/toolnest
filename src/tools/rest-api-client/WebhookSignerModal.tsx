@@ -60,12 +60,12 @@ export const WebhookSignerModal: React.FC<WebhookSignerModalProps> = ({
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-xs">
-      <div className="w-full max-w-md rounded-2xl bg-surface-container-low border border-outline-variant overflow-hidden shadow-2xl flex flex-col">
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4 backdrop-blur-xs">
+      <div className="flex w-full max-w-md flex-col overflow-hidden rounded-2xl border border-outline-variant bg-surface-container-low shadow-2xl">
         {/* Header */}
-        <div className="p-4 border-b border-outline-variant flex items-center justify-between">
+        <div className="flex items-center justify-between border-b border-outline-variant p-4">
           <div className="flex items-center gap-2">
-            <ShieldCheck className="w-5 h-5 text-emerald-500" />
+            <ShieldCheck className="h-5 w-5 text-emerald-500" />
             <span className="text-sm font-semibold text-on-surface">
               Sign Webhook Payload (HMAC)
             </span>
@@ -73,20 +73,20 @@ export const WebhookSignerModal: React.FC<WebhookSignerModalProps> = ({
           <button
             type="button"
             onClick={onClose}
-            className="p-1.5 rounded-lg hover:bg-surface-container text-on-surface-variant hover:text-on-surface"
+            className="rounded-lg p-1.5 text-on-surface-variant hover:bg-surface-container hover:text-on-surface"
           >
-            <X className="w-4 h-4" />
+            <X className="h-4 w-4" />
           </button>
         </div>
 
         {/* Content */}
-        <div className="p-4 space-y-3 text-xs">
+        <div className="space-y-3 p-4 text-xs">
           <div>
-            <label className="block text-outline font-semibold mb-1">Webhook Provider</label>
+            <label className="mb-1 block font-semibold text-outline">Webhook Provider</label>
             <select
               value={provider}
               onChange={(e) => setProvider(e.target.value as WebhookProvider)}
-              className="w-full p-2 rounded-lg bg-surface-container border border-outline-variant text-on-surface focus:outline-hidden"
+              className="w-full rounded-lg border border-outline-variant bg-surface-container p-2 text-on-surface focus:outline-hidden"
             >
               {PROVIDERS.map((p) => (
                 <option key={p.id} value={p.id}>
@@ -97,9 +97,9 @@ export const WebhookSignerModal: React.FC<WebhookSignerModalProps> = ({
           </div>
 
           <div>
-            <label className="block text-outline font-semibold mb-1">Webhook Secret</label>
-            <div className="flex items-center gap-2 p-2 rounded-lg bg-surface-container border border-outline-variant">
-              <KeyRound className="w-4 h-4 text-primary shrink-0" />
+            <label className="mb-1 block font-semibold text-outline">Webhook Secret</label>
+            <div className="flex items-center gap-2 rounded-lg border border-outline-variant bg-surface-container p-2">
+              <KeyRound className="h-4 w-4 shrink-0 text-primary" />
               <input
                 type="password"
                 value={secret}
@@ -108,18 +108,18 @@ export const WebhookSignerModal: React.FC<WebhookSignerModalProps> = ({
                 className="w-full bg-transparent font-mono text-on-surface focus:outline-hidden"
               />
             </div>
-            <p className="text-[11px] text-outline mt-1">
+            <p className="mt-1 text-[11px] text-outline">
               Secret is processed purely in your browser via Web Crypto API. Never transmitted.
             </p>
           </div>
         </div>
 
         {/* Footer */}
-        <div className="p-3 bg-surface-container-lowest border-t border-outline-variant flex items-center justify-end gap-2">
+        <div className="flex items-center justify-end gap-2 border-t border-outline-variant bg-surface-container-lowest p-3">
           <button
             type="button"
             onClick={onClose}
-            className="px-3 py-1.5 rounded-lg text-xs font-semibold text-on-surface hover:bg-surface-container"
+            className="rounded-lg px-3 py-1.5 text-xs font-semibold text-on-surface hover:bg-surface-container"
           >
             Cancel
           </button>
@@ -127,9 +127,9 @@ export const WebhookSignerModal: React.FC<WebhookSignerModalProps> = ({
             type="button"
             onClick={handleSign}
             disabled={!secret.trim() || isGenerating}
-            className="flex items-center gap-1.5 px-4 py-2 rounded-lg bg-primary text-on-primary hover:bg-primary/90 text-xs font-semibold shadow-xs disabled:opacity-40"
+            className="flex items-center gap-1.5 rounded-lg bg-primary px-4 py-2 text-xs font-semibold text-on-primary shadow-xs hover:bg-primary/90 disabled:opacity-40"
           >
-            <Check className="w-3.5 h-3.5" />
+            <Check className="h-3.5 w-3.5" />
             <span>Calculate & Apply Header</span>
           </button>
         </div>

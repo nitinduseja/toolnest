@@ -1,4 +1,4 @@
-import { render, screen, fireEvent } from '@testing-library/react';
+import { render, screen, fireEvent, act } from '@testing-library/react';
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { TextDiffTool } from './index';
 
@@ -56,5 +56,38 @@ describe('TextDiffTool Component', () => {
 
     expect((originalTextarea as HTMLTextAreaElement).value).toBe('');
     expect((modifiedTextarea as HTMLTextAreaElement).value).toBe('');
+  });
+
+  it('triggers toolbar checkboxes, granularity toggles, copy, and patch export', async () => {
+    const createObjectUrlSpy = vi.spyOn(URL, 'createObjectURL').mockReturnValue('blob:mock-patch');
+    const revokeObjectUrlSpy = vi.spyOn(URL, 'revokeObjectURL').mockImplementation(() => {});
+    const anchorClickSpy = vi
+      .spyOn(HTMLAnchorElement.prototype, 'click')
+      .mockImplementation(() => {});
+
+    render(<TextDiffTool />);
+
+    fireEvent.click(screen.getByLabelText('Ignore Space'));
+    fireEvent.click(screen.getByLabelText('Ignore Case'));
+    fireEvent.click(screen.getByLabelText('Collapse Same'));
+    fireEvent.click(screen.getByLabelText('Word Highlights'));
+
+    fireEvent.click(screen.getByRole('button', { name: /unified/i }));
+    fireEvent.click(screen.getByRole('button', { name: 'Words' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Lines' }));
+
+    await act(async () => {
+      fireEvent.click(screen.getByRole('button', { name: 'Copy' }));
+    });
+    expect(navigator.clipboard.writeText).toHaveBeenCalled();
+
+    fireEvent.click(screen.getByRole('button', { name: /\.patch/i }));
+    expect(createObjectUrlSpy).toHaveBeenCalled();
+
+    fireEvent.click(screen.getByRole('button', { name: 'Sample' }));
+
+    createObjectUrlSpy.mockRestore();
+    revokeObjectUrlSpy.mockRestore();
+    anchorClickSpy.mockRestore();
   });
 });

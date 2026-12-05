@@ -186,12 +186,12 @@ export const CornerCropModal: React.FC<CornerCropModalProps> = ({
   if (!isOpen) return null;
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/75 backdrop-blur-xs">
-      <div className="relative w-full max-w-4xl max-h-[90vh] rounded-2xl bg-surface-container-low border border-outline-variant flex flex-col overflow-hidden shadow-2xl">
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 p-4 backdrop-blur-xs">
+      <div className="relative flex max-h-[90vh] w-full max-w-4xl flex-col overflow-hidden rounded-2xl border border-outline-variant bg-surface-container-low shadow-2xl">
         {/* Header */}
-        <div className="p-4 border-b border-outline-variant flex items-center justify-between">
+        <div className="flex items-center justify-between border-b border-outline-variant p-4">
           <div className="flex items-center gap-2">
-            <Crop className="w-5 h-5 text-primary" />
+            <Crop className="h-5 w-5 text-primary" />
             <span className="text-sm font-semibold text-on-surface">
               Document Edge Detection & Perspective Warp
             </span>
@@ -199,20 +199,20 @@ export const CornerCropModal: React.FC<CornerCropModalProps> = ({
           <button
             type="button"
             onClick={onClose}
-            className="p-1.5 rounded-lg hover:bg-surface-container text-on-surface-variant hover:text-on-surface transition-colors"
+            className="rounded-lg p-1.5 text-on-surface-variant transition-colors hover:bg-surface-container hover:text-on-surface"
           >
-            <X className="w-4 h-4" />
+            <X className="h-4 w-4" />
           </button>
         </div>
 
         {/* Canvas Workspace */}
-        <div className="relative flex-1 bg-black/90 p-4 flex items-center justify-center overflow-auto min-h-[300px]">
+        <div className="relative flex min-h-[300px] flex-1 items-center justify-center overflow-auto bg-black/90 p-4">
           <canvas
             ref={handleCanvasRef}
             onPointerDown={handlePointerDown}
             onPointerMove={handlePointerMove}
             onPointerUp={handlePointerUp}
-            className="max-h-[60vh] max-w-full object-contain cursor-crosshair touch-none shadow-md rounded"
+            className="max-h-[60vh] max-w-full cursor-crosshair touch-none rounded object-contain shadow-md"
           />
           <MagnifierLoupe
             sourceCanvas={canvasEl}
@@ -223,7 +223,7 @@ export const CornerCropModal: React.FC<CornerCropModalProps> = ({
         </div>
 
         {/* Action Toolbar */}
-        <div className="p-3 bg-surface-container-lowest border-t border-outline-variant flex items-center justify-between flex-wrap gap-2 text-xs">
+        <div className="flex flex-wrap items-center justify-between gap-2 border-t border-outline-variant bg-surface-container-lowest p-3 text-xs">
           <div className="flex items-center gap-2">
             <button
               type="button"
@@ -242,9 +242,9 @@ export const CornerCropModal: React.FC<CornerCropModalProps> = ({
                   }
                 }
               }}
-              className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-surface-container hover:bg-surface-container-high text-on-surface transition-colors font-medium"
+              className="flex items-center gap-1.5 rounded-lg bg-surface-container px-3 py-1.5 font-medium text-on-surface transition-colors hover:bg-surface-container-high"
             >
-              <Sparkles className="w-3.5 h-3.5 text-primary" />
+              <Sparkles className="h-3.5 w-3.5 text-primary" />
               <span>Auto-Detect</span>
             </button>
             <button
@@ -256,9 +256,9 @@ export const CornerCropModal: React.FC<CornerCropModalProps> = ({
                   );
                 }
               }}
-              className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-surface-container hover:bg-surface-container-high text-on-surface transition-colors font-medium"
+              className="flex items-center gap-1.5 rounded-lg bg-surface-container px-3 py-1.5 font-medium text-on-surface transition-colors hover:bg-surface-container-high"
             >
-              <RotateCcw className="w-3.5 h-3.5" />
+              <RotateCcw className="h-3.5 w-3.5" />
               <span>Reset Corners</span>
             </button>
           </div>
@@ -266,9 +266,9 @@ export const CornerCropModal: React.FC<CornerCropModalProps> = ({
           <button
             type="button"
             onClick={handleApply}
-            className="flex items-center gap-1.5 px-4 py-2 rounded-lg bg-primary text-on-primary hover:bg-primary/90 font-semibold shadow-xs transition-colors"
+            className="flex items-center gap-1.5 rounded-lg bg-primary px-4 py-2 font-semibold text-on-primary shadow-xs transition-colors hover:bg-primary/90"
           >
-            <Check className="w-4 h-4" />
+            <Check className="h-4 w-4" />
             <span>Apply Crop & Perspective</span>
           </button>
         </div>
