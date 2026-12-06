@@ -23,4 +23,22 @@ describe('UuidGenerator Component', () => {
     await screen.findByText('Copied All');
     expect(writeText).toHaveBeenCalled();
   });
+
+  it('updates count, format, uppercase, no-hyphens, NanoID length, and regenerates', () => {
+    render(<UuidGeneratorTool />);
+
+    const selects = screen.getAllByRole('combobox');
+    fireEvent.change(selects[0], { target: { value: '10' } });
+    fireEvent.change(selects[1], { target: { value: 'json' } });
+
+    fireEvent.click(screen.getByLabelText('Uppercase'));
+    fireEvent.click(screen.getByLabelText('No Hyphens'));
+
+    fireEvent.click(screen.getByText('NanoID'));
+    const lengthInput = screen.getByRole('spinbutton');
+    fireEvent.change(lengthInput, { target: { value: '16' } });
+
+    fireEvent.click(screen.getByText('Regenerate'));
+    expect(screen.getByRole('button', { name: /Copy All/i })).toBeInTheDocument();
+  });
 });

@@ -68,7 +68,7 @@ jobs:
         run: pnpm build
 
       - name: Run Playwright E2E Suite
-        run: pnpm exec playwright test --project=chromium --reporter=list
+        run: pnpm exec playwright test --reporter=list
 
       - name: Upload Playwright Report on Failure
         if: failure()

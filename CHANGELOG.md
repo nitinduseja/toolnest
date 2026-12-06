@@ -5,6 +5,19 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.10.2] - 2026-12-06
+
+### Fixed
+
+- **Command Palette Search Scroll Reset**: Attached `listRef` to `Command.List` in `CommandPalette.tsx` to anchor `scrollTop` to `0` on open, search query updates, and tab switches so results always start at the top, and ordered `Command.Item` values with tool/category names first in `CommandPaletteItem.tsx` for cleaner prefix ranking.
+- **Desktop PWA Header Theme Consistency**: Synchronized `<meta name="theme-color">` and `document.documentElement.style.colorScheme` in both [ThemeProvider.tsx](src/features/theme/ThemeProvider.tsx) and the synchronous boot script in `index.html` (`#ffffff` in Light mode, `#121318` in Dark mode), fixed JSON-serialized `toolnest_theme` parsing before first paint, and updated `public/site.webmanifest` (`theme_color: "#121318"` instead of `#6366f1`, added `id`, `scope`, `categories`, and split `512x512` `any` and `maskable` icons).
+- **Service Worker & PWA Lifecycle Review (`sw.js`, `pwaManager.ts`, `usePwaInstall.ts`, `PwaOfflineSection.tsx`)**: Scoped `public/sw.js` (`toolnest-v5`) `fetch` handling strictly to same-origin requests and Google Fonts (keeping external API/DNS calls network-only and bypassing `/sw.js` + `/precache-manifest.json`), gated `skipWaiting()` inside `install` to first-time installs so deployed updates wait cleanly for user reload confirmation, pruned stale `/assets/` chunks from Cache Storage during precache warming, unified `usePwaInstall` onto `pwaManager` (`usePwa()`), attached `beforeinstallprompt` listeners regardless of SW availability, added standalone install detection + visibility update checks, and added Settings controls for `Installed App` and waiting updates.
+
+### Changed
+
+- **Vite 8 Native Config, CI Mobile Chrome & Moderate-Coverage Tests**: Switched `build.rollupOptions` to `build.rolldownOptions` in `vite.config.ts`, enabled both Desktop Chromium and `Mobile Chrome` E2E execution in `.github/workflows/ci.yml`, and expanded unit/component tests for `CommandPalette`, `ThemeToggle`, `pwaManager`, `usePwaInstall`, `YamlJson`, `TimestampConverter`, `UuidGenerator`, `SubnetCalculator` (`SubnetDetailsCard`), `UserAgentParser`, and `SvgToJsx` (`166` Vitest suites, `810` tests, `71.23%` lines / `69.02%` statements V8 coverage, `72` Playwright E2E specs).
+- Updated `package.json`, `vite.config.ts` precache manifest version, `.ai/SESSION_STATE.md`, and Settings version display to `2.10.2`.
+
 ## [2.10.1] - 2026-12-05
 
 ### Added

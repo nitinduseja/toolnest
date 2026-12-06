@@ -7,70 +7,127 @@ export interface BeforeInstallPromptEvent extends Event {
 
 export interface PwaState {
   isOnline: boolean;
+  isInstalled: boolean;
   isInstallable: boolean;
   isUpdateAvailable: boolean;
   promptInstall: () => Promise<boolean>;
   applyUpdate: () => void;
+  checkForUpdates: () => Promise<void>;
 }
 
 let deferredPrompt: BeforeInstallPromptEvent | null = null;
 let updateWaitingWorker: ServiceWorker | null = null;
+let activeRegistration: ServiceWorkerRegistration | null = null;
+let installedApp = false;
+let isInitialized = false;
+let cleanupWindowListeners: (() => void) | null = null;
 const listeners = new Set<() => void>();
 
-function notifyListeners() {
+function notifyListeners(): void {
   listeners.forEach((listener) => listener());
 }
 
-export function registerPwaServiceWorker(): void {
-  if (typeof window === 'undefined' || !('serviceWorker' in navigator)) return;
+function detectStandaloneMode(): boolean {
+  if (typeof window === 'undefined') return false;
+  const standaloneMedia =
+    typeof window.matchMedia === 'function' &&
+    window.matchMedia('(display-mode: standalone)').matches;
+  const iosStandalone = Boolean((navigator as Navigator & { standalone?: boolean }).standalone);
+  return Boolean(standaloneMedia || iosStandalone || installedApp);
+}
 
-  window.addEventListener('beforeinstallprompt', (e) => {
+function attachUpdateListeners(reg: ServiceWorkerRegistration): void {
+  reg.addEventListener('updatefound', () => {
+    const newWorker = reg.installing;
+    if (!newWorker) return;
+
+    newWorker.addEventListener('statechange', () => {
+      if (newWorker.state === 'installed' && navigator.serviceWorker.controller) {
+        updateWaitingWorker = newWorker;
+        notifyListeners();
+      }
+    });
+  });
+
+  if (reg.waiting) {
+    updateWaitingWorker = reg.waiting;
+    notifyListeners();
+  }
+}
+
+export function registerPwaServiceWorker(): void {
+  if (typeof window === 'undefined') return;
+  if (isInitialized) return;
+  isInitialized = true;
+
+  installedApp = detectStandaloneMode();
+
+  const onBeforeInstall = (e: Event) => {
     e.preventDefault();
     deferredPrompt = e as BeforeInstallPromptEvent;
     notifyListeners();
-  });
-
-  window.addEventListener('appinstalled', () => {
+  };
+  const onAppInstalled = () => {
     deferredPrompt = null;
+    installedApp = true;
     notifyListeners();
+  };
+
+  window.addEventListener('beforeinstallprompt', onBeforeInstall);
+  window.addEventListener('appinstalled', onAppInstalled);
+
+  const standaloneQuery =
+    typeof window.matchMedia === 'function'
+      ? window.matchMedia('(display-mode: standalone)')
+      : null;
+  const onStandaloneChange = (e: MediaQueryListEvent) => {
+    installedApp = e.matches;
+    notifyListeners();
+  };
+  standaloneQuery?.addEventListener('change', onStandaloneChange);
+
+  cleanupWindowListeners = () => {
+    window.removeEventListener('beforeinstallprompt', onBeforeInstall);
+    window.removeEventListener('appinstalled', onAppInstalled);
+    standaloneQuery?.removeEventListener('change', onStandaloneChange);
+  };
+
+  if (!import.meta.env.PROD || !('serviceWorker' in navigator)) return;
+
+  const hadController = Boolean(navigator.serviceWorker.controller);
+  const startRegistration = () => {
+    navigator.serviceWorker
+      .register('/sw.js')
+      .then((reg) => {
+        activeRegistration = reg;
+        attachUpdateListeners(reg);
+      })
+      .catch(() => {
+        // Registration ignored cleanly
+      });
+  };
+
+  if (document.readyState === 'complete') {
+    startRegistration();
+  } else {
+    window.addEventListener('load', startRegistration, { once: true });
+  }
+
+  let refreshing = false;
+  navigator.serviceWorker.addEventListener('controllerchange', () => {
+    if (hadController && !refreshing) {
+      refreshing = true;
+      window.location.reload();
+    }
   });
 
-  if (import.meta.env.PROD) {
-    const hadController = Boolean(navigator.serviceWorker.controller);
-    window.addEventListener('load', () => {
-      navigator.serviceWorker
-        .register('/sw.js')
-        .then((reg) => {
-          reg.addEventListener('updatefound', () => {
-            const newWorker = reg.installing;
-            if (!newWorker) return;
-
-            newWorker.addEventListener('statechange', () => {
-              if (newWorker.state === 'installed' && navigator.serviceWorker.controller) {
-                updateWaitingWorker = newWorker;
-                notifyListeners();
-              }
-            });
-          });
-
-          if (reg.waiting) {
-            updateWaitingWorker = reg.waiting;
-            notifyListeners();
-          }
-        })
-        .catch(() => {
-          // Registration ignored
-        });
-    });
-
-    let refreshing = false;
-    navigator.serviceWorker.addEventListener('controllerchange', () => {
-      if (hadController && !refreshing) {
-        refreshing = true;
-        window.location.reload();
-      }
-    });
-  }
+  let lastCheck = Date.now();
+  document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState === 'visible' && Date.now() - lastCheck > 60 * 60 * 1000) {
+      lastCheck = Date.now();
+      void activeRegistration?.update().catch(() => {});
+    }
+  });
 }
 
 export async function getOfflineCacheAssetCount(): Promise<number> {
@@ -112,6 +169,16 @@ export async function warmOfflineCache(): Promise<{ ok: boolean; cachedCount: nu
   return { ok: count > 0, cachedCount: count };
 }
 
+export function resetPwaTestState(): void {
+  cleanupWindowListeners?.();
+  cleanupWindowListeners = null;
+  deferredPrompt = null;
+  updateWaitingWorker = null;
+  activeRegistration = null;
+  installedApp = false;
+  isInitialized = false;
+}
+
 export function usePwa(): PwaState {
   const [isOnline, setIsOnline] = useState<boolean>(() =>
     typeof navigator !== 'undefined' ? navigator.onLine : true
@@ -140,15 +207,15 @@ export function usePwa(): PwaState {
     try {
       await deferredPrompt.prompt();
       const choice = await deferredPrompt.userChoice;
+      deferredPrompt = null;
       if (choice.outcome === 'accepted') {
-        deferredPrompt = null;
-        notifyListeners();
-        return true;
+        installedApp = true;
       }
+      notifyListeners();
+      return choice.outcome === 'accepted';
     } catch {
-      // Ignored
+      return false;
     }
-    return false;
   }, []);
 
   const applyUpdate = useCallback(() => {
@@ -157,11 +224,19 @@ export function usePwa(): PwaState {
     }
   }, []);
 
+  const checkForUpdates = useCallback(async () => {
+    if (activeRegistration) {
+      await activeRegistration.update().catch(() => {});
+    }
+  }, []);
+
   return {
     isOnline,
+    isInstalled: detectStandaloneMode(),
     isInstallable: Boolean(deferredPrompt),
     isUpdateAvailable: Boolean(updateWaitingWorker),
     promptInstall,
     applyUpdate,
+    checkForUpdates,
   };
 }

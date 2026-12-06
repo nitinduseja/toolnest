@@ -23,14 +23,25 @@
     <script>
       (function () {
         try {
-          var theme = localStorage.getItem('toolnest_theme');
+          var raw = localStorage.getItem('toolnest_theme');
+          var theme = raw;
+          try {
+            theme = JSON.parse(raw);
+          } catch (err) {}
           var isDark =
             theme === 'dark' ||
-            (!theme && window.matchMedia('(prefers-color-scheme: dark)').matches);
+            ((!theme || theme === 'system') &&
+              window.matchMedia('(prefers-color-scheme: dark)').matches);
+          var themeColor = isDark ? '#121318' : '#ffffff';
           if (isDark) {
             document.documentElement.classList.add('dark');
           } else {
             document.documentElement.classList.remove('dark');
+          }
+          document.documentElement.style.colorScheme = isDark ? 'dark' : 'light';
+          var meta = document.querySelector('meta[name="theme-color"]');
+          if (meta) {
+            meta.setAttribute('content', themeColor);
           }
         } catch (e) {}
       })();

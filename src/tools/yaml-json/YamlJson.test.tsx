@@ -20,4 +20,27 @@ describe('YamlJson Component', () => {
     await screen.findByText('Copied');
     expect(writeText).toHaveBeenCalled();
   });
+
+  it('swaps direction, updates indent size, clears, loads sample, and downloads output', () => {
+    const createObjectUrlSpy = vi.spyOn(URL, 'createObjectURL').mockReturnValue('blob:mock-yaml');
+    const revokeObjectUrlSpy = vi.spyOn(URL, 'revokeObjectURL').mockImplementation(() => {});
+    const anchorClickSpy = vi
+      .spyOn(HTMLAnchorElement.prototype, 'click')
+      .mockImplementation(() => {});
+
+    render(<YamlJsonTool />);
+
+    fireEvent.change(screen.getByRole('combobox'), { target: { value: '4' } });
+    fireEvent.click(screen.getByTitle('Swap input and output'));
+    fireEvent.click(screen.getByRole('button', { name: /Download/i }));
+    expect(createObjectUrlSpy).toHaveBeenCalled();
+
+    fireEvent.click(screen.getByTitle('Clear Input'));
+    fireEvent.click(screen.getByRole('button', { name: 'Sample' }));
+    expect((screen.getAllByRole('textbox')[0] as HTMLTextAreaElement).value).toBeTruthy();
+
+    createObjectUrlSpy.mockRestore();
+    revokeObjectUrlSpy.mockRestore();
+    anchorClickSpy.mockRestore();
+  });
 });

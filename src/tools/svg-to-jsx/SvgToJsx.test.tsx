@@ -31,4 +31,32 @@ describe('SvgToJsx Component', () => {
     await screen.findByText(/Copied/i);
     expect(writeText).toHaveBeenCalled();
   });
+
+  it('toggles forwardRef, dimension options, sample, clear, and download', () => {
+    const createObjectUrlSpy = vi.spyOn(URL, 'createObjectURL').mockReturnValue('blob:mock-jsx');
+    const revokeObjectUrlSpy = vi.spyOn(URL, 'revokeObjectURL').mockImplementation(() => {});
+    const anchorClickSpy = vi
+      .spyOn(HTMLAnchorElement.prototype, 'click')
+      .mockImplementation(() => {});
+
+    render(
+      <MemoryRouter>
+        <SvgToJsxTool />
+      </MemoryRouter>
+    );
+
+    fireEvent.click(screen.getByLabelText('forwardRef'));
+    fireEvent.click(screen.getByLabelText('Remove Width/Height'));
+    fireEvent.click(screen.getByLabelText('Icon Size (1em)'));
+    fireEvent.click(screen.getByTitle('Download TSX/JSX file'));
+    expect(createObjectUrlSpy).toHaveBeenCalled();
+
+    fireEvent.click(screen.getByTitle('Clear SVG'));
+    fireEvent.click(screen.getByRole('button', { name: 'Sample' }));
+    expect(screen.getByText(/Copy JSX/i)).toBeInTheDocument();
+
+    createObjectUrlSpy.mockRestore();
+    revokeObjectUrlSpy.mockRestore();
+    anchorClickSpy.mockRestore();
+  });
 });

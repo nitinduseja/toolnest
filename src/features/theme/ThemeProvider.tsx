@@ -3,6 +3,8 @@ import { getStoredItem, setStoredItem, removeStoredItem } from '@/lib/storage';
 import { ThemeContext, ThemePreference, ResolvedTheme } from './themeContext';
 
 const STORAGE_KEY = 'toolnest_theme';
+export const LIGHT_THEME_COLOR = '#ffffff';
+export const DARK_THEME_COLOR = '#121318';
 
 function getSystemTheme(): ResolvedTheme {
   if (typeof window === 'undefined') return 'dark';
@@ -16,6 +18,16 @@ function applyThemeToDocument(theme: ResolvedTheme): void {
   } else {
     root.classList.remove('dark');
   }
+  root.style.colorScheme = theme;
+
+  const themeColor = theme === 'dark' ? DARK_THEME_COLOR : LIGHT_THEME_COLOR;
+  let metaTheme = document.querySelector('meta[name="theme-color"]');
+  if (!metaTheme) {
+    metaTheme = document.createElement('meta');
+    metaTheme.setAttribute('name', 'theme-color');
+    document.head.appendChild(metaTheme);
+  }
+  metaTheme.setAttribute('content', themeColor);
 }
 
 export const ThemeProvider: React.FC<{ children: ReactNode }> = ({ children }) => {

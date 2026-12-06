@@ -41,6 +41,7 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
   );
   const [activeTab, setActiveTab] = useState<PaletteTab>('all');
   const inputRef = useRef<HTMLInputElement>(null);
+  const listRef = useRef<HTMLDivElement>(null);
 
   const quickActions = buildQuickActions({
     navigate,
@@ -58,6 +59,29 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
       return () => clearTimeout(timer);
     }
   }, [open]);
+
+  // Keep search results anchored at the top whenever opening, searching, or switching tabs
+  useEffect(() => {
+    if (!open) return;
+    if (listRef.current) {
+      listRef.current.scrollTop = 0;
+    }
+    let innerFrame = 0;
+    const outerFrame = requestAnimationFrame(() => {
+      if (listRef.current) {
+        listRef.current.scrollTop = 0;
+      }
+      innerFrame = requestAnimationFrame(() => {
+        if (listRef.current) {
+          listRef.current.scrollTop = 0;
+        }
+      });
+    });
+    return () => {
+      cancelAnimationFrame(outerFrame);
+      cancelAnimationFrame(innerFrame);
+    };
+  }, [open, search, activeTab]);
 
   // Global shortcut (Ctrl+K / Cmd+K)
   useEffect(() => {
@@ -124,7 +148,10 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
         />
 
         {/* Command Results List */}
-        <Command.List className="max-h-80 space-y-2 overflow-y-auto p-2 text-sm sm:max-h-96">
+        <Command.List
+          ref={listRef}
+          className="max-h-80 space-y-2 overflow-y-auto p-2 text-sm sm:max-h-96"
+        >
           <CommandPaletteEmpty
             search={search}
             onClearSearch={() => {

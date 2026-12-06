@@ -39,9 +39,16 @@ test.describe('Toolnest Application Workflows', () => {
     await page.keyboard.press('ArrowUp');
     await expect(options.first()).toHaveAttribute('aria-selected', 'true');
 
+    // Scroll list down cleanly, then type query and confirm results stay anchored at top
+    const list = page.locator('[cmdk-list]');
+    await list.evaluate((el) => {
+      el.scrollTop = 400;
+    });
+
     // Type query
     await page.keyboard.type('UUID');
     await expect(page.locator('text=UUID Generator').first()).toBeVisible();
+    await expect.poll(() => list.evaluate((el) => el.scrollTop)).toBe(0);
 
     // Close on Escape
     await page.keyboard.press('Escape');
@@ -81,8 +88,23 @@ test.describe('Toolnest Application Workflows', () => {
     await expect(lightOption).toBeVisible();
     await lightOption.click();
 
-    // Verify dark class removed
-    const isDark = await page.evaluate(() => document.documentElement.classList.contains('dark'));
-    expect(isDark).toBe(false);
+    // Verify dark class removed and PWA header theme-color synced for light mode
+    await expect
+      .poll(() => page.evaluate(() => document.documentElement.classList.contains('dark')))
+      .toBe(false);
+    await expect(page.locator('meta[name="theme-color"]')).toHaveAttribute('content', '#ffffff');
+
+    await page.reload();
+    await expect
+      .poll(() => page.evaluate(() => document.documentElement.classList.contains('dark')))
+      .toBe(false);
+    await expect(page.locator('meta[name="theme-color"]')).toHaveAttribute('content', '#ffffff');
+
+    const darkOption = page.locator('button', { hasText: 'Dark Mode' });
+    await darkOption.click();
+    await expect
+      .poll(() => page.evaluate(() => document.documentElement.classList.contains('dark')))
+      .toBe(true);
+    await expect(page.locator('meta[name="theme-color"]')).toHaveAttribute('content', '#121318');
   });
 });

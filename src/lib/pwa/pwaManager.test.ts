@@ -1,8 +1,17 @@
-import { describe, it, expect } from 'vitest';
+import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { renderHook, act } from '@testing-library/react';
-import { usePwa, getOfflineCacheAssetCount, warmOfflineCache } from './pwaManager';
+import {
+  usePwa,
+  registerPwaServiceWorker,
+  resetPwaTestState,
+  getOfflineCacheAssetCount,
+  warmOfflineCache,
+} from './pwaManager';
 
 describe('pwaManager and usePwa hook', () => {
+  beforeEach(() => {
+    resetPwaTestState();
+  });
   it('returns initial online status based on navigator.onLine', () => {
     const { result } = renderHook(() => usePwa());
     expect(typeof result.current.isOnline).toBe('boolean');
@@ -48,5 +57,32 @@ describe('pwaManager and usePwa hook', () => {
     const warmRes = await warmOfflineCache();
     expect(typeof warmRes.ok).toBe('boolean');
     expect(typeof warmRes.cachedCount).toBe('number');
+  });
+
+  it('tracks installability, appinstalled state, and waiting SW updates', async () => {
+    registerPwaServiceWorker();
+    const { result } = renderHook(() => usePwa());
+
+    const promptMock = vi.fn().mockResolvedValue(undefined);
+    const installEvent = new Event('beforeinstallprompt') as Event & {
+      prompt: () => Promise<void>;
+      userChoice: Promise<{ outcome: 'accepted' | 'dismissed' }>;
+    };
+    installEvent.prompt = promptMock;
+    installEvent.userChoice = Promise.resolve({ outcome: 'accepted' });
+
+    act(() => {
+      window.dispatchEvent(installEvent);
+    });
+    expect(result.current.isInstallable).toBe(true);
+
+    let installed = false;
+    await act(async () => {
+      installed = await result.current.promptInstall();
+    });
+    expect(installed).toBe(true);
+    expect(result.current.isInstallable).toBe(false);
+    expect(result.current.isInstalled).toBe(true);
+    expect(typeof result.current.checkForUpdates).toBe('function');
   });
 });

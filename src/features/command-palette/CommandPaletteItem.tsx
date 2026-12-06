@@ -19,7 +19,7 @@ interface ToolItemProps {
 export const PaletteToolItem: React.FC<ToolItemProps> = ({ tool, prefix = 'tool', onSelect }) => {
   return (
     <Command.Item
-      value={`${prefix}: ${tool.name} ${tool.keywords.join(' ')}`}
+      value={`${tool.name} ${tool.keywords.join(' ')} (${prefix}:${tool.id})`}
       onSelect={onSelect}
       className={ITEM_SELECTION_CLASSES}
     >
@@ -53,7 +53,7 @@ interface CategoryItemProps {
 export const PaletteCategoryItem: React.FC<CategoryItemProps> = ({ category, onSelect }) => {
   return (
     <Command.Item
-      value={`category: ${category.name}`}
+      value={`${category.name} (category:${category.id})`}
       onSelect={onSelect}
       className={ITEM_SELECTION_CLASSES}
     >

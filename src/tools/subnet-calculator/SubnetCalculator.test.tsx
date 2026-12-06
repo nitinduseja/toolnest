@@ -1,4 +1,4 @@
-import { describe, it, expect } from 'vitest';
+import { describe, it, expect, vi } from 'vitest';
 import { render, screen, fireEvent } from '@testing-library/react';
 import { SubnetCalculatorTool } from './index';
 
@@ -15,6 +15,15 @@ describe('SubnetCalculator Component', () => {
     fireEvent.click(screen.getByText('10.0.0.0/16 (Corporate)'));
     expect(screen.getByText('/16')).toBeInTheDocument();
     expect(screen.getByText('10.0.0.0/16')).toBeInTheDocument();
+
+    Object.assign(navigator, {
+      clipboard: {
+        writeText: vi.fn().mockResolvedValue(undefined),
+      },
+    });
+    const copyButtons = screen.getAllByTitle('Copy value');
+    fireEvent.click(copyButtons[0]);
+    expect(navigator.clipboard.writeText).toHaveBeenCalled();
 
     fireEvent.click(screen.getByText('VLSM Subnet Planner'));
     expect(screen.getByText('ADD SUBNET PARTITION (VLSM)')).toBeInTheDocument();

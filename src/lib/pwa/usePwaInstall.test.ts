@@ -1,8 +1,13 @@
-import { describe, it, expect, vi } from 'vitest';
+import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { renderHook, act } from '@testing-library/react';
 import { usePwaInstall } from './usePwaInstall';
+import { registerPwaServiceWorker, resetPwaTestState } from './pwaManager';
 
 describe('usePwaInstall', () => {
+  beforeEach(() => {
+    resetPwaTestState();
+    registerPwaServiceWorker();
+  });
   it('handles beforeinstallprompt, triggers installApp, and resets on appinstalled', async () => {
     const { result } = renderHook(() => usePwaInstall());
     expect(result.current.canInstall).toBe(false);

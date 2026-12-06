@@ -1,5 +1,5 @@
 import { describe, it, expect, vi } from 'vitest';
-import { render, screen, fireEvent } from '@testing-library/react';
+import { render, screen, fireEvent, waitFor } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
 import { CommandPalette } from './CommandPalette';
 import { ThemeProvider } from '@/features/theme/ThemeProvider';
@@ -92,5 +92,35 @@ describe('CommandPalette Keyboard Navigation', () => {
     expect(filteredItems.some((el) => el.textContent?.includes('Toggle Light / Dark Theme'))).toBe(
       true
     );
+  });
+
+  it('resets results list scrollTop to 0 when searching or switching tabs', async () => {
+    render(
+      <MemoryRouter>
+        <ThemeProvider>
+          <CommandPalette open={true} onOpenChange={() => {}} />
+        </ThemeProvider>
+      </MemoryRouter>
+    );
+
+    const listEl = document.body.querySelector('[cmdk-list]') as HTMLDivElement;
+    expect(listEl).toBeInTheDocument();
+
+    // Simulate the list having been scrolled down previously
+    listEl.scrollTop = 320;
+    expect(listEl.scrollTop).toBe(320);
+
+    const input = screen.getByPlaceholderText('Type to search...');
+    fireEvent.change(input, { target: { value: 'json' } });
+
+    await waitFor(() => {
+      expect(listEl.scrollTop).toBe(0);
+    });
+
+    listEl.scrollTop = 180;
+    fireEvent.click(screen.getByRole('button', { name: /Actions/i }));
+    await waitFor(() => {
+      expect(listEl.scrollTop).toBe(0);
+    });
   });
 });

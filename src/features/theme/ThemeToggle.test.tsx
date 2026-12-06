@@ -1,7 +1,7 @@
 import { describe, it, expect } from 'vitest';
 import { render, screen, fireEvent } from '@testing-library/react';
 import { ThemeToggle } from './ThemeToggle';
-import { ThemeProvider } from './ThemeProvider';
+import { LIGHT_THEME_COLOR, DARK_THEME_COLOR, ThemeProvider } from './ThemeProvider';
 
 describe('ThemeToggle Component', () => {
   it('renders theme button and opens menu on click', () => {
@@ -34,6 +34,11 @@ describe('ThemeToggle Component', () => {
     fireEvent.click(lightOption);
 
     expect(document.documentElement.classList.contains('dark')).toBe(false);
+    expect(document.querySelector('meta[name="theme-color"]')).toHaveAttribute(
+      'content',
+      LIGHT_THEME_COLOR
+    );
+    expect(document.documentElement.style.colorScheme).toBe('light');
   });
 
   it('selects dark theme and updates accessibility label', () => {
@@ -50,6 +55,11 @@ describe('ThemeToggle Component', () => {
     fireEvent.click(darkOption);
 
     expect(document.documentElement.classList.contains('dark')).toBe(true);
+    expect(document.querySelector('meta[name="theme-color"]')).toHaveAttribute(
+      'content',
+      DARK_THEME_COLOR
+    );
+    expect(document.documentElement.style.colorScheme).toBe('dark');
     expect(screen.getByRole('button', { name: /current theme: dark/i })).toBeInTheDocument();
   });
 

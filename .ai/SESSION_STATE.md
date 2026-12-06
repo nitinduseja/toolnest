@@ -2,10 +2,14 @@
 
 ## Current Status
 
-- **Current Version**: 2.10.1
-- **Current Milestone**: Pure CSS-First Tailwind v4, CI Type-Check Fix & >70% Line Coverage
-- **Active Task**: All 60 tools, interactive subcomponents, pure CSS-first Tailwind v4 config, and modernized toolchain verified across all quality gates
+- **Current Version**: 2.10.2
+- **Current Milestone**: Command Palette UX, Full PWA Desktop Theme Sync & Complete SW Review
+- **Active Task**: Verified Command Palette search scroll reset, dynamic desktop PWA header theme parity, production SW update/cache lifecycle, Vite 8 `rolldownOptions`, CI Mobile Chrome E2E, and `>71%` line coverage
 - **Completed**:
+  - **Command Palette Scroll Fix, Complete PWA Review & Coverage Push (v2.10.2)**:
+    - Anchored `Command.List` `scrollTop` to `0` across open/search/tab transitions in `CommandPalette.tsx` and prioritized tool/category names in `CommandPaletteItem.tsx`.
+    - Synchronized `<meta name="theme-color">` and `colorScheme` (`#ffffff` light / `#121318` dark) across `index.html` boot script (fixing JSON-serialized `toolnest_theme` parsing) and `ThemeProvider.tsx`, updated `public/site.webmanifest` (`id`, `scope`, `categories`, `#121318` base chrome, separate `any`/`maskable` 512px icons), fixed `public/sw.js` (`toolnest-v5`) first-install `skipWaiting()` gating + same-origin scoping + stale `/assets/` pruning, unified `usePwaInstall.ts` with `pwaManager.ts` (`usePwa()`), and added standalone/update UI in `PwaOfflineSection.tsx`.
+    - Updated `vite.config.ts` (`rolldownOptions`), enabled full Mobile Chrome + Desktop Chromium E2E in `.github/workflows/ci.yml`, and expanded tests across `CommandPalette`, `ThemeToggle`, `pwaManager`, `YamlJson`, `TimestampConverter`, `UuidGenerator`, `SubnetDetailsCard`, `UserAgentParser`, and `SvgToJsx` (`810` tests across `166` Vitest suites, `71.23%` lines / `69.02%` statements V8 coverage, `72` Playwright E2E specs).
   - **CSS-First Tailwind v4, CI Type-Check Fix & UI Subcomponent Tests (v2.10.1)**:
     - Updated `.github/workflows/ci.yml` to run `pnpm exec tsc -b` across project references.
     - Migrated all Tailwind tokens into `@theme` / `@theme inline` inside `src/styles/globals.css`, deleted `tailwind.config.js`, and enabled `prettier-plugin-tailwindcss` in `.prettierrc`.

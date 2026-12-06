@@ -98,6 +98,18 @@ test.describe('Production PWA & Offline Caching', () => {
     expect(Array.isArray(manifest.assets)).toBe(true);
     expect(manifest.assets.length).toBeGreaterThan(50);
 
+    // Verify site.webmanifest desktop install metadata & distinct maskable/any icons
+    const webManifest = await page.evaluate(async () => {
+      const res = await fetch('/site.webmanifest');
+      return res.json();
+    });
+    expect(webManifest.display).toBe('standalone');
+    expect(webManifest.theme_color).toBe('#121318');
+    expect(webManifest.icons.some((i: { purpose?: string }) => i.purpose === 'any')).toBe(true);
+    expect(webManifest.icons.some((i: { purpose?: string }) => i.purpose === 'maskable')).toBe(
+      true
+    );
+
     // Trigger on-demand offline warm-up in Settings
     await page.locator('button', { hasText: 'Cache All 60 Tools Offline' }).click();
     await expect(page.locator('text=/Cached \\d+ offline assets cleanly/')).toBeVisible();
