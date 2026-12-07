@@ -50,5 +50,31 @@ describe('useRecentTools', () => {
     });
 
     expect(result.current.recentToolIds).toEqual(['base64', 'json-formatter']);
+
+    act(() => {
+      window.dispatchEvent(
+        new StorageEvent('storage', {
+          key: 'toolnest_recent_tools',
+          newValue: null,
+        })
+      );
+    });
+
+    expect(result.current.recentToolIds).toEqual([]);
+  });
+
+  it('syncs add, remove, and clear state across multiple mounted hook instances', () => {
+    const navHook = renderHook(() => useRecentTools());
+    const pageHook = renderHook(() => useRecentTools());
+
+    act(() => {
+      pageHook.result.current.addRecentTool('json-formatter');
+    });
+    expect(navHook.result.current.recentToolIds).toEqual(['json-formatter']);
+
+    act(() => {
+      pageHook.result.current.clearRecentTools();
+    });
+    expect(navHook.result.current.recentToolIds).toEqual([]);
   });
 });

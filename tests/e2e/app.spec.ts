@@ -22,13 +22,18 @@ test.describe('Toolnest Application Workflows', () => {
   test('opens command palette and navigates with Arrow keys', async ({ page }) => {
     await page.goto('/');
 
-    // Press Ctrl+K
-    await page.keyboard.press('Control+KeyK');
-    const searchInput = page.locator('input[placeholder="Type to search..."]');
-    await expect(searchInput).toBeVisible();
+    // Wait for hydrated content and ensure the page has focus before sending hotkeys
+    await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
+    const searchInput = page.getByPlaceholder('Type to search...');
+
+    await expect(async () => {
+      await page.getByRole('heading', { level: 1 }).click();
+      await page.keyboard.press('Control+KeyK');
+      await expect(searchInput).toBeVisible({ timeout: 1000 });
+    }).toPass({ timeout: 5000 });
 
     // Verify first item is selected
-    const options = page.locator('[role="option"]');
+    const options = page.getByRole('option');
     await expect(options.first()).toHaveAttribute('aria-selected', 'true');
 
     // Arrow down moves selection
@@ -40,19 +45,19 @@ test.describe('Toolnest Application Workflows', () => {
     await expect(options.first()).toHaveAttribute('aria-selected', 'true');
 
     // Scroll list down cleanly, then type query and confirm results stay anchored at top
-    const list = page.locator('[cmdk-list]');
+    const list = page.getByRole('listbox');
     await list.evaluate((el) => {
       el.scrollTop = 400;
     });
 
     // Type query
-    await page.keyboard.type('UUID');
-    await expect(page.locator('text=UUID Generator').first()).toBeVisible();
+    await searchInput.fill('UUID');
+    await expect(page.getByRole('option', { name: /UUID Generator/i }).first()).toBeVisible();
     await expect.poll(() => list.evaluate((el) => el.scrollTop)).toBe(0);
 
     // Close on Escape
     await page.keyboard.press('Escape');
-    await expect(searchInput).not.toBeVisible();
+    await expect(searchInput).toBeHidden();
   });
 
   test('navigates to direct tool route (/tools/uuid-generator) and generates UUIDs', async ({

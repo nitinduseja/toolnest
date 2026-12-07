@@ -112,14 +112,19 @@ test.describe('Advanced Toolnest Workflows', () => {
 
   test('executes Command Palette quick actions to toggle theme', async ({ page }) => {
     await page.goto('/');
-    await page.keyboard.press('Control+KeyK');
-    const input = page.locator('input[placeholder="Type to search..."]');
-    await expect(input).toBeVisible();
+    await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
+    const input = page.getByPlaceholder('Type to search...');
+
+    await expect(async () => {
+      await page.getByRole('heading', { level: 1 }).click();
+      await page.keyboard.press('Control+KeyK');
+      await expect(input).toBeVisible({ timeout: 1000 });
+    }).toPass({ timeout: 5000 });
 
     await input.fill('Toggle Light / Dark Theme');
-    await page.locator('[role="option"]', { hasText: 'Toggle Light / Dark Theme' }).click();
+    await page.getByRole('option', { name: /Toggle Light \/ Dark Theme/i }).click();
 
-    await expect(input).not.toBeVisible();
+    await expect(input).toBeHidden();
   });
 
   test('loads all 4 Batch 3 studio tools cleanly', async ({ page }) => {

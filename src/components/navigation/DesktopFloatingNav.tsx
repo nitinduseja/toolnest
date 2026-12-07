@@ -94,7 +94,13 @@ export const DesktopFloatingNav: React.FC<DesktopFloatingNavProps> = ({
           >
             <Clock className="h-3.5 w-3.5" />
             <span>Recent</span>
-            {recentToolIds.length > 0 && <span className="h-1.5 w-1.5 rounded-full bg-primary" />}
+            {recentToolIds.length > 0 && (
+              <span
+                aria-hidden="true"
+                data-testid="recent-activity-dot"
+                className="h-1.5 w-1.5 rounded-full bg-primary"
+              />
+            )}
           </Link>
         </div>
 
