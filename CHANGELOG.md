@@ -5,6 +5,17 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.10.3] - 2026-12-08
+
+### Fixed
+
+- **Recent Activity Dot Synchronization**: Updated `useRecentTools.ts` to broadcast same-tab `toolnest:recent-tools-updated` events, read latest `localStorage` state before mutating, remove `toolnest_recent_tools` when cleared, and clear React state on `StorageEvent` removals (`newValue: null`) so clearing history immediately removes the `Recent` dot indicator in `DesktopFloatingNav.tsx`.
+- **Command Palette E2E Stability**: Hardened `tests/e2e/app.spec.ts` and `tests/e2e/advanced-workflows.spec.ts` by waiting for page hydration, focusing before dispatching `Control+KeyK` inside `toPass()`, and using role/placeholder Playwright locators.
+
+### Changed
+
+- **Dependencies & Release Coverage**: Upgraded `lucide-react` to `1.88.0`, added regression coverage in `useRecentTools.test.ts` and `NavigationComponents.test.tsx` (`166` Vitest suites, `812` tests, `71.27%` lines / `69.07%` statements V8 coverage), and updated `package.json`, `vite.config.ts` precache manifest version, `.ai/SESSION_STATE.md`, and Settings version display to `2.10.3`.
+
 ## [2.10.2] - 2026-12-06
 
 ### Fixed

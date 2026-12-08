@@ -2,10 +2,14 @@
 
 ## Current Status
 
-- **Current Version**: 2.10.2
-- **Current Milestone**: Command Palette UX, Full PWA Desktop Theme Sync & Complete SW Review
-- **Active Task**: Verified Command Palette search scroll reset, dynamic desktop PWA header theme parity, production SW update/cache lifecycle, Vite 8 `rolldownOptions`, CI Mobile Chrome E2E, and `>71%` line coverage
+- **Current Version**: 2.10.3
+- **Current Milestone**: Cross-Component Recent History Sync & Hardened Command Palette E2E
+- **Active Task**: Synced cross-tab/cross-component `useRecentTools` state, hardened Command Palette E2E locators, upgraded `lucide-react` `1.88.0`, and verified `812` unit/component tests cleanly
 - **Completed**:
+  - **Recent History Sync, E2E Hardening & Lucide Update (v2.10.3)**:
+    - Synchronized `useRecentTools` via custom event `toolnest:recent-tools-updated` and `newValue: null` `StorageEvent` handling so clearing recent tools immediately removes `recent-activity-dot` in `DesktopFloatingNav.tsx`.
+    - Hardened `tests/e2e/app.spec.ts` and `tests/e2e/advanced-workflows.spec.ts` against hotkey hydration races with role/placeholder locators and `toPass()`.
+    - Upgraded `lucide-react` to `1.88.0` and expanded recent/navigation regression tests (`812` tests across `166` Vitest suites, `71.27%` lines / `69.07%` statements V8 coverage).
   - **Command Palette Scroll Fix, Complete PWA Review & Coverage Push (v2.10.2)**:
     - Anchored `Command.List` `scrollTop` to `0` across open/search/tab transitions in `CommandPalette.tsx` and prioritized tool/category names in `CommandPaletteItem.tsx`.
     - Synchronized `<meta name="theme-color">` and `colorScheme` (`#ffffff` light / `#121318` dark) across `index.html` boot script (fixing JSON-serialized `toolnest_theme` parsing) and `ThemeProvider.tsx`, updated `public/site.webmanifest` (`id`, `scope`, `categories`, `#121318` base chrome, separate `any`/`maskable` 512px icons), fixed `public/sw.js` (`toolnest-v5`) first-install `skipWaiting()` gating + same-origin scoping + stale `/assets/` pruning, unified `usePwaInstall.ts` with `pwaManager.ts` (`usePwa()`), and added standalone/update UI in `PwaOfflineSection.tsx`.
