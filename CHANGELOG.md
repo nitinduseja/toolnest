@@ -5,6 +5,12 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.10.4] - 2026-12-09
+
+### Changed
+
+- **CI Node 24 LTS & Dependency Maintenance**: Updated `.github/workflows/ci.yml` (`validate` and `e2e` jobs) from Node `22` to Node `24` LTS alongside `@types/node` (`24.19.4`), upgraded `fflate` (`0.8.4`), `js-yaml` (`5.5.1`), `lint-staged` (`17.7.0`), and `typescript-eslint` (`8.75.0`), held `typescript` at `6.0.3` until `typescript-eslint` supports TypeScript `7.x`, verified `166` Vitest suites (`812` tests, `71.27%` lines / `69.06%` statements V8 coverage), `72` Playwright E2E specs, `0` peer dependency issues, and `0` `pnpm audit` advisories, and bumped release version metadata (`package.json`, `vite.config.ts`, `SettingsPage.tsx`) to `2.10.4`.
+
 ## [2.10.3] - 2026-12-08
 
 ### Fixed

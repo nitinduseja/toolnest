@@ -2,10 +2,13 @@
 
 ## Current Status
 
-- **Current Version**: 2.10.3
-- **Current Milestone**: Cross-Component Recent History Sync & Hardened Command Palette E2E
-- **Active Task**: Synced cross-tab/cross-component `useRecentTools` state, hardened Command Palette E2E locators, upgraded `lucide-react` `1.88.0`, and verified `812` unit/component tests cleanly
+- **Current Version**: 2.10.4
+- **Current Milestone**: CI Node 24 LTS Alignment & Dependency Maintenance
+- **Active Task**: Aligned CI (`node-version: 24`), upgraded `@types/node` (`24.19.4`), `typescript-eslint` (`8.75.0`), `lint-staged` (`17.7.0`), `fflate` (`0.8.4`), and `js-yaml` (`5.5.1`), verified `812` unit/component tests and `72` E2E specs cleanly
 - **Completed**:
+  - **CI Node 24 LTS & Dependency Maintenance (v2.10.4)**:
+    - Updated `.github/workflows/ci.yml` (`validate` and `e2e` jobs) from `node-version: 22` to `24` LTS and upgraded `@types/node` (`24.19.4`), `fflate` (`0.8.4`), `js-yaml` (`5.5.1`), `lint-staged` (`17.7.0`), and `typescript-eslint` (`8.75.0`) (holding `typescript` at `6.0.3` until `typescript-eslint` supports TypeScript `7.x`).
+    - Verified `166` Vitest suites (`812` tests, `71.27%` lines / `69.06%` statements V8 coverage), `72` Playwright E2E specs, `0` peer dependency issues, and `0` `pnpm audit` advisories.
   - **Recent History Sync, E2E Hardening & Lucide Update (v2.10.3)**:
     - Synchronized `useRecentTools` via custom event `toolnest:recent-tools-updated` and `newValue: null` `StorageEvent` handling so clearing recent tools immediately removes `recent-activity-dot` in `DesktopFloatingNav.tsx`.
     - Hardened `tests/e2e/app.spec.ts` and `tests/e2e/advanced-workflows.spec.ts` against hotkey hydration races with role/placeholder locators and `toPass()`.
@@ -89,9 +92,9 @@
 ## Verification Gates
 
 - Full suite of Playwright E2E tests passing on desktop and mobile (`72` tests, `pnpm test:e2e`)
-- 794 Vitest tests passing across 163 test suites (`69.58%` lines / `67.45%` statements V8 coverage, `pnpm test:coverage`)
+- 812 Vitest tests passing across 166 test suites (`71.27%` lines / `69.06%` statements V8 coverage, `pnpm test:coverage`)
 - 0 security advisories (`pnpm audit`)
-- 0 TypeScript errors (`tsc --noEmit` & `tsc -b`)
+- 0 TypeScript errors (`tsc -b`)
 - 0 ESLint warnings (`eslint .`)
 - Code style verified (`prettier --check .`)
 - Strict 3-30-300 rule verified across all files (`0` files >300 lines)

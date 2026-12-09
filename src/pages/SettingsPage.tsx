@@ -246,7 +246,7 @@ export const SettingsPage: React.FC = () => {
           About Toolnest
         </h2>
         <div className="space-y-2 text-xs text-on-surface-variant sm:text-sm">
-          <p>Version 2.10.3 • MIT Open Source License</p>
+          <p>Version 2.10.4 • MIT Open Source License</p>
           <p>Deployable as a static client-side SPA on Netlify.</p>
         </div>
         <div className="pt-2">
