@@ -108,11 +108,31 @@ export async function rotatePdfPages(
   return doc.save();
 }
 
-export async function createSamplePdf(title: string, pagesCount = 1): Promise<Uint8Array> {
+export function formatPdfBytes(bytes: number): string {
+  if (bytes < 1024) return `${bytes} B`;
+  if (bytes < 1048576) return `${(bytes / 1024).toFixed(1)} KB`;
+  return `${(bytes / 1048576).toFixed(1)} MB`;
+}
+
+export function downloadPdfBytes(bytes: Uint8Array, filename: string): void {
+  const blob = new Blob([new Uint8Array(bytes)], { type: 'application/pdf' });
+  const url = URL.createObjectURL(blob);
+  const anchor = document.createElement('a');
+  anchor.href = url;
+  anchor.download = filename;
+  anchor.click();
+  URL.revokeObjectURL(url);
+}
+
+export async function createSamplePdf(
+  title: string,
+  pagesCount = 1,
+  options?: { useObjectStreams?: boolean }
+): Promise<Uint8Array> {
   const doc = await PDFDocument.create();
   for (let i = 1; i <= pagesCount; i += 1) {
     const page = doc.addPage([400, 600]);
     page.drawText(`${title} - Page ${i}`, { x: 50, y: 500, size: 20 });
   }
-  return doc.save();
+  return doc.save({ useObjectStreams: options?.useObjectStreams ?? true });
 }

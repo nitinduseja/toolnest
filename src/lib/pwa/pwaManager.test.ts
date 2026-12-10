@@ -1,26 +1,47 @@
-import { describe, it, expect, vi, beforeEach } from 'vitest';
+import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
 import { renderHook, act } from '@testing-library/react';
 import {
-  usePwa,
   registerPwaServiceWorker,
-  resetPwaTestState,
   getOfflineCacheAssetCount,
   warmOfflineCache,
+  resetPwaTestState,
+  usePwa,
 } from './pwaManager';
 
-describe('pwaManager and usePwa hook', () => {
+describe('pwaManager', () => {
   beforeEach(() => {
     resetPwaTestState();
   });
-  it('returns initial online status based on navigator.onLine', () => {
-    const { result } = renderHook(() => usePwa());
-    expect(typeof result.current.isOnline).toBe('boolean');
-    expect(result.current.isOnline).toBe(true);
+
+  afterEach(() => {
+    vi.restoreAllMocks();
+    resetPwaTestState();
   });
 
-  it('updates online status when online and offline events fire', () => {
+  it('handles install prompt accepted, dismissed, appinstalled, and online/offline transitions', async () => {
+    registerPwaServiceWorker();
     const { result } = renderHook(() => usePwa());
 
+    expect(result.current.isInstallable).toBe(false);
+
+    const acceptedEvent = Object.assign(new Event('beforeinstallprompt'), {
+      prompt: vi.fn().mockResolvedValue(undefined),
+      userChoice: Promise.resolve({ outcome: 'accepted' as const }),
+    });
+    act(() => {
+      window.dispatchEvent(acceptedEvent);
+    });
+    expect(result.current.isInstallable).toBe(true);
+
+    let outcome = false;
+    await act(async () => {
+      outcome = await result.current.promptInstall();
+    });
+    expect(outcome).toBe(true);
+    expect(result.current.isInstalled).toBe(true);
+    expect(result.current.isInstallable).toBe(false);
+
+    // Offline / online events
     act(() => {
       window.dispatchEvent(new Event('offline'));
     });
@@ -32,57 +53,37 @@ describe('pwaManager and usePwa hook', () => {
     expect(result.current.isOnline).toBe(true);
   });
 
-  it('provides promptInstall returning false when no deferredPrompt is active', async () => {
-    const { result } = renderHook(() => usePwa());
-    let res = false;
-    await act(async () => {
-      res = await result.current.promptInstall();
+  it('counts cached assets safely when caches API is present or absent', async () => {
+    vi.stubGlobal('caches', {
+      keys: vi.fn().mockResolvedValue(['toolnest-v5']),
+      open: vi.fn().mockResolvedValue({
+        keys: vi.fn().mockResolvedValue(['/index.html', '/app.js', '/sw.js']),
+      }),
     });
-    expect(res).toBe(false);
-  });
 
-  it('provides applyUpdate callback without crashing', () => {
-    const { result } = renderHook(() => usePwa());
-    expect(() => {
-      act(() => {
-        result.current.applyUpdate();
-      });
-    }).not.toThrow();
-  });
-
-  it('safely queries offline cache count and warmOfflineCache without CacheStorage', async () => {
-    const count = await getOfflineCacheAssetCount();
-    expect(count).toBeGreaterThanOrEqual(0);
+    expect(await getOfflineCacheAssetCount()).toBe(3);
 
     const warmRes = await warmOfflineCache();
-    expect(typeof warmRes.ok).toBe('boolean');
-    expect(typeof warmRes.cachedCount).toBe('number');
+    expect(warmRes).toEqual({ ok: true, cachedCount: 3 });
+
+    vi.stubGlobal('caches', {
+      keys: vi.fn().mockRejectedValue(new Error('storage disabled')),
+    });
+    expect(await getOfflineCacheAssetCount()).toBe(0);
   });
 
-  it('tracks installability, appinstalled state, and waiting SW updates', async () => {
+  it('returns false when promptInstall fails or has no deferred event', async () => {
     registerPwaServiceWorker();
     const { result } = renderHook(() => usePwa());
+    expect(await result.current.promptInstall()).toBe(false);
 
-    const promptMock = vi.fn().mockResolvedValue(undefined);
-    const installEvent = new Event('beforeinstallprompt') as Event & {
-      prompt: () => Promise<void>;
-      userChoice: Promise<{ outcome: 'accepted' | 'dismissed' }>;
-    };
-    installEvent.prompt = promptMock;
-    installEvent.userChoice = Promise.resolve({ outcome: 'accepted' });
-
+    const brokenEvent = Object.assign(new Event('beforeinstallprompt'), {
+      prompt: vi.fn().mockRejectedValue(new Error('Prompt blocked')),
+      userChoice: Promise.resolve({ outcome: 'dismissed' as const }),
+    });
     act(() => {
-      window.dispatchEvent(installEvent);
+      window.dispatchEvent(brokenEvent);
     });
-    expect(result.current.isInstallable).toBe(true);
-
-    let installed = false;
-    await act(async () => {
-      installed = await result.current.promptInstall();
-    });
-    expect(installed).toBe(true);
-    expect(result.current.isInstallable).toBe(false);
-    expect(result.current.isInstalled).toBe(true);
-    expect(typeof result.current.checkForUpdates).toBe('function');
+    expect(await result.current.promptInstall()).toBe(false);
   });
 });

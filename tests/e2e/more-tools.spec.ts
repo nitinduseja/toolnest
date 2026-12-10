@@ -50,4 +50,17 @@ test.describe('Core Tools E2E Workflows', () => {
     await page.getByRole('button', { name: 'Data Storage' }).click();
     await expect(page.getByText('Binary vs Decimal Storage:')).toBeVisible();
   });
+
+  test('compresses sample PDF document locally in PDF Merger & Splitter', async ({ page }) => {
+    await page.goto('/tools/pdf-merger-splitter');
+    await page.getByRole('button', { name: /Load Samples/i }).click();
+    await expect(page.getByRole('button', { name: /Merge Documents \(2\)/i })).toBeVisible();
+
+    await page.getByRole('button', { name: /Compress PDF/i }).click();
+    await expect(page.getByText('Sample-Report-Unoptimized.pdf')).toBeVisible();
+
+    await page.getByRole('button', { name: /Optimize & Compress/i }).click();
+    await expect(page.getByText(/Saved .* \(/i)).toBeVisible();
+    await expect(page.getByRole('button', { name: /Download Compressed PDF/i })).toBeVisible();
+  });
 });

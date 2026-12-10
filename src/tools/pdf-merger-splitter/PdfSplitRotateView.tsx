@@ -1,6 +1,12 @@
 import React, { useState, useMemo } from 'react';
 import { FileText, Scissors, RotateCw, Download, Loader2, Trash2 } from 'lucide-react';
-import { PdfFileItem, parsePageRanges, extractPdfPages, rotatePdfPages } from './pdfLogic';
+import {
+  PdfFileItem,
+  parsePageRanges,
+  extractPdfPages,
+  rotatePdfPages,
+  downloadPdfBytes,
+} from './pdfLogic';
 
 export interface PdfSplitRotateViewProps {
   file: PdfFileItem;
@@ -22,13 +28,7 @@ export const PdfSplitRotateView: React.FC<PdfSplitRotateViewProps> = ({ file, on
     try {
       setIsProcessing(true);
       const extractedBytes = await extractPdfPages(file.data, targetedIndices);
-      const blob = new Blob([new Uint8Array(extractedBytes)], { type: 'application/pdf' });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = `extracted-pages-${Date.now()}.pdf`;
-      a.click();
-      URL.revokeObjectURL(url);
+      downloadPdfBytes(extractedBytes, `extracted-pages-${Date.now()}.pdf`);
     } finally {
       setIsProcessing(false);
     }
@@ -38,13 +38,7 @@ export const PdfSplitRotateView: React.FC<PdfSplitRotateViewProps> = ({ file, on
     try {
       setIsProcessing(true);
       const rotatedBytes = await rotatePdfPages(file.data, targetedIndices, rotationAngle);
-      const blob = new Blob([new Uint8Array(rotatedBytes)], { type: 'application/pdf' });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = `rotated-document-${Date.now()}.pdf`;
-      a.click();
-      URL.revokeObjectURL(url);
+      downloadPdfBytes(rotatedBytes, `rotated-document-${Date.now()}.pdf`);
     } finally {
       setIsProcessing(false);
     }

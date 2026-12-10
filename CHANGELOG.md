@@ -5,6 +5,17 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.10.5] - 2026-12-10
+
+### Added
+
+- **Client-Side PDF Compression (`pdf-merger-splitter`)**: Added a `Compress PDF` mode powered by `pdfCompressLogic.ts` and `PdfCompressView.tsx`, supporting `Lossless Structure` (object-stream packing, orphan pruning via page repacking, max-level `fflate` `zlibSync` re-deflation), `Balanced` (`150 DPI / 72% JPEG`), and `Maximum` (`96 DPI / 48% JPEG`) presets, optional metadata stripping and interactive AcroForm flattening, size-regression fallback protection, and updated tool discovery metadata in `src/registry/advanced-tools.ts` plus `pdfLogic.ts` shared helpers (`formatPdfBytes`, `downloadPdfBytes`).
+- **Expanded Unit & E2E Coverage**: Added dedicated unit/component suites for `useGlobalShortcuts`, `pwaManager`, `requestExecutorLogic`, `pdfCompressLogic`, and `PdfDropZone`/`PdfMergeView`/`PdfSplitRotateView`/`PdfCompressView`, plus a Playwright PDF compression workflow test (`822` Vitest tests across `168` suites, `72.91%` lines / `70.54%` statements / `64.03%` branches V8 coverage, `74` Playwright E2E specs).
+
+### Changed
+
+- **Dependencies & Release Sync**: Upgraded `lucide-react` (`1.88.0` → `1.89.0`) and `vite` (`8.4.1` → `8.4.2`) with `0` `pnpm audit` advisories, and bumped release metadata to `2.10.5`.
+
 ## [2.10.4] - 2026-12-09
 
 ### Changed

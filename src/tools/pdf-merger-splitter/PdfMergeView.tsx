@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { ArrowUp, ArrowDown, Trash2, Download, Layers, Loader2 } from 'lucide-react';
-import { PdfFileItem, mergePdfDocuments } from './pdfLogic';
+import { PdfFileItem, mergePdfDocuments, formatPdfBytes, downloadPdfBytes } from './pdfLogic';
 import { PdfDropZone } from './PdfDropZone';
 
 export interface PdfMergeViewProps {
@@ -8,12 +8,6 @@ export interface PdfMergeViewProps {
   onAddFiles: (files: File[]) => void;
   onReorder: (newList: PdfFileItem[]) => void;
   onRemove: (id: string) => void;
-}
-
-function formatBytes(bytes: number): string {
-  if (bytes < 1024) return `${bytes} B`;
-  if (bytes < 1048576) return `${(bytes / 1024).toFixed(1)} KB`;
-  return `${(bytes / 1048576).toFixed(1)} MB`;
 }
 
 export const PdfMergeView: React.FC<PdfMergeViewProps> = ({
@@ -38,13 +32,7 @@ export const PdfMergeView: React.FC<PdfMergeViewProps> = ({
     try {
       setIsMerging(true);
       const mergedBytes = await mergePdfDocuments(files.map((f) => f.data));
-      const blob = new Blob([new Uint8Array(mergedBytes)], { type: 'application/pdf' });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = `merged-document-${Date.now()}.pdf`;
-      a.click();
-      URL.revokeObjectURL(url);
+      downloadPdfBytes(mergedBytes, `merged-document-${Date.now()}.pdf`);
     } finally {
       setIsMerging(false);
     }
@@ -95,7 +83,7 @@ export const PdfMergeView: React.FC<PdfMergeViewProps> = ({
                       {item.name}
                     </p>
                     <p className="text-[11px] text-outline">
-                      {formatBytes(item.size)} • {item.pageCount} pages
+                      {formatPdfBytes(item.size)} • {item.pageCount} pages
                     </p>
                   </div>
                 </div>

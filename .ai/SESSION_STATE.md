@@ -2,10 +2,14 @@
 
 ## Current Status
 
-- **Current Version**: 2.10.4
-- **Current Milestone**: CI Node 24 LTS Alignment & Dependency Maintenance
-- **Active Task**: Aligned CI (`node-version: 24`), upgraded `@types/node` (`24.19.4`), `typescript-eslint` (`8.75.0`), `lint-staged` (`17.7.0`), `fflate` (`0.8.4`), and `js-yaml` (`5.5.1`), verified `812` unit/component tests and `72` E2E specs cleanly
+- **Current Version**: 2.10.5
+- **Current Milestone**: Client-Side PDF Compression, Safe Updates & Coverage Expansion
+- **Active Task**: Added client-side PDF compression to `pdf-merger-splitter`, upgraded `lucide-react` (`1.89.0`) and `vite` (`8.4.2`), expanded coverage to `72.91%` lines across `822` tests, and verified `74` E2E specs
 - **Completed**:
+  - **PDF Compression, Coverage Push & Safe Updates (v2.10.5)**:
+    - Added `Compress PDF` mode (`pdfCompressLogic.ts` + `PdfCompressView.tsx`) to `pdf-merger-splitter` supporting `Lossless Structure`, `Balanced`, and `Maximum` presets, optional metadata stripping, interactive form flattening, and no-bloat fallback protection, while deduplicating `formatPdfBytes` / `downloadPdfBytes` in `pdfLogic.ts`.
+    - Expanded tests across `useGlobalShortcuts`, `pwaManager`, `requestExecutorLogic`, `pdfCompressLogic`, `PdfMergerSplitter`, and `tests/e2e/more-tools.spec.ts` (`822` Vitest tests across `168` suites, `72.91%` lines / `70.54%` statements / `64.03%` branches V8 coverage, `74` Playwright E2E specs).
+    - Upgraded `lucide-react` to `1.89.0` and `vite` to `8.4.2` (`0` `pnpm audit` advisories).
   - **CI Node 24 LTS & Dependency Maintenance (v2.10.4)**:
     - Updated `.github/workflows/ci.yml` (`validate` and `e2e` jobs) from `node-version: 22` to `24` LTS and upgraded `@types/node` (`24.19.4`), `fflate` (`0.8.4`), `js-yaml` (`5.5.1`), `lint-staged` (`17.7.0`), and `typescript-eslint` (`8.75.0`) (holding `typescript` at `6.0.3` until `typescript-eslint` supports TypeScript `7.x`).
     - Verified `166` Vitest suites (`812` tests, `71.27%` lines / `69.06%` statements V8 coverage), `72` Playwright E2E specs, `0` peer dependency issues, and `0` `pnpm audit` advisories.
@@ -91,8 +95,8 @@
 
 ## Verification Gates
 
-- Full suite of Playwright E2E tests passing on desktop and mobile (`72` tests, `pnpm test:e2e`)
-- 812 Vitest tests passing across 166 test suites (`71.27%` lines / `69.06%` statements V8 coverage, `pnpm test:coverage`)
+- Full suite of Playwright E2E tests passing on desktop and mobile (`74` tests, `pnpm test:e2e`)
+- 822 Vitest tests passing across 168 test suites (`72.91%` lines / `70.54%` statements V8 coverage, `pnpm test:coverage`)
 - 0 security advisories (`pnpm audit`)
 - 0 TypeScript errors (`tsc -b`)
 - 0 ESLint warnings (`eslint .`)
