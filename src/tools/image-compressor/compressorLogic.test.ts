@@ -1,4 +1,4 @@
-import { describe, it, expect } from 'vitest';
+import { describe, it, expect, vi, afterEach } from 'vitest';
 import {
   computeScaledDimensions,
   determineOutputMime,
@@ -6,10 +6,17 @@ import {
   calculateSavings,
   calculateTotalStats,
   getOutputFilename,
+  compressImageFile,
+  triggerBlobDownload,
+  createSampleImageFile,
 } from './compressorLogic';
 import { ImageFileItem } from './types';
 
 describe('compressorLogic', () => {
+  afterEach(() => {
+    vi.restoreAllMocks();
+    vi.useRealTimers();
+  });
   describe('computeScaledDimensions', () => {
     it('preserves dimensions when max limits are 0', () => {
       const res = computeScaledDimensions(1920, 1080, { maxW: 0, maxH: 0 });
@@ -135,6 +142,86 @@ describe('compressorLogic', () => {
       expect(getOutputFilename('photo.png', 'image/jpeg')).toBe('photo.jpg');
       expect(getOutputFilename('image.webp', 'image/png')).toBe('image.png');
       expect(getOutputFilename('sample.custom.jpg', 'original')).toBe('sample.custom.jpg');
+    });
+  });
+
+  describe('canvas compression, download, and sample generation', () => {
+    it('compresses decoded image files with scaling and grayscale filter', async () => {
+      vi.spyOn(URL, 'createObjectURL').mockReturnValue('blob:img');
+      const revokeSpy = vi.spyOn(URL, 'revokeObjectURL').mockImplementation(() => {});
+
+      class MockImage {
+        naturalWidth = 2000;
+        naturalHeight = 1000;
+        onload: (() => void) | null = null;
+        onerror: (() => void) | null = null;
+        set src(_v: string) {
+          queueMicrotask(() => this.onload?.());
+        }
+      }
+      vi.stubGlobal('Image', MockImage);
+
+      const mockCtx = {
+        filter: '',
+        drawImage: vi.fn(),
+        createLinearGradient: vi.fn(() => ({ addColorStop: vi.fn() })),
+        fillStyle: '',
+        fillRect: vi.fn(),
+        font: '',
+        fillText: vi.fn(),
+      };
+
+      let callCount = 0;
+      const origCreate = document.createElement.bind(document);
+      vi.spyOn(document, 'createElement').mockImplementation((tag: string) => {
+        if (tag === 'canvas') {
+          return {
+            width: 0,
+            height: 0,
+            getContext: () => mockCtx,
+            toBlob: (cb: (b: Blob | null) => void, mime?: string) => {
+              callCount += 1;
+              if (callCount === 1 && mime === 'image/webp') {
+                cb(null); // trigger fallback branch to image/jpeg
+                return;
+              }
+              cb(new Blob(['img'], { type: mime || 'image/jpeg' }));
+            },
+          } as unknown as HTMLCanvasElement;
+        }
+        return origCreate(tag);
+      });
+
+      const file = new File(['abc'], 'photo.png', { type: 'image/png' });
+      const res = await compressImageFile(file, {
+        quality: 0.8,
+        format: 'image/webp',
+        maxWidth: 1000,
+        maxHeight: 1000,
+        grayscale: true,
+      });
+
+      expect(res.width).toBe(1000);
+      expect(res.height).toBe(500);
+      expect(res.origWidth).toBe(2000);
+      expect(mockCtx.filter).toBe('grayscale(100%)');
+
+      const sample = await createSampleImageFile();
+      expect(sample.name).toBe('sample-banner.png');
+      expect(revokeSpy).not.toThrow();
+    });
+
+    it('triggers blob download and cleans up object URL', () => {
+      vi.useFakeTimers();
+      vi.spyOn(URL, 'createObjectURL').mockReturnValue('blob:dl');
+      const revokeSpy = vi.spyOn(URL, 'revokeObjectURL').mockImplementation(() => {});
+      const clickSpy = vi.spyOn(HTMLAnchorElement.prototype, 'click').mockImplementation(() => {});
+
+      triggerBlobDownload(new Blob(['hello']), 'out.webp');
+      expect(clickSpy).toHaveBeenCalled();
+
+      vi.advanceTimersByTime(1000);
+      expect(revokeSpy).toHaveBeenCalledWith('blob:dl');
     });
   });
 });

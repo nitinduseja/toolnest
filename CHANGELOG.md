@@ -5,6 +5,12 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.10.6] - 2026-12-14
+
+### Changed
+
+- **Dependency Updates & Coverage Expansion**: Upgraded `js-yaml` (`5.5.1` → `5.6.0`), `lucide-react` (`1.89.0` → `1.91.0`), `@testing-library/user-event` (`14.6.14` → `14.6.15`), `postcss` (`8.5.34` → `8.5.35`), `@playwright/test` (`1.65.2` → `1.66.0`), `eslint` (`10.16.0` → `10.17.0`), and `jsdom` (`31.0.1` → `31.2.0`) while holding `typescript` (`6.0.3`) and `@types/node` (`24.19.4`); expanded unit/component coverage across `faviconLogic`, `compressorLogic`, `SettingsPage`, and `document-scanner` (`828` Vitest tests across `168` suites, `74.43%` lines / `71.93%` statements / `64.73%` branches V8 coverage, `74` Playwright E2E specs, `0` `pnpm audit` advisories), and synced release metadata to `2.10.6`.
+
 ## [2.10.5] - 2026-12-10
 
 ### Added

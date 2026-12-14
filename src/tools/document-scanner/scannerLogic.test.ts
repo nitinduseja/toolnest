@@ -1,7 +1,12 @@
-import { describe, it, expect } from 'vitest';
+import { describe, it, expect, vi, afterEach } from 'vitest';
 import { getDefaultCorners, orderCorners, distance, Point } from './edgeDetectionLogic';
 import { computeDestDimensions, computeHomography } from './perspectiveLogic';
-import { applyScanFilters } from './filterLogic';
+import {
+  applyScanFilters,
+  rotateCanvasData,
+  filterImageDataUrl,
+  rotateDataUrl,
+} from './filterLogic';
 import { exportScannedPagesToPdf } from './pdfExportLogic';
 import { ScannedPageItem } from './scannerDb';
 import { classifyCameraError } from './cameraErrorLogic';
@@ -16,6 +21,10 @@ function makeMockImageData(width: number, height: number): ImageData {
 }
 
 describe('scannerLogic', () => {
+  afterEach(() => {
+    vi.restoreAllMocks();
+  });
+
   describe('edgeDetectionLogic', () => {
     it('computes Euclidean distance between points', () => {
       const p1: Point = { x: 0, y: 0 };
@@ -124,6 +133,51 @@ describe('scannerLogic', () => {
       const filtered = applyScanFilters(imgData, 'adaptive', { brightness: 0, contrast: 0 });
       expect(filtered.data[0]).toBe(0); // ink
       expect(filtered.data[4]).toBe(255); // background
+    });
+
+    it('applies magic color boost and brightness/contrast adjustments, and rotates canvases', async () => {
+      const imgData = makeMockImageData(1, 2);
+      imgData.data.set([200, 190, 180, 255, 30, 40, 50, 255]);
+      const magic = applyScanFilters(imgData, 'magic', { brightness: 10, contrast: 10 });
+      expect(magic.data[0]).toBeGreaterThanOrEqual(200);
+      expect(magic.data[3]).toBe(255);
+
+      const passthrough = await filterImageDataUrl('data:image/png;base64,AAA', 'original', {
+        brightness: 0,
+        contrast: 0,
+      });
+      expect(passthrough).toBe('data:image/png;base64,AAA');
+
+      const fakeCanvas = { width: 100, height: 200 } as HTMLCanvasElement;
+      expect(rotateCanvasData(fakeCanvas, 360)).toBe(fakeCanvas);
+
+      const rotatedCtx = { translate: vi.fn(), rotate: vi.fn(), drawImage: vi.fn() };
+      vi.spyOn(document, 'createElement').mockImplementation(() => {
+        return {
+          width: 0,
+          height: 0,
+          getContext: () => rotatedCtx,
+          toDataURL: () => 'data:image/jpeg;base64,rotated',
+        } as unknown as HTMLCanvasElement;
+      });
+      const r90 = rotateCanvasData(fakeCanvas, 90);
+      expect(r90.width).toBe(200);
+      expect(r90.height).toBe(100);
+
+      class MockImg {
+        width = 80;
+        height = 40;
+        crossOrigin = '';
+        onload: (() => void) | null = null;
+        onerror: (() => void) | null = null;
+        set src(_v: string) {
+          queueMicrotask(() => this.onload?.());
+        }
+      }
+      vi.stubGlobal('Image', MockImg);
+      expect(await rotateDataUrl('data:image/png;base64,AAA', 90)).toBe(
+        'data:image/jpeg;base64,rotated'
+      );
     });
   });
 

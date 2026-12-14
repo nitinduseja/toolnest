@@ -3,6 +3,7 @@ import { render, screen, fireEvent, waitFor } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
 import { ThemeProvider } from '@/features/theme/ThemeProvider';
 import * as downloadHelpers from '@/lib/downloads';
+import * as backupLogic from '@/lib/backup/workspaceBackupLogic';
 import { SettingsPage } from './SettingsPage';
 
 const auditMocks = vi.hoisted(() => ({
@@ -62,5 +63,51 @@ describe('SettingsPage', () => {
 
     fireEvent.click(screen.getByRole('button', { name: 'Reset Data' }));
     expect(screen.getByText('All local storage reset successfully.')).toBeInTheDocument();
+  });
+
+  it('imports valid universal backup and displays errors on malformed backup or failed export', async () => {
+    vi.spyOn(window, 'confirm').mockReturnValue(false);
+
+    const { container } = render(
+      <MemoryRouter>
+        <ThemeProvider>
+          <SettingsPage />
+        </ThemeProvider>
+      </MemoryRouter>
+    );
+
+    await waitFor(() => expect(auditMocks.runStorageAudit).toHaveBeenCalled());
+
+    const input = container.querySelector('input[type="file"]') as HTMLInputElement;
+    const validFile = {
+      name: 'backup.json',
+      text: async () =>
+        JSON.stringify({
+          settings: { theme: 'light', favorites: ['json-formatter'] },
+        }),
+    } as unknown as File;
+
+    fireEvent.change(input, { target: { files: [validFile] } });
+    await screen.findByText(/Restored: 1 scans, 2 collections, 1 envs, 1 workspaces\./i);
+    expect(localStorage.getItem('toolnest_theme')).toBe('"light"');
+
+    // Cancel Reset Data does nothing
+    fireEvent.click(screen.getByRole('button', { name: 'Reset Data' }));
+    expect(screen.queryByText('All local storage reset successfully.')).not.toBeInTheDocument();
+
+    // Malformed backup shows error banner
+    const badFile = {
+      name: 'bad.json',
+      text: async () => 'not-valid-json',
+    } as unknown as File;
+    fireEvent.change(input, { target: { files: [badFile] } });
+    await waitFor(() => {
+      expect(screen.queryByText(/Restored:/i)).not.toBeInTheDocument();
+    });
+
+    // Export error path
+    vi.mocked(backupLogic.createUniversalBackupPayload).mockRejectedValueOnce(new Error('boom'));
+    fireEvent.click(screen.getByRole('button', { name: 'Export Backup' }));
+    await screen.findByText('Failed to generate backup.');
   });
 });
