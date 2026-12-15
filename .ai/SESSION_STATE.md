@@ -2,10 +2,13 @@
 
 ## Current Status
 
-- **Current Version**: 2.10.6
-- **Current Milestone**: Dependency Maintenance & Test Coverage Push
-- **Active Task**: Upgraded safe runtime/dev dependencies (`js-yaml` `5.6.0`, `lucide-react` `1.91.0`, `eslint` `10.17.0`, `@playwright/test` `1.66.0`, `jsdom` `31.2.0`, `postcss` `8.5.35`, `@testing-library/user-event` `14.6.15`) and expanded coverage to `74.43%` lines (`828` tests, `74` E2E specs)
+- **Current Version**: 2.10.7
+- **Current Milestone**: DevDependencies Maintenance & IndexedDB/UI Coverage Push
+- **Active Task**: Upgraded `@types/papaparse` (`5.5.3`), `prettier` (`3.10.3`), and `jsdom` (`31.3.0`), added IndexedDB and image-compressor UI tests, and reached `75.93%` line coverage across `833` Vitest tests and `74` E2E specs
 - **Completed**:
+  - **DevDependencies Maintenance & IndexedDB/UI Coverage Push (v2.10.7)**:
+    - Upgraded `@types/papaparse` (`5.5.3`), `prettier` (`3.10.3`), and `jsdom` (`31.3.0`) while holding `@types/node` (`24.19.4`) and `typescript` (`6.0.3`).
+    - Added `src/tools/rest-api-client/apiStorage.test.ts`, `src/tools/document-scanner/scannerDb.test.ts`, and expanded `src/tools/image-compressor/ImageCompressor.test.tsx` (`ImageListTable`, `ImageComparisonModal`), reaching `75.93%` lines / `73.47%` statements / `65.40%` branches across `833` Vitest tests (`170` suites) and `74` Playwright E2E specs with `0` `pnpm audit` advisories.
   - **Dependency Maintenance & Coverage Push (v2.10.6)**:
     - Upgraded `js-yaml` (`5.6.0`), `lucide-react` (`1.91.0`), `@testing-library/user-event` (`14.6.15`), `postcss` (`8.5.35`), `@playwright/test` (`1.66.0`), `eslint` (`10.17.0`), and `jsdom` (`31.2.0`) while holding `@types/node` (`24.19.4`) and `typescript` (`6.0.3`).
     - Expanded tests across `faviconLogic.test.ts`, `compressorLogic.test.ts`, `SettingsPage.test.tsx`, and `scannerLogic.test.ts` (`828` Vitest tests across `168` suites, `74.43%` lines / `71.93%` statements / `64.73%` branches V8 coverage, `74` Playwright E2E specs, `0` `pnpm audit` advisories).
@@ -99,7 +102,7 @@
 ## Verification Gates
 
 - Full suite of Playwright E2E tests passing on desktop and mobile (`74` tests, `pnpm test:e2e`)
-- 828 Vitest tests passing across 168 test suites (`74.43%` lines / `71.93%` statements V8 coverage, `pnpm test:coverage`)
+- 833 Vitest tests passing across 170 test suites (`75.93%` lines / `73.47%` statements V8 coverage, `pnpm test:coverage`)
 - 0 security advisories (`pnpm audit`)
 - 0 TypeScript errors (`tsc -b`)
 - 0 ESLint warnings (`eslint .`)

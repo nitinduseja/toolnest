@@ -5,6 +5,12 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.10.7] - 2026-12-15
+
+### Changed
+
+- **DevDependencies Maintenance & IndexedDB/Image-Compressor Coverage**: Upgraded `@types/papaparse` (`5.5.2` → `5.5.3`), `prettier` (`3.10.2` → `3.10.3`), and `jsdom` (`31.2.0` → `31.3.0`) while keeping `@types/node` (`24.19.4`) and `typescript` (`6.0.3`); added IndexedDB persistence tests (`apiStorage.test.ts`, `scannerDb.test.ts`) and expanded `ImageCompressor.test.tsx` (`ImageListTable` + `ImageComparisonModal`) bringing V8 coverage to `75.93%` lines / `73.47%` statements / `65.40%` branches across `833` Vitest tests (`170` suites) and `74` Playwright E2E specs (`0` `pnpm audit` advisories), and synced release metadata to `2.10.7`.
+
 ## [2.10.6] - 2026-12-14
 
 ### Changed
