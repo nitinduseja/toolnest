@@ -1,6 +1,7 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { render, screen, fireEvent, waitFor } from '@testing-library/react';
 import { HashGeneratorTool } from './index';
+import { FileChecksumHasher } from './FileChecksumHasher';
 
 describe('HashGeneratorTool', () => {
   beforeEach(() => {
@@ -39,5 +40,56 @@ describe('HashGeneratorTool', () => {
 
     fireEvent.click(screen.getByRole('button', { name: /File Checksum/i }));
     expect(screen.queryByLabelText('Secret Key')).not.toBeInTheDocument();
+  });
+
+  it('renders FileChecksumHasher upload, drop, checksum display, error, and copy states', () => {
+    const handleFileProcess = vi.fn();
+    const handleCopyHash = vi.fn();
+    const file = new File(['abc'], 'archive.zip', { type: 'application/zip' });
+
+    const { container, rerender } = render(
+      <FileChecksumHasher
+        selectedFile={null}
+        handleFileProcess={handleFileProcess}
+        fileLoading={false}
+        fileError={null}
+        fileHashes={{}}
+        formatHash={(v) => v}
+        handleCopyHash={handleCopyHash}
+        copiedId={null}
+      />
+    );
+
+    const input = container.querySelector('input[type="file"]')!;
+    fireEvent.change(input, { target: { files: [file] } });
+    expect(handleFileProcess).toHaveBeenCalledWith(file);
+
+    const dropzone = screen.getByText(/Click or drag a file here/i).parentElement!;
+    fireEvent.dragOver(dropzone);
+    fireEvent.drop(dropzone, { dataTransfer: { files: [file] } });
+    expect(handleFileProcess).toHaveBeenCalledTimes(2);
+
+    rerender(
+      <FileChecksumHasher
+        selectedFile={file}
+        handleFileProcess={handleFileProcess}
+        fileLoading={false}
+        fileError="File read failed"
+        fileHashes={{ 'SHA-256': 'deadbeef', 'SHA-512': 'cafebabe', 'SHA-1': '' }}
+        formatHash={(v) => v.toUpperCase()}
+        handleCopyHash={handleCopyHash}
+        copiedId="file-SHA-256"
+      />
+    );
+
+    expect(screen.getByText('archive.zip')).toBeInTheDocument();
+    expect(screen.getByText('File read failed')).toBeInTheDocument();
+    expect(screen.getByText('DEADBEEF')).toBeInTheDocument();
+    expect(screen.getByText('Copied')).toBeInTheDocument();
+    expect(screen.getByText('Calculating...')).toBeInTheDocument();
+
+    const copyBtns = screen.getAllByRole('button');
+    fireEvent.click(copyBtns[1]);
+    expect(handleCopyHash).toHaveBeenCalledWith('file-SHA-512', 'cafebabe');
   });
 });

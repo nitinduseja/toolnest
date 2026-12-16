@@ -54,7 +54,7 @@ export const CollectionsList: React.FC<CollectionsListProps> = ({
   );
 
   const toggleFolder = (name: string) => {
-    setExpandedFolders((prev) => ({ ...prev, [name]: !prev[name] }));
+    setExpandedFolders((prev) => ({ ...prev, [name]: prev[name] === false }));
   };
 
   const handleSave = () => {

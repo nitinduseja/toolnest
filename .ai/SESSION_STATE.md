@@ -2,10 +2,14 @@
 
 ## Current Status
 
-- **Current Version**: 2.10.7
-- **Current Milestone**: DevDependencies Maintenance & IndexedDB/UI Coverage Push
-- **Active Task**: Upgraded `@types/papaparse` (`5.5.3`), `prettier` (`3.10.3`), and `jsdom` (`31.3.0`), added IndexedDB and image-compressor UI tests, and reached `75.93%` line coverage across `833` Vitest tests and `74` E2E specs
+- **Current Version**: 2.10.8
+- **Current Milestone**: Dependency Maintenance, Semver Audit Fix & 80%+ Coverage Push
+- **Active Task**: Upgraded `papaparse` (`5.7.2`), `@types/react` (`19.3.4`), `typescript-eslint` (`8.76.0`), and `vite` (`8.4.3`), added `semver` overrides (`0` `pnpm audit` advisories), fixed `CollectionsList` folder collapse toggle, and reached `80.65%` line coverage across `854` Vitest tests (`175` suites) and `74` Playwright E2E specs
 - **Completed**:
+  - **Dependency Maintenance, Semver Audit Fix & 80%+ Coverage Push (v2.10.8)**:
+    - Upgraded `papaparse` (`5.7.2`), `@types/react` (`19.3.4`), `typescript-eslint` (`8.76.0`), and `vite` (`8.4.3`) while holding `@types/node` (`24.19.4`) and `typescript` (`6.0.3`), and added `semver` overrides in `pnpm-workspace.yaml` (`~6.3.2` / `>=7.8.6`, `0` `pnpm audit` advisories).
+    - Fixed `CollectionsList.tsx` `toggleFolder` so default-open folders collapse on the first click.
+    - Added `RestApiModals.test.tsx`, `scannerHelpers.test.ts`, `ScannerOverlayModals.test.tsx`, `ScannerCaptureModals.test.tsx`, `canvasRenderer.test.ts`, and expanded `Glassmorphism.test.tsx`, `HashGenerator.test.tsx`, and `Base64Image.test.tsx` (`854` Vitest tests across `175` suites, `80.65%` lines / `77.86%` statements / `69.31%` branches, `74` Playwright E2E specs).
   - **DevDependencies Maintenance & IndexedDB/UI Coverage Push (v2.10.7)**:
     - Upgraded `@types/papaparse` (`5.5.3`), `prettier` (`3.10.3`), and `jsdom` (`31.3.0`) while holding `@types/node` (`24.19.4`) and `typescript` (`6.0.3`).
     - Added `src/tools/rest-api-client/apiStorage.test.ts`, `src/tools/document-scanner/scannerDb.test.ts`, and expanded `src/tools/image-compressor/ImageCompressor.test.tsx` (`ImageListTable`, `ImageComparisonModal`), reaching `75.93%` lines / `73.47%` statements / `65.40%` branches across `833` Vitest tests (`170` suites) and `74` Playwright E2E specs with `0` `pnpm audit` advisories.
@@ -102,7 +106,7 @@
 ## Verification Gates
 
 - Full suite of Playwright E2E tests passing on desktop and mobile (`74` tests, `pnpm test:e2e`)
-- 833 Vitest tests passing across 170 test suites (`75.93%` lines / `73.47%` statements V8 coverage, `pnpm test:coverage`)
+- 854 Vitest tests passing across 175 test suites (`80.65%` lines / `77.86%` statements V8 coverage, `pnpm test:coverage`)
 - 0 security advisories (`pnpm audit`)
 - 0 TypeScript errors (`tsc -b`)
 - 0 ESLint warnings (`eslint .`)

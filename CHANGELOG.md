@@ -5,6 +5,16 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.10.8] - 2026-12-16
+
+### Fixed
+
+- **REST API Collection Folder Toggle (`CollectionsList.tsx`)**: Fixed `toggleFolder` state inversion so default-expanded collection folders collapse cleanly on the first click (`prev[name] === false`) instead of requiring two clicks.
+
+### Changed
+
+- **Dependency Maintenance, Security Overrides & 80%+ Test Coverage**: Upgraded `papaparse` (`5.7.1` → `5.7.2`), `@types/react` (`19.3.3` → `19.3.4`), `typescript-eslint` (`8.75.0` → `8.76.0`), and `vite` (`8.4.2` → `8.4.3`), added `semver` overrides (`~6.3.2` and `>=7.8.6`) in `pnpm-workspace.yaml` (`0` `pnpm audit` advisories) while holding `@types/node` (`24.19.4`) and `typescript` (`6.0.3`), and added unit/UI tests across `rest-api-client` (`RestApiModals.test.tsx`), `document-scanner` (`scannerHelpers.test.ts`, `ScannerOverlayModals.test.tsx`, `ScannerCaptureModals.test.tsx`), `code-to-image` (`canvasRenderer.test.ts`), `glassmorphism-generator`, `hash-generator`, and `base64-image` — reaching `80.65%` lines / `77.86%` statements / `69.31%` branches across `854` Vitest tests (`175` suites) and `74` Playwright E2E specs, and synced release metadata to `2.10.8`.
+
 ## [2.10.7] - 2026-12-15
 
 ### Changed
