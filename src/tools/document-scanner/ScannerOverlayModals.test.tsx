@@ -3,6 +3,8 @@ import { render, screen, fireEvent } from '@testing-library/react';
 import { MagnifierLoupe } from './MagnifierLoupe';
 import { PageStampOverlay } from './PageStampOverlay';
 import { SignaturePadModal } from './SignaturePadModal';
+import { PageThumbnailsStrip } from './PageThumbnailsStrip';
+import type { ScannedPageItem } from './scannerDb';
 
 function makeMockCtx() {
   return {
@@ -179,5 +181,77 @@ describe('SignaturePadModal', () => {
     fireEvent.click(applyBtn);
     expect(onSave).toHaveBeenCalledWith('data:image/png;base64,SIGNED');
     expect(onClose).toHaveBeenCalled();
+  });
+});
+
+describe('PageThumbnailsStrip', () => {
+  const pages: ScannedPageItem[] = [
+    {
+      id: 'p1',
+      originalDataUrl: 'data:image/png;base64,P1',
+      processedDataUrl: 'data:image/png;base64,P1P',
+      rotation: 0,
+      filter: 'original',
+      brightness: 100,
+      contrast: 100,
+    },
+    {
+      id: 'p2',
+      originalDataUrl: 'data:image/png;base64,P2',
+      processedDataUrl: 'data:image/png;base64,P2P',
+      rotation: 0,
+      filter: 'magic',
+      brightness: 100,
+      contrast: 100,
+    },
+  ];
+
+  it('selects, reorders, duplicates, deletes pages, and triggers camera/upload', () => {
+    const onSelect = vi.fn();
+    const onReorder = vi.fn();
+    const onDuplicate = vi.fn();
+    const onDelete = vi.fn();
+    const onOpenCam = vi.fn();
+    const onUploadClick = vi.fn();
+
+    render(
+      <PageThumbnailsStrip
+        pages={pages}
+        activeId="p1"
+        onSelect={onSelect}
+        onReorder={onReorder}
+        onDuplicate={onDuplicate}
+        onDelete={onDelete}
+        onOpenCam={onOpenCam}
+        onUploadClick={onUploadClick}
+      />
+    );
+
+    expect(screen.getByText('Document Pages (2)')).toBeInTheDocument();
+    fireEvent.click(screen.getByTitle('Scan new page with camera'));
+    expect(onOpenCam).toHaveBeenCalledTimes(1);
+
+    fireEvent.click(screen.getByTitle('Upload image as new page'));
+    fireEvent.click(screen.getByRole('button', { name: /Add Page/i }));
+    expect(onUploadClick).toHaveBeenCalledTimes(2);
+
+    fireEvent.click(screen.getByAltText('Page 2'));
+    expect(onSelect).toHaveBeenCalledWith('p2');
+
+    // Page 1 action buttons: [left(disabled), duplicate, delete, right]
+    const p1Card = screen.getByAltText('Page 1').parentElement!;
+    const p1Buttons = p1Card.querySelectorAll('button');
+    fireEvent.click(p1Buttons[1]);
+    expect(onDuplicate).toHaveBeenCalledWith('p1');
+
+    fireEvent.click(p1Buttons[2]);
+    expect(onDelete).toHaveBeenCalledWith('p1');
+
+    fireEvent.click(p1Buttons[3]);
+    expect(onReorder).toHaveBeenCalledWith([pages[1], pages[0]]);
+
+    const p2Card = screen.getByAltText('Page 2').parentElement!;
+    fireEvent.click(p2Card.querySelectorAll('button')[0]);
+    expect(onReorder).toHaveBeenCalledWith([pages[1], pages[0]]);
   });
 });

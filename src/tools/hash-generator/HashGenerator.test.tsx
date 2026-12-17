@@ -92,4 +92,22 @@ describe('HashGeneratorTool', () => {
     fireEvent.click(copyBtns[1]);
     expect(handleCopyHash).toHaveBeenCalledWith('file-SHA-512', 'cafebabe');
   });
+
+  it('computes HMAC-SHA256/SHA-512 in HmacHasher and copies result', async () => {
+    const writeText = vi.spyOn(navigator.clipboard, 'writeText').mockResolvedValue(undefined);
+    render(<HashGeneratorTool />);
+
+    fireEvent.click(screen.getByRole('button', { name: /HMAC Generator/i }));
+    fireEvent.change(screen.getByLabelText('Secret Key'), { target: { value: 'top-secret' } });
+    fireEvent.change(screen.getByLabelText('Message Payload'), { target: { value: 'payload' } });
+    fireEvent.change(screen.getByLabelText('HMAC Algorithm'), { target: { value: 'SHA-512' } });
+
+    await waitFor(() => {
+      expect(screen.getByRole('button', { name: /Copy HMAC/i })).toBeEnabled();
+    });
+
+    fireEvent.click(screen.getByRole('button', { name: /Copy HMAC/i }));
+    await screen.findByText('Copied');
+    expect(writeText).toHaveBeenCalled();
+  });
 });

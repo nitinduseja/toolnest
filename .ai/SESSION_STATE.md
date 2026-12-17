@@ -2,10 +2,13 @@
 
 ## Current Status
 
-- **Current Version**: 2.10.8
-- **Current Milestone**: Dependency Maintenance, Semver Audit Fix & 80%+ Coverage Push
-- **Active Task**: Upgraded `papaparse` (`5.7.2`), `@types/react` (`19.3.4`), `typescript-eslint` (`8.76.0`), and `vite` (`8.4.3`), added `semver` overrides (`0` `pnpm audit` advisories), fixed `CollectionsList` folder collapse toggle, and reached `80.65%` line coverage across `854` Vitest tests (`175` suites) and `74` Playwright E2E specs
+- **Current Version**: 2.10.9
+- **Current Milestone**: Dependency Maintenance & 82%+ UI Coverage Push
+- **Active Task**: Upgraded `vite` (`8.4.4`) and `lucide-react` (`1.92.0`), expanded UI tests across `image-compressor`, `document-scanner`, `box-shadow-generator`, `code-to-image`, `rest-api-client`, `hash-generator`, and `qr-generator`, and reached `82.31%` line coverage across `864` Vitest tests (`177` suites) and `74` Playwright E2E specs
 - **Completed**:
+  - **Dependency Maintenance & 82%+ UI Coverage Push (v2.10.9)**:
+    - Upgraded `vite` (`8.4.3` → `8.4.4`) and `lucide-react` (`1.91.0` → `1.92.0`) while holding `@types/node` (`24.19.4`) and `typescript` (`6.0.3`), with `0` `pnpm audit` advisories.
+    - Added `ImageCompressorWorkflow.test.tsx` (`ImageCompressorTool` + `ImageDropZone`) and `RestApiEditors.test.tsx` (`QueryParamsEditor` + `WebhookSignerModal`), and expanded `ScannerOverlayModals.test.tsx` (`PageThumbnailsStrip`), `BoxShadowGenerator.test.tsx` (`ShadowLayerCard`), `CodeToImage.test.tsx` (`CodePreviewStage`), `HashGenerator.test.tsx` (`HmacHasher`), and `QrGenerator.test.tsx` (`QrOptionsPanel`) (`864` Vitest tests across `177` suites, `82.31%` lines / `79.58%` statements / `70.59%` branches, `74` Playwright E2E specs).
   - **Dependency Maintenance, Semver Audit Fix & 80%+ Coverage Push (v2.10.8)**:
     - Upgraded `papaparse` (`5.7.2`), `@types/react` (`19.3.4`), `typescript-eslint` (`8.76.0`), and `vite` (`8.4.3`) while holding `@types/node` (`24.19.4`) and `typescript` (`6.0.3`), and added `semver` overrides in `pnpm-workspace.yaml` (`~6.3.2` / `>=7.8.6`, `0` `pnpm audit` advisories).
     - Fixed `CollectionsList.tsx` `toggleFolder` so default-open folders collapse on the first click.
@@ -106,7 +109,7 @@
 ## Verification Gates
 
 - Full suite of Playwright E2E tests passing on desktop and mobile (`74` tests, `pnpm test:e2e`)
-- 854 Vitest tests passing across 175 test suites (`80.65%` lines / `77.86%` statements V8 coverage, `pnpm test:coverage`)
+- 864 Vitest tests passing across 177 test suites (`82.31%` lines / `79.58%` statements V8 coverage, `pnpm test:coverage`)
 - 0 security advisories (`pnpm audit`)
 - 0 TypeScript errors (`tsc -b`)
 - 0 ESLint warnings (`eslint .`)

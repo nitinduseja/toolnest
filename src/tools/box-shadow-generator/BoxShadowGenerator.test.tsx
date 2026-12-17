@@ -42,4 +42,31 @@ describe('BoxShadowGeneratorTool', () => {
 
     expect(screen.getByText(/--custom-box-shadow:/i)).toBeInTheDocument();
   });
+
+  it('edits ShadowLayerCard controls, toggles visibility and inset, and deletes a layer', () => {
+    const { container } = render(<BoxShadowGeneratorTool />);
+
+    fireEvent.click(screen.getAllByTitle('Disable layer')[0]);
+    expect(screen.getByTitle('Enable layer')).toBeInTheDocument();
+
+    const insetCheckboxes = screen.getAllByRole('checkbox', { name: /Inset/i });
+    fireEvent.click(insetCheckboxes[0]);
+    expect(screen.getByText('INSET')).toBeInTheDocument();
+
+    const rangeInputs = container.querySelectorAll('input[type="range"]');
+    fireEvent.change(rangeInputs[0], { target: { value: '12' } });
+    fireEvent.change(rangeInputs[1], { target: { value: '24' } });
+    fireEvent.change(rangeInputs[2], { target: { value: '36' } });
+    fireEvent.change(rangeInputs[3], { target: { value: '8' } });
+    fireEvent.change(rangeInputs[4], { target: { value: '75' } });
+
+    const colorInputs = container.querySelectorAll('input[type="color"]');
+    fireEvent.change(colorInputs[0], { target: { value: '#ff00aa' } });
+
+    const hexInput = container.querySelector('input[type="text"]')!;
+    fireEvent.change(hexInput, { target: { value: '#00ffaa' } });
+
+    fireEvent.click(screen.getAllByTitle('Delete layer')[0]);
+    expect(screen.getByText(/Shadow Layers \(1\)/i)).toBeInTheDocument();
+  });
 });
