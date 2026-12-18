@@ -1,4 +1,4 @@
-import { render, screen, fireEvent } from '@testing-library/react';
+import { render, screen, fireEvent, act, waitFor } from '@testing-library/react';
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { ColorPaletteTool } from './index';
 
@@ -52,5 +52,59 @@ describe('ColorPaletteTool Component', () => {
     const closeBtn = screen.getByRole('button', { name: /close export modal/i });
     fireEvent.click(closeBtn);
     expect(screen.queryByText('Export Color Palette')).not.toBeInTheDocument();
+  });
+
+  it('extracts palette from uploaded image, changes palette size, and copies swatch hex', async () => {
+    let createdImg: {
+      onload: (() => void) | null;
+      width: number;
+      height: number;
+      src: string;
+    } | null = null;
+    vi.spyOn(globalThis, 'Image').mockImplementation(function MockImg() {
+      const img = {
+        width: 400,
+        height: 200,
+        crossOrigin: '',
+        onload: null as (() => void) | null,
+        set src(_v: string) {},
+      };
+      createdImg = img;
+      return img as unknown as HTMLImageElement;
+    });
+    const ctx = {
+      drawImage: vi.fn(),
+      getImageData: vi.fn(() => ({
+        width: 300,
+        height: 150,
+        data: new Uint8ClampedArray(300 * 150 * 4).fill(200),
+      })),
+    } as unknown as CanvasRenderingContext2D;
+    vi.spyOn(HTMLCanvasElement.prototype, 'getContext').mockReturnValue(ctx);
+
+    const { container } = render(<ColorPaletteTool />);
+    const fileInput = container.querySelector('input[type="file"]') as HTMLInputElement;
+    const imgFile = new File(['pngdata'], 'photo.png', { type: 'image/png' });
+
+    fireEvent.change(fileInput, { target: { files: [imgFile] } });
+    await screen.findByText('Image loaded successfully');
+
+    expect(createdImg).not.toBeNull();
+    act(() => {
+      createdImg!.onload?.();
+    });
+
+    await waitFor(() => expect(ctx.getImageData).toHaveBeenCalled());
+
+    fireEvent.click(screen.getByRole('button', { name: '8' }));
+    act(() => {
+      createdImg!.onload?.();
+    });
+
+    const hexElements = screen.getAllByText(/^#[0-9A-F]{6}$/i);
+    fireEvent.click(hexElements[0]);
+    expect(navigator.clipboard.writeText).toHaveBeenCalled();
+
+    vi.restoreAllMocks();
   });
 });

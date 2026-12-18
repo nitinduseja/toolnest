@@ -37,4 +37,31 @@ describe('CssAnimationBuilder Component', () => {
     fireEvent.click(screen.getByText('Pause'));
     expect(screen.getByText('Play')).toBeInTheDocument();
   });
+
+  it('selects keyframe steps, updates KeyframeTimeline sliders, and deletes added steps', () => {
+    const { container } = render(<CssAnimationBuilderTool />);
+
+    fireEvent.click(screen.getByText('Add Step'));
+    expect(screen.getByText('Keyframe Steps (4)')).toBeInTheDocument();
+
+    fireEvent.click(screen.getAllByRole('button', { name: '50%' })[0]);
+    expect(screen.getByText('Editing Keyframe: 50%')).toBeInTheDocument();
+
+    // Update KeyframeTimeline sliders (first 6 range inputs are inside KeyframeTimeline? Let's locate within Editing Keyframe card)
+    const timelineCard = screen.getByText('Editing Keyframe: 50%').closest('.space-y-3')!;
+    const sliders = timelineCard.querySelectorAll('input[type="range"]');
+    expect(sliders.length).toBe(6);
+
+    fireEvent.change(sliders[0], { target: { value: '60' } });
+    fireEvent.change(sliders[1], { target: { value: '25' } });
+    fireEvent.change(sliders[2], { target: { value: '-15' } });
+    fireEvent.change(sliders[3], { target: { value: '1.25' } });
+    fireEvent.change(sliders[4], { target: { value: '45' } });
+    fireEvent.change(sliders[5], { target: { value: '0.8' } });
+
+    expect(screen.getByText('Editing Keyframe: 60%')).toBeInTheDocument();
+    fireEvent.click(screen.getByRole('button', { name: /Delete Step/i }));
+    expect(screen.getByText('Keyframe Steps (3)')).toBeInTheDocument();
+    expect(container).toBeInTheDocument();
+  });
 });

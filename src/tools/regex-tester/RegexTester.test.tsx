@@ -1,4 +1,4 @@
-import { describe, it, expect } from 'vitest';
+import { describe, it, expect, vi } from 'vitest';
 import { render, screen, fireEvent } from '@testing-library/react';
 import { RegexTesterTool } from './index';
 
@@ -32,5 +32,23 @@ describe('RegexTesterTool', () => {
 
     fireEvent.click(screen.getByRole('button', { name: 'Clear Text' }));
     expect(screen.getByText('0 matches')).toBeInTheDocument();
+  });
+
+  it('updates replacement inputs and copies substituted output in RegexReplacePanel', async () => {
+    const writeText = vi.spyOn(navigator.clipboard, 'writeText').mockResolvedValue(undefined);
+    render(<RegexTesterTool />);
+
+    fireEvent.click(screen.getByRole('button', { name: /Substitution \/ Replace/i }));
+    fireEvent.change(screen.getByPlaceholderText('Type test string...'), {
+      target: { value: 'Contact dev@toolnest.app now' },
+    });
+    fireEvent.change(screen.getByPlaceholderText('Replacement string...'), {
+      target: { value: '[HIDDEN]' },
+    });
+
+    expect(screen.getByText('Contact [HIDDEN] now')).toBeInTheDocument();
+    fireEvent.click(screen.getByRole('button', { name: /Copy Result/i }));
+    await screen.findByText('Copied');
+    expect(writeText).toHaveBeenCalledWith('Contact [HIDDEN] now');
   });
 });

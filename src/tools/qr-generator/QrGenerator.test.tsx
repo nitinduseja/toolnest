@@ -64,4 +64,46 @@ describe('QrGeneratorTool', () => {
     expect(screen.getByText('#f5f5f5')).toBeInTheDocument();
     await waitFor(() => expect(screen.getByAltText('Generated QR Code')).toBeInTheDocument());
   });
+
+  it('fills Wi-Fi, vCard, and Email template forms cleanly', async () => {
+    const { container } = render(<QrGeneratorTool />);
+
+    fireEvent.click(screen.getByRole('button', { name: /Wi-Fi Network/i }));
+    fireEvent.change(screen.getByPlaceholderText('e.g. MyOffice_5G'), {
+      target: { value: 'StudioNet' },
+    });
+    fireEvent.change(screen.getByPlaceholderText('Network password'), {
+      target: { value: 'pass1234' },
+    });
+    fireEvent.change(container.querySelector('select')!, { target: { value: 'WEP' } });
+    fireEvent.click(screen.getByRole('checkbox'));
+    await screen.findByAltText('Generated QR Code');
+
+    fireEvent.click(screen.getByRole('button', { name: /Contact Card \(vCard\)/i }));
+    fireEvent.change(screen.getByPlaceholderText('John'), { target: { value: 'Ada' } });
+    fireEvent.change(screen.getByPlaceholderText('Doe'), { target: { value: 'Lovelace' } });
+    fireEvent.change(screen.getByPlaceholderText('Company or Studio'), {
+      target: { value: 'Analytical Engine' },
+    });
+    fireEvent.change(screen.getByPlaceholderText('+1 555-0199'), {
+      target: { value: '+1 555-0100' },
+    });
+    fireEvent.change(screen.getByPlaceholderText('john.doe@example.com'), {
+      target: { value: 'ada@example.com' },
+    });
+    await screen.findByAltText('Generated QR Code');
+
+    fireEvent.click(screen.getByRole('button', { name: /Email Draft/i }));
+    fireEvent.change(screen.getByPlaceholderText('recipient@example.com'), {
+      target: { value: 'team@example.com' },
+    });
+    fireEvent.change(screen.getByPlaceholderText('Meeting Follow-up'), {
+      target: { value: 'Hello' },
+    });
+    fireEvent.change(screen.getByPlaceholderText('Enter email message body...'), {
+      target: { value: 'Message body' },
+    });
+
+    await waitFor(() => expect(screen.getByAltText('Generated QR Code')).toBeInTheDocument());
+  });
 });

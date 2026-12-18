@@ -61,4 +61,22 @@ describe('DataChartTool Component', () => {
     fireEvent.click(copySvgBtn);
     expect(writeTextMock).toHaveBeenCalled();
   });
+
+  it('imports custom CSV via textarea paste and via file upload in DataImportModal', async () => {
+    const { container } = render(<DataChartTool />);
+
+    fireEvent.click(screen.getByText('Import Data'));
+    const textarea = screen.getByPlaceholderText(/Month,Revenue,Cost/i);
+    fireEvent.change(textarea, {
+      target: { value: 'Region,Sales\nNorth,420\nSouth,310' },
+    });
+    fireEvent.click(screen.getByRole('button', { name: 'Parse Data' }));
+    expect(screen.getByText(/2 records/i)).toBeInTheDocument();
+
+    fireEvent.click(screen.getByText('Import Data'));
+    const fileInput = container.querySelector('input[type="file"]') as HTMLInputElement;
+    const csvFile = new File(['City,Users\nTokyo,900'], 'cities.csv', { type: 'text/csv' });
+    fireEvent.change(fileInput, { target: { files: [csvFile] } });
+    await screen.findByText(/1 records/i);
+  });
 });

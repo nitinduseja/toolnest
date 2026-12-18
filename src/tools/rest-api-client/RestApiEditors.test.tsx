@@ -2,6 +2,7 @@ import { describe, it, expect, vi } from 'vitest';
 import { render, screen, fireEvent, waitFor } from '@testing-library/react';
 import { QueryParamsEditor } from './QueryParamsEditor';
 import { WebhookSignerModal } from './WebhookSignerModal';
+import { BodyEditor } from './BodyEditor';
 import type { KeyValueItem } from './types';
 
 describe('QueryParamsEditor', () => {
@@ -102,5 +103,86 @@ describe('WebhookSignerModal', () => {
         }),
       ])
     );
+  });
+});
+
+describe('BodyEditor', () => {
+  it('switches body types, prettifies valid JSON, flags invalid JSON, and edits form fields', () => {
+    const onBodyTypeChange = vi.fn();
+    const onBodyContentChange = vi.fn();
+    const onFormParamsChange = vi.fn();
+
+    const { container, rerender } = render(
+      <BodyEditor
+        bodyType="none"
+        bodyContent=""
+        formParams={[]}
+        onBodyTypeChange={onBodyTypeChange}
+        onBodyContentChange={onBodyContentChange}
+        onFormParamsChange={onFormParamsChange}
+      />
+    );
+
+    expect(screen.getByText(/No request body will be sent/i)).toBeInTheDocument();
+    fireEvent.click(screen.getByRole('button', { name: 'JSON' }));
+    expect(onBodyTypeChange).toHaveBeenCalledWith('json');
+
+    rerender(
+      <BodyEditor
+        bodyType="json"
+        bodyContent='{"a":1}'
+        formParams={[]}
+        onBodyTypeChange={onBodyTypeChange}
+        onBodyContentChange={onBodyContentChange}
+        onFormParamsChange={onFormParamsChange}
+      />
+    );
+    fireEvent.click(screen.getByRole('button', { name: /Prettify JSON/i }));
+    expect(onBodyContentChange).toHaveBeenCalledWith('{\n  "a": 1\n}');
+
+    rerender(
+      <BodyEditor
+        bodyType="json"
+        bodyContent="{invalid"
+        formParams={[]}
+        onBodyTypeChange={onBodyTypeChange}
+        onBodyContentChange={onBodyContentChange}
+        onFormParamsChange={onFormParamsChange}
+      />
+    );
+    fireEvent.click(screen.getByRole('button', { name: /Prettify JSON/i }));
+    expect(container.querySelector('.text-red-500')).toBeInTheDocument();
+
+    fireEvent.change(screen.getByRole('textbox'), { target: { value: '{"b":2}' } });
+    expect(onBodyContentChange).toHaveBeenCalledWith('{"b":2}');
+
+    rerender(
+      <BodyEditor
+        bodyType="form"
+        bodyContent=""
+        formParams={[{ id: 'f1', key: 'user', value: 'alice', enabled: true }]}
+        onBodyTypeChange={onBodyTypeChange}
+        onBodyContentChange={onBodyContentChange}
+        onFormParamsChange={onFormParamsChange}
+      />
+    );
+
+    fireEvent.click(screen.getByRole('button', { name: /Add Field/i }));
+    expect(onFormParamsChange).toHaveBeenCalledWith([
+      { id: 'f1', key: 'user', value: 'alice', enabled: true },
+      expect.objectContaining({ key: '', value: '', enabled: true }),
+    ]);
+
+    fireEvent.click(screen.getByRole('checkbox'));
+    expect(onFormParamsChange).toHaveBeenLastCalledWith([
+      { id: 'f1', key: 'user', value: 'alice', enabled: false },
+    ]);
+
+    fireEvent.change(screen.getByPlaceholderText('Field Name'), { target: { value: 'role' } });
+    fireEvent.change(screen.getByPlaceholderText('Field Value'), { target: { value: 'admin' } });
+    fireEvent.click(
+      container.querySelectorAll('button')[container.querySelectorAll('button').length - 1]
+    );
+    expect(onFormParamsChange).toHaveBeenLastCalledWith([]);
   });
 });
