@@ -64,5 +64,14 @@ describe('Base64Image Component', () => {
     fireEvent.click(screen.getByText('Base64 to Image'));
     expect(screen.getByText('Download Image')).toBeInTheDocument();
     expect(screen.getByText('Load Sample')).toBeInTheDocument();
+
+    vi.spyOn(URL, 'createObjectURL').mockReturnValue('blob:decoded-img');
+    const revokeSpy = vi.spyOn(URL, 'revokeObjectURL').mockImplementation(() => {});
+    const clickSpy = vi.spyOn(HTMLAnchorElement.prototype, 'click').mockImplementation(() => {});
+
+    fireEvent.click(screen.getByRole('button', { name: /Load Sample/i }));
+    fireEvent.click(screen.getByRole('button', { name: /Download Image/i }));
+    expect(clickSpy).toHaveBeenCalled();
+    expect(revokeSpy).toHaveBeenCalledWith('blob:decoded-img');
   });
 });

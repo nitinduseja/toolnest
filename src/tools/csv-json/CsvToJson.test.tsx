@@ -54,4 +54,28 @@ describe('CsvToJsonTool', () => {
     await screen.findByText('Copied');
     expect(writeText).toHaveBeenCalled();
   });
+
+  it('adjusts delimiter, header, blank-line, indent, and download controls in CsvJsonToolbar', () => {
+    vi.spyOn(URL, 'createObjectURL').mockReturnValue('blob:csv-mock');
+    vi.spyOn(URL, 'revokeObjectURL').mockImplementation(() => {});
+    const clickSpy = vi.spyOn(HTMLAnchorElement.prototype, 'click').mockImplementation(() => {});
+
+    const { container } = render(
+      <MemoryRouter>
+        <CsvToJsonTool />
+      </MemoryRouter>
+    );
+
+    const selects = container.querySelectorAll('select');
+    fireEvent.change(selects[0], { target: { value: ';' } });
+    fireEvent.change(selects[1], { target: { value: '4' } });
+
+    const checkboxes = screen.getAllByRole('checkbox');
+    fireEvent.click(checkboxes[0]);
+    fireEvent.click(checkboxes[1]);
+
+    const downloadBtn = screen.getByRole('button', { name: /Download/i });
+    fireEvent.click(downloadBtn);
+    expect(clickSpy).toHaveBeenCalled();
+  });
 });

@@ -2,9 +2,11 @@ import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { render, screen, fireEvent, waitFor } from '@testing-library/react';
 import { ScanHistoryModal } from './ScanHistoryModal';
 import { PageEditorCanvas } from './PageEditorCanvas';
+import { ExportPdfModal } from './ExportPdfModal';
 import * as scannerDb from './scannerDb';
 import * as filterLogic from './filterLogic';
 import * as ocrLogic from './ocrLogic';
+import * as pdfExportLogic from './pdfExportLogic';
 import * as clipboard from '@/lib/clipboard';
 import type { SavedScanDocument, ScannedPageItem } from './scannerDb';
 
@@ -150,5 +152,51 @@ describe('PageEditorCanvas', () => {
 
     fireEvent.click(screen.getByRole('button', { name: /Copy Text/i }));
     await waitFor(() => expect(copySpy).toHaveBeenCalledWith('Existing OCR'));
+  });
+});
+
+describe('ExportPdfModal', () => {
+  beforeEach(() => {
+    vi.restoreAllMocks();
+  });
+
+  it('configures filename, page size, watermark, and exports PDF cleanly', async () => {
+    const exportSpy = vi
+      .spyOn(pdfExportLogic, 'exportScannedPagesToPdf')
+      .mockResolvedValue(new Uint8Array([1, 2, 3]));
+    const downloadSpy = vi.spyOn(pdfExportLogic, 'downloadPdfBytes').mockImplementation(() => {});
+    const onClose = vi.fn();
+
+    const { container, rerender } = render(
+      <ExportPdfModal
+        isOpen={false}
+        pages={[makePage()]}
+        defaultTitle="Contract Scan"
+        onClose={onClose}
+      />
+    );
+    expect(container.firstChild).toBeNull();
+
+    rerender(
+      <ExportPdfModal isOpen pages={[makePage()]} defaultTitle="Contract Scan" onClose={onClose} />
+    );
+
+    const titleInput = screen.getByDisplayValue('Contract Scan');
+    fireEvent.change(titleInput, { target: { value: 'Final Contract' } });
+    fireEvent.click(screen.getByRole('button', { name: 'Fit Scan Aspect' }));
+    fireEvent.change(screen.getByPlaceholderText(/CONFIDENTIAL, DRAFT/i), {
+      target: { value: 'CONFIDENTIAL' },
+    });
+
+    fireEvent.click(screen.getByRole('button', { name: /Download PDF/i }));
+    await waitFor(() =>
+      expect(exportSpy).toHaveBeenCalledWith([expect.objectContaining({ id: 'page-1' })], {
+        title: 'Final Contract',
+        pageSize: 'fit',
+        watermarkText: 'CONFIDENTIAL',
+      })
+    );
+    expect(downloadSpy).toHaveBeenCalledWith(expect.any(Uint8Array), 'Final_Contract.pdf');
+    expect(onClose).toHaveBeenCalled();
   });
 });

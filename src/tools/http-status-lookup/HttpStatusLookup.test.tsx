@@ -1,5 +1,5 @@
-import { describe, it, expect } from 'vitest';
-import { render, screen, fireEvent } from '@testing-library/react';
+import { describe, it, expect, vi } from 'vitest';
+import { render, screen, fireEvent, waitFor } from '@testing-library/react';
 import { HttpStatusLookupTool } from './index';
 
 describe('HttpStatusLookupTool', () => {
@@ -28,5 +28,16 @@ describe('HttpStatusLookupTool', () => {
     const search = screen.getByPlaceholderText(/Search HTTP header/i);
     fireEvent.change(search, { target: { value: 'nonexistent-hdr' } });
     expect(screen.getByText('No headers found')).toBeInTheDocument();
+  }, 15000);
+
+  it('copies test curl command and status code/name from StatusCodeCard', async () => {
+    const writeText = vi.spyOn(navigator.clipboard, 'writeText').mockResolvedValue(undefined);
+    render(<HttpStatusLookupTool />);
+
+    const curlBtns = screen.getAllByTitle('Copy test curl command');
+    const codeBtns = screen.getAllByTitle('Copy status code and name');
+    fireEvent.click(curlBtns[0]);
+    fireEvent.click(codeBtns[0]);
+    await waitFor(() => expect(writeText).toHaveBeenCalledTimes(2));
   }, 15000);
 });

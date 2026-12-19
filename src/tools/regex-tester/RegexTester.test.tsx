@@ -51,4 +51,20 @@ describe('RegexTesterTool', () => {
     await screen.findByText('Copied');
     expect(writeText).toHaveBeenCalledWith('Contact [HIDDEN] now');
   });
+
+  it('opens RegexCheatSheet, copies token, and inserts token into pattern', () => {
+    const writeText = vi.spyOn(navigator.clipboard, 'writeText').mockResolvedValue(undefined);
+    render(<RegexTesterTool />);
+
+    fireEvent.click(screen.getByRole('button', { name: /Regex Quick Reference & Cheat Sheet/i }));
+    expect(screen.getByText('Character Classes')).toBeInTheDocument();
+
+    const copyTokenBtns = screen.getAllByTitle('Copy token');
+    fireEvent.click(copyTokenBtns[0]);
+    expect(writeText).toHaveBeenCalledWith('\\d');
+
+    fireEvent.click(screen.getByText('Any digit [0-9]'));
+    const patternInput = screen.getByPlaceholderText('Enter regex pattern...') as HTMLInputElement;
+    expect(patternInput.value).toContain('\\d');
+  });
 });

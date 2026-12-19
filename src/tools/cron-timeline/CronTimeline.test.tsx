@@ -62,4 +62,25 @@ describe('CronTimelineTool Component', () => {
     fireEvent.click(exportBtn);
     expect(writeTextMock).toHaveBeenCalled();
   });
+
+  it('adds, recolors, and deletes jobs in TimelineJobsManager', () => {
+    const { container } = render(<CronTimelineTool />);
+
+    fireEvent.click(screen.getByRole('button', { name: /Add Job/i }));
+    fireEvent.change(screen.getByLabelText('Job Name'), { target: { value: 'Nightly Backup' } });
+    fireEvent.change(screen.getByLabelText(/Cron Expression/i), { target: { value: '0 2 * * *' } });
+    fireEvent.change(screen.getByLabelText(/Command \/ Script/i), {
+      target: { value: '/usr/local/bin/backup.sh' },
+    });
+    fireEvent.click(screen.getByRole('button', { name: 'Save Job' }));
+    expect(screen.getAllByText('Nightly Backup').length).toBeGreaterThanOrEqual(1);
+
+    const colorInputs = container.querySelectorAll('input[type="color"]');
+    fireEvent.change(colorInputs[0], { target: { value: '#10b981' } });
+
+    const removeBtns = screen.getAllByTitle('Remove Job');
+    const beforeCount = removeBtns.length;
+    fireEvent.click(removeBtns[beforeCount - 1]);
+    expect(screen.queryByText('Nightly Backup')).not.toBeInTheDocument();
+  });
 });

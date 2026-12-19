@@ -79,4 +79,61 @@ describe('DataChartTool Component', () => {
     fireEvent.change(fileInput, { target: { files: [csvFile] } });
     await screen.findByText(/1 records/i);
   });
+
+  it('exports chart SVG/PNG in DataPreviewStage and searches, sorts, paginates, and exports in DataTableView', () => {
+    vi.spyOn(URL, 'createObjectURL').mockReturnValue('blob:chart-mock');
+    vi.spyOn(URL, 'revokeObjectURL').mockImplementation(() => {});
+    const clickSpy = vi.spyOn(HTMLAnchorElement.prototype, 'click').mockImplementation(() => {});
+    const writeTextMock = vi.fn().mockResolvedValue(undefined);
+    Object.assign(navigator, { clipboard: { writeText: writeTextMock } });
+
+    const { container } = render(<DataChartTool />);
+
+    fireEvent.click(screen.getByRole('button', { name: 'SVG' }));
+    expect(clickSpy).toHaveBeenCalled();
+
+    let createdImg: { onload: (() => void) | null; src: string } | null = null;
+    vi.spyOn(globalThis, 'Image').mockImplementation(function MockImg() {
+      const img = {
+        onload: null as (() => void) | null,
+        set src(_v: string) {},
+      };
+      createdImg = img;
+      return img as unknown as HTMLImageElement;
+    });
+    vi.spyOn(HTMLCanvasElement.prototype, 'getContext').mockReturnValue({
+      scale: vi.fn(),
+      drawImage: vi.fn(),
+    } as unknown as CanvasRenderingContext2D);
+    vi.spyOn(HTMLCanvasElement.prototype, 'toBlob').mockImplementation((cb) => {
+      cb(new Blob(['png'], { type: 'image/png' }));
+    });
+    fireEvent.click(screen.getByRole('button', { name: /PNG \(2x\)/i }));
+    createdImg!.onload?.();
+    expect(clickSpy).toHaveBeenCalledTimes(2);
+
+    fireEvent.click(screen.getByText('Data Table'));
+    fireEvent.click(screen.getByRole('button', { name: 'Copy JSON' }));
+    expect(writeTextMock).toHaveBeenCalled();
+
+    fireEvent.click(screen.getByRole('button', { name: 'Export CSV' }));
+    expect(clickSpy).toHaveBeenCalledTimes(3);
+
+    // Sort by first header and paginate
+    const firstTh = container.querySelector('th')!;
+    fireEvent.click(firstTh);
+    fireEvent.click(firstTh);
+
+    fireEvent.click(screen.getByRole('button', { name: 'Next' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Prev' }));
+
+    const pageSizeSelect = container.querySelector('select')!;
+    fireEvent.change(pageSizeSelect, { target: { value: '25' } });
+
+    const searchInput = screen.getByPlaceholderText('Search records...');
+    fireEvent.change(searchInput, { target: { value: 'nonexistent-row' } });
+    expect(screen.getByText('No matching records found.')).toBeInTheDocument();
+
+    vi.restoreAllMocks();
+  });
 });

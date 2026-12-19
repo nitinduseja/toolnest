@@ -5,6 +5,12 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.10.11] - 2026-12-19
+
+### Changed
+
+- **Dependency Maintenance & 85%+ Coverage Expansion**: Upgraded `@playwright/test` (`1.66.0` → `1.66.1`) and `lucide-react` (`1.93.0` → `1.94.0`) while holding `@types/node` (`24.19.4`) and `typescript` (`6.0.3`), added UI component tests across `rest-api-client` (`RestApiCoreViews.test.tsx`), `document-scanner` (`ExportPdfModal`), `base64-image` (`Base64Image.test.tsx`), `data-chart` (`DataPreviewStage`, `DataTableView`), `regex-tester` (`RegexCheatSheet`), `csv-json` (`CsvJsonToolbar`), `cron-timeline` (`TimelineJobsManager`), and `http-status-lookup` (`StatusCodeCard`) — reaching `85.78%` lines / `82.99%` statements / `73.63%` branches across `886` Vitest tests (`180` suites) and `74` Playwright E2E specs with `0` `pnpm audit` advisories, and synced release metadata to `2.10.11`.
+
 ## [2.10.10] - 2026-12-18
 
 ### Changed
