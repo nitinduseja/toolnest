@@ -55,4 +55,33 @@ describe('MarkdownTableTool', () => {
     await screen.findByText('Copied');
     expect(writeText).toHaveBeenCalled();
   });
+
+  it('adds/removes rows and columns, edits cells, toggles alignment, and downloads markdown', () => {
+    vi.spyOn(URL, 'createObjectURL').mockReturnValue('blob:md-table');
+    vi.spyOn(URL, 'revokeObjectURL').mockImplementation(() => {});
+    const clickSpy = vi.spyOn(HTMLAnchorElement.prototype, 'click').mockImplementation(() => {});
+
+    const { container } = render(
+      <MemoryRouter>
+        <MarkdownTableTool />
+      </MemoryRouter>
+    );
+
+    fireEvent.click(screen.getByRole('button', { name: /Add Row/i }));
+    const inputs = container.querySelectorAll('table input');
+    fireEvent.change(inputs[0], { target: { value: 'Capability' } });
+    fireEvent.change(inputs[3], { target: { value: 'Fast' } });
+
+    const alignBtns = screen.getAllByTitle(/Alignment:/i);
+    fireEvent.click(alignBtns[0]);
+
+    const delColBtns = screen.getAllByTitle('Delete column');
+    fireEvent.click(delColBtns[delColBtns.length - 1]);
+
+    const delRowBtns = screen.getAllByTitle('Delete row');
+    fireEvent.click(delRowBtns[delRowBtns.length - 1]);
+
+    fireEvent.click(screen.getByTitle('Download table.md'));
+    expect(clickSpy).toHaveBeenCalled();
+  });
 });

@@ -5,6 +5,12 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.10.12] - 2026-12-20
+
+### Changed
+
+- **Dependency Maintenance & 87%+ Coverage Expansion**: Upgraded `js-yaml` (`5.6.0` → `5.6.1`) while holding `@types/node` (`24.19.4`) and `typescript` (`6.0.3`), added UI component and workflow tests across `rest-api-client` (`RestApiHistoryAndHeaders.test.tsx`), `color-palette` (`HarmonicPaletteGenerator`), `document-scanner` (`DocumentScannerTool`), `password-generator` (`PasswordControls`), `http-status-lookup` (`HeaderCard`), `markdown-exporter` (`MarkdownExportToolbar`), `css-layout-builder` (`FlexControls`), `gradient-generator` (`ColorStopControls`), `open-graph-preview` (`OgConfigForm`), and `markdown-table` (`MarkdownTableTool`) — reaching `87.14%` lines / `84.41%` statements / `74.34%` branches across `896` Vitest tests (`181` suites) and `74` Playwright E2E specs with `0` `pnpm audit` advisories, and synced release metadata to `2.10.12`.
+
 ## [2.10.11] - 2026-12-19
 
 ### Changed

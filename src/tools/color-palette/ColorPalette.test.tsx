@@ -107,4 +107,19 @@ describe('ColorPaletteTool Component', () => {
 
     vi.restoreAllMocks();
   });
+
+  it('switches harmony modes, updates base hex color, and copies harmonic swatches', () => {
+    render(<ColorPaletteTool />);
+    fireEvent.click(screen.getByRole('button', { name: /harmonies/i }));
+
+    const hexInput = screen.getByLabelText('Base Color') as HTMLInputElement;
+    fireEvent.change(hexInput, { target: { value: '#10b981' } });
+    fireEvent.click(screen.getByTitle('Set base #f59e0b'));
+    fireEvent.click(screen.getByRole('button', { name: /Analogous/i }));
+    fireEvent.click(screen.getByRole('button', { name: /Monochromatic/i }));
+
+    const swatches = screen.getAllByTitle('Copy Hex');
+    fireEvent.click(swatches[0]);
+    expect(navigator.clipboard.writeText).toHaveBeenCalled();
+  });
 });

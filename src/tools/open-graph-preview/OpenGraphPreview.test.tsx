@@ -48,4 +48,32 @@ describe('OpenGraphPreviewTool', () => {
 
     expect(screen.getByDisplayValue(/Demystifying Web Workers/i)).toBeInTheDocument();
   });
+
+  it('updates all OgConfigForm fields including file upload and selects', async () => {
+    const { container } = render(<OpenGraphPreviewTool />);
+
+    fireEvent.change(screen.getByLabelText('Description'), {
+      target: { value: 'A fast privacy-first toolkit.' },
+    });
+    fireEvent.change(screen.getByLabelText('Canonical URL'), {
+      target: { value: 'https://toolnest.example.com' },
+    });
+    fireEvent.change(screen.getByLabelText('Site Name'), { target: { value: 'Toolnest App' } });
+    fireEvent.change(screen.getByLabelText(/Image URL/i), {
+      target: { value: 'https://toolnest.example.com/og.png' },
+    });
+    fireEvent.change(screen.getByLabelText(/Content Type/i), { target: { value: 'article' } });
+    fireEvent.change(screen.getByLabelText(/Twitter Card Type/i), { target: { value: 'summary' } });
+    fireEvent.change(screen.getByLabelText(/Author \/ Creator/i), { target: { value: 'Nitin' } });
+    fireEvent.change(screen.getByLabelText(/Twitter \/ X Handle/i), {
+      target: { value: '@toolnest' },
+    });
+
+    const fileInput = container.querySelector('input[type="file"]') as HTMLInputElement;
+    const imgFile = new File(['png'], 'og.png', { type: 'image/png' });
+    fireEvent.change(fileInput, { target: { files: [imgFile] } });
+
+    expect(screen.getByDisplayValue('https://toolnest.example.com')).toBeInTheDocument();
+    expect(screen.getByDisplayValue('@toolnest')).toBeInTheDocument();
+  });
 });

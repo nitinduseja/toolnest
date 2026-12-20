@@ -2,10 +2,13 @@
 
 ## Current Status
 
-- **Current Version**: 2.10.11
-- **Current Milestone**: Dependency Maintenance & 85%+ UI Coverage Push
-- **Active Task**: Upgraded `@playwright/test` (`1.66.1`) and `lucide-react` (`1.94.0`), expanded UI tests across `rest-api-client`, `document-scanner`, `base64-image`, `data-chart`, `regex-tester`, `csv-json`, `cron-timeline`, and `http-status-lookup`, and reached `85.78%` line coverage across `886` Vitest tests (`180` suites) and `74` Playwright E2E specs
+- **Current Version**: 2.10.12
+- **Current Milestone**: Dependency Maintenance & 87%+ UI Coverage Push
+- **Active Task**: Upgraded `js-yaml` (`5.6.1`), expanded UI tests across `rest-api-client`, `color-palette`, `document-scanner`, `password-generator`, `http-status-lookup`, `markdown-exporter`, `css-layout-builder`, `gradient-generator`, `open-graph-preview`, and `markdown-table`, and reached `87.14%` line coverage across `896` Vitest tests (`181` suites) and `74` Playwright E2E specs
 - **Completed**:
+  - **Dependency Maintenance & 87%+ UI Coverage Push (v2.10.12)**:
+    - Upgraded `js-yaml` (`5.6.0` → `5.6.1`) while holding `@types/node` (`24.19.4`) and `typescript` (`6.0.3`), with `0` `pnpm audit` advisories.
+    - Added `RestApiHistoryAndHeaders.test.tsx` (`HistoryDrawer` + `HeadersEditor`) and expanded `ColorPalette.test.tsx` (`HarmonicPaletteGenerator`), `DocumentScanner.test.tsx` (`DocumentScannerTool`), `PasswordGenerator.test.tsx` (`PasswordControls`), `HttpStatusLookup.test.tsx` (`HeaderCard`), `MarkdownExporter.test.tsx` (`MarkdownExportToolbar`), `CssLayoutBuilder.test.tsx` (`FlexControls`), `GradientGenerator.test.tsx` (`ColorStopControls`), `OpenGraphPreview.test.tsx` (`OgConfigForm`), and `MarkdownTable.test.tsx` (`MarkdownTableTool`) (`896` Vitest tests across `181` suites, `87.14%` lines / `84.41%` statements / `74.34%` branches, `74` Playwright E2E specs).
   - **Dependency Maintenance & 85%+ UI Coverage Push (v2.10.11)**:
     - Upgraded `@playwright/test` (`1.66.0` → `1.66.1`) and `lucide-react` (`1.93.0` → `1.94.0`) while holding `@types/node` (`24.19.4`) and `typescript` (`6.0.3`), with `0` `pnpm audit` advisories.
     - Added `RestApiCoreViews.test.tsx` (`AuthEditor`, `CodeSnippetModal`, `ResponseViewer`, `RequestUrlBar`) and expanded `ScannerEditorAndHistory.test.tsx` (`ExportPdfModal`), `Base64Image.test.tsx` (`Base64ImageTool`), `DataChart.test.tsx` (`DataPreviewStage` + `DataTableView`), `RegexTester.test.tsx` (`RegexCheatSheet`), `CsvToJson.test.tsx` (`CsvJsonToolbar`), `CronTimeline.test.tsx` (`TimelineJobsManager`), and `HttpStatusLookup.test.tsx` (`StatusCodeCard`) (`886` Vitest tests across `180` suites, `85.78%` lines / `82.99%` statements / `73.63%` branches, `74` Playwright E2E specs).
@@ -115,7 +118,7 @@
 ## Verification Gates
 
 - Full suite of Playwright E2E tests passing on desktop and mobile (`74` tests, `pnpm test:e2e`)
-- 886 Vitest tests passing across 180 test suites (`85.78%` lines / `82.99%` statements V8 coverage, `pnpm test:coverage`)
+- 896 Vitest tests passing across 181 test suites (`87.14%` lines / `84.41%` statements V8 coverage, `pnpm test:coverage`)
 - 0 security advisories (`pnpm audit`)
 - 0 TypeScript errors (`tsc -b`)
 - 0 ESLint warnings (`eslint .`)

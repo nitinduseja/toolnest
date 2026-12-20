@@ -19,7 +19,7 @@ describe('HttpStatusLookupTool', () => {
     expect(screen.getByText(/200/)).toBeInTheDocument();
   }, 15000);
 
-  it('switches to HTTP Headers tab and filters security headers', () => {
+  it('switches to HTTP Headers tab and filters security headers', async () => {
     render(<HttpStatusLookupTool />);
 
     fireEvent.click(screen.getByRole('button', { name: /HTTP Headers/i }));
@@ -28,6 +28,12 @@ describe('HttpStatusLookupTool', () => {
     const search = screen.getByPlaceholderText(/Search HTTP header/i);
     fireEvent.change(search, { target: { value: 'nonexistent-hdr' } });
     expect(screen.getByText('No headers found')).toBeInTheDocument();
+
+    fireEvent.change(search, { target: { value: '' } });
+    const writeText = vi.spyOn(navigator.clipboard, 'writeText').mockResolvedValue(undefined);
+    const copyHeaderBtns = screen.getAllByTitle('Copy header and example value');
+    fireEvent.click(copyHeaderBtns[0]);
+    await waitFor(() => expect(writeText).toHaveBeenCalled());
   }, 15000);
 
   it('copies test curl command and status code/name from StatusCodeCard', async () => {

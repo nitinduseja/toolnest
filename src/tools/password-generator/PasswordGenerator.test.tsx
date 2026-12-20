@@ -32,4 +32,25 @@ describe('PasswordGeneratorTool', () => {
     await screen.findByText('All Copied');
     expect(writeText).toHaveBeenCalled();
   });
+
+  it('updates password length, character options, and passphrase controls in PasswordControls', () => {
+    const { container } = render(<PasswordGeneratorTool />);
+
+    const slider = container.querySelector('input[type="range"]')!;
+    fireEvent.change(slider, { target: { value: '24' } });
+    expect(screen.getByText('24 characters')).toBeInTheDocument();
+
+    fireEvent.click(screen.getByLabelText(/Symbols/i));
+    fireEvent.click(screen.getByLabelText(/Numbers/i));
+    fireEvent.click(screen.getByLabelText(/Avoid Ambiguous/i));
+
+    fireEvent.click(screen.getByRole('button', { name: 'Passphrase' }));
+    const wordSlider = container.querySelector('input[type="range"]')!;
+    fireEvent.change(wordSlider, { target: { value: '6' } });
+    expect(screen.getByText('6 words')).toBeInTheDocument();
+
+    fireEvent.click(screen.getByRole('button', { name: /Underscore/i }));
+    fireEvent.click(screen.getByLabelText(/Capitalize Words/i));
+    fireEvent.click(screen.getByLabelText(/Add Number/i));
+  });
 });

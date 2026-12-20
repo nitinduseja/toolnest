@@ -60,4 +60,19 @@ describe('GradientGenerator Component', () => {
     });
     expect(navigator.clipboard.writeText).toHaveBeenCalled();
   });
+
+  it('edits ColorStopControls color, hex, position slider, and deletes a stop', () => {
+    render(<GradientGenerator />);
+
+    fireEvent.click(screen.getByText('+ Add Color Stop'));
+    expect(screen.getByText('Color Stops (3/8)')).toBeInTheDocument();
+
+    fireEvent.change(screen.getByLabelText('Color stop 1'), { target: { value: '#112233' } });
+    fireEvent.change(screen.getByLabelText('Hex stop 2'), { target: { value: '#445566' } });
+    fireEvent.change(screen.getByLabelText('Position stop 1'), { target: { value: '15' } });
+    expect(screen.getByText('15%')).toBeInTheDocument();
+
+    fireEvent.click(screen.getByLabelText('Delete stop 3'));
+    expect(screen.getByText('Color Stops (2/8)')).toBeInTheDocument();
+  });
 });

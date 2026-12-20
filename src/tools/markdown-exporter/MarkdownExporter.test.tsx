@@ -63,4 +63,19 @@ describe('MarkdownExporter Component', () => {
     fireEvent.click(printBtn);
     expect(window.open).toHaveBeenCalled();
   });
+
+  it('updates author, page size, orientation, cover toggle, and downloads HTML', () => {
+    vi.spyOn(URL, 'createObjectURL').mockReturnValue('blob:md-html');
+    vi.spyOn(URL, 'revokeObjectURL').mockImplementation(() => {});
+    const clickSpy = vi.spyOn(HTMLAnchorElement.prototype, 'click').mockImplementation(() => {});
+
+    render(<MarkdownExporter />);
+    fireEvent.change(screen.getByLabelText('Author / Org'), { target: { value: 'Toolnest' } });
+    fireEvent.change(screen.getByLabelText('Page Setup'), { target: { value: 'letter' } });
+    fireEvent.change(screen.getByLabelText('Page Orientation'), { target: { value: 'landscape' } });
+    fireEvent.click(screen.getByLabelText('Include Cover Page'));
+    fireEvent.click(screen.getByRole('button', { name: /Download HTML/i }));
+
+    expect(clickSpy).toHaveBeenCalled();
+  });
 });

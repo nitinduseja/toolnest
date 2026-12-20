@@ -54,4 +54,19 @@ describe('CssLayoutBuilderTool', () => {
 
     expect(screen.getByText(/flex flex-row/i)).toBeInTheDocument();
   });
+
+  it('updates FlexControls direction, justify, align, wrap, and gap controls', () => {
+    const { container } = render(<CssLayoutBuilderTool />);
+
+    fireEvent.click(screen.getByRole('button', { name: 'column' }));
+    fireEvent.click(screen.getByRole('button', { name: 'wrap' }));
+
+    const selects = container.querySelectorAll('select');
+    fireEvent.change(selects[0], { target: { value: 'space-between' } });
+    fireEvent.change(selects[1], { target: { value: 'center' } });
+
+    const gapSlider = container.querySelector('input[type="range"]')!;
+    fireEvent.change(gapSlider, { target: { value: '24' } });
+    expect(screen.getByText('24px')).toBeInTheDocument();
+  });
 });
