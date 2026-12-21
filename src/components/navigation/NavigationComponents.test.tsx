@@ -8,6 +8,7 @@ import { RecentPage } from '@/pages/RecentPage';
 import { CategoryQuickSheet } from './CategoryQuickSheet';
 import { DesktopFloatingNav } from './DesktopFloatingNav';
 import { TabletFloatingNav } from './TabletFloatingNav';
+import { ResponsiveFloatingNav } from './ResponsiveFloatingNav';
 
 describe('Navigation components', () => {
   beforeEach(() => {
@@ -100,5 +101,30 @@ describe('Navigation components', () => {
 
     fireEvent.click(screen.getByRole('button', { name: /Clear History/i }));
     expect(screen.queryByTestId('recent-activity-dot')).not.toBeInTheDocument();
+  });
+
+  it('opens and closes CategoryQuickSheet through ResponsiveFloatingNav', () => {
+    render(
+      <MemoryRouter initialEntries={['/tools']}>
+        <ThemeProvider>
+          <ResponsiveFloatingNav onOpenCommandPalette={vi.fn()} onOpenShortcuts={vi.fn()} />
+        </ThemeProvider>
+      </MemoryRouter>
+    );
+
+    const categoriesBtns = screen.getAllByRole('button', { name: /Categories/i });
+    fireEvent.click(categoriesBtns[0]);
+    expect(
+      screen.getByText(
+        `Browse all ${ALL_TOOLS.length} tools across ${CATEGORIES.length} disciplines`
+      )
+    ).toBeInTheDocument();
+
+    fireEvent.click(screen.getByText(CATEGORIES[0].name));
+    expect(
+      screen.queryByText(
+        `Browse all ${ALL_TOOLS.length} tools across ${CATEGORIES.length} disciplines`
+      )
+    ).not.toBeInTheDocument();
   });
 });

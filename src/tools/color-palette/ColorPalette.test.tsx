@@ -122,4 +122,31 @@ describe('ColorPaletteTool Component', () => {
     fireEvent.click(swatches[0]);
     expect(navigator.clipboard.writeText).toHaveBeenCalled();
   });
+
+  it('switches export formats, copies snippet, and downloads SVG in PaletteExportModal', () => {
+    const createObjectUrl = URL.createObjectURL;
+    const revokeObjectUrl = URL.revokeObjectURL;
+    URL.createObjectURL = vi.fn(() => 'blob:palette-svg');
+    URL.revokeObjectURL = vi.fn();
+
+    render(<ColorPaletteTool />);
+    fireEvent.click(screen.getByTitle('Export Palette'));
+
+    fireEvent.click(screen.getByRole('button', { name: 'tailwind' }));
+    expect(screen.getByText(/colors:/i)).toBeInTheDocument();
+
+    fireEvent.click(screen.getByRole('button', { name: 'json' }));
+    expect(screen.getByText(/^\[/)).toBeInTheDocument();
+
+    fireEvent.click(screen.getByRole('button', { name: 'css' }));
+    fireEvent.click(screen.getByRole('button', { name: /Copy Code/i }));
+    expect(navigator.clipboard.writeText).toHaveBeenCalled();
+
+    fireEvent.click(screen.getByRole('button', { name: /Download SVG/i }));
+    expect(URL.createObjectURL).toHaveBeenCalled();
+
+    fireEvent.click(screen.getByLabelText('Close export modal'));
+    URL.createObjectURL = createObjectUrl;
+    URL.revokeObjectURL = revokeObjectUrl;
+  });
 });

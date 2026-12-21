@@ -5,6 +5,12 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.10.13] - 2026-12-21
+
+### Changed
+
+- **88%+ Coverage Expansion & Shell/Tool Tests**: Expanded and added unit/component tests across `NavigationComponents.test.tsx` (`ResponsiveFloatingNav`), `PwaOfflineSection.test.tsx` (`PwaOfflineSection`), `RestApiClient.test.tsx` (`RestApiClientTool`), `RestApiEditors.test.tsx` (`AssertionsEditor`, `webhookLogic`), `ColorPalette.test.tsx` (`PaletteExportModal`), `CronTimeline.test.tsx` (`ImportCrontabModal`), `CssLayoutBuilder.test.tsx` (`GridControls`), `OpenApiInspector.test.tsx` (`OpenApiEndpointDrawer`), `PdfMergerSplitter.test.tsx` (`PdfMergerSplitterTool`), `BcryptGenerator.test.tsx` (`BcryptBenchmark`), and `FaviconGenerator.test.tsx` (`FaviconGeneratorTool`) while holding `@types/node` (`24.19.4`) and `typescript` (`6.0.3`) — reaching `88.31%` lines / `85.58%` statements / `75.06%` branches across `906` Vitest tests (`182` suites) and `74` Playwright E2E specs with `0` `pnpm audit` advisories, and synced release metadata to `2.10.13`.
+
 ## [2.10.12] - 2026-12-20
 
 ### Changed

@@ -69,4 +69,25 @@ describe('CssLayoutBuilderTool', () => {
     fireEvent.change(gapSlider, { target: { value: '24' } });
     expect(screen.getByText('24px')).toBeInTheDocument();
   });
+
+  it('switches to CSS Grid and exercises all GridControls inputs', () => {
+    const { container } = render(<CssLayoutBuilderTool />);
+    fireEvent.click(screen.getByRole('button', { name: /CSS Grid/i }));
+
+    const sliders = container.querySelectorAll('input[type="range"]');
+    fireEvent.change(sliders[0], { target: { value: '4' } });
+    expect(screen.getByText('4 cols')).toBeInTheDocument();
+
+    fireEvent.change(sliders[1], { target: { value: '20' } });
+    expect(screen.getByText('20px')).toBeInTheDocument();
+
+    const centerBtns = screen.getAllByRole('button', { name: 'center' });
+    fireEvent.click(centerBtns[0]);
+    fireEvent.click(centerBtns[1]);
+
+    const generatedCss = container.querySelector('pre')?.textContent ?? '';
+    expect(generatedCss).toContain('grid-template-columns: repeat(4, minmax(0, 1fr))');
+    expect(generatedCss).toContain('justify-items: center');
+    expect(generatedCss).toContain('align-items: center');
+  });
 });

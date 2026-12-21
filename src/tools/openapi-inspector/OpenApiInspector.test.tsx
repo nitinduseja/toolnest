@@ -36,4 +36,18 @@ describe('OpenApiInspectorTool', () => {
     expect(screen.getAllByText('/auth/login').length).toBeGreaterThan(0);
     expect(screen.getAllByText('/users/me').length).toBeGreaterThan(0);
   });
+
+  it('inspects endpoint parameters and copies mock JSON and cURL commands', async () => {
+    render(<OpenApiInspectorTool />);
+
+    expect(screen.getByText(/Parameters \(/i)).toBeInTheDocument();
+    expect(screen.getByText(/Mock Response JSON/i)).toBeInTheDocument();
+
+    fireEvent.click(screen.getByRole('button', { name: /Copy Mock/i }));
+    fireEvent.click(screen.getByRole('button', { name: /Copy cURL/i }));
+
+    const copiedBadges = await screen.findAllByText('Copied');
+    expect(copiedBadges.length).toBeGreaterThanOrEqual(2);
+    expect(navigator.clipboard.writeText).toHaveBeenCalledTimes(2);
+  });
 });

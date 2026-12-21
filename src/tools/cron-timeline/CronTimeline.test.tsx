@@ -40,14 +40,27 @@ describe('CronTimelineTool Component', () => {
     expect(screen.getByTitle(/Enable Job/i)).toBeInTheDocument();
   });
 
-  it('opens and closes the Import Crontab modal', () => {
+  it('opens, parses pasted crontab jobs, and closes the Import Crontab modal', () => {
     render(<CronTimelineTool />);
     const importBtn = screen.getByText('Import Crontab');
     fireEvent.click(importBtn);
     expect(screen.getByRole('heading', { name: 'Import Crontab' })).toBeInTheDocument();
 
-    const cancelBtn = screen.getByText('Cancel');
-    fireEvent.click(cancelBtn);
+    const importJobsBtn = screen.getByRole('button', { name: 'Import Jobs' });
+    expect(importJobsBtn).toBeDisabled();
+
+    const textarea = screen.getByPlaceholderText(/# Nightly DB Backup/i);
+    fireEvent.change(textarea, {
+      target: { value: '# Nightly Vacuum\n15 4 * * * /usr/local/bin/vacuum-db' },
+    });
+    expect(importJobsBtn).not.toBeDisabled();
+    fireEvent.click(importJobsBtn);
+
+    expect(screen.queryByRole('heading', { name: 'Import Crontab' })).not.toBeInTheDocument();
+    expect(screen.getAllByText('Nightly Vacuum').length).toBeGreaterThan(0);
+
+    fireEvent.click(screen.getByText('Import Crontab'));
+    fireEvent.click(screen.getByText('Cancel'));
     expect(screen.queryByRole('heading', { name: 'Import Crontab' })).not.toBeInTheDocument();
   });
 

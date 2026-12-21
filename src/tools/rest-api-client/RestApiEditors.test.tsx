@@ -3,6 +3,8 @@ import { render, screen, fireEvent, waitFor } from '@testing-library/react';
 import { QueryParamsEditor } from './QueryParamsEditor';
 import { WebhookSignerModal } from './WebhookSignerModal';
 import { BodyEditor } from './BodyEditor';
+import { AssertionsEditor } from './AssertionsEditor';
+import { generateWebhookSignature } from './webhookLogic';
 import type { KeyValueItem } from './types';
 
 describe('QueryParamsEditor', () => {
@@ -184,5 +186,74 @@ describe('BodyEditor', () => {
       container.querySelectorAll('button')[container.querySelectorAll('button').length - 1]
     );
     expect(onFormParamsChange).toHaveBeenLastCalledWith([]);
+  });
+
+  it('AssertionsEditor adds presets, toggles, edits targetValue, and deletes assertions', () => {
+    const onChange = vi.fn();
+    const { container, rerender } = render(
+      <AssertionsEditor assertions={[]} onChange={onChange} />
+    );
+
+    expect(
+      screen.getByText(/Add tests above to automatically assert status codes/i)
+    ).toBeInTheDocument();
+    fireEvent.click(screen.getByRole('button', { name: 'Status is 200' }));
+    expect(onChange).toHaveBeenLastCalledWith([
+      expect.objectContaining({ type: 'status-200', enabled: true }),
+    ]);
+
+    fireEvent.click(screen.getByRole('button', { name: 'Time < 500ms' }));
+    expect(onChange).toHaveBeenLastCalledWith([
+      expect.objectContaining({ type: 'time-under', targetValue: '500', enabled: true }),
+    ]);
+
+    fireEvent.click(screen.getByRole('button', { name: 'Is Valid JSON' }));
+    expect(onChange).toHaveBeenLastCalledWith([
+      expect.objectContaining({ type: 'is-json', enabled: true }),
+    ]);
+
+    const assertions = [
+      { id: 'a1', type: 'body-contains' as const, targetValue: 'id', enabled: true },
+    ];
+    rerender(<AssertionsEditor assertions={assertions} onChange={onChange} />);
+
+    fireEvent.click(screen.getByRole('checkbox'));
+    expect(onChange).toHaveBeenLastCalledWith([
+      { id: 'a1', type: 'body-contains', targetValue: 'id', enabled: false },
+    ]);
+
+    fireEvent.change(screen.getByPlaceholderText('Substring to match'), {
+      target: { value: 'token' },
+    });
+    expect(onChange).toHaveBeenLastCalledWith([
+      { id: 'a1', type: 'body-contains', targetValue: 'token', enabled: true },
+    ]);
+
+    fireEvent.click(
+      container.querySelectorAll('button')[container.querySelectorAll('button').length - 1]
+    );
+    expect(onChange).toHaveBeenLastCalledWith([]);
+  });
+
+  it('generateWebhookSignature produces valid headers across all webhook providers', async () => {
+    const github = await generateWebhookSignature('github', 'sec', '{"ok":1}');
+    expect(github.headerName).toBe('X-Hub-Signature-256');
+    expect(github.headerValue).toMatch(/^sha256=[0-9a-f]{64}$/);
+
+    const stripe = await generateWebhookSignature('stripe', 'sec', '{"ok":1}');
+    expect(stripe.headerName).toBe('Stripe-Signature');
+    expect(stripe.headerValue).toMatch(/^t=\d+,v1=[0-9a-f]{64}$/);
+
+    const shopify = await generateWebhookSignature('shopify', 'sec', '{"ok":1}');
+    expect(shopify.headerName).toBe('X-Shopify-Hmac-Sha256');
+    expect(shopify.headerValue.length).toBeGreaterThan(20);
+
+    const slack = await generateWebhookSignature('slack', 'sec', '{"ok":1}');
+    expect(slack.headerName).toBe('X-Slack-Signature');
+    expect(slack.headerValue).toMatch(/^v0=[0-9a-f]{64}$/);
+
+    const custom = await generateWebhookSignature('custom', 'sec', '{"ok":1}');
+    expect(custom.headerName).toBe('X-Signature-SHA256');
+    expect(custom.headerValue).toMatch(/^[0-9a-f]{64}$/);
   });
 });

@@ -101,4 +101,46 @@ describe('PdfMergerSplitterTool', () => {
       expect(screen.getByRole('alert')).toBeInTheDocument();
     });
   });
+
+  it('uploads PDF files into merge, split, and compress dropzones and removes them', async () => {
+    const sampleBytes = await pdfLogic.createSamplePdf('Upload Fixture', 2);
+    const makePdfUpload = (name: string) => {
+      const file = new File([sampleBytes as unknown as BlobPart], name, {
+        type: 'application/pdf',
+      });
+      Object.defineProperty(file, 'arrayBuffer', {
+        value: async () =>
+          sampleBytes.buffer.slice(
+            sampleBytes.byteOffset,
+            sampleBytes.byteOffset + sampleBytes.byteLength
+          ),
+      });
+      return file;
+    };
+
+    const { container } = render(<PdfMergerSplitterTool />);
+
+    // Merge dropzone add + remove
+    const mergeInput = container.querySelector('input[type="file"]') as HTMLInputElement;
+    fireEvent.change(mergeInput, { target: { files: [makePdfUpload('merge-upload.pdf')] } });
+    await screen.findByText('merge-upload.pdf');
+    fireEvent.click(screen.getByTitle('Remove from queue'));
+    expect(screen.queryByText('merge-upload.pdf')).not.toBeInTheDocument();
+
+    // Split dropzone add + clear
+    fireEvent.click(screen.getByRole('button', { name: /Split \/ Extract \/ Rotate/i }));
+    const splitInput = container.querySelector('input[type="file"]') as HTMLInputElement;
+    fireEvent.change(splitInput, { target: { files: [makePdfUpload('split-upload.pdf')] } });
+    await screen.findByText('split-upload.pdf');
+    fireEvent.click(screen.getByTitle('Remove document'));
+    expect(screen.queryByText('split-upload.pdf')).not.toBeInTheDocument();
+
+    // Compress dropzone add + clear
+    fireEvent.click(screen.getByRole('button', { name: /Compress PDF/i }));
+    const compressInput = container.querySelector('input[type="file"]') as HTMLInputElement;
+    fireEvent.change(compressInput, { target: { files: [makePdfUpload('compress-upload.pdf')] } });
+    await screen.findByText('compress-upload.pdf');
+    fireEvent.click(screen.getByTitle('Remove document'));
+    expect(screen.queryByText('compress-upload.pdf')).not.toBeInTheDocument();
+  });
 });

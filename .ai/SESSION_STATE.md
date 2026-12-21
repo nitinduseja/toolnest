@@ -2,10 +2,13 @@
 
 ## Current Status
 
-- **Current Version**: 2.10.12
-- **Current Milestone**: Dependency Maintenance & 87%+ UI Coverage Push
-- **Active Task**: Upgraded `js-yaml` (`5.6.1`), expanded UI tests across `rest-api-client`, `color-palette`, `document-scanner`, `password-generator`, `http-status-lookup`, `markdown-exporter`, `css-layout-builder`, `gradient-generator`, `open-graph-preview`, and `markdown-table`, and reached `87.14%` line coverage across `896` Vitest tests (`181` suites) and `74` Playwright E2E specs
+- **Current Version**: 2.10.13
+- **Current Milestone**: 88%+ Shell & Tool Coverage Push
+- **Active Task**: Expanded and added component/logic tests across `ResponsiveFloatingNav`, `PwaOfflineSection`, `RestApiClientTool`, `AssertionsEditor`, `webhookLogic`, `PaletteExportModal`, `OpenApiEndpointDrawer`, `ImportCrontabModal`, `GridControls`, `PdfMergerSplitterTool`, `BcryptBenchmark`, and `FaviconGeneratorTool`, reaching `88.31%` line coverage across `906` Vitest tests (`182` suites) and `74` Playwright E2E specs
 - **Completed**:
+  - **88%+ Shell & Tool Coverage Push (v2.10.13)**:
+    - Verified clean baseline with `0` `pnpm audit` advisories while holding `@types/node` (`24.19.4`) and `typescript` (`6.0.3`).
+    - Added `PwaOfflineSection.test.tsx` and expanded `NavigationComponents.test.tsx` (`ResponsiveFloatingNav`), `RestApiClient.test.tsx` (`RestApiClientTool`), `RestApiEditors.test.tsx` (`AssertionsEditor` + `webhookLogic`), `ColorPalette.test.tsx` (`PaletteExportModal`), `CronTimeline.test.tsx` (`ImportCrontabModal`), `CssLayoutBuilder.test.tsx` (`GridControls`), `OpenApiInspector.test.tsx` (`OpenApiEndpointDrawer`), `PdfMergerSplitter.test.tsx` (`PdfMergerSplitterTool`), `BcryptGenerator.test.tsx` (`BcryptBenchmark`), and `FaviconGenerator.test.tsx` (`FaviconGeneratorTool`) (`906` Vitest tests across `182` suites, `88.31%` lines / `85.58%` statements / `75.06%` branches, `74` Playwright E2E specs).
   - **Dependency Maintenance & 87%+ UI Coverage Push (v2.10.12)**:
     - Upgraded `js-yaml` (`5.6.0` → `5.6.1`) while holding `@types/node` (`24.19.4`) and `typescript` (`6.0.3`), with `0` `pnpm audit` advisories.
     - Added `RestApiHistoryAndHeaders.test.tsx` (`HistoryDrawer` + `HeadersEditor`) and expanded `ColorPalette.test.tsx` (`HarmonicPaletteGenerator`), `DocumentScanner.test.tsx` (`DocumentScannerTool`), `PasswordGenerator.test.tsx` (`PasswordControls`), `HttpStatusLookup.test.tsx` (`HeaderCard`), `MarkdownExporter.test.tsx` (`MarkdownExportToolbar`), `CssLayoutBuilder.test.tsx` (`FlexControls`), `GradientGenerator.test.tsx` (`ColorStopControls`), `OpenGraphPreview.test.tsx` (`OgConfigForm`), and `MarkdownTable.test.tsx` (`MarkdownTableTool`) (`896` Vitest tests across `181` suites, `87.14%` lines / `84.41%` statements / `74.34%` branches, `74` Playwright E2E specs).
