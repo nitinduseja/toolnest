@@ -1,4 +1,4 @@
-import { describe, it, expect } from 'vitest';
+import { describe, it, expect, vi } from 'vitest';
 import { render, screen, fireEvent } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
 import { ToolCard } from './ToolCard';
@@ -46,5 +46,30 @@ describe('ToolCard Component', () => {
     );
 
     expect(screen.getByText('New')).toBeInTheDocument();
+  });
+
+  it('triggers onRemove and onOpenInSplit handlers from card actions and modifier click', () => {
+    const onRemove = vi.fn();
+    const onOpenInSplit = vi.fn();
+
+    render(
+      <MemoryRouter>
+        <ToolCard
+          tool={sampleTool}
+          onRemove={onRemove}
+          removeLabel="Remove card"
+          onOpenInSplit={onOpenInSplit}
+        />
+      </MemoryRouter>
+    );
+
+    fireEvent.click(screen.getByRole('button', { name: 'Remove card' }));
+    expect(onRemove).toHaveBeenCalledTimes(1);
+
+    fireEvent.click(screen.getByTitle('Open in split view (⌘+Click)'));
+    expect(onOpenInSplit).toHaveBeenCalledTimes(1);
+
+    fireEvent.click(screen.getByText(sampleTool.name), { ctrlKey: true });
+    expect(onOpenInSplit).toHaveBeenCalledTimes(2);
   });
 });

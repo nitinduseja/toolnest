@@ -1,5 +1,5 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
-import { render, screen, fireEvent } from '@testing-library/react';
+import { render, screen, fireEvent, act } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
 import { CsvToJsonTool } from './index';
 
@@ -77,5 +77,25 @@ describe('CsvToJsonTool', () => {
     const downloadBtn = screen.getByRole('button', { name: /Download/i });
     fireEvent.click(downloadBtn);
     expect(clickSpy).toHaveBeenCalled();
+  });
+
+  it('loads CSV content via hidden file upload input', async () => {
+    const { container } = render(
+      <MemoryRouter>
+        <CsvToJsonTool />
+      </MemoryRouter>
+    );
+
+    const fileInput = container.querySelector('input[type="file"]') as HTMLInputElement;
+    const file = {
+      name: 'rows.csv',
+      text: async () => 'id,val\n1,alpha',
+    } as unknown as File;
+    await act(async () => {
+      fireEvent.change(fileInput, { target: { files: [file] } });
+      await Promise.resolve();
+    });
+
+    expect((screen.getAllByRole('textbox')[1] as HTMLTextAreaElement).value).toContain('"alpha"');
   });
 });

@@ -18,5 +18,15 @@ describe('UrlEncoder Component', () => {
     fireEvent.click(screen.getByText('Copy'));
     await screen.findByText('Copied');
     expect(writeText).toHaveBeenCalled();
+
+    fireEvent.click(screen.getByTitle('Swap Input & Output'));
+    expect(screen.getByText('Percent-Encoded URI (Input)')).toBeInTheDocument();
+
+    const areasAfterSwap = screen.getAllByRole('textbox');
+    fireEvent.change(areasAfterSwap[0], { target: { value: '%E0%A4%A' } });
+    expect(screen.getByText(/malformed/i)).toBeInTheDocument();
+
+    fireEvent.click(screen.getByTitle('Clear'));
+    expect((screen.getAllByRole('textbox')[0] as HTMLTextAreaElement).value).toBe('');
   });
 });

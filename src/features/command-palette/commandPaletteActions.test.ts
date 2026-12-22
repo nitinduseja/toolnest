@@ -50,6 +50,33 @@ describe('commandPaletteActions', () => {
     const workspaceAction = actions.find((a) => a.label === 'Launch Full-Stack API Suite');
     workspaceAction?.fn();
     expect(navigate).toHaveBeenCalledWith('/tools/rest-api-client?split=fullstack-api');
+
+    actions.find((a) => a.label === 'Browse All Tools')?.fn();
+    expect(navigate).toHaveBeenCalledWith('/tools');
+
+    actions.find((a) => a.label === 'Open Favorites')?.fn();
+    expect(navigate).toHaveBeenCalledWith('/favorites');
+
+    actions.find((a) => a.label === 'View Recent Tools')?.fn();
+    expect(navigate).toHaveBeenCalledWith('/recent');
+
+    actions.find((a) => a.label === 'Settings & Preferences')?.fn();
+    expect(navigate).toHaveBeenCalledWith('/settings');
+
+    actions.find((a) => a.label === 'Launch Frontend Graphics Studio')?.fn();
+    expect(navigate).toHaveBeenCalledWith('/tools/svg-optimizer?split=frontend-graphics');
+
+    actions.find((a) => a.label === 'Launch Schema & Type Modeling')?.fn();
+    expect(navigate).toHaveBeenCalledWith('/tools/json-to-typescript?split=schema-modeling');
+
+    const lightActions = buildQuickActions({
+      navigate,
+      preference: 'light',
+      setPreference,
+      clearRecentTools,
+    });
+    lightActions.find((a) => a.label === 'Toggle Light / Dark Theme')?.fn();
+    expect(setPreference).toHaveBeenCalledWith('dark');
   });
 
   it('copies UUIDv4 to clipboard', async () => {

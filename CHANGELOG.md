@@ -5,6 +5,12 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.10.14] - 2026-12-22
+
+### Changed
+
+- **Dependency Maintenance & 89.5%+ Coverage Push**: Upgraded `dompurify` (`3.5.1` → `3.5.2`) and `lint-staged` (`17.7.0` → `17.7.1`) while holding `@types/node` (`24.19.4`) and `typescript` (`6.0.3`), verified `codeImageLogic.ts` and `svgGenerator.ts` remain active barrel modules, and expanded tests across `HeroSearchBar.test.tsx`, `ToolCard.test.tsx`, `commandPaletteActions.test.ts`, `PrivacyStorageDashboard.test.tsx`, `KeycodeInspector.test.tsx`, `CssAnimationBuilder.test.tsx`, `ScannerCaptureModals.test.tsx`, `MockDataGenerator.test.tsx`, `JsonFormatter.test.tsx`, `CsvToJson.test.tsx`, `UrlEncoder.test.tsx`, `ChmodCalculator.test.tsx`, `YamlJson.test.tsx`, and `BcryptGenerator.test.tsx` — reaching `89.51%` lines / `86.75%` statements / `76.06%` branches / `80.41%` functions across `914` Vitest tests (`182` suites) and `74` Playwright E2E specs with `0` `pnpm audit` advisories, and synced release metadata to `2.10.14`.
+
 ## [2.10.13] - 2026-12-21
 
 ### Changed

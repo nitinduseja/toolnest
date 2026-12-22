@@ -22,8 +22,18 @@ describe('BcryptGeneratorTool', () => {
     expect(screen.getByText('Generate Bcrypt Hash')).toBeInTheDocument();
   });
 
-  it('generates bcrypt hash on button click', async () => {
-    render(<BcryptGeneratorTool />);
+  it('generates bcrypt hash on button click, toggles visibility, adjusts cost factor, and copies', async () => {
+    const { container } = render(<BcryptGeneratorTool />);
+
+    const pwInput = screen.getByLabelText('Plain Text Password') as HTMLInputElement;
+    expect(pwInput.type).toBe('password');
+    fireEvent.click(pwInput.nextElementSibling!);
+    expect(pwInput.type).toBe('text');
+    fireEvent.change(pwInput, { target: { value: 'CustomSecret99!' } });
+
+    const range = container.querySelector('input[type="range"]') as HTMLInputElement;
+    fireEvent.change(range, { target: { value: '4' } });
+    expect(screen.getByText('Fast / Low Security')).toBeInTheDocument();
 
     const hashBtn = screen.getByRole('button', { name: /Generate Bcrypt Hash/i });
     fireEvent.click(hashBtn);
@@ -31,6 +41,10 @@ describe('BcryptGeneratorTool', () => {
     await waitFor(() => {
       expect(screen.getByTestId('bcrypt-hash-output')).toBeInTheDocument();
     });
+
+    fireEvent.click(screen.getByRole('button', { name: 'Copy' }));
+    await screen.findByText('Copied');
+    expect(navigator.clipboard.writeText).toHaveBeenCalled();
   });
 
   it('switches to verifier tab and performs verification', async () => {

@@ -1,7 +1,7 @@
 {
   "name": "toolnest",
   "private": true,
-  "version": "2.10.13",
+  "version": "2.10.14",
   "description": "Useful tools. One workspace. Privacy-first developer toolbox.",
   "homepage": "https://github.com/nitinduseja/toolnest#readme",
   "repository": {
@@ -30,7 +30,7 @@
     "clsx": "^2.1.1",
     "cmdk": "^1.0.4",
     "diff": "^9.0.0",
-    "dompurify": "^3.5.1",
+    "dompurify": "^3.5.2",
     "fflate": "^0.8.4",
     "js-yaml": "5.6.1",
     "lucide-react": "1.94.0",
@@ -64,7 +64,7 @@
     "globals": "^17.15.0",
     "husky": "^9.1.7",
     "jsdom": "31.3.0",
-    "lint-staged": "^17.7.0",
+    "lint-staged": "^17.7.1",
     "postcss": "8.5.35",
     "prettier": "3.10.3",
     "prettier-plugin-tailwindcss": "^0.8.1",

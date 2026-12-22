@@ -43,4 +43,21 @@ describe('YamlJson Component', () => {
     revokeObjectUrlSpy.mockRestore();
     anchorClickSpy.mockRestore();
   });
+
+  it('displays YAML syntax errors and loads uploaded YAML files', async () => {
+    const { container } = render(<YamlJsonTool />);
+
+    const input = screen.getAllByRole('textbox')[0];
+    fireEvent.change(input, { target: { value: 'key: [unclosed' } });
+    expect(screen.getByText(/unexpected end of the stream/i)).toBeInTheDocument();
+
+    const fileInput = container.querySelector('input[type="file"]') as HTMLInputElement;
+    const file = {
+      name: 'config.yaml',
+      text: async () => 'service: api\nport: 8080',
+    } as unknown as File;
+    fireEvent.change(fileInput, { target: { files: [file] } });
+
+    await screen.findByDisplayValue(/service: api/i);
+  });
 });

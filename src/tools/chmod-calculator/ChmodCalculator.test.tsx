@@ -62,4 +62,19 @@ describe('ChmodCalculator Component', () => {
     fireEvent.click(copyButtons[0]);
     expect(navigator.clipboard.writeText).toHaveBeenCalled();
   });
+
+  it('edits symbolic permission input, copies octal/symbolic values, and resets to 755', () => {
+    render(<ChmodCalculatorTool />);
+
+    const symbolicInput = screen.getByDisplayValue('-rwxr-xr-x');
+    fireEvent.change(symbolicInput, { target: { value: '-rw-rw-r--' } });
+    expect(screen.getByDisplayValue('664')).toBeInTheDocument();
+
+    fireEvent.click(screen.getByTitle('Copy octal'));
+    fireEvent.click(screen.getByTitle('Copy symbolic string'));
+    expect(navigator.clipboard.writeText).toHaveBeenCalledTimes(2);
+
+    fireEvent.click(screen.getByTitle('Reset to default (755)'));
+    expect(screen.getByDisplayValue('755')).toBeInTheDocument();
+  });
 });

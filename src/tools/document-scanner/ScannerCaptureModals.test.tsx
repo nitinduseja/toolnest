@@ -77,6 +77,18 @@ describe('CameraErrorView', () => {
     );
     expect(screen.getByText('Camera Unavailable')).toBeInTheDocument();
     expect(screen.getByText(/close any other programs/i)).toBeInTheDocument();
+
+    rerender(
+      <CameraErrorView
+        errorType="notfound"
+        errorMessage="No camera device"
+        onRetry={onRetry}
+        onFileFallback={onFileFallback}
+      />
+    );
+    expect(screen.getByText('No camera device')).toBeInTheDocument();
+
+    fireEvent.click(screen.getByRole('button', { name: /Upload Image \/ Photo/i }));
   });
 });
 

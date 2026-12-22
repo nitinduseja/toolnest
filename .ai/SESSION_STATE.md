@@ -2,10 +2,14 @@
 
 ## Current Status
 
-- **Current Version**: 2.10.13
-- **Current Milestone**: 88%+ Shell & Tool Coverage Push
-- **Active Task**: Expanded and added component/logic tests across `ResponsiveFloatingNav`, `PwaOfflineSection`, `RestApiClientTool`, `AssertionsEditor`, `webhookLogic`, `PaletteExportModal`, `OpenApiEndpointDrawer`, `ImportCrontabModal`, `GridControls`, `PdfMergerSplitterTool`, `BcryptBenchmark`, and `FaviconGeneratorTool`, reaching `88.31%` line coverage across `906` Vitest tests (`182` suites) and `74` Playwright E2E specs
+- **Current Version**: 2.10.14
+- **Current Milestone**: Dependency Maintenance & 89.5%+ Coverage Push
+- **Active Task**: Upgraded `dompurify` (`3.5.2`) and `lint-staged` (`17.7.1`), expanded UI/unit tests across `HeroSearchBar`, `ToolCard`, `commandPaletteActions`, `PrivacyStorageDashboard`, `KeycodeInspector`, `CssAnimationBuilder`, `CameraErrorView`, `MockDataGenerator`, `JsonFormatter`, `CsvToJson`, `UrlEncoder`, `ChmodCalculator`, `YamlJson`, and `BcryptHasher`, reaching `89.51%` line coverage across `914` Vitest tests (`182` suites) and `74` Playwright E2E specs
 - **Completed**:
+  - **Dependency Maintenance & 89.5%+ Coverage Push (v2.10.14)**:
+    - Upgraded `dompurify` (`3.5.1` → `3.5.2`) and `lint-staged` (`17.7.0` → `17.7.1`) while holding `@types/node` (`24.19.4`) and `typescript` (`6.0.3`), with `0` `pnpm audit` advisories.
+    - Verified `codeImageLogic.ts` and `svgGenerator.ts` are active barrel modules used by `codeImageLogic.test.ts` and `CodePreviewStage.tsx`.
+    - Expanded `HeroSearchBar.test.tsx`, `ToolCard.test.tsx`, `commandPaletteActions.test.ts`, `PrivacyStorageDashboard.test.tsx`, `KeycodeInspector.test.tsx`, `CssAnimationBuilder.test.tsx`, `ScannerCaptureModals.test.tsx`, `MockDataGenerator.test.tsx`, `JsonFormatter.test.tsx`, `CsvToJson.test.tsx`, `UrlEncoder.test.tsx`, `ChmodCalculator.test.tsx`, `YamlJson.test.tsx`, and `BcryptGenerator.test.tsx` (`914` Vitest tests across `182` suites, `89.51%` lines / `86.75%` statements / `76.06%` branches / `80.41%` functions, `74` Playwright E2E specs).
   - **88%+ Shell & Tool Coverage Push (v2.10.13)**:
     - Verified clean baseline with `0` `pnpm audit` advisories while holding `@types/node` (`24.19.4`) and `typescript` (`6.0.3`).
     - Added `PwaOfflineSection.test.tsx` and expanded `NavigationComponents.test.tsx` (`ResponsiveFloatingNav`), `RestApiClient.test.tsx` (`RestApiClientTool`), `RestApiEditors.test.tsx` (`AssertionsEditor` + `webhookLogic`), `ColorPalette.test.tsx` (`PaletteExportModal`), `CronTimeline.test.tsx` (`ImportCrontabModal`), `CssLayoutBuilder.test.tsx` (`GridControls`), `OpenApiInspector.test.tsx` (`OpenApiEndpointDrawer`), `PdfMergerSplitter.test.tsx` (`PdfMergerSplitterTool`), `BcryptGenerator.test.tsx` (`BcryptBenchmark`), and `FaviconGenerator.test.tsx` (`FaviconGeneratorTool`) (`906` Vitest tests across `182` suites, `88.31%` lines / `85.58%` statements / `75.06%` branches, `74` Playwright E2E specs).

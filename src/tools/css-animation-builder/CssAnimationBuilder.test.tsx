@@ -29,13 +29,26 @@ describe('CssAnimationBuilder Component', () => {
     expect(writeText).toHaveBeenCalled();
   });
 
-  it('adds a new keyframe step and controls animation playback', () => {
+  it('adds a new keyframe step and controls animation playback, speed, and shape', () => {
     render(<CssAnimationBuilderTool />);
     fireEvent.click(screen.getByText('Add Step'));
     expect(screen.getByText('Keyframe Steps (4)')).toBeInTheDocument();
 
     fireEvent.click(screen.getByText('Pause'));
     expect(screen.getByText('Play')).toBeInTheDocument();
+
+    fireEvent.click(screen.getByTitle('Restart Animation'));
+    fireEvent.click(screen.getByRole('button', { name: '0.5x' }));
+    fireEvent.click(screen.getByRole('button', { name: '2x' }));
+
+    fireEvent.click(screen.getByTitle('Circle'));
+    expect(screen.getByText('Preview')).toBeInTheDocument();
+
+    fireEvent.click(screen.getByTitle('Badge'));
+    expect(screen.getByText('Active Tag')).toBeInTheDocument();
+
+    fireEvent.click(screen.getByTitle('Card'));
+    expect(screen.getByText('CSS Keyframe Stage')).toBeInTheDocument();
   });
 
   it('selects keyframe steps, updates KeyframeTimeline sliders, and deletes added steps', () => {

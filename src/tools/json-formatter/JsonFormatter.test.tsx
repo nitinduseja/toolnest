@@ -1,5 +1,5 @@
 import { describe, it, expect, vi } from 'vitest';
-import { render, screen, fireEvent } from '@testing-library/react';
+import { render, screen, fireEvent, act } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
 import { JsonFormatter } from './index';
 
@@ -38,5 +38,48 @@ describe('JsonFormatter Component', () => {
     fireEvent.click(screen.getByText('Copy'));
     await screen.findByText('Copied');
     expect(writeText).toHaveBeenCalled();
+  });
+
+  it('switches indent modes, clears, loads sample, downloads, and accepts uploaded JSON', async () => {
+    const createObjectUrl = URL.createObjectURL;
+    const revokeObjectUrl = URL.revokeObjectURL;
+    URL.createObjectURL = vi.fn(() => 'blob:json-mock');
+    URL.revokeObjectURL = vi.fn();
+    const clickSpy = vi.spyOn(HTMLAnchorElement.prototype, 'click').mockImplementation(() => {});
+
+    const { container } = render(
+      <MemoryRouter>
+        <JsonFormatter />
+      </MemoryRouter>
+    );
+
+    fireEvent.click(screen.getByRole('button', { name: '4 Sp' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Tab' }));
+    fireEvent.click(screen.getByRole('button', { name: '2 Sp' }));
+
+    fireEvent.click(screen.getByTitle('Clear All'));
+    expect((screen.getAllByRole('textbox')[0] as HTMLTextAreaElement).value).toBe('');
+
+    fireEvent.click(screen.getByRole('button', { name: 'Sample' }));
+    expect((screen.getAllByRole('textbox')[0] as HTMLTextAreaElement).value).toContain('Toolnest');
+
+    fireEvent.click(screen.getByTitle('Download JSON'));
+    expect(clickSpy).toHaveBeenCalled();
+
+    const fileInput = container.querySelector('input[type="file"]') as HTMLInputElement;
+    const uploadedFile = {
+      name: 'sample.json',
+      text: async () => '{"uploaded":true}',
+    } as unknown as File;
+    await act(async () => {
+      fireEvent.change(fileInput, { target: { files: [uploadedFile] } });
+      await Promise.resolve();
+    });
+    expect((screen.getAllByRole('textbox')[0] as HTMLTextAreaElement).value).toBe(
+      '{"uploaded":true}'
+    );
+
+    URL.createObjectURL = createObjectUrl;
+    URL.revokeObjectURL = revokeObjectUrl;
   });
 });
