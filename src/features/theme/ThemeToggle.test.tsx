@@ -93,4 +93,45 @@ describe('ThemeToggle Component', () => {
     fireEvent.keyDown(screen.getByRole('menu', { name: /theme options/i }), { key: 'Escape' });
     expect(screen.queryByRole('menu', { name: /theme options/i })).not.toBeInTheDocument();
   });
+
+  it('supports keyboard opening, arrow/Home/End/Tab navigation, and outside click closing', () => {
+    render(
+      <ThemeProvider>
+        <ThemeToggle />
+      </ThemeProvider>
+    );
+
+    const button = screen.getByRole('button', { name: /toggle theme/i });
+    fireEvent.keyDown(button, { key: 'ArrowDown' });
+    const menu = screen.getByRole('menu', { name: /theme options/i });
+    expect(menu).toBeInTheDocument();
+
+    const items = screen.getAllByRole('menuitem');
+    fireEvent.keyDown(menu, { key: 'Home' });
+    expect(items[0]).toHaveFocus();
+
+    fireEvent.keyDown(menu, { key: 'ArrowDown' });
+    expect(items[1]).toHaveFocus();
+
+    fireEvent.keyDown(menu, { key: 'ArrowUp' });
+    expect(items[0]).toHaveFocus();
+
+    fireEvent.keyDown(menu, { key: 'End' });
+    expect(items[2]).toHaveFocus();
+
+    fireEvent.keyDown(menu, { key: 'Tab' });
+    expect(screen.queryByRole('menu', { name: /theme options/i })).not.toBeInTheDocument();
+
+    // Open with Enter and close on outside mousedown
+    fireEvent.keyDown(button, { key: 'Enter' });
+    expect(screen.getByRole('menu', { name: /theme options/i })).toBeInTheDocument();
+    fireEvent.mouseDown(document.body);
+    expect(screen.queryByRole('menu', { name: /theme options/i })).not.toBeInTheDocument();
+
+    // Toggle close via trigger click
+    fireEvent.click(button);
+    expect(screen.getByRole('menu', { name: /theme options/i })).toBeInTheDocument();
+    fireEvent.click(button);
+    expect(screen.queryByRole('menu', { name: /theme options/i })).not.toBeInTheDocument();
+  });
 });

@@ -3,8 +3,8 @@
 ## Current Status
 
 - **Current Version**: 2.10.14
-- **Current Milestone**: Dependency Maintenance & 89.5%+ Coverage Push
-- **Active Task**: Upgraded `dompurify` (`3.5.2`) and `lint-staged` (`17.7.1`), expanded UI/unit tests across `HeroSearchBar`, `ToolCard`, `commandPaletteActions`, `PrivacyStorageDashboard`, `KeycodeInspector`, `CssAnimationBuilder`, `CameraErrorView`, `MockDataGenerator`, `JsonFormatter`, `CsvToJson`, `UrlEncoder`, `ChmodCalculator`, `YamlJson`, and `BcryptHasher`, reaching `89.51%` line coverage across `914` Vitest tests (`182` suites) and `74` Playwright E2E specs
+- **Current Milestone**: Dependency Maintenance, Doc Sync & 90%+ Coverage Push
+- **Active Task**: Upgraded `globals` (`17.15.1`), `vite` (`8.4.5`), and `typescript-eslint` (`8.77.0`) while holding `@types/node` (`24.19.4`) and `typescript` (`6.0.3`), synced stale docs (`README.md`, `.ai/PROJECT_MEMORY.md`, `.ai/SESSION_STATE.md`), and expanded unit tests (`pwaManager.test.ts`, `ThemeToggle.test.tsx`, `codeGenLogic.test.ts`, `perspectiveLogic.test.ts`) to reach `90.45%` line coverage across `922` Vitest tests (`184` suites)
 - **Completed**:
   - **Dependency Maintenance & 89.5%+ Coverage Push (v2.10.14)**:
     - Upgraded `dompurify` (`3.5.1` → `3.5.2`) and `lint-staged` (`17.7.0` → `17.7.1`) while holding `@types/node` (`24.19.4`) and `typescript` (`6.0.3`), with `0` `pnpm audit` advisories.
@@ -124,10 +124,11 @@
 
 ## Verification Gates
 
-- Full suite of Playwright E2E tests passing on desktop and mobile (`74` tests, `pnpm test:e2e`)
-- 896 Vitest tests passing across 181 test suites (`87.14%` lines / `84.41%` statements V8 coverage, `pnpm test:coverage`)
+- Full suite of Playwright E2E tests (`74` specs, `pnpm test:e2e`; last run in `v2.10.14`, not re-run locally in this pass)
+- 922 Vitest tests passing across 184 test suites (`90.45%` lines / `87.62%` statements / `76.83%` branches / `80.97%` functions V8 coverage, `pnpm test:coverage`)
 - 0 security advisories (`pnpm audit`)
 - 0 TypeScript errors (`tsc -b`)
 - 0 ESLint warnings (`eslint .`)
-- Code style verified (`prettier --check .`)
+- Production build succeeds cleanly (`pnpm build`)
+- Code style verified on modified files (`prettier --check --end-of-line auto`)
 - Strict 3-30-300 rule verified across all files (`0` files >300 lines)

@@ -3,7 +3,7 @@
 ## Verified Baseline
 
 - **Application Type**: Client-only React single-page application built with Vite and TypeScript.
-- **Node Environment**: Node v22.23.2, pnpm 12.8.1 (VERIFIED).
+- **Node Environment**: CI runs Node 24 LTS (`pnpm 12.8.1`).
 - **Hosting**: Netlify static deployment (`dist` publish directory, SPA rewrite rule `/* -> /index.html 200`).
 - **Core Technology Stack**:
   - React 19 + TypeScript (strict mode)

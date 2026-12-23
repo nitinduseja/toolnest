@@ -3,7 +3,7 @@
 > **Useful tools. One workspace.**
 
 [![CI Quality Gate](https://github.com/nitinduseja/toolnest/actions/workflows/ci.yml/badge.svg)](https://github.com/nitinduseja/toolnest/actions/workflows/ci.yml)
-[![Version](https://img.shields.io/badge/version-2.9.1-blue.svg)](package.json)
+[![Version](https://img.shields.io/badge/version-2.10.14-blue.svg)](package.json)
 [![Tools Count](https://img.shields.io/badge/tools-60%20production%20tools-emerald.svg)](src/registry/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](https://opensource.org/licenses/MIT)
 [![Netlify Status](https://api.netlify.com/api/v1/badges/toolnest/deploy-status)](https://app.netlify.com)
@@ -114,7 +114,7 @@ Toolnest organizes its complete suite across **12 canonical categories**:
 
 - **CSV to JSON Converter**: RFC 4180 parsing with custom delimiters, quotes, and array output.
 - **YAML ↔ JSON Converter**: Bidirectional translation with syntax validation and indentation controls.
-- **PDF Page Merger & Splitter**: Merge multiple PDFs, extract page ranges, and reorder pages locally.
+- **PDF Page Merger, Splitter & Compressor**: Merge multiple PDFs, extract/reorder/rotate pages, and compress PDFs locally with lossless structure, balanced, and maximum presets.
 - **Data Pivot & Chart Visualizer**: Interactive CSV & JSON tabular explorer with Bar, Line, Area, and Donut charts, column statistics, and SVG/PNG export.
 
 ### ✨ Learning & Generators (2 Tools)
@@ -157,7 +157,7 @@ Visit `http://localhost:5173` to explore Toolnest.
 ## 🧪 Testing & Verification
 
 ```bash
-# Run unit & component test suite (660+ Vitest tests)
+# Run unit & component test suite (900+ Vitest tests)
 pnpm test
 
 # Run tests in watch mode
@@ -173,7 +173,7 @@ pnpm lint
 pnpm format:check
 
 # Type-check TypeScript codebase
-pnpm exec tsc --noEmit
+pnpm exec tsc -b
 
 # Production build preview
 pnpm build
