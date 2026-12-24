@@ -2,10 +2,14 @@
 
 ## Current Status
 
-- **Current Version**: 2.10.14
-- **Current Milestone**: Dependency Maintenance, Doc Sync & 90%+ Coverage Push
-- **Active Task**: Upgraded `globals` (`17.15.1`), `vite` (`8.4.5`), and `typescript-eslint` (`8.77.0`) while holding `@types/node` (`24.19.4`) and `typescript` (`6.0.3`), synced stale docs (`README.md`, `.ai/PROJECT_MEMORY.md`, `.ai/SESSION_STATE.md`), and expanded unit tests (`pwaManager.test.ts`, `ThemeToggle.test.tsx`, `codeGenLogic.test.ts`, `perspectiveLogic.test.ts`) to reach `90.45%` line coverage across `922` Vitest tests (`184` suites)
+- **Current Version**: 2.10.15
+- **Current Milestone**: Dependency Maintenance, 90%+ Coverage Milestone & Release v2.10.15
+- **Active Task**: Upgraded `@vitejs/plugin-react` (`6.4.0`) and `lucide-react` (`1.95.0`) following `bed8f3d` (`globals` `17.15.1`, `vite` `8.4.5`, `typescript-eslint` `8.77.0`, `90.45%` line coverage, doc sync), verified all `74` Playwright E2E specs on Desktop Chrome and Mobile Chrome, and released `v2.10.15`
 - **Completed**:
+  - **Dependency Maintenance, 90%+ Coverage, Doc Sync & E2E Release (v2.10.15)**:
+    - Upgraded `@vitejs/plugin-react` (`6.3.1` → `6.4.0`), `lucide-react` (`1.94.0` → `1.95.0`), `globals` (`17.15.0` → `17.15.1`), `vite` (`8.4.4` → `8.4.5`), and `typescript-eslint` (`8.76.0` → `8.77.0`) while holding `@types/node` (`24.19.4`) and `typescript` (`6.0.3`), with `0` `pnpm audit` advisories.
+    - Expanded `pwaManager.test.ts` and `ThemeToggle.test.tsx`, and added `codeGenLogic.test.ts` and `perspectiveLogic.test.ts` (`922` Vitest tests across `184` suites, `90.45%` lines / `87.62%` statements / `76.83%` branches / `80.97%` functions).
+    - Synced `README.md`, `.ai/PROJECT_MEMORY.md`, and `.ai/SESSION_STATE.md`, and verified all `74` Playwright E2E specs pass across Desktop Chrome and Mobile Chrome.
   - **Dependency Maintenance & 89.5%+ Coverage Push (v2.10.14)**:
     - Upgraded `dompurify` (`3.5.1` → `3.5.2`) and `lint-staged` (`17.7.0` → `17.7.1`) while holding `@types/node` (`24.19.4`) and `typescript` (`6.0.3`), with `0` `pnpm audit` advisories.
     - Verified `codeImageLogic.ts` and `svgGenerator.ts` are active barrel modules used by `codeImageLogic.test.ts` and `CodePreviewStage.tsx`.
@@ -124,7 +128,7 @@
 
 ## Verification Gates
 
-- Full suite of Playwright E2E tests (`74` specs, `pnpm test:e2e`; last run in `v2.10.14`, not re-run locally in this pass)
+- Full suite of Playwright E2E tests passing on desktop and mobile (`74` specs, `pnpm exec playwright test --reporter=list`)
 - 922 Vitest tests passing across 184 test suites (`90.45%` lines / `87.62%` statements / `76.83%` branches / `80.97%` functions V8 coverage, `pnpm test:coverage`)
 - 0 security advisories (`pnpm audit`)
 - 0 TypeScript errors (`tsc -b`)

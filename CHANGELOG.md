@@ -5,6 +5,12 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.10.15] - 2026-12-24
+
+### Changed
+
+- **Dependency Maintenance, 90%+ Coverage Milestone, Doc Sync & E2E Verification**: Upgraded `@vitejs/plugin-react` (`6.3.1` → `6.4.0`), `lucide-react` (`1.94.0` → `1.95.0`), `globals` (`17.15.0` → `17.15.1`), `vite` (`8.4.4` → `8.4.5`), and `typescript-eslint` (`8.76.0` → `8.77.0`) while holding `@types/node` (`24.19.4`) and `typescript` (`6.0.3`); expanded unit tests in `pwaManager.test.ts`, `ThemeToggle.test.tsx`, `codeGenLogic.test.ts`, and `perspectiveLogic.test.ts` reaching `90.45%` lines / `87.62%` statements / `76.83%` branches / `80.97%` functions across `922` Vitest tests (`184` suites); synced `README.md`, `.ai/PROJECT_MEMORY.md`, and `.ai/SESSION_STATE.md`; verified all `74` Playwright E2E specs pass across Desktop Chrome and Mobile Chrome with `0` `pnpm audit` advisories; and bumped release metadata to `2.10.15`.
+
 ## [2.10.14] - 2026-12-22
 
 ### Changed
