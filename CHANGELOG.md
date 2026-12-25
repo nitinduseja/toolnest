@@ -5,6 +5,12 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.10.16] - 2026-12-25
+
+### Changed
+
+- **Dependency Maintenance & `diff` v10 Upgrade**: Upgraded `diff` (`9.0.0` → `10.0.1`), `vite` (`8.4.5` → `8.4.6`), and `lucide-react` (`1.95.0` → `1.96.0`) while holding `@types/node` (`24.19.4`) and `typescript` (`6.0.3`); confirmed `src/tools/text-diff/diffLogic.ts` only uses `diffLines`, `diffWords`, `createPatch`, and `Change` (unaffected by v10 breaking changes); verified `922` Vitest tests across `184` suites (`90.66%` lines / `87.85%` statements / `76.83%` branches / `80.97%` functions) and `74` Playwright E2E specs on Desktop Chrome and Mobile Chrome with `0` `pnpm audit` advisories; and bumped release metadata to `2.10.16`.
+
 ## [2.10.15] - 2026-12-24
 
 ### Changed
