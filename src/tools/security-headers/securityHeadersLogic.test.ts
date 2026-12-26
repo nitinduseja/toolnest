@@ -54,5 +54,74 @@ describe('securityHeadersLogic', () => {
 
     const netlify = generateServerSnippets(config, 'netlify');
     expect(netlify).toContain('/*\n');
+
+    const cloudflare = generateServerSnippets(config, 'cloudflare');
+    expect(cloudflare).toContain('const headers = {');
+
+    const raw = generateServerSnippets(config, 'raw' as 'nginx');
+    expect(raw).toContain('Content-Security-Policy:');
+  });
+
+  it('handles disabled HSTS, empty CSP/policies, unsafe-eval, and low grades', () => {
+    const bare: SecurityHeadersConfig = {
+      csp: {
+        defaultSrc: [],
+        scriptSrc: [],
+        styleSrc: [],
+        imgSrc: [],
+        connectSrc: [],
+        frameAncestors: [],
+        upgradeInsecure: false,
+      },
+      hsts: { enabled: false, maxAge: 0, includeSubDomains: false, preload: false },
+      xFrameOptions: 'OFF',
+      xContentTypeOptions: false,
+      referrerPolicy: '',
+      permissionsPolicy: '',
+    };
+    expect(buildCspHeader(bare.csp)).toBe('');
+    expect(buildHstsHeader(bare.hsts)).toBe('');
+    const fAudit = evaluateSecurityScore(bare);
+    expect(fAudit.grade).toBe('F');
+    expect(fAudit.warnings.length).toBeGreaterThanOrEqual(4);
+
+    // HSTS without preload + unsafe-eval + unsafe-inline
+    const evalConfig: SecurityHeadersConfig = {
+      ...createDefaultConfig(),
+      hsts: { enabled: true, maxAge: 3600, includeSubDomains: false, preload: false },
+      csp: {
+        ...createDefaultConfig().csp,
+        scriptSrc: ["'self'", "'unsafe-inline'", "'unsafe-eval'"],
+      },
+      xFrameOptions: 'OFF',
+      xContentTypeOptions: false,
+    };
+    expect(buildHstsHeader(evalConfig.hsts)).toBe('max-age=3600');
+    const cAudit = evaluateSecurityScore(evalConfig);
+    expect(cAudit.warnings.some((w) => w.includes('unsafe-eval'))).toBe(true);
+    expect(cAudit.grade).toBe('F');
+
+    // Intermediate A / B / C grades
+    const bAudit = evaluateSecurityScore({
+      ...createDefaultConfig(),
+      hsts: { enabled: true, maxAge: 3600, includeSubDomains: false, preload: false },
+      xFrameOptions: 'OFF',
+      referrerPolicy: '',
+    });
+    expect(bAudit.grade).toBe('B');
+
+    const cOnly = evaluateSecurityScore({
+      ...createDefaultConfig(),
+      hsts: { enabled: false, maxAge: 0, includeSubDomains: false, preload: false },
+      xFrameOptions: 'OFF',
+      referrerPolicy: '',
+    });
+    expect(cOnly.grade).toBe('C');
+
+    const aAudit = evaluateSecurityScore({
+      ...SECURITY_PRESETS[1].config,
+      referrerPolicy: '',
+    });
+    expect(aAudit.grade).toBe('A');
   });
 });

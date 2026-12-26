@@ -65,4 +65,56 @@ describe('openapiLogic', () => {
     expect(badDoc.valid).toBe(false);
     expect(badDoc.error).toBeDefined();
   });
+
+  it('covers schema defaults, formats, arrays, fallbacks, and POST curl generation', () => {
+    expect(generateMockFromSchema()).toEqual({ message: 'Success' });
+    expect(generateMockFromSchema({ example: 'ex' })).toBe('ex');
+    expect(generateMockFromSchema({ default: 7 })).toBe(7);
+    expect(generateMockFromSchema({ type: 'string', format: 'date-time' })).toBe(
+      '2026-11-08T12:00:00.000Z'
+    );
+    expect(generateMockFromSchema({ type: 'string', format: 'uri' })).toBe(
+      'https://example.com/asset.png'
+    );
+    expect(generateMockFromSchema({ type: 'string' })).toBe('Sample Text');
+    expect(generateMockFromSchema({ type: 'number' })).toBe(29.99);
+    expect(generateMockFromSchema({ type: 'array', items: { type: 'integer' } })).toEqual([101]);
+    expect(generateMockFromSchema({ properties: { flag: { type: 'boolean' } } })).toEqual({
+      flag: true,
+    });
+    expect(generateMockFromSchema({ type: 'unknown' })).toEqual({});
+
+    const parsed = parseOpenApiSpec(
+      JSON.stringify({
+        paths: {
+          '/invalid': null,
+          '/items': {
+            parameters: [],
+            post: {
+              operationId: 'createItem',
+              parameters: [{ name: 'dryRun', type: 'boolean', description: 'Preview only' }],
+              responses: {},
+            },
+          },
+        },
+      })
+    );
+    expect(parsed.valid).toBe(true);
+    expect(parsed.title).toBe('API Specification');
+    expect(parsed.version).toBe('1.0.0');
+    expect(parsed.endpoints).toHaveLength(1);
+    expect(parsed.endpoints[0].summary).toBe('createItem');
+    expect(parsed.endpoints[0].tags).toEqual(['Default']);
+    expect(parsed.endpoints[0].parameters[0]).toMatchObject({
+      name: 'dryRun',
+      in: 'query',
+      type: 'boolean',
+      description: 'Preview only',
+    });
+
+    const postCurl = generateCurl(parsed.endpoints[0]);
+    expect(postCurl).toContain('curl -X POST "https://api.example.com/items?dryRun=value"');
+    expect(postCurl).toContain('Content-Type: application/json');
+    expect(postCurl).toContain('-d \'{"sample": "data"}\'');
+  });
 });

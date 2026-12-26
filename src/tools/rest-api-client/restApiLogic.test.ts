@@ -23,6 +23,10 @@ describe('restApiLogic', () => {
     it('returns empty string if base URL is empty', () => {
       expect(buildEffectiveUrl('', [])).toBe('');
     });
+
+    it('returns raw string when base URL is invalid', () => {
+      expect(buildEffectiveUrl('not a valid url', [])).toBe('not a valid url');
+    });
   });
 
   describe('generateCurlCommand', () => {
@@ -74,6 +78,55 @@ describe('restApiLogic', () => {
         ])
       );
       expect(parsed.bodyContent).toBe('{"name":"Alice"}');
+    });
+
+    it('covers basic auth, apikey header, raw/form bodies, and implicit POST parsing', () => {
+      const basicCurl = generateCurlCommand({
+        id: 'b1',
+        method: 'PUT',
+        url: '',
+        params: [],
+        headers: [],
+        auth: { type: 'basic', basicUser: 'user', basicPassword: 'pw' },
+        bodyType: 'raw',
+        bodyContent: "raw'data",
+        formParams: [],
+      });
+      expect(basicCurl).toContain('https://api.example.com');
+      expect(basicCurl).toContain(`Authorization: Basic ${btoa('user:pw')}`);
+      expect(basicCurl).toContain(`-d 'raw'\\''data'`);
+
+      const formCurl = generateCurlCommand({
+        id: 'f1',
+        method: 'POST',
+        url: 'https://api.example.com/upload',
+        params: [],
+        headers: [],
+        auth: {
+          type: 'apikey',
+          apiKeyLocation: 'header',
+          apiKeyName: 'X-Api-Key',
+          apiKeyValue: 'abc',
+        },
+        bodyType: 'form',
+        bodyContent: '',
+        formParams: [
+          { id: '1', key: 'name', value: 'doc', enabled: true },
+          { id: '2', key: 'skip', value: 'no', enabled: false },
+        ],
+      });
+      expect(formCurl).toContain('-H "X-Api-Key: abc"');
+      expect(formCurl).toContain("-F 'name=doc'");
+      expect(formCurl).not.toContain('skip');
+
+      const inferredPost = parseCurlCommand("curl https://api.example.com/items -d 'hello=world'");
+      expect(inferredPost.method).toBe('POST');
+      expect(inferredPost.bodyType).toBe('raw');
+      expect(inferredPost.bodyContent).toBe('hello=world');
+
+      const emptyParsed = parseCurlCommand('curl');
+      expect(emptyParsed.url).toBe('');
+      expect(emptyParsed.bodyType).toBe('none');
     });
   });
 

@@ -64,5 +64,39 @@ describe('ogLogic', () => {
 
       expect(html).not.toContain('<script type="application/ld+json">');
     });
+
+    it('handles empty scores, minimal config, missing @ on twitter handle, and article schema', () => {
+      expect(calculateTitleScore('').status).toBe('too-short');
+      expect(calculateTitleScore('').length).toBe(0);
+      expect(calculateDescriptionScore('').status).toBe('too-short');
+      expect(calculateDescriptionScore('').length).toBe(0);
+
+      const minimal = generateMetaHtml(
+        {
+          title: '',
+          description: '',
+          url: '',
+          image: '',
+          siteName: '',
+          twitterHandle: 'toolnest_dev',
+          twitterCard: '' as 'summary',
+          contentType: '' as 'website',
+          locale: '',
+          robots: '',
+          themeColor: '',
+          author: '',
+        },
+        true
+      );
+      expect(minimal).toContain('<title>Your Page Title</title>');
+      expect(minimal).toContain('content="website"');
+      expect(minimal).toContain('content="summary_large_image"');
+      expect(minimal).toContain('content="@toolnest_dev"');
+      expect(minimal).not.toContain('rel="canonical"');
+      expect(minimal).toContain('"@type": "WebPage"');
+
+      const article = generateMetaHtml(OG_PRESETS[1].config, true);
+      expect(article).toContain('"@type": "Article"');
+    });
   });
 });

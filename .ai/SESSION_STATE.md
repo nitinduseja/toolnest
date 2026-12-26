@@ -2,10 +2,14 @@
 
 ## Current Status
 
-- **Current Version**: 2.10.16
-- **Current Milestone**: Dependency Maintenance & `diff` v10 Upgrade (v2.10.16)
-- **Active Task**: Upgraded `diff` (`10.0.1`), `vite` (`8.4.6`), and `lucide-react` (`1.96.0`) while holding `@types/node` (`24.19.4`) and `typescript` (`6.0.3`), verified `922` Vitest tests (`184` suites, `90.66%` lines) and `74` Playwright E2E specs, and released `v2.10.16`
+- **Current Version**: 2.10.17
+- **Current Milestone**: Branch Coverage Expansion & `.gitattributes` LF Normalization (v2.10.17)
+- **Active Task**: Added `.gitattributes` (`* text=auto eol=lf`) for clean Windows `pnpm format:check`, expanded branch coverage tests across `securityHeadersLogic`, `curlLogic`, `ogLogic`, `openapiLogic`, and `curlGenerators` (`928` tests / `184` suites, `91.01%` lines / `78.41%` branches), and released `v2.10.17`
 - **Completed**:
+  - **Branch Coverage & LF Normalization Release (v2.10.17)**:
+    - Added `.gitattributes` (`* text=auto eol=lf` plus binary rules) and normalized working-tree CRLF checkouts to LF so plain `pnpm format:check` passes cleanly on Windows.
+    - Expanded `securityHeadersLogic.test.ts`, `restApiLogic.test.ts`, `ogLogic.test.ts`, `openapiLogic.test.ts`, and `curlLogic.test.ts` (`928` Vitest tests across `184` suites, `91.01%` lines / `88.23%` statements / `78.41%` branches / `80.92%` functions).
+    - Verified `pnpm format:check`, `pnpm lint`, `tsc -b`, `pnpm test:coverage`, and `pnpm build` with `0` `pnpm audit` advisories.
   - **Dependency Maintenance & `diff` v10 Release (v2.10.16)**:
     - Evaluated `jsdiff` v10 breaking changes against `src/tools/text-diff/diffLogic.ts` (`diffLines`, `diffWords`, `createPatch`, `Change` only — no breaking impact).
     - Upgraded `diff` (`9.0.0` → `10.0.1`), `vite` (`8.4.5` → `8.4.6`), and `lucide-react` (`1.95.0` → `1.96.0`) with `0` `pnpm audit` advisories while holding `@types/node` (`24.19.4`) and `typescript` (`6.0.3`).
@@ -132,11 +136,11 @@
 
 ## Verification Gates
 
-- Full suite of Playwright E2E tests passing on desktop and mobile (`74` specs, `pnpm exec playwright test --reporter=list`)
-- 922 Vitest tests passing across 184 test suites (`90.66%` lines / `87.85%` statements / `76.83%` branches / `80.97%` functions V8 coverage, `pnpm test:coverage`)
+- Full suite of Playwright E2E tests (`74` specs, passed in `v2.10.16`; not re-run in `v2.10.17` test-only/docs pass)
+- 928 Vitest tests passing across 184 test suites (`91.01%` lines / `88.23%` statements / `78.41%` branches / `80.92%` functions V8 coverage, `pnpm exec vitest run --coverage --maxWorkers=2`)
 - 0 security advisories (`pnpm audit`)
 - 0 TypeScript errors (`tsc -b`)
 - 0 ESLint warnings (`eslint .`)
 - Production build succeeds cleanly (`pnpm build`)
-- Code style verified on modified files (`prettier --check --end-of-line auto`)
+- Code style verified (`pnpm format:check`)
 - Strict 3-30-300 rule verified across all files (`0` files >300 lines)

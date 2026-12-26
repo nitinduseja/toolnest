@@ -5,6 +5,12 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.10.17] - 2026-12-26
+
+### Changed
+
+- **Branch Coverage Expansion & LF Line-Ending Policy**: Added `.gitattributes` (`* text=auto eol=lf` with binary asset exclusions) so `pnpm format:check` passes cleanly on Windows checkouts; expanded branch tests across `securityHeadersLogic.test.ts`, `restApiLogic.test.ts` (`curlLogic`), `ogLogic.test.ts`, `openapiLogic.test.ts`, and `curlLogic.test.ts` (`curlGenerators`) — lifting coverage to **`91.01%` lines / `88.23%` statements / `78.41%` branches / `80.92%` functions** across `928` Vitest tests (`184` suites); verified `pnpm format:check`, `pnpm lint`, `tsc -b`, and `pnpm build`; and bumped release metadata to `2.10.17`.
+
 ## [2.10.16] - 2026-12-25
 
 ### Changed

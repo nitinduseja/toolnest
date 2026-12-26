@@ -90,5 +90,49 @@ describe('cURL to Code Converter Domain Logic', () => {
       expect(res.error).toBeDefined();
       expect(res.error).toContain('Could not detect request URL');
     });
+
+    it('covers basic auth, plain-text body, and empty URL/header fallbacks across generators', async () => {
+      const {
+        generateFetchCode,
+        generateAxiosCode,
+        generatePythonCode,
+        generateGoCode,
+        generateRustCode,
+        generatePhpCode,
+        generateJavaCode,
+      } = await import('./curlGenerators');
+
+      const minimal = { url: '', method: 'GET', headers: {}, data: undefined, auth: undefined };
+      const plainWithAuth = {
+        url: 'https://api.example.com/plain',
+        method: 'POST',
+        headers: {},
+        data: 'key=val',
+        auth: { user: 'u', pass: 'p' },
+      };
+
+      for (const gen of [
+        generateFetchCode,
+        generateAxiosCode,
+        generatePythonCode,
+        generateGoCode,
+        generateRustCode,
+        generatePhpCode,
+        generateJavaCode,
+      ]) {
+        const minOut = gen(minimal);
+        expect(minOut).toContain('https://api.example.com');
+        const authOut = gen(plainWithAuth);
+        expect(authOut).toContain('https://api.example.com/plain');
+      }
+
+      expect(generateFetchCode(plainWithAuth)).toContain('Authorization');
+      expect(generateAxiosCode(plainWithAuth)).toContain('"username": "u"');
+      expect(generatePythonCode(plainWithAuth)).toContain('auth=("u", "p")');
+      expect(generateGoCode(plainWithAuth)).toContain('SetBasicAuth');
+      expect(generateRustCode(plainWithAuth)).toContain('basic_auth');
+      expect(generatePhpCode(plainWithAuth)).toContain('CURLOPT_USERPWD');
+      expect(generateJavaCode(plainWithAuth)).toContain('Base64.getEncoder()');
+    });
   });
 });
