@@ -2,10 +2,13 @@
 
 ## Current Status
 
-- **Current Version**: 2.10.17
-- **Current Milestone**: Branch Coverage Expansion & `.gitattributes` LF Normalization (v2.10.17)
-- **Active Task**: Added `.gitattributes` (`* text=auto eol=lf`) for clean Windows `pnpm format:check`, expanded branch coverage tests across `securityHeadersLogic`, `curlLogic`, `ogLogic`, `openapiLogic`, and `curlGenerators` (`928` tests / `184` suites, `91.01%` lines / `78.41%` branches), and released `v2.10.17`
+- **Current Version**: 2.10.18
+- **Current Milestone**: 80%+ Branch Coverage Milestone & E2E Verification (v2.10.18)
+- **Active Task**: Expanded branch/function tests across `collectionImportLogic.test.ts`, `dockerLogic.test.ts`, `crossToolHandoff.test.ts`, `uaParserLogic.test.ts`, `statsEngine.test.ts`, `base64ImageLogic.test.ts`, `glassmorphismLogic.test.ts`, `keycodeLogic.test.ts`, and `codeImageLogic.test.ts` (`939` tests / `185` suites, `91.38%` lines / `80.04%` branches / `81.06%` functions), verified all `74` Playwright E2E specs, and released `v2.10.18`
 - **Completed**:
+  - **80%+ Branch Coverage & E2E Verification Release (v2.10.18)**:
+    - Added `collectionImportLogic.test.ts` and expanded `dockerLogic.test.ts`, `crossToolHandoff.test.ts`, `uaParserLogic.test.ts`, `statsEngine.test.ts`, `base64ImageLogic.test.ts`, `glassmorphismLogic.test.ts`, `keycodeLogic.test.ts`, and `codeImageLogic.test.ts` (`939` Vitest tests across `185` suites, `91.38%` lines / `88.93%` statements / `80.04%` branches / `81.06%` functions).
+    - Verified `pnpm format:check`, `pnpm lint`, `tsc -b`, `pnpm build`, and all `74` Playwright E2E specs on Desktop Chrome and Mobile Chrome with `0` `pnpm audit` advisories.
   - **Branch Coverage & LF Normalization Release (v2.10.17)**:
     - Added `.gitattributes` (`* text=auto eol=lf` plus binary rules) and normalized working-tree CRLF checkouts to LF so plain `pnpm format:check` passes cleanly on Windows.
     - Expanded `securityHeadersLogic.test.ts`, `restApiLogic.test.ts`, `ogLogic.test.ts`, `openapiLogic.test.ts`, and `curlLogic.test.ts` (`928` Vitest tests across `184` suites, `91.01%` lines / `88.23%` statements / `78.41%` branches / `80.92%` functions).
@@ -136,8 +139,8 @@
 
 ## Verification Gates
 
-- Full suite of Playwright E2E tests (`74` specs, passed in `v2.10.16`; not re-run in `v2.10.17` test-only/docs pass)
-- 928 Vitest tests passing across 184 test suites (`91.01%` lines / `88.23%` statements / `78.41%` branches / `80.92%` functions V8 coverage, `pnpm exec vitest run --coverage --maxWorkers=2`)
+- Full suite of Playwright E2E tests passing on desktop and mobile (`74` specs, `pnpm exec playwright test --reporter=list`)
+- 939 Vitest tests passing across 185 test suites (`91.38%` lines / `88.93%` statements / `80.04%` branches / `81.06%` functions V8 coverage, `pnpm exec vitest run --coverage --maxWorkers=2`)
 - 0 security advisories (`pnpm audit`)
 - 0 TypeScript errors (`tsc -b`)
 - 0 ESLint warnings (`eslint .`)

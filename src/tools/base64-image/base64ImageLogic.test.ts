@@ -47,4 +47,24 @@ describe('Base64 Image Domain Logic', () => {
     expect(parsed.valid).toBe(false);
     expect(parsed.error).toBeDefined();
   });
+
+  it('covers empty input, GIF/WebP/SVG inference, data-url snippet, and fileToBase64', async () => {
+    const { fileToBase64 } = await import('./base64ImageLogic');
+
+    expect(parseBase64Image('   ').valid).toBe(false);
+    expect(parseBase64Image('R0lGODlhAQAB').mimeType).toBe('image/gif');
+    expect(parseBase64Image('UklGRh4AAABX').mimeType).toBe('image/webp');
+    expect(parseBase64Image('PHN2ZyB2aWV3Qm94PSIwIDAgMSAxIj48L3N2Zz4=').mimeType).toBe(
+      'image/svg+xml'
+    );
+    expect(parseBase64Image('PD94bWw=').mimeType).toBe('image/svg+xml');
+    expect(parseBase64Image('YWJjZA==').mimeType).toBe('image/png');
+
+    expect(generateImageSnippet('', 'html-img')).toBe('');
+    expect(generateImageSnippet(SAMPLE_PNG_DATA_URL, 'data-url')).toBe(SAMPLE_PNG_DATA_URL);
+    expect(generateImageSnippet('rawonly', 'raw-base64')).toBe('rawonly');
+
+    const encoded = await fileToBase64(new Blob(['hello'], { type: 'image/png' }));
+    expect(encoded).toContain('data:image/png;base64,');
+  });
 });

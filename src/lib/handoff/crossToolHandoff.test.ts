@@ -84,4 +84,47 @@ describe('crossToolHandoff', () => {
     const stored = getHandoffPayload('data-chart');
     expect(stored?.data).toBe('col1,col2\n10,20');
   });
+
+  it('handles storage errors, missing navigate fallback, default sourceSlug, and useToolHandoff hook', async () => {
+    const { renderHook, act } = await import('@testing-library/react');
+    const { useToolHandoff } = await import('./crossToolHandoff');
+
+    // sendToTool without navigate falls back to hash and default 'unknown' source
+    sendToTool(undefined, 'json-formatter', { data: '{"k":1}' });
+    expect(window.location.hash).toContain('/tools/json-formatter');
+    expect(getHandoffPayload('json-formatter')?.sourceToolSlug).toBe('unknown');
+
+    // useToolHandoff consumes stored payload on mount and live custom events
+    const onConsume = vi.fn();
+    renderHook(() => useToolHandoff('json-formatter', onConsume));
+    expect(onConsume).toHaveBeenCalledTimes(1);
+
+    act(() => {
+      window.dispatchEvent(
+        new CustomEvent('toolnest:handoff', {
+          detail: {
+            sourceToolSlug: 'a',
+            targetToolSlug: 'json-formatter',
+            data: 'live',
+            timestamp: Date.now(),
+          },
+        })
+      );
+    });
+    expect(onConsume).toHaveBeenCalledTimes(2);
+
+    // Graceful handling when sessionStorage throws
+    vi.spyOn(Storage.prototype, 'setItem').mockImplementation(() => {
+      throw new Error('quota');
+    });
+    vi.spyOn(Storage.prototype, 'getItem').mockImplementation(() => {
+      throw new Error('disabled');
+    });
+    vi.spyOn(Storage.prototype, 'removeItem').mockImplementation(() => {
+      throw new Error('disabled');
+    });
+    expect(() => setHandoffPayload('a', 'b', { data: 'x' })).not.toThrow();
+    expect(getHandoffPayload('b')).toBeNull();
+    expect(() => clearHandoffPayload()).not.toThrow();
+  });
 });

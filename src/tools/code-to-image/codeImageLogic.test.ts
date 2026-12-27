@@ -208,4 +208,17 @@ describe('codeImageLogic', () => {
       expect(preset.config.theme).toBeDefined();
     });
   });
+
+  it('covers text mode, comment styles, escaped/unterminated strings, and unclosed block comments', () => {
+    expect(tokenizeLine('plain text', 'text')).toEqual([{ type: 'text', text: 'plain text' }]);
+    expect(tokenizeLine('// line comment', 'javascript')[0].type).toBe('comment');
+    expect(tokenizeLine('# py comment', 'python')[0].type).toBe('comment');
+    expect(tokenizeLine('# sh comment', 'bash')[0].type).toBe('comment');
+    expect(tokenizeLine('-- sql comment', 'sql')[0].type).toBe('comment');
+    expect(tokenizeLine('/* inline */ const x = 1;', 'javascript')[0].type).toBe('comment');
+    expect(tokenizeLine('"esc\\"quote', 'javascript')[0].type).toBe('string');
+    const multi = tokenizeCode('/* start\nmiddle line\nstill open', 'typescript');
+    expect(multi.every((l) => l.some((t) => t.type === 'comment'))).toBe(true);
+    expect(tokenizeLine('Foo', 'javascript')[0].type).toBe('type');
+  });
 });

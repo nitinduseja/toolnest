@@ -5,6 +5,12 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.10.18] - 2026-12-27
+
+### Changed
+
+- **80%+ Branch Coverage Milestone & E2E Verification**: Added [collectionImportLogic.test.ts](src/tools/rest-api-client/collectionImportLogic.test.ts) and expanded branch/function tests across `dockerLogic.test.ts`, `crossToolHandoff.test.ts`, `uaParserLogic.test.ts`, `statsEngine.test.ts`, `base64ImageLogic.test.ts`, `glassmorphismLogic.test.ts`, `keycodeLogic.test.ts`, and `codeImageLogic.test.ts` — reaching **`91.38%` lines / `88.93%` statements / `80.04%` branches / `81.06%` functions** across `939` Vitest tests (`185` suites); verified `pnpm format:check`, `pnpm lint`, `tsc -b`, `pnpm build`, and all `74` Playwright E2E specs on Desktop Chrome and Mobile Chrome with `0` `pnpm audit` advisories; and bumped release metadata to `2.10.18`.
+
 ## [2.10.17] - 2026-12-26
 
 ### Changed

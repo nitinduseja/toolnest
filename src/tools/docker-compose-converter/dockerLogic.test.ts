@@ -81,5 +81,28 @@ describe('dockerLogic', () => {
         expect(warnings).toHaveLength(0);
       }
     });
+
+    it('handles single quotes, container run, env-file, entrypoint, bare env, unknown flags, and --link warning', () => {
+      const cmd =
+        "docker container run --rm -i -t --env-file .env --entrypoint '/bin/sh' -e BARE_FLAG --publish 8080:80 --volume /a:/b --unknown-flag --workdir /srv --user app --network net1 repo/app:1.0 -c 'echo hi' --link old:old";
+      const { yaml, parsed, warnings } = convertDockerRunToCompose(cmd);
+
+      expect(parsed.envFiles).toEqual(['.env']);
+      expect(parsed.entrypoint).toBe('/bin/sh');
+      expect(parsed.environment).toEqual({ BARE_FLAG: '' });
+      expect(parsed.ports).toEqual(['8080:80']);
+      expect(parsed.volumes).toEqual(['/a:/b']);
+      expect(parsed.network).toBe('net1');
+      expect(warnings.some((w) => w.includes('--link'))).toBe(true);
+      expect(yaml).toContain('env_file:');
+      expect(yaml).toContain('entrypoint: /bin/sh');
+      expect(yaml).toContain('external: true');
+
+      // Bare flags with missing values
+      expect(parseDockerRun('docker run -p').ports).toEqual([]);
+      expect(parseDockerRun('docker run -v').volumes).toEqual([]);
+      expect(parseDockerRun('docker run -e').environment).toEqual({});
+      expect(parseDockerRun('docker run --env-file').envFiles).toEqual([]);
+    });
   });
 });

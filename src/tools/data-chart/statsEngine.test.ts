@@ -77,4 +77,37 @@ describe('statsEngine', () => {
     const techCount = countPoints.find((p) => p.label === 'Tech');
     expect(techCount?.value).toBe(2);
   });
+
+  it('handles empty datasets, odd medians, nulls, min/max aggregates, and string numeric coercion', () => {
+    expect(inferColumns([])).toEqual([]);
+    expect(inferColumns([{ empty: '' }])[0].type).toBe('string');
+    expect(computeColumnStats([{ v: 'text' }], 'v')).toBeNull();
+    expect(computeColumnStats([{ v: 10 }, { v: 30 }, { v: 20 }], 'v')?.median).toBe(20);
+
+    const baseConfig: ChartConfig = {
+      chartType: 'bar',
+      dimension: 'grp',
+      metric: 'val',
+      aggregate: 'min',
+      theme: 'unknown' as 'indigo',
+      title: 'Test',
+      showGrid: true,
+      showLegend: true,
+    };
+    expect(aggregateData([], baseConfig)).toEqual([]);
+    expect(aggregateData(sampleData, { ...baseConfig, dimension: '' })).toEqual([]);
+
+    const mixed: DataRow[] = [
+      { grp: null, val: '5' },
+      { grp: null, val: 'bad' },
+      { grp: 'A', val: 10 },
+      { grp: 'A', val: 25 },
+    ];
+    const minPts = aggregateData(mixed, baseConfig);
+    expect(minPts.find((p) => p.label === 'Unknown')?.value).toBe(0);
+    expect(minPts.find((p) => p.label === 'A')?.value).toBe(10);
+
+    const maxPts = aggregateData(mixed, { ...baseConfig, aggregate: 'max' });
+    expect(maxPts.find((p) => p.label === 'A')?.value).toBe(25);
+  });
 });

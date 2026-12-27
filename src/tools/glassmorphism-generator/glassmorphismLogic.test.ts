@@ -85,6 +85,33 @@ describe('glassmorphismLogic', () => {
       expect(classes).toContain('backdrop-blur-none');
       expect(classes).not.toContain('border');
     });
+
+    it('covers all Tailwind blur, border width, radius, and shadow tiers', () => {
+      const base = getDefaultGlassConfig();
+      const tiers = [
+        { blur: 4, borderWidth: 2, borderRadius: 4, shadowBlur: 8, shadowOpacity: 0.2 },
+        { blur: 8, borderWidth: 1, borderRadius: 8, shadowBlur: 16, shadowOpacity: 0.2 },
+        { blur: 24, borderWidth: 1, borderRadius: 12, shadowBlur: 24, shadowOpacity: 0.2 },
+        { blur: 40, borderWidth: 1, borderRadius: 16, shadowBlur: 40, shadowOpacity: 0.2 },
+        { blur: 48, borderWidth: 0, borderRadius: 32, shadowBlur: 40, shadowOpacity: 0 },
+      ];
+      const outs = tiers.map((t) => generateTailwindClasses({ ...base, ...t }));
+      expect(outs[0]).toContain('backdrop-blur-xs');
+      expect(outs[0]).toContain('border-[2px]');
+      expect(outs[0]).toContain('rounded-sm');
+      expect(outs[0]).toContain('shadow-md');
+      expect(outs[1]).toContain('backdrop-blur-sm');
+      expect(outs[1]).toContain('rounded-md');
+      expect(outs[1]).toContain('shadow-lg');
+      expect(outs[2]).toContain('backdrop-blur-lg');
+      expect(outs[2]).toContain('rounded-lg');
+      expect(outs[3]).toContain('backdrop-blur-xl');
+      expect(outs[3]).toContain('rounded-xl');
+      expect(outs[3]).toContain('shadow-2xl');
+      expect(outs[4]).toContain('backdrop-blur-2xl');
+      expect(outs[4]).toContain('rounded-3xl');
+      expect(outs[4]).not.toContain('shadow-');
+    });
   });
 
   describe('getGlassPresets', () => {

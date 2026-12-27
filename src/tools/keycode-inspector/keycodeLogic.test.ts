@@ -18,7 +18,13 @@ describe('keycodeLogic', () => {
     it('formats special key symbols', () => {
       expect(getKeyDisplay(' ')).toBe('Space');
       expect(getKeyDisplay('ArrowUp')).toBe('↑ Up');
+      expect(getKeyDisplay('ArrowDown')).toBe('↓ Down');
+      expect(getKeyDisplay('ArrowLeft')).toBe('← Left');
+      expect(getKeyDisplay('ArrowRight')).toBe('→ Right');
       expect(getKeyDisplay('Enter')).toBe('↵ Enter');
+      expect(getKeyDisplay('Escape')).toBe('Esc');
+      expect(getKeyDisplay('Backspace')).toBe('⌫ Backspace');
+      expect(getKeyDisplay('Tab')).toBe('⇥ Tab');
       expect(getKeyDisplay('k')).toBe('k');
     });
   });
@@ -76,6 +82,26 @@ describe('keycodeLogic', () => {
     it('generates shortcut guard condition', () => {
       const snippet = generateKeySnippet(record, 'shortcut-guard');
       expect(snippet).toContain("if (e.metaKey && e.key === 'k')");
+    });
+
+    it('includes ctrl, alt, shift modifiers and parses missing keyCode/which/location fallbacks', () => {
+      const allMods = parseKeyboardEvent({
+        key: 's',
+        code: 'KeyS',
+        keyCode: undefined as unknown as number,
+        which: undefined as unknown as number,
+        location: undefined as unknown as number,
+        ctrlKey: true,
+        altKey: true,
+        shiftKey: true,
+        metaKey: true,
+        repeat: true,
+      });
+      expect(allMods.keyCode).toBe(0);
+      expect(allMods.which).toBe(0);
+      expect(allMods.location).toBe(0);
+      const guard = generateKeySnippet(allMods, 'shortcut-guard');
+      expect(guard).toContain('e.ctrlKey && e.metaKey && e.altKey && e.shiftKey');
     });
   });
 });
