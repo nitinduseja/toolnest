@@ -106,4 +106,33 @@ describe('QrGeneratorTool', () => {
 
     await waitFor(() => expect(screen.getByAltText('Generated QR Code')).toBeInTheDocument());
   });
+
+  it('downloads PNG and SVG, clears URL text, and displays generation errors', async () => {
+    const qrLogic = await import('./qrLogic');
+    const createUrl = URL.createObjectURL;
+    const revokeUrl = URL.revokeObjectURL;
+    URL.createObjectURL = vi.fn(() => 'blob:qr-mock');
+    URL.revokeObjectURL = vi.fn();
+    const clickSpy = vi.spyOn(HTMLAnchorElement.prototype, 'click').mockImplementation(() => {});
+
+    render(<QrGeneratorTool />);
+    await screen.findByAltText('Generated QR Code');
+
+    fireEvent.click(screen.getByRole('button', { name: /Download PNG/i }));
+    fireEvent.click(screen.getByRole('button', { name: /Vector SVG/i }));
+    expect(clickSpy).toHaveBeenCalledTimes(2);
+
+    vi.mocked(qrLogic.generateQrDataUrl).mockRejectedValueOnce(new Error('QR too large'));
+    fireEvent.change(screen.getByLabelText('URL or Plaintext'), {
+      target: { value: 'https://error.example.com' },
+    });
+    await screen.findByText('QR too large');
+
+    fireEvent.click(screen.getByRole('button', { name: 'Clear' }));
+    expect(screen.getByText('Enter payload to render')).toBeInTheDocument();
+
+    URL.createObjectURL = createUrl;
+    URL.revokeObjectURL = revokeUrl;
+    clickSpy.mockRestore();
+  });
 });

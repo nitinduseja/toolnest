@@ -82,4 +82,49 @@ describe('JsonFormatter Component', () => {
     URL.createObjectURL = createObjectUrl;
     URL.revokeObjectURL = revokeObjectUrl;
   });
+
+  it('handles drag-and-drop JSON, incoming handoff, and invalid prettify/minify errors', async () => {
+    render(
+      <MemoryRouter>
+        <JsonFormatter />
+      </MemoryRouter>
+    );
+
+    const dropZone = screen.getByText('Raw Payload (Input)').closest('div')!.parentElement!;
+    fireEvent.dragOver(dropZone);
+    expect(screen.getByText(/Drop file to load/i)).toBeInTheDocument();
+    fireEvent.dragLeave(dropZone);
+
+    const dropped = {
+      name: 'drop.json',
+      text: async () => '{"dropped":1}',
+    } as unknown as File;
+    await act(async () => {
+      fireEvent.drop(dropZone, { dataTransfer: { files: [dropped] } });
+      await Promise.resolve();
+    });
+    expect((screen.getAllByRole('textbox')[0] as HTMLTextAreaElement).value).toBe('{"dropped":1}');
+
+    await act(async () => {
+      window.dispatchEvent(
+        new CustomEvent('toolnest:handoff', {
+          detail: {
+            sourceToolSlug: 'csv-json',
+            targetToolSlug: 'json-formatter',
+            data: '{"from":"handoff"}',
+            timestamp: Date.now(),
+          },
+        })
+      );
+    });
+    expect((screen.getAllByRole('textbox')[0] as HTMLTextAreaElement).value).toBe(
+      '{"from":"handoff"}'
+    );
+
+    fireEvent.change(screen.getAllByRole('textbox')[0], { target: { value: '{broken' } });
+    fireEvent.click(screen.getByText('Prettify'));
+    expect(screen.getByText(/JSON Syntax Error:/)).toBeInTheDocument();
+    fireEvent.click(screen.getByText('Compact'));
+    expect(screen.getByText(/JSON Syntax Error:/)).toBeInTheDocument();
+  });
 });

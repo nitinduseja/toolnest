@@ -1,5 +1,5 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
-import { render, screen, fireEvent } from '@testing-library/react';
+import { render, screen, fireEvent, act } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
 import { SqlFormatterTool } from './index';
 
@@ -47,5 +47,52 @@ describe('SqlFormatterTool', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Copy' }));
     await screen.findByText('Copied');
     expect(writeText).toHaveBeenCalled();
+  });
+
+  it('switches casing/indent options, exports SQL, and accepts incoming handoff', async () => {
+    const createUrl = URL.createObjectURL;
+    const revokeUrl = URL.revokeObjectURL;
+    URL.createObjectURL = vi.fn(() => 'blob:sql-mock');
+    URL.revokeObjectURL = vi.fn();
+    const clickSpy = vi.spyOn(HTMLAnchorElement.prototype, 'click').mockImplementation(() => {});
+
+    render(
+      <MemoryRouter>
+        <SqlFormatterTool />
+      </MemoryRouter>
+    );
+
+    fireEvent.click(screen.getByRole('button', { name: 'Preserve' }));
+    fireEvent.click(screen.getByRole('button', { name: 'UPPER' }));
+    fireEvent.click(screen.getByRole('button', { name: '4 Spaces' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Tab' }));
+    fireEvent.click(screen.getByRole('button', { name: '2 Spaces' }));
+
+    fireEvent.click(screen.getByRole('button', { name: /Export/i }));
+    expect(clickSpy).toHaveBeenCalled();
+
+    fireEvent.change(screen.getByPlaceholderText('Paste raw SQL query here...'), {
+      target: { value: 'select id from users' },
+    });
+
+    await act(async () => {
+      window.dispatchEvent(
+        new CustomEvent('toolnest:handoff', {
+          detail: {
+            sourceToolSlug: 'sql-to-schema',
+            targetToolSlug: 'sql-formatter',
+            data: 'select * from orders',
+            timestamp: Date.now(),
+          },
+        })
+      );
+    });
+    expect(screen.getByPlaceholderText('Paste raw SQL query here...')).toHaveValue(
+      'select * from orders'
+    );
+
+    URL.createObjectURL = createUrl;
+    URL.revokeObjectURL = revokeUrl;
+    clickSpy.mockRestore();
   });
 });

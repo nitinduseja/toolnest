@@ -60,4 +60,27 @@ describe('YamlJson Component', () => {
 
     await screen.findByDisplayValue(/service: api/i);
   });
+
+  it('handles drag-and-drop YAML, swap back to YAML-to-JSON, and empty output copy/download guards', async () => {
+    render(<YamlJsonTool />);
+    const dropZone = screen.getByText('YAML Source Input').closest('div')!.parentElement!;
+    fireEvent.dragOver(dropZone);
+    expect(screen.getByText(/Drop file here/i)).toBeInTheDocument();
+    fireEvent.dragLeave(dropZone);
+
+    const dropped = {
+      name: 'drop.yaml',
+      text: async () => 'env: prod\nreplicas: 2',
+    } as unknown as File;
+    fireEvent.drop(dropZone, { dataTransfer: { files: [dropped] } });
+    await screen.findByDisplayValue(/env: prod/i);
+
+    fireEvent.click(screen.getByTitle('Swap input and output'));
+    expect(screen.getByText('JSON Source Input')).toBeInTheDocument();
+    fireEvent.click(screen.getByTitle('Swap input and output'));
+    expect(screen.getByText('YAML Source Input')).toBeInTheDocument();
+
+    fireEvent.click(screen.getByTitle('Clear Input'));
+    expect((screen.getAllByRole('textbox')[1] as HTMLTextAreaElement).value).toBe('');
+  });
 });

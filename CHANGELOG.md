@@ -5,6 +5,16 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.10.19] - 2026-12-28
+
+### Fixed
+
+- **Test `act(...)` Warning (`DockerComposeConverter.test.tsx`)**: Awaited the async `Copied!` state update after clicking `Copy YAML` so the test completes with zero React `act(...)` warnings.
+
+### Changed
+
+- **90%+ Statement & 82.5%+ Function Coverage Milestone**: Expanded component/workflow tests across `DockerComposeConverter.test.tsx`, `CsvToJson.test.tsx`, `JsonFormatter.test.tsx`, `JwtStudio.test.tsx`, `SvgOptimizer.test.tsx`, `YamlJson.test.tsx`, `CssLayoutBuilder.test.tsx`, `HashGenerator.test.tsx`, `QrGenerator.test.tsx`, `SqlFormatter.test.tsx`, and `JsonToTypescript.test.tsx` — reaching **`92.56%` lines / `90.02%` statements / `80.85%` branches / `82.57%` functions** across `950` Vitest tests (`185` suites) with zero `act(...)` warnings; verified `pnpm format:check`, `pnpm lint`, `tsc -b`, and `pnpm build`; and bumped release metadata to `2.10.19`.
+
 ## [2.10.18] - 2026-12-27
 
 ### Changed

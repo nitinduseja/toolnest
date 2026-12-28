@@ -90,4 +90,21 @@ describe('CssLayoutBuilderTool', () => {
     expect(generatedCss).toContain('justify-items: center');
     expect(generatedCss).toContain('align-items: center');
   });
+
+  it('applies presets, copies generated code, switches code tabs, and resets layout', async () => {
+    render(<CssLayoutBuilderTool />);
+
+    fireEvent.click(screen.getByRole('button', { name: 'Tailwind' }));
+    fireEvent.click(screen.getByRole('button', { name: 'CSS' }));
+    fireEvent.click(screen.getByRole('button', { name: /^Copy$/i }));
+    await screen.findByText('Copied!');
+    expect(navigator.clipboard.writeText).toHaveBeenCalled();
+
+    // Select a grid preset and reset back to default flex
+    fireEvent.click(screen.getByRole('button', { name: /3-Column Card Grid/i }));
+    expect(screen.getByText('Columns (grid-cols)')).toBeInTheDocument();
+
+    fireEvent.click(screen.getByTitle('Reset'));
+    expect(screen.getByText(/Canvas \(4 items\)/i)).toBeInTheDocument();
+  });
 });

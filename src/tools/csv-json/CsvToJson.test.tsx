@@ -98,4 +98,66 @@ describe('CsvToJsonTool', () => {
 
     expect((screen.getAllByRole('textbox')[1] as HTMLTextAreaElement).value).toContain('"alpha"');
   });
+
+  it('handles drag-and-drop CSV/JSON files, handoff events, and conversion errors', async () => {
+    render(
+      <MemoryRouter>
+        <CsvToJsonTool />
+      </MemoryRouter>
+    );
+
+    const dropZone = screen.getByText('CSV Source Input').closest('div')!.parentElement!;
+    fireEvent.dragOver(dropZone);
+    expect(screen.getByText(/Drop file here/i)).toBeInTheDocument();
+    fireEvent.dragLeave(dropZone);
+
+    const droppedFile = {
+      name: 'drop.csv',
+      text: async () => 'k,v\nx,42',
+    } as unknown as File;
+    await act(async () => {
+      fireEvent.drop(dropZone, { dataTransfer: { files: [droppedFile] } });
+      await Promise.resolve();
+    });
+    expect((screen.getAllByRole('textbox')[1] as HTMLTextAreaElement).value).toContain('"x"');
+
+    // Incoming JSON handoff switches direction to json-to-csv
+    await act(async () => {
+      window.dispatchEvent(
+        new CustomEvent('toolnest:handoff', {
+          detail: {
+            sourceToolSlug: 'json-formatter',
+            targetToolSlug: 'csv-json',
+            data: '[{"a":1}]',
+            timestamp: Date.now(),
+          },
+        })
+      );
+    });
+    expect(screen.getByText('JSON Source Input')).toBeInTheDocument();
+
+    // Swap back to csv-to-json
+    fireEvent.click(screen.getByRole('button', { name: /Swap/i }));
+    expect(screen.getByText('CSV Source Input')).toBeInTheDocument();
+
+    // Incoming CSV handoff stays on csv-to-json
+    await act(async () => {
+      window.dispatchEvent(
+        new CustomEvent('toolnest:handoff', {
+          detail: {
+            sourceToolSlug: 'data-chart',
+            targetToolSlug: 'csv-json',
+            data: 'name,score\nAda,100',
+            timestamp: Date.now(),
+          },
+        })
+      );
+    });
+    expect(screen.getByText('CSV Source Input')).toBeInTheDocument();
+
+    // Trigger JSON-to-CSV error path
+    fireEvent.click(screen.getByRole('button', { name: 'JSON to CSV' }));
+    fireEvent.change(screen.getAllByRole('textbox')[0], { target: { value: '{bad json' } });
+    expect((screen.getAllByRole('textbox')[1] as HTMLTextAreaElement).value).toBe('');
+  });
 });

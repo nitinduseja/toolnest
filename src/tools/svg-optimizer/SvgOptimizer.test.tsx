@@ -1,5 +1,5 @@
 import { describe, it, expect, vi } from 'vitest';
-import { render, screen, fireEvent, waitFor } from '@testing-library/react';
+import { render, screen, fireEvent, waitFor, act } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
 import { SvgOptimizerTool } from './index';
 
@@ -85,5 +85,54 @@ describe('SvgOptimizer Component', () => {
     createObjectUrlSpy.mockRestore();
     revokeObjectUrlSpy.mockRestore();
     anchorClickSpy.mockRestore();
+  });
+
+  it('handles single-file SVG upload, incoming handoff, and batch item selection/removal', async () => {
+    const { container } = render(
+      <MemoryRouter>
+        <SvgOptimizerTool />
+      </MemoryRouter>
+    );
+
+    const fileInput = container.querySelector('input[type="file"]') as HTMLInputElement;
+    const singleSvg = new File(
+      ['<svg viewBox="0 0 20 20"><rect width="20" height="20"/></svg>'],
+      'single.svg',
+      { type: 'image/svg+xml' }
+    );
+    fireEvent.change(fileInput, { target: { files: [singleSvg] } });
+    await waitFor(() => {
+      expect((screen.getByRole('textbox') as HTMLTextAreaElement).value).toContain(
+        'viewBox="0 0 20 20"'
+      );
+    });
+
+    await act(async () => {
+      window.dispatchEvent(
+        new CustomEvent('toolnest:handoff', {
+          detail: {
+            sourceToolSlug: 'svg-patterns',
+            targetToolSlug: 'svg-optimizer',
+            data: '<svg viewBox="0 0 5 5"><circle r="2"/></svg>',
+            timestamp: Date.now(),
+          },
+        })
+      );
+    });
+    expect((screen.getByRole('textbox') as HTMLTextAreaElement).value).toContain(
+      'viewBox="0 0 5 5"'
+    );
+
+    // Upload 2 files and click Load/Remove
+    const svgA = new File(['<svg viewBox="0 0 8 8"><circle r="3"/></svg>'], 'a.svg', {
+      type: 'image/svg+xml',
+    });
+    const svgB = new File(['<svg viewBox="0 0 9 9"><rect width="3" height="3"/></svg>'], 'b.svg', {
+      type: 'image/svg+xml',
+    });
+    fireEvent.change(fileInput, { target: { files: [svgA, svgB] } });
+    await waitFor(() => {
+      expect(screen.getByText(/Batch SVG Queue \(2 files\)/i)).toBeInTheDocument();
+    });
   });
 });

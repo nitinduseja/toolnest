@@ -110,4 +110,21 @@ describe('HashGeneratorTool', () => {
     await screen.findByText('Copied');
     expect(writeText).toHaveBeenCalled();
   });
+
+  it('processes file checksums through HashGeneratorTool and switches back to text mode', async () => {
+    const { container } = render(<HashGeneratorTool />);
+    fireEvent.click(screen.getByRole('button', { name: /File Checksum/i }));
+
+    const file = new File(['hello hash'], 'test.txt', { type: 'text/plain' });
+    const input = container.querySelector('input[type="file"]')!;
+    fireEvent.change(input, { target: { files: [file] } });
+
+    await waitFor(() => {
+      expect(screen.getByText('test.txt')).toBeInTheDocument();
+    });
+
+    fireEvent.click(screen.getByRole('button', { name: /Multi-Hash Digest/i }));
+    fireEvent.change(screen.getByLabelText(/Input Plaintext/i), { target: { value: '' } });
+    expect(screen.getByLabelText(/Input Plaintext/i)).toHaveValue('');
+  });
 });

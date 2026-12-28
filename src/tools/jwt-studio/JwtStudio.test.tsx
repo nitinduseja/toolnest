@@ -63,4 +63,45 @@ describe('JwtStudio Component', () => {
     });
     expect(navigator.clipboard.writeText).toHaveBeenCalled();
   });
+
+  it('handles incoming JWT handoff, invalid JSON states, and expiry buttons', async () => {
+    render(<JwtStudio />);
+    const sampleToken = `${btoa(JSON.stringify({ alg: 'HS384', typ: 'JWT' }))}.${btoa(
+      JSON.stringify({ sub: 'handoff-user' })
+    )}.sig`;
+
+    await act(async () => {
+      window.dispatchEvent(
+        new CustomEvent('toolnest:handoff', {
+          detail: {
+            sourceToolSlug: 'jwt-decoder',
+            targetToolSlug: 'jwt-studio',
+            data: sampleToken,
+            timestamp: Date.now(),
+          },
+        })
+      );
+    });
+    await waitFor(() => {
+      expect(screen.getByDisplayValue(/handoff-user/)).toBeInTheDocument();
+    });
+
+    fireEvent.click(screen.getByRole('button', { name: '+15m' }));
+    fireEvent.click(screen.getByRole('button', { name: '+24h' }));
+
+    // Break header/payload JSON and test fallbacks
+    const headerEditor = screen.getByLabelText(/HEADER:/i);
+    const payloadEditor = screen.getByLabelText(/PAYLOAD:/i);
+    fireEvent.change(headerEditor, { target: { value: '{bad' } });
+    fireEvent.change(payloadEditor, { target: { value: '{bad' } });
+    await waitFor(() => {
+      expect(screen.getByText(/Invalid JSON Syntax/i)).toBeInTheDocument();
+    });
+
+    fireEvent.click(screen.getByRole('button', { name: '+15m' }));
+    fireEvent.click(screen.getByRole('button', { name: 'HS256' }));
+    await waitFor(() => {
+      expect(screen.getByDisplayValue(/"alg": "HS256"/)).toBeInTheDocument();
+    });
+  });
 });
