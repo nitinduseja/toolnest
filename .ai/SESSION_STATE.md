@@ -2,10 +2,13 @@
 
 ## Current Status
 
-- **Current Version**: 2.10.19
-- **Current Milestone**: 90%+ Statement & 82.5%+ Function Coverage Milestone (v2.10.19)
-- **Active Task**: Fixed the `act(...)` warning in `DockerComposeConverter.test.tsx`, expanded UI/workflow tests across 11 tool suites (`950` tests / `185` suites, `92.56%` lines / `90.02%` statements / `80.85%` branches / `82.57%` functions), and released `v2.10.19`
+- **Current Version**: 2.10.20
+- **Current Milestone**: Coverage Regression Guards & E2E Verification (v2.10.20)
+- **Active Task**: Added Vitest coverage thresholds (`lines: 90`, `statements: 88`, `branches: 80`, `functions: 80`) in `vite.config.ts`, re-verified all `74` Playwright E2E specs on Desktop Chrome and Mobile Chrome, and released `v2.10.20`
 - **Completed**:
+  - **Coverage Thresholds & E2E Verification Release (v2.10.20)**:
+    - Added Vitest V8 coverage thresholds (`lines: 90`, `statements: 88`, `branches: 80`, `functions: 80`) in `vite.config.ts` to prevent regressions in CI.
+    - Verified `pnpm format:check`, `pnpm lint`, `tsc -b`, `pnpm exec vitest run --coverage --maxWorkers=2` (`950` tests / `185` suites, `92.56%` lines / `90.02%` statements / `80.85%` branches / `82.57%` functions), `pnpm build`, and all `74` Playwright E2E specs across Desktop Chrome and Mobile Chrome with `0` `pnpm audit` advisories.
   - **90%+ Statement & 82.5%+ Function Coverage Release (v2.10.19)**:
     - Eliminated the React `act(...)` warning in `DockerComposeConverter.test.tsx` by awaiting `Copied!`.
     - Expanded `DockerComposeConverter.test.tsx`, `CsvToJson.test.tsx`, `JsonFormatter.test.tsx`, `JwtStudio.test.tsx`, `SvgOptimizer.test.tsx`, `YamlJson.test.tsx`, `CssLayoutBuilder.test.tsx`, `HashGenerator.test.tsx`, `QrGenerator.test.tsx`, `SqlFormatter.test.tsx`, and `JsonToTypescript.test.tsx` (`950` Vitest tests across `185` suites, `92.56%` lines / `90.02%` statements / `80.85%` branches / `82.57%` functions, zero `act(...)` warnings).
@@ -143,7 +146,7 @@
 
 ## Verification Gates
 
-- Full suite of Playwright E2E tests (`74` specs, passed in `v2.10.18`; not re-run in `v2.10.19` test-only/docs pass)
+- Full suite of Playwright E2E tests passing on desktop and mobile (`74` specs, `pnpm exec playwright test --reporter=list`)
 - 950 Vitest tests passing across 185 test suites (`92.56%` lines / `90.02%` statements / `80.85%` branches / `82.57%` functions V8 coverage, `pnpm exec vitest run --coverage --maxWorkers=2`)
 - 0 security advisories (`pnpm audit`)
 - 0 TypeScript errors (`tsc -b`)

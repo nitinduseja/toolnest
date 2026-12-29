@@ -5,6 +5,12 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.10.20] - 2026-12-29
+
+### Changed
+
+- **CI Coverage Thresholds & E2E Verification**: Added Vitest V8 coverage regression thresholds in `vite.config.ts` (`lines: 90`, `statements: 88`, `branches: 80`, `functions: 80`), verified `pnpm format:check`, `pnpm lint`, `tsc -b`, `pnpm exec vitest run --coverage --maxWorkers=2` (`950` tests / `185` suites), `pnpm build`, and all `74` Playwright E2E specs on Desktop Chrome and Mobile Chrome with `0` `pnpm audit` advisories, and bumped release metadata to `2.10.20`.
+
 ## [2.10.19] - 2026-12-28
 
 ### Fixed

@@ -29,7 +29,7 @@ function offlinePrecachePlugin(): Plugin {
       const outDir = path.resolve(import.meta.dirname, 'dist');
       if (!fs.existsSync(outDir)) return;
       const assets = collectDistFiles(outDir, outDir);
-      const manifest = { version: '2.10.19', assets };
+      const manifest = { version: '2.10.20', assets };
       fs.writeFileSync(
         path.join(outDir, 'precache-manifest.json'),
         JSON.stringify(manifest, null, 2)
@@ -84,6 +84,12 @@ export default defineConfig({
     coverage: {
       provider: 'v8',
       reporter: ['text', 'json', 'html'],
+      thresholds: {
+        lines: 90,
+        statements: 88,
+        branches: 80,
+        functions: 80,
+      },
     },
   },
 });
