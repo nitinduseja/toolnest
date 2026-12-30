@@ -5,6 +5,16 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.10.21] - 2026-12-30
+
+### Security
+
+- **Patched `minimatch` Advisory (`GHSA-p9q2-3w37-w9wr`)**: Added `minimatch: '>=11.0.25'` override in `pnpm-workspace.yaml` to resolve the moderate compile-time CPU DoS advisory across transitive dev dependencies (`0` `pnpm audit` advisories).
+
+### Changed
+
+- **Dependency Maintenance**: Upgraded `js-yaml` (`5.6.1` → `5.6.2`) and `typescript-eslint` (`8.77.0` → `8.79.0`, still requiring `typescript <6.1.0`) while holding `@types/node` (`24.19.4`) and `typescript` (`6.0.3`); verified `pnpm format:check`, `pnpm lint`, `tsc -b`, `pnpm exec vitest run --coverage --maxWorkers=2`, and `pnpm build`; and bumped release metadata to `2.10.21`.
+
 ## [2.10.20] - 2026-12-29
 
 ### Changed

@@ -2,10 +2,13 @@
 
 ## Current Status
 
-- **Current Version**: 2.10.20
-- **Current Milestone**: Coverage Regression Guards & E2E Verification (v2.10.20)
-- **Active Task**: Added Vitest coverage thresholds (`lines: 90`, `statements: 88`, `branches: 80`, `functions: 80`) in `vite.config.ts`, re-verified all `74` Playwright E2E specs on Desktop Chrome and Mobile Chrome, and released `v2.10.20`
+- **Current Version**: 2.10.21
+- **Current Milestone**: `minimatch` Security Patch & Dependency Maintenance (v2.10.21)
+- **Active Task**: Added `minimatch: '>=11.0.25'` override (`GHSA-p9q2-3w37-w9wr`), upgraded `js-yaml` (`5.6.2`) and `typescript-eslint` (`8.79.0`) while holding `@types/node` (`24.19.4`) and `typescript` (`6.0.3`), and released `v2.10.21`
 - **Completed**:
+  - **`minimatch` Patch & Dependency Maintenance Release (v2.10.21)**:
+    - Added `minimatch: '>=11.0.25'` override in `pnpm-workspace.yaml` (`0` `pnpm audit` advisories).
+    - Upgraded `js-yaml` (`5.6.1` → `5.6.2`) and `typescript-eslint` (`8.77.0` → `8.79.0`, peerDep still `<6.1.0`) while holding `@types/node` (`24.19.4`) and `typescript` (`6.0.3`).
   - **Coverage Thresholds & E2E Verification Release (v2.10.20)**:
     - Added Vitest V8 coverage thresholds (`lines: 90`, `statements: 88`, `branches: 80`, `functions: 80`) in `vite.config.ts` to prevent regressions in CI.
     - Verified `pnpm format:check`, `pnpm lint`, `tsc -b`, `pnpm exec vitest run --coverage --maxWorkers=2` (`950` tests / `185` suites, `92.56%` lines / `90.02%` statements / `80.85%` branches / `82.57%` functions), `pnpm build`, and all `74` Playwright E2E specs across Desktop Chrome and Mobile Chrome with `0` `pnpm audit` advisories.
