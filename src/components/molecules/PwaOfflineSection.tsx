@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { Download, HardDriveDownload, CheckCircle2, RefreshCw } from 'lucide-react';
 import { usePwa } from '@/lib/pwa/pwaManager';
 import { getOfflineCacheAssetCount, warmOfflineCache } from '@/lib/pwa/pwaManager';
+import { ALL_TOOLS } from '@/registry/tool-registry';
 
 export const PwaOfflineSection: React.FC = () => {
   const {
@@ -55,7 +56,7 @@ export const PwaOfflineSection: React.FC = () => {
       </div>
       <p className="text-xs text-on-surface-variant">
         Toolnest runs 100% locally in your browser with service worker precaching for instant
-        offline launches across all 60 tools.
+        offline launches across all {ALL_TOOLS.length} tools.
       </p>
       {warmStatus && (
         <div className="flex items-center gap-1.5 text-xs text-emerald-600 dark:text-emerald-400">
@@ -71,7 +72,9 @@ export const PwaOfflineSection: React.FC = () => {
           className="inline-flex cursor-pointer items-center gap-1.5 rounded-lg border border-outline-variant bg-surface px-3 py-1.5 text-xs font-medium text-on-surface transition-colors hover:bg-surface-container disabled:opacity-50"
         >
           <HardDriveDownload className="h-3.5 w-3.5 text-primary" />
-          <span>{warming ? 'Caching Tools...' : 'Cache All 60 Tools Offline'}</span>
+          <span>
+            {warming ? 'Caching Tools...' : `Cache All ${ALL_TOOLS.length} Tools Offline`}
+          </span>
         </button>
 
         {canInstall && (

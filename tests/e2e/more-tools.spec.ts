@@ -63,4 +63,19 @@ test.describe('Core Tools E2E Workflows', () => {
     await expect(page.getByText(/Saved .* \(/i)).toBeVisible();
     await expect(page.getByRole('button', { name: /Download Compressed PDF/i })).toBeVisible();
   });
+
+  test('converts bases, flips bits, and runs bitwise XOR in Number Base Converter', async ({
+    page,
+  }) => {
+    await page.goto('/tools/number-base-converter');
+    await expect(page.getByLabel('Number Input')).toHaveValue('255');
+    await expect(page.getByText('0xFF')).toBeVisible();
+
+    await page.getByRole('button', { name: 'Toggle bit 0' }).click();
+    await expect(page.getByLabel('Number Input')).toHaveValue('254');
+
+    await page.getByRole('button', { name: 'Bitwise Calculator' }).click();
+    await page.getByRole('button', { name: /XOR/i }).click();
+    await expect(page.getByText('0x66')).toBeVisible();
+  });
 });

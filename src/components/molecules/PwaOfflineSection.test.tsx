@@ -34,7 +34,7 @@ describe('PwaOfflineSection', () => {
     expect(screen.getByRole('button', { name: /Install Toolnest to Device/i })).toBeInTheDocument();
     expect(screen.getByRole('button', { name: /Reload to Apply Update/i })).toBeInTheDocument();
 
-    fireEvent.click(screen.getByRole('button', { name: /Cache All 60 Tools Offline/i }));
+    fireEvent.click(screen.getByRole('button', { name: /Cache All \d+ Tools Offline/i }));
     await waitFor(() => {
       expect(pwaMocks.warmOfflineCache).toHaveBeenCalledTimes(1);
       expect(screen.getByText('Cached 64 offline assets cleanly.')).toBeInTheDocument();
@@ -64,7 +64,7 @@ describe('PwaOfflineSection', () => {
     await screen.findByText('Offline Ready');
     expect(screen.getByText('Installed App')).toBeInTheDocument();
 
-    fireEvent.click(screen.getByRole('button', { name: /Cache All 60 Tools Offline/i }));
+    fireEvent.click(screen.getByRole('button', { name: /Cache All \d+ Tools Offline/i }));
     await screen.findByText('Offline bundle pre-caching activates on production builds.');
   });
 });

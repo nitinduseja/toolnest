@@ -2,10 +2,14 @@
 
 ## Current Status
 
-- **Current Version**: 2.10.21
-- **Current Milestone**: `minimatch` Security Patch & Dependency Maintenance (v2.10.21)
-- **Active Task**: Added `minimatch: '>=11.0.25'` override (`GHSA-p9q2-3w37-w9wr`), upgraded `js-yaml` (`5.6.2`) and `typescript-eslint` (`8.79.0`) while holding `@types/node` (`24.19.4`) and `typescript` (`6.0.3`), and released `v2.10.21`
+- **Current Version**: 2.11.0
+- **Current Milestone**: Number Base Converter & Bitwise Calculator (Tool #61, v2.11.0)
+- **Active Task**: Built and registered `number-base-converter` (`math-converters`), made `PwaOfflineSection.tsx` tool count dynamic, verified `958` Vitest tests (`187` suites, `92.55%` lines / `90.03%` statements / `81.00%` branches / `82.48%` functions) and `76` Playwright E2E specs, and released `v2.11.0`
 - **Completed**:
+  - **Number Base Converter & Bitwise Calculator Release (v2.11.0)**:
+    - Created `src/tools/number-base-converter/` (`types.ts`, `numberBaseLogic.ts`, `BitVisualizer.tsx`, `BitwiseCalculatorView.tsx`, `index.tsx`, `numberBaseLogic.test.ts`, `NumberBaseConverter.test.tsx`) using pure native `BigInt` math and Toolnest semantic dark/light tokens, adhering strictly to 3-30-300.
+    - Registered tool #61 in `src/registry/studio-batch3-tools.ts`, updated `PwaOfflineSection.tsx` to use dynamic `ALL_TOOLS.length`, and updated `registry.test.ts`, `directory-filtering.spec.ts`, `pwa-offline.spec.ts`, `more-tools.spec.ts`, and `README.md`.
+    - Verified `pnpm format:check`, `pnpm lint`, `tsc -b`, `pnpm exec vitest run --coverage --maxWorkers=2`, `pnpm build` (`number-base-converter` chunk `4.32 kB` gzip), and `76/76` Playwright E2E specs on Desktop Chrome and Mobile Chrome.
   - **`minimatch` Patch & Dependency Maintenance Release (v2.10.21)**:
     - Added `minimatch: '>=11.0.25'` override in `pnpm-workspace.yaml` (`0` `pnpm audit` advisories).
     - Upgraded `js-yaml` (`5.6.1` → `5.6.2`) and `typescript-eslint` (`8.77.0` → `8.79.0`, peerDep still `<6.1.0`) while holding `@types/node` (`24.19.4`) and `typescript` (`6.0.3`).
@@ -149,8 +153,8 @@
 
 ## Verification Gates
 
-- Full suite of Playwright E2E tests passing on desktop and mobile (`74` specs, `pnpm exec playwright test --reporter=list`)
-- 950 Vitest tests passing across 185 test suites (`92.56%` lines / `90.02%` statements / `80.85%` branches / `82.57%` functions V8 coverage, `pnpm exec vitest run --coverage --maxWorkers=2`)
+- Full suite of Playwright E2E tests passing on desktop and mobile (`76` specs, `pnpm exec playwright test --reporter=list`)
+- 958 Vitest tests passing across 187 test suites (`92.55%` lines / `90.03%` statements / `81.00%` branches / `82.48%` functions V8 coverage, `pnpm exec vitest run --coverage --maxWorkers=2`)
 - 0 security advisories (`pnpm audit`)
 - 0 TypeScript errors (`tsc -b`)
 - 0 ESLint warnings (`eslint .`)

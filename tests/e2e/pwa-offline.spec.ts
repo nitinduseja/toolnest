@@ -111,7 +111,7 @@ test.describe('Production PWA & Offline Caching', () => {
     );
 
     // Trigger on-demand offline warm-up in Settings
-    await page.locator('button', { hasText: 'Cache All 60 Tools Offline' }).click();
+    await page.locator('button', { hasText: /Cache All \d+ Tools Offline/ }).click();
     await expect(page.locator('text=/Cached \\d+ offline assets cleanly/')).toBeVisible();
 
     // Go offline and verify navigation + offline banner

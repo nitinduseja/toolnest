@@ -3,21 +3,21 @@
 > **Useful tools. One workspace.**
 
 [![CI Quality Gate](https://github.com/nitinduseja/toolnest/actions/workflows/ci.yml/badge.svg)](https://github.com/nitinduseja/toolnest/actions/workflows/ci.yml)
-[![Version](https://img.shields.io/badge/version-2.10.21-blue.svg)](package.json)
-[![Tools Count](https://img.shields.io/badge/tools-60%20production%20tools-emerald.svg)](src/registry/)
+[![Version](https://img.shields.io/badge/version-2.11.0-blue.svg)](package.json)
+[![Tools Count](https://img.shields.io/badge/tools-61%20production%20tools-emerald.svg)](src/registry/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](https://opensource.org/licenses/MIT)
 [![Netlify Status](https://api.netlify.com/api/v1/badges/toolnest/deploy-status)](https://app.netlify.com)
 
-Toolnest is an open-source, privacy-first developer workbench providing 60 essential utilities, converters, formatters, and generators in one distraction-free workspace. All data transformations run 100% inside your browser — zero analytics, zero server storage, zero third-party AI APIs.
+Toolnest is an open-source, privacy-first developer workbench providing 61 essential utilities, converters, formatters, and generators in one distraction-free workspace. All data transformations run 100% inside your browser — zero analytics, zero server storage, zero third-party AI APIs.
 
 ---
 
 ## ⚡ Key Highlights
 
 - 🔒 **Privacy-First & Local-Only**: Everything executes client-side via native Web Crypto API, Canvas, and Web Workers, with an in-app Privacy & Storage Inspector.
-- ⌨️ **Universal Command Palette & Quick Actions**: Press <kbd>Ctrl</kbd> + <kbd>K</kbd> (or <kbd>⌘</kbd> + <kbd>K</kbd>) to search all 60 tools or execute instant actions (UUID copy, theme toggle, split workspaces).
+- ⌨️ **Universal Command Palette & Quick Actions**: Press <kbd>Ctrl</kbd> + <kbd>K</kbd> (or <kbd>⌘</kbd> + <kbd>K</kbd>) to search all 61 tools or execute instant actions (UUID copy, theme toggle, split workspaces).
 - 🪟 **Resizable Split Workspaces & Saved Sessions**: Open dual-pane workspaces via `?split=`, drag the divider to resize (`25%`–`75%`), and save custom layouts.
-- ⚡ **Progressive Web App (PWA) & Full-Offline Precaching**: Pre-cache all 60 tool bundles and install Toolnest as a standalone desktop or mobile application.
+- ⚡ **Progressive Web App (PWA) & Full-Offline Precaching**: Pre-cache all 61 tool bundles and install Toolnest as a standalone desktop or mobile application.
 - 📱 **Adaptive Multi-Shell Layout**:
   - **Desktop (≥1024px)**: 240px persistent navigation rail, multi-column workspace, side-by-side split input/output editors.
   - **Tablet (640–1023px)**: Compact collapsible header, icon rail navigation, fluid grids.
@@ -27,7 +27,7 @@ Toolnest is an open-source, privacy-first developer workbench providing 60 essen
 
 ---
 
-## 🛠️ The 60 Developer Tools by Category
+## 🛠️ The 61 Developer Tools by Category
 
 Toolnest organizes its complete suite across **12 canonical categories**:
 
@@ -105,10 +105,11 @@ Toolnest organizes its complete suite across **12 canonical categories**:
 - **Cron Expression Parser & Humanizer**: 5- and 6-field cron parser with natural language humanization.
 - **Crontab Timeline & Execution Visualizer**: Multi-cron Gantt timeline, 24-hour execution density heatmap, collision detection, and crontab import/export.
 
-### 🧮 Math & Converters (2 Tools)
+### 🧮 Math & Converters (3 Tools)
 
 - **Unit Converter**: Exact metric and imperial conversions for length, mass, temperature, and data storage.
 - **Subnet & CIDR IP Calculator**: IPv4 subnet masks, usable host ranges, binary bitmasks, and VLSM splits.
+- **Number Base Converter & Bitwise Calculator**: Arbitrary-precision BigInt base conversion (binary, octal, decimal, hex, and bases 2–36) with interactive bit visualizer, two's complement inspector, and bitwise calculator (`AND`, `OR`, `XOR`, `NOT`, shifts).
 
 ### 📁 Data & Files (4 Tools)
 

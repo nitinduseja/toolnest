@@ -5,6 +5,17 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.11.0] - 2026-12-31
+
+### Added
+
+- **Number Base Converter & Bitwise Calculator (`number-base-converter`)**: Added Toolnest's 61st production tool under `math-converters` (`src/tools/number-base-converter/`), featuring arbitrary-precision `BigInt` conversion across Binary, Octal, Decimal, Hexadecimal, and custom bases `2–36` (supporting `0b`/`0o`/`0x` prefixes, digit separators, and signed values), signed/unsigned two's complement inspection (`8`/`16`/`32`/`64`-bit), an interactive clickable bit visualizer grid, and a full Bitwise Calculator (`AND`, `OR`, `XOR`, `NOT`, `LSH`, `RSH`) with aligned binary comparison and copy controls.
+- **Unit, Component & E2E Tests**: Added `numberBaseLogic.test.ts`, `NumberBaseConverter.test.tsx`, and a Playwright E2E workflow in `tests/e2e/more-tools.spec.ts` (`958` Vitest tests across `187` suites, `92.55%` lines / `90.03%` statements / `81.00%` branches / `82.48%` functions, zero `act(...)` warnings, and `76` passing Playwright E2E specs on Desktop Chrome and Mobile Chrome).
+
+### Changed
+
+- **Dynamic Tool Count in PWA Section & Release Sync**: Updated `PwaOfflineSection.tsx` to display `ALL_TOOLS.length` dynamically instead of hardcoded `60`, updated `registry.test.ts`, `directory-filtering.spec.ts`, `pwa-offline.spec.ts`, and `README.md` to reflect `61` tools (`3` in Math & Converters), and bumped release metadata to `2.11.0`.
+
 ## [2.10.21] - 2026-12-30
 
 ### Security
