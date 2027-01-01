@@ -2,10 +2,12 @@
 
 ## Current Status
 
-- **Current Version**: 2.11.0
-- **Current Milestone**: Number Base Converter & Bitwise Calculator (Tool #61, v2.11.0)
-- **Active Task**: Built and registered `number-base-converter` (`math-converters`), made `PwaOfflineSection.tsx` tool count dynamic, verified `958` Vitest tests (`187` suites, `92.55%` lines / `90.03%` statements / `81.00%` branches / `82.48%` functions) and `76` Playwright E2E specs, and released `v2.11.0`
+- **Current Version**: 2.11.1
+- **Current Milestone**: Dependency Maintenance (v2.11.1)
+- **Active Task**: Upgraded `lucide-react` (`1.96.0` → `1.98.0`) while holding `@types/node` (`24.19.4`) and `typescript` (`6.0.3`), verified checks/coverage/build with `0` `pnpm audit` advisories, and released `v2.11.1`
 - **Completed**:
+  - **Dependency Maintenance Release (v2.11.1)**:
+    - Upgraded `lucide-react` (`1.96.0` → `1.98.0`) with `0` `pnpm audit` advisories while holding `@types/node` (`24.19.4`) and `typescript` (`6.0.3`).
   - **Number Base Converter & Bitwise Calculator Release (v2.11.0)**:
     - Created `src/tools/number-base-converter/` (`types.ts`, `numberBaseLogic.ts`, `BitVisualizer.tsx`, `BitwiseCalculatorView.tsx`, `index.tsx`, `numberBaseLogic.test.ts`, `NumberBaseConverter.test.tsx`) using pure native `BigInt` math and Toolnest semantic dark/light tokens, adhering strictly to 3-30-300.
     - Registered tool #61 in `src/registry/studio-batch3-tools.ts`, updated `PwaOfflineSection.tsx` to use dynamic `ALL_TOOLS.length`, and updated `registry.test.ts`, `directory-filtering.spec.ts`, `pwa-offline.spec.ts`, `more-tools.spec.ts`, and `README.md`.

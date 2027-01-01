@@ -5,6 +5,12 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.11.1] - 2027-01-01
+
+### Changed
+
+- **Dependency Maintenance**: Upgraded `lucide-react` (`1.96.0` → `1.98.0`) while holding `@types/node` (`24.19.4`) and `typescript` (`6.0.3`); verified `pnpm format:check`, `pnpm lint`, `tsc -b`, `pnpm exec vitest run --coverage --maxWorkers=2`, and `pnpm build` with `0` `pnpm audit` advisories; and bumped release metadata to `2.11.1`.
+
 ## [2.11.0] - 2026-12-31
 
 ### Added
