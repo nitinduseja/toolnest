@@ -53,4 +53,34 @@ describe('CurlConverterTool', () => {
     await screen.findByText('Copied');
     expect(writeText).toHaveBeenCalled();
   });
+
+  it('applies POST JSON / Basic Auth presets, edits cURL input, and downloads snippet', () => {
+    const createObjectUrl = URL.createObjectURL;
+    const revokeObjectUrl = URL.revokeObjectURL;
+    URL.createObjectURL = vi.fn(() => 'blob:curl-snippet');
+    URL.revokeObjectURL = vi.fn();
+    const clickSpy = vi.spyOn(HTMLAnchorElement.prototype, 'click').mockImplementation(() => {});
+
+    render(
+      <MemoryRouter>
+        <CurlConverterTool />
+      </MemoryRouter>
+    );
+
+    fireEvent.click(screen.getByRole('button', { name: 'Basic Auth' }));
+    const input = screen.getByPlaceholderText(/Paste curl command here/i) as HTMLTextAreaElement;
+    expect(input.value).toContain('basic-auth');
+
+    fireEvent.click(screen.getByRole('button', { name: 'POST JSON' }));
+    expect(input.value).toContain('https://api.example.com/v1/users');
+
+    fireEvent.change(input, { target: { value: 'curl https://httpbin.org/get' } });
+    fireEvent.click(screen.getByRole('button', { name: 'Go' }));
+    fireEvent.click(screen.getByTitle('Download code snippet'));
+    expect(URL.createObjectURL).toHaveBeenCalled();
+    expect(clickSpy).toHaveBeenCalled();
+
+    URL.createObjectURL = createObjectUrl;
+    URL.revokeObjectURL = revokeObjectUrl;
+  });
 });

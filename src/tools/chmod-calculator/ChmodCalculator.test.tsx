@@ -77,4 +77,23 @@ describe('ChmodCalculator Component', () => {
     fireEvent.click(screen.getByTitle('Reset to default (755)'));
     expect(screen.getByDisplayValue('755')).toBeInTheDocument();
   });
+
+  it('toggles directory mode, role All/None shortcuts, and special bits in PermissionMatrix', () => {
+    render(<ChmodCalculatorTool />);
+
+    fireEvent.click(screen.getByRole('button', { name: /File \(-\)/i }));
+    expect(screen.getByDisplayValue(/^drwxr-xr-x$/)).toBeInTheDocument();
+
+    fireEvent.click(screen.getAllByRole('button', { name: 'All' })[1]);
+    expect(screen.getByDisplayValue('775')).toBeInTheDocument();
+
+    fireEvent.click(screen.getAllByRole('button', { name: 'None' })[2]);
+    expect(screen.getByDisplayValue('770')).toBeInTheDocument();
+
+    fireEvent.click(screen.getByRole('button', { name: /Special Linux Permissions/i }));
+    fireEvent.click(screen.getByLabelText(/SetUID \(4000\)/i));
+    fireEvent.click(screen.getByLabelText(/SetGID \(2000\)/i));
+    fireEvent.click(screen.getByLabelText(/Sticky Bit \(1000\)/i));
+    expect(screen.getByDisplayValue('7770')).toBeInTheDocument();
+  });
 });

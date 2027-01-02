@@ -2,10 +2,13 @@
 
 ## Current Status
 
-- **Current Version**: 2.11.1
-- **Current Milestone**: Dependency Maintenance (v2.11.1)
-- **Active Task**: Upgraded `lucide-react` (`1.96.0` → `1.98.0`) while holding `@types/node` (`24.19.4`) and `typescript` (`6.0.3`), verified checks/coverage/build with `0` `pnpm audit` advisories, and released `v2.11.1`
+- **Current Version**: 2.11.2
+- **Current Milestone**: Dependency Maintenance & 93%+ Line Coverage Push (v2.11.2)
+- **Active Task**: Upgraded `dompurify` (`3.5.2` → `3.5.3`) while holding `@types/node` (`24.19.4`) and `typescript` (`6.0.3`), expanded tests across `PortalShell`, `PatternPreviewStage`, `ShadowPreviewStage`, `PermissionMatrix`, `GradientGenerator`, `SubnetCalculator`, `WebhookTester`, `CurlConverter`, `CompressionControls`, and `SocialPreviews` (`966` Vitest tests / `187` suites, `93.23%` lines / `90.75%` statements / `81.66%` branches / `84.14%` functions, `76` Playwright E2E specs), and synced release metadata to `2.11.2`
 - **Completed**:
+  - **Dependency Maintenance & 93%+ Line Coverage Push (v2.11.2)**:
+    - Upgraded `dompurify` (`3.5.2` → `3.5.3`) while holding `@types/node` (`24.19.4`) and `typescript` (`6.0.3`), with `0` `pnpm audit` advisories.
+    - Expanded `Layouts.test.tsx`, `SvgPatterns.test.tsx`, `BoxShadowGenerator.test.tsx`, `ChmodCalculator.test.tsx`, `GradientGenerator.test.tsx`, `SubnetCalculator.test.tsx`, `WebhookTester.test.tsx`, `CurlConverter.test.tsx`, `ImageCompressorWorkflow.test.tsx`, and `MetaTagPreview.test.tsx` (`966` Vitest tests across `187` suites, `93.23%` lines / `90.75%` statements / `81.66%` branches / `84.14%` functions, `76` Playwright E2E specs).
   - **Dependency Maintenance Release (v2.11.1)**:
     - Upgraded `lucide-react` (`1.96.0` → `1.98.0`) with `0` `pnpm audit` advisories while holding `@types/node` (`24.19.4`) and `typescript` (`6.0.3`).
   - **Number Base Converter & Bitwise Calculator Release (v2.11.0)**:

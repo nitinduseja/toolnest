@@ -5,6 +5,12 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.11.2] - 2027-01-02
+
+### Changed
+
+- **Dependency Maintenance & 93%+ Line Coverage Expansion**: Upgraded `dompurify` (`3.5.2` → `3.5.3`) while holding `@types/node` (`24.19.4`) and `typescript` (`6.0.3`), and expanded UI component tests across `Layouts.test.tsx` (`PortalShell`), `SvgPatterns.test.tsx` (`PatternPreviewStage`), `BoxShadowGenerator.test.tsx` (`ShadowPreviewStage`), `ChmodCalculator.test.tsx` (`PermissionMatrix`), `GradientGenerator.test.tsx` (`GradientGenerator`), `SubnetCalculator.test.tsx` (`SubnetCalculatorTool`), `WebhookTester.test.tsx` (`WebhookTesterTool`), `CurlConverter.test.tsx` (`CurlConverterTool`), `ImageCompressorWorkflow.test.tsx` (`CompressionControls`), and `MetaTagPreview.test.tsx` (`SocialPreviews`) — reaching `93.23%` lines / `90.75%` statements / `81.66%` branches / `84.14%` functions across `966` Vitest tests (`187` suites) and `76` Playwright E2E specs with `0` `pnpm audit` advisories, and synced release metadata to `2.11.2`.
+
 ## [2.11.1] - 2027-01-01
 
 ### Changed

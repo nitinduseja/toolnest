@@ -75,4 +75,24 @@ describe('GradientGenerator Component', () => {
     fireEvent.click(screen.getByLabelText('Delete stop 3'));
     expect(screen.getByText('Color Stops (2/8)')).toBeInTheDocument();
   });
+
+  it('adjusts radial shape, gradient angle slider, aspect ratios, and randomize button', () => {
+    render(<GradientGenerator />);
+
+    fireEvent.click(screen.getByRole('button', { name: /radial/i }));
+    fireEvent.click(screen.getByRole('button', { name: /ellipse/i }));
+
+    fireEvent.click(screen.getByRole('button', { name: /linear/i }));
+    fireEvent.click(screen.getByRole('button', { name: '+45°' }));
+    const angleInput = screen.getByLabelText(/Angle/i);
+    fireEvent.change(angleInput, { target: { value: '225' } });
+    expect(screen.getByText('Angle (225°)')).toBeInTheDocument();
+
+    fireEvent.click(screen.getByRole('button', { name: 'Banner' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Square' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Card' }));
+
+    fireEvent.click(screen.getByTitle('Randomize gradient'));
+    expect(screen.getByTestId('gradient-canvas').style.background).toBeTruthy();
+  });
 });

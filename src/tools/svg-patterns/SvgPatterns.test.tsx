@@ -51,11 +51,29 @@ describe('SvgPatterns Component', () => {
     expect(navigator.clipboard.writeText).toHaveBeenCalled();
   });
 
-  it('switches export tabs to Tailwind arbitrary class', () => {
+  it('switches export tabs between Tailwind, SVG, Data URI, and downloads SVG file', () => {
+    const createObjectUrl = URL.createObjectURL;
+    const revokeObjectUrl = URL.revokeObjectURL;
+    URL.createObjectURL = vi.fn(() => 'blob:pattern-svg');
+    URL.revokeObjectURL = vi.fn();
+    const clickSpy = vi.spyOn(HTMLAnchorElement.prototype, 'click').mockImplementation(() => {});
+
     render(<SvgPatterns />);
-    const twBtn = screen.getByRole('button', { name: /tailwind/i });
-    fireEvent.click(twBtn);
+    fireEvent.click(screen.getByRole('button', { name: /tailwind/i }));
     expect(screen.getByText(/bg-\[url\(/i)).toBeInTheDocument();
+
+    fireEvent.click(screen.getByRole('button', { name: /^svg$/i }));
+    expect(screen.getByText(/<svg xmlns=/i)).toBeInTheDocument();
+
+    fireEvent.click(screen.getByRole('button', { name: /^uri$/i }));
+    expect(screen.getByText(/^data:image\/svg\+xml/i)).toBeInTheDocument();
+
+    fireEvent.click(screen.getByRole('button', { name: /SVG File/i }));
+    expect(URL.createObjectURL).toHaveBeenCalled();
+    expect(clickSpy).toHaveBeenCalled();
+
+    URL.createObjectURL = createObjectUrl;
+    URL.revokeObjectURL = revokeObjectUrl;
   });
 
   it('updates foreground/background colors, transparent background, and sliders', () => {

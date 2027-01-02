@@ -104,4 +104,22 @@ describe('ImageCompressorTool workflows', () => {
     await screen.findByText('Decode error');
     expect(screen.getByText('Failed')).toBeInTheDocument();
   });
+
+  it('adjusts quality slider/presets, output format, resize preset, and grayscale in CompressionControls', () => {
+    const { container } = render(<ImageCompressorTool />);
+
+    const qualitySlider = container.querySelector('input[type="range"]') as HTMLInputElement;
+    fireEvent.change(qualitySlider, { target: { value: '60' } });
+    expect(screen.getByText('60%')).toBeInTheDocument();
+
+    fireEvent.click(screen.getByRole('button', { name: 'Compact (50%)' }));
+    expect(screen.getByText('50%')).toBeInTheDocument();
+
+    fireEvent.click(screen.getByRole('button', { name: 'PNG' }));
+    expect(screen.getByText(/Notice: PNG is lossless/i)).toBeInTheDocument();
+
+    fireEvent.click(screen.getByRole('button', { name: '1280px (HD)' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Grayscale' }));
+    expect(screen.getByRole('button', { name: 'Grayscale' }).className).toContain('bg-primary');
+  });
 });

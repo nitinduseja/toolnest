@@ -35,4 +35,20 @@ describe('MetaTagPreview Component', () => {
     await screen.findByText('Copied HTML!');
     expect(writeText).toHaveBeenCalled();
   });
+
+  it('handles empty image URL and image onError states across Twitter and LinkedIn previews', () => {
+    const { container } = render(<MetaTagPreviewTool />);
+
+    fireEvent.click(screen.getByText('Twitter / X'));
+    const twitterImg = container.querySelector('img');
+    if (twitterImg) fireEvent.error(twitterImg);
+
+    const urlInputs = container.querySelectorAll('input[type="url"]');
+    const imgUrlInput = urlInputs[urlInputs.length - 1] as HTMLInputElement;
+    fireEvent.change(imgUrlInput, { target: { value: '' } });
+    expect(screen.getByText('No Image URL')).toBeInTheDocument();
+
+    fireEvent.click(screen.getByText('LinkedIn'));
+    expect(screen.getByText('No Image URL')).toBeInTheDocument();
+  });
 });

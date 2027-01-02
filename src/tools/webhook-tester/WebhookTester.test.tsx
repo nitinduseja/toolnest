@@ -37,4 +37,40 @@ describe('WebhookTester Component', () => {
     await screen.findByText('Copied');
     expect(writeText).toHaveBeenCalled();
   });
+
+  it('updates provider, secret, payload, and dispatches test webhooks via fetch', async () => {
+    const fetchSpy = vi
+      .spyOn(globalThis, 'fetch')
+      .mockResolvedValueOnce({
+        status: 200,
+        text: async () => '{"received":true}',
+      } as Response)
+      .mockRejectedValueOnce(new Error('Network blocked'));
+
+    const { container } = render(<WebhookTesterTool />);
+
+    await waitFor(() => expect(screen.getByText('X-Hub-Signature-256')).toBeInTheDocument());
+
+    fireEvent.change(container.querySelector('select')!, { target: { value: 'shopify' } });
+    await waitFor(() => expect(screen.getByText('X-Shopify-Hmac-Sha256')).toBeInTheDocument());
+
+    const secretInput = container.querySelector('input[type="password"]')!;
+    fireEvent.change(secretInput, { target: { value: 'whsec_updated' } });
+
+    const urlInput = container.querySelector('input[type="url"]')!;
+    fireEvent.change(urlInput, { target: { value: 'https://example.org/hook' } });
+
+    const payloadArea = screen.getByPlaceholderText(/Paste JSON webhook payload/i);
+    fireEvent.change(payloadArea, { target: { value: '{"event":"order.paid"}' } });
+
+    fireEvent.click(screen.getByRole('button', { name: /Send Test Webhook/i }));
+    await screen.findByText('Status 200');
+    expect(screen.getByText('{"received":true}')).toBeInTheDocument();
+
+    fireEvent.click(screen.getByRole('button', { name: /Send Test Webhook/i }));
+    await screen.findByText('Status Client Error');
+    expect(screen.getByText('Network blocked')).toBeInTheDocument();
+
+    fetchSpy.mockRestore();
+  });
 });

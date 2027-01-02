@@ -47,4 +47,22 @@ describe('SubnetCalculator Component', () => {
     fireEvent.click(deleteButtons[0]);
     expect(screen.queryByText('Engineering')).not.toBeInTheDocument();
   });
+
+  it('parses CIDR slash notation, prefix select dropdown, and CIDR slider changes', () => {
+    const { container } = render(<SubnetCalculatorTool />);
+
+    const ipInput = screen.getByPlaceholderText(/e\.g\. 192\.168\.1\.1/i);
+    fireEvent.change(ipInput, { target: { value: '172.16.5.0/20' } });
+    expect(screen.getByText('/20')).toBeInTheDocument();
+
+    fireEvent.change(ipInput, { target: { value: '10.1.2.3' } });
+
+    const prefixSelect = container.querySelector('select') as HTMLSelectElement;
+    fireEvent.change(prefixSelect, { target: { value: '26' } });
+    expect(screen.getByText('/26')).toBeInTheDocument();
+
+    const cidrSlider = container.querySelector('input[type="range"]') as HTMLInputElement;
+    fireEvent.change(cidrSlider, { target: { value: '28' } });
+    expect(screen.getByText('/28')).toBeInTheDocument();
+  });
 });

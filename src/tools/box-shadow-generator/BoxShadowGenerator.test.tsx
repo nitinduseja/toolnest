@@ -69,4 +69,24 @@ describe('BoxShadowGeneratorTool', () => {
     fireEvent.click(screen.getAllByTitle('Delete layer')[0]);
     expect(screen.getByText(/Shadow Layers \(1\)/i)).toBeInTheDocument();
   });
+
+  it('switches stage background, preview box color, and border radius in ShadowPreviewStage', () => {
+    render(<BoxShadowGeneratorTool />);
+
+    fireEvent.click(screen.getAllByRole('button', { name: 'slate' })[0]);
+    fireEvent.click(screen.getAllByRole('button', { name: 'dark' })[0]);
+    fireEvent.click(screen.getByRole('button', { name: 'gradient' }));
+    fireEvent.click(screen.getByRole('button', { name: 'light' }));
+
+    fireEvent.click(screen.getAllByRole('button', { name: 'slate' })[1]);
+    fireEvent.click(screen.getAllByRole('button', { name: 'dark' })[1]);
+    fireEvent.click(screen.getByRole('button', { name: 'primary' }));
+    fireEvent.click(screen.getByRole('button', { name: 'white' }));
+
+    const radiusLabel = screen.getByText('Radius:');
+    const radiusSlider = radiusLabel.nextElementSibling as HTMLInputElement;
+    fireEvent.change(radiusSlider, { target: { value: '28' } });
+    expect(screen.getByText('28px')).toBeInTheDocument();
+    expect(screen.getByTestId('shadow-preview-box').style.borderRadius).toBe('28px');
+  });
 });
